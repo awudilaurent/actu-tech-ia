@@ -4,7 +4,7 @@ on:
   workflow_dispatch: # lancé par l'app après validation
     inputs:
       date:
-        description: 'Date du script (AAAA-MM-JJ) : data/AAAA-MM-JJ.json'
+        description: 'Date du script (AAAA-MM-JJ) : data/AAAA-MM-JJ.json, ou « exemple »'
         required: true
       publier:
         description: 'Publier sur YouTube (seulement si le script est validé)'
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Vérification de la date
         run: |
-          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide : $DATE"; exit 1; }
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ || "$DATE" == "exemple" ]] || { echo "Date invalide : $DATE"; exit 1; }
           test -f "data/$DATE.json" || { echo "Script introuvable : data/$DATE.json"; exit 1; }
       - uses: actions/setup-node@v4
         with:
