@@ -1,0 +1,99 @@
+// Choix automatique des sujets du jour, sans IA payante : une note pour chaque titre, puis les meilleurs.
+// Ce qui fait monter la note :
+//  - le même sujet repris par plusieurs médias (le signe le plus fiable qu'une info compte) ;
+//  - l'IA, l'Afrique, une grande entreprise tech, un titre en français (plus facile à vérifier et à reformuler) ;
+//  - la fraîcheur.
+// Ce qui l'écarte : bons plans et promos, tests et comparatifs de produits, tutos, podcasts.
+// Résultat : 2 infos tech/IA (au moins une sur l'IA si possible) + 1 info Afrique, sur 3 sujets différents.
+
+const MOTS_VIDES = new Set(('les des une pour avec dans sur par aux est sont plus que qui quoi elle ils mais pas son ses leur leurs cette ' +
+  'tout tous comme être avoir fait faire nouveau nouvelle nouveaux voici pourquoi comment après avant entre sans sous chez ' +
+  'the and for with from that this have has are was were will into your their about after over more than what when how why ' +
+  'just new its it\'s they them who can could would should says said').split(' '));
+
+const ECARTER = /\b(bon plan|bons plans|promo|promos|promotion|soldes|réduction|remise|code promo|prix cassé|prix en chute|à prix|moins cher|black friday|cyber monday|french days|prime day|deal|deals|meilleures? offres?|vente flash|coupon|sponsoris|partenaire|horoscope|giveaway|concours)\b/i;
+const PENALITE = /\b(test|tests|avis|comparatif|meilleur|meilleurs|meilleure|meilleures|guide d'achat|tuto|tutoriel|comment faire|astuce|astuces|podcast|review|hands-on|best|vs\.?|how to|quiz|en images|photos)\b/i;
+const GRANDS_NOMS = /\b(openai|chatgpt|google|gemini|apple|iphone|meta|whatsapp|instagram|facebook|microsoft|copilot|nvidia|samsung|tesla|amazon|anthropic|claude|mistral|deepseek|tiktok|x\.com|elon musk|starlink|spacex|mtn|orange|safaricom|m-pesa|wave|jumia|airtel|huawei|xiaomi|intel|amd|qualcomm|arm|tsmc|youtube|netflix|spotify|uber|bolt)\b/i;
+
+const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const motsCles = (titre) => {
+  const brut = titre.match(/[\p{L}\d][\p{L}\d'’-]*/gu) ?? [];
+  const mots = new Set();
+  for (const m of brut) {
+    const n = normaliser(m).replace(/['’]s$/, '');
+    // noms propres, sigles et nombres : on les garde même courts (ex. « IA », « 5G », « MTN »)
+    const fort = /^\p{Lu}/u.test(m) || /\d/.test(m);
+    if (MOTS_VIDES.has(n)) continue;
+    if (n.length >= 4 || (fort && n.length >= 2)) mots.add(n.length > 6 ? n.slice(0, 6) : n); // racine grossière : « régulation » ≈ « régulateur »
+  }
+  return mots;
+};
+const similarite = (a, b) => {
+  let commun = 0;
+  for (const m of a) if (b.has(m)) commun++;
+  return commun / Math.max(1, Math.min(a.size, b.size));
+};
+
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1} = {}) => {
+  const candidats = items.map((it) => ({...it, mots: motsCles(it.titre)}));
+
+  // Regroupe les titres qui parlent du même sujet (au moins 2 mots-clés forts en commun et 50 % de recouvrement)
+  const groupes = [];
+  for (const c of candidats) {
+    const g = groupes.find((gr) => gr.membres.some((m) => {
+      let commun = 0; for (const x of c.mots) if (m.mots.has(x)) commun++;
+      return commun >= 2 && similarite(c.mots, m.mots) >= 0.5;
+    }));
+    if (g) g.membres.push(c); else groupes.push({membres: [c]});
+  }
+
+  for (const [k, g] of groupes.entries()) {
+    const sources = new Set(g.membres.map((m) => m.source));
+    for (const m of g.membres) { m.groupe = k; m.nbSources = sources.size; }
+  }
+
+  const notes = candidats.map((c) => {
+    const raisons = [];
+    let note = 0;
+    if (ECARTER.test(c.titre) || ECARTER.test(c.resume ?? '')) return {...c, note: -99, raisons: ['bon plan / promo : écarté']};
+    if (c.nbSources > 1) { note += Math.min(6, (c.nbSources - 1) * 2.5); raisons.push(`repris par ${c.nbSources} médias`); }
+    if (c.ia) { note += 2; raisons.push('IA'); }
+    if (c.afrique) { note += 1; raisons.push('Afrique'); }
+    if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
+    if (c.langue === 'fr') { note += 1; raisons.push('en français'); }
+    if (c.date) {
+      const heures = (maintenant - new Date(c.date).getTime()) / 3.6e6;
+      const frais = Math.max(0, 2 - heures / 12); // 2 points si tout frais, 0 après 24 h
+      note += frais;
+      if (heures < 12) raisons.push('récent');
+    }
+    if (PENALITE.test(c.titre)) { note -= 3; raisons.push('test / guide : moins prioritaire'); }
+    if (c.titre.length < 25) note -= 1; // titre trop vague
+    return {...c, note: Math.round(note * 10) / 10, raisons};
+  });
+
+  // Dans chaque groupe, on garde le meilleur représentant (de préférence en français)
+  const tri = [...notes].sort((a, b) => b.note - a.note || (a.langue === 'fr' ? -1 : 1));
+  const groupesPris = new Set();
+  const sourcesPrises = new Set();
+  const prendre = (filtre, n) => {
+    const res = [];
+    for (const c of tri) {
+      if (res.length >= n) break;
+      if (c.note < 0 || groupesPris.has(c.groupe) || !filtre(c)) continue;
+      // même sujet disponible en français avec une note proche : on prend la version française
+      if (c.langue !== 'fr' && tri.some((d) => d.groupe === c.groupe && d.langue === 'fr' && d.note >= c.note - 1.5 && filtre(d))) continue;
+      if (sourcesPrises.has(c.source) && tri.some((d) => d !== c && filtre(d) && !groupesPris.has(d.groupe) && !sourcesPrises.has(d.source) && d.note >= c.note - 1)) continue;
+      res.push(c); groupesPris.add(c.groupe); sourcesPrises.add(c.source);
+    }
+    return res;
+  };
+  // au moins une info IA, puis la meilleure info tech restante, puis l'info Afrique
+  const tech = prendre((c) => !c.afrique && c.ia, 1);
+  tech.push(...prendre((c) => !c.afrique, nbTech - tech.length));
+  const afrique = prendre((c) => c.afrique, nbAfrique);
+  const selection = [...tech, ...afrique];
+
+  const infos = new Map(notes.map((n) => [n.id, {note: n.note, raisons: n.raisons, nbSources: n.nbSources}]));
+  return {selection: selection.map((s) => s.id), infos};
+};

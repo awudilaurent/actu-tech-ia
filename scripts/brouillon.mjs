@@ -4,6 +4,7 @@
 import {XMLParser} from 'fast-xml-parser';
 import fs from 'node:fs';
 import path from 'node:path';
+import {choisirSujets} from './selection.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -82,9 +83,15 @@ items = items.filter((it) => { const k = cle(it.titre); if (vus.has(k)) return f
 items.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 items = items.map((it, i) => ({id: `${date}-${String(i + 1).padStart(3, '0')}`, ...it}));
 
+// Sélection automatique des 3 sujets du jour (note + raisons pour chaque titre)
+const {selection, infos} = choisirSujets(items);
+items = items.map((it) => ({...it, ...infos.get(it.id)}));
+
 const sortie = path.join(racine, 'brouillons', `${date}.json`);
 fs.mkdirSync(path.dirname(sortie), {recursive: true});
-fs.writeFileSync(sortie, JSON.stringify({date, genere: new Date().toISOString(), heures: HEURES, flux: etat, items}, null, 2));
+fs.writeFileSync(sortie, JSON.stringify({date, genere: new Date().toISOString(), heures: HEURES, flux: etat, selection, items}, null, 2));
 
 for (const e of etat) console.log(`${e.ok ? '✔' : '✖'} ${e.source.padEnd(24)} ${e.ok ? `${e.nombre} titre(s)` : e.erreur}`);
 console.log(`\n${items.length} titres (${items.filter((i) => i.afrique).length} Afrique, ${items.filter((i) => i.ia).length} IA) → ${sortie}`);
+console.log('\n✨ Sélection proposée :');
+for (const id of selection) { const it = items.find((i) => i.id === id); console.log(`  • [${it.note}] ${it.titre} (${it.source}) : ${it.raisons.join(', ')}`); }
