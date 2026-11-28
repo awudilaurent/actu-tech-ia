@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "genere": "2026-11-28T23:09:06.002Z",
+  "genere": "2026-11-28T23:19:46.229Z",
   "heures": 36,
   "flux": [
     {
@@ -26,7 +26,7 @@
     {
       "source": "Siècle Digital",
       "ok": true,
-      "nombre": 3
+      "nombre": 0
     },
     {
       "source": "ActuIA",
@@ -51,7 +51,7 @@
     {
       "source": "TechCabal",
       "ok": true,
-      "nombre": 2
+      "nombre": 1
     },
     {
       "source": "WeeTracker",
@@ -70,8 +70,8 @@
     },
     {
       "source": "Ventureburn",
-      "ok": true,
-      "nombre": 2
+      "ok": false,
+      "erreur": "HTTP 415"
     },
     {
       "source": "Rest of World",
@@ -810,17 +810,6 @@
     },
     {
       "id": "2026-11-28-064",
-      "titre": "Crypto Margin Trading: How Platform Rules Differ from Trading Strategies",
-      "resume": "An account may have enough collateral for a new position yet have no plan for it. The exchange can assess the first point through its rules. The second concerns the The post Crypto Margin Trading: How Platform Rules Differ from Trading Strategies appeared first on Ventureburn .",
-      "lien": "https://ventureburn.com/crypto-margin-trading-how-platform-rules-differ-from-trading-strategies/",
-      "source": "Ventureburn",
-      "langue": "en",
-      "date": "2026-11-27T23:23:02.000Z",
-      "afrique": true,
-      "ia": false
-    },
-    {
-      "id": "2026-11-28-065",
       "titre": "Senegal: biometric ID card renewal extended to cards issued in January 2017 from 3 December",
       "resume": "🇬🇧 English &#124; 🇫🇷 Français From Thursday 3 December 2026, ECOWAS biometric national identity cards issued in January 2017 can be renewed in Senegal. The announcement was made by the Directorate of File Automation (DAF) at the Ministry of the Interior and Public Security, in a statement carried by the Senegalese Press Agency (APS). The [&#8230;]",
       "lien": "https://www.socialnetlink.org/2026/11/27/senegal-biometric-id-card-renewal-january-2017/",
@@ -831,7 +820,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-066",
+      "id": "2026-11-28-065",
       "titre": "Cartes d’identité biométriques : le renouvellement étendu à celles délivrées en janvier 2017 à partir du 3 décembre",
       "resume": "🇬🇧 English &#124; 🇫🇷 Français À partir du jeudi 3 décembre 2026, les cartes nationales d’identité biométriques CEDEAO délivrées en janvier 2017 pourront être renouvelées. L’annonce a été faite par la Direction de l’automatisation des fichiers (DAF) du ministère de l’Intérieur et de la Sécurité publique, dans un communiqué relayé par l’Agence de presse sénégalaise [&#8230;]",
       "lien": "https://www.socialnetlink.org/2026/11/27/cartes-identite-biometriques-renouvellement-janvier-2017-3-decembre/",
@@ -842,7 +831,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-067",
+      "id": "2026-11-28-066",
       "titre": "Lumepay discloses $6 million pre-seed as it takes cross-border payments into Kenya",
       "resume": "Cape Town fintech Lumepay has disclosed a $6 million pre-seed round to fund its cross-border payments business. Founder-led angels and South African fintech investors put up the money at the start of 2026, and the company has not identified a lead. A further $10 million or so sits in a capital float, which Lumepay uses [&#8230;] The post Lumepay discloses $6 million pre-seed as it takes cross-border payments into…",
       "lien": "https://www.techinafrica.com/lumepay-discloses-6-million-pre-seed-as-it-takes-cross-border-payments-into-kenya/",
@@ -853,7 +842,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-068",
+      "id": "2026-11-28-067",
       "titre": "Why Melas Beauty Is Building a Beauty Store for the African and Caribbean Diaspora in the UK",
       "resume": "A bathroom shelf can tell a surprisingly personal story. It might be a body lotion first recommended by a relative in Lagos, a hair product used since childhood in London, a Korean serum discovered online, or a French pharmacy cleanser bought on a friend’s advice. Together, those products make up someone’s routine. Finding them, understanding [&#8230;] The post Why Melas Beauty Is Building a Beauty Store for the…",
       "lien": "https://www.techinafrica.com/why-melas-beauty-is-building-a-beauty-store-for-the-african-and-caribbean-diaspora-in-the-uk/",
@@ -864,7 +853,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-069",
+      "id": "2026-11-28-068",
       "titre": "OpenAI accuse Apple de vol de secrets et de pressions sur ses fournisseurs",
       "resume": "Les deux partenaires se rapprochent de mois en mois d’une situation de rivaux, et se rendent désormais coup pour coup devant la justice.",
       "lien": "https://www.lemonde.fr/economie/article/2026/11/27/openai-accuse-apple-de-vol-de-secrets-et-de-pressions-sur-ses-fournisseurs_6815936_3234.html",
@@ -875,7 +864,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-070",
+      "id": "2026-11-28-069",
       "titre": "Egypt’s Nclude Unlocks $112 Million to Back Fintech and AI Startups Across Africa",
       "resume": "Egyptian venture capital fund Nclude has reached a final close of more than $112 million, strengthening its ability to finance technology startups across Africa and the Middle East as demand for financial innovation continues to grow. The fund operates under the investment advisory management of DPI Venture Capital, the dedicated venture capital platform of Development [&#8230;] The post Egypt&#8217;s Nclude Unlocks…",
       "lien": "https://www.techinafrica.com/egypts-nclude-unlocks-112-million-to-back-fintech-and-ai-startups-across-africa/",
@@ -886,7 +875,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-071",
+      "id": "2026-11-28-070",
       "titre": "Protegey Raises Pre-Seed Funding to Build a Shared Fraud Intelligence Network for African Financial Institutions",
       "resume": "Protegey, an African fintech startup working on risk and fraud prevention, has raised a pre-seed round led by LvlUp Ventures with participation from angel investors. The company did not disclose the size of the round or its valuation. The startup was founded by Amadou Diallo, its Chief Executive Officer, and Ndeme Yvan, its Chief Technology [&#8230;] The post Protegey Raises Pre-Seed Funding to Build a Shared Fraud…",
       "lien": "https://www.techinafrica.com/protegey-raises-pre-seed-funding-to-build-a-shared-fraud-intelligence-network-for-african-financial-institutions/",
@@ -897,7 +886,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-072",
+      "id": "2026-11-28-071",
       "titre": "Dodai Extends Series A to $16 Million as Tokyo Gas and a Singapore Family Office Back Ethiopia’s Battery-Swapping Push",
       "resume": "Dodai, the Ethiopian electric motorbike and battery-swapping startup led by founder and CEO Yuma Sasaki, has added $3 million to its Series A, which brings the total round to $16 million. The extension came from Tokyo Gas, through its corporate venture arm Acario, and Kaneto Capital Management, a Singapore-based family office. The original $13 million [&#8230;] The post Dodai Extends Series A to $16 Million as Tokyo…",
       "lien": "https://www.techinafrica.com/dodai-extends-series-a-to-16-million-as-tokyo-gas-and-a-singapore-family-office-back-ethiopias-battery-swapping-push/",
@@ -908,7 +897,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-073",
+      "id": "2026-11-28-072",
       "titre": "Morocco and Ghana Gain Ground as Africa’s Startup Funding Landscape Expands",
       "resume": "Morocco and Ghana are strengthening their positions as emerging startup investment destinations in Africa, reflecting a gradual expansion of venture capital activity beyond the continent&#8217;s established technology markets. Although Nigeria, Kenya, Egypt and South Africa continue to dominate startup financing, new investment data suggests that other African economies are developing stronger entrepreneurial…",
       "lien": "https://www.techinafrica.com/morocco-and-ghana-gain-ground-as-africas-startup-funding-landscape-expands/",
@@ -919,7 +908,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-074",
+      "id": "2026-11-28-073",
       "titre": "Saviu Secures $43.6 Million Fund to Expand Startup Investments Across Francophone Africa",
       "resume": "African-focused venture capital firm Saviu has completed the final closing of its second investment fund at €40 million ($43.6 million), strengthening its capacity to finance emerging technology businesses across French-speaking African markets. The new fund, Saviu II, represents a significant increase in the firm&#8217;s investment capacity, reaching four times the size of its predecessor, which [&#8230;] The post…",
       "lien": "https://www.techinafrica.com/saviu-secures-43-6-million-fund-to-expand-startup-investments-across-francophone-africa/",
@@ -930,7 +919,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-075",
+      "id": "2026-11-28-074",
       "titre": "IFC Invests in Ethiopian Fintech Kifiya to Expand Agricultural Financing Across Africa",
       "resume": "Ethiopian financial technology company Kifiya Financial Technology has secured its first investment from the International Finance Corporation (IFC), a member of the World Bank Group, to expand digital financing opportunities for farmers, small businesses and underserved communities. The investment agreement was announced on November 4, 2026, during the Africa Financial Summit held in Luanda, Angola. [&#8230;] The…",
       "lien": "https://www.techinafrica.com/ifc-invests-in-ethiopian-fintech-kifiya-to-expand-agricultural-financing-across-africa/",
@@ -941,7 +930,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-076",
+      "id": "2026-11-28-075",
       "titre": "Plots de chantier, jets d’œufs : pas encore arrivés chez nous, les robotaxis ont la vie dure",
       "resume": "À Denver, un seul homme a visé les voitures sans conducteur de Waymo au moins 30 fois, œufs et plots de chantier à l'appui. La justice locale a tranché, et aucun robotaxi ne roule encore en France.",
       "lien": "https://www.01net.com/actualites/plots-de-chantier-jets-doeufs-pas-encore-arrives-chez-nous-les-robotaxis-ont-la-vie-dure.html",
@@ -952,7 +941,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-077",
+      "id": "2026-11-28-076",
       "titre": "The best Black Friday deals Ars could find",
       "resume": "Perhaps some commerce, to help all the Turkey Day leftovers go down easier?",
       "lien": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
@@ -963,7 +952,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-078",
+      "id": "2026-11-28-077",
       "titre": "GTA 6 sur PC : les 60 FPS sont atteints, mais il y a un gros problème",
       "resume": "Des développeurs seraient parvenus à faire tourner GTA 6 sur PC à 60 FPS. Cependant, la réalité est moins impressionnante. Lors des phases de gameplay, le jeu stagne toujours aux alentours des 20 FPS. Attention également aux fausses informations qui circulent actuellement sur les réseaux sociaux.",
       "lien": "https://www.01net.com/actualites/gta-6-sur-pc-les-60-fps-sont-atteints-mais-il-y-a-un-gros-probleme.html",
@@ -974,7 +963,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-079",
+      "id": "2026-11-28-078",
       "titre": "Anthropic a trouvé le moyen de piéger un Claude désobéissant",
       "resume": "Anthropic a conçu Siren, un piège destiné à ses propres IA, en cas de problème. L'outil doit venir vérifier si un agent IA, comme Claude, est tenté d’enfreindre ses propres règles quand l'occasion se présente.",
       "lien": "https://www.01net.com/actualites/anthropic-a-trouve-le-moyen-de-pieger-un-claude-desobeissant.html",
@@ -985,7 +974,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-080",
+      "id": "2026-11-28-079",
       "titre": "Charles Ferguson, investisseur et actionnaire de Nvidia : « Jensen Huang est déconnecté de la réalité et son ego est totalement hors de contrôle »",
       "resume": "La réintégration du patron du leader mondial des puces électroniques, accusé d’avoir été manipulé par une Chinoise soupçonnée d’espionnage, est une « très mauvaise idée » pour la sécurité des Etats-Unis, explique, dans une tribune au « Monde », Charles Ferguson, investisseur et actionnaire de Nvidia.",
       "lien": "https://www.lemonde.fr/idees/article/2026/11/27/jensen-huang-le-pdg-de-nvidia-est-deconnecte-de-la-realite-et-son-ego-est-totalement-hors-de-controle_6815895_3232.html",
@@ -996,7 +985,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-081",
+      "id": "2026-11-28-080",
       "titre": "Pologne : l’armée annonce qu’elle utilisera l’IA de l’entreprise américaine Palantir",
       "resume": "La firme américaine n’aura accès ni au système ni aux informations qu’il contiendra, a souligné le ministre de la défense polonais, parlant d’un « moment historique ».",
       "lien": "https://www.lemonde.fr/international/article/2026/11/27/en-pologne-l-armee-choisit-l-ia-de-palantir-pour-l-aide-a-la-decision_6815890_3210.html",
@@ -1007,7 +996,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-082",
+      "id": "2026-11-28-081",
       "titre": "Egypt Launches AI Hackathon Offering Startups Potential Government Contracts",
       "resume": "Egypt has launched an artificial intelligence (AI) hackathon inviting startups, entrepreneurs, independent innovators and technology professionals to develop solutions to four challenges facing the country&#8217;s ......",
       "lien": "https://techafricanews.com/2026/11/27/egypt-ai-hackathon-startups-government-contracts/",
@@ -1018,18 +1007,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-083",
-      "titre": "Altair Raises $100 Million to Keep AI Glasses and Wearables Connected All Day",
-      "resume": "New AI gadgets need to upload voice, photos, and other information to the cloud. But they&#8217;re small, they&#8217;re cheap to build, and their batteries are tiny. They require a connection The post Altair Raises $100 Million to Keep AI Glasses and Wearables Connected All Day appeared first on Ventureburn .",
-      "lien": "https://ventureburn.com/altair-raises-100-million-connect-ai-devices/",
-      "source": "Ventureburn",
-      "langue": "en",
-      "date": "2026-11-27T14:25:54.000Z",
-      "afrique": true,
-      "ia": true
-    },
-    {
-      "id": "2026-11-28-084",
+      "id": "2026-11-28-082",
       "titre": "Senegal publishes its critical information infrastructure and digital security law in the Official Gazette",
       "resume": "🇬🇧 English &#124; 🇫🇷 Français Senegal’s Law No. 2026-20 of 10 September 2026 on the protection of critical information infrastructure and digital security has been published in Official Gazette No. 7939 of 17 October 2026, the Ministry of Telecommunications and Digital Affairs announced. The law creates a national cybersecurity authority and establishes the principle that [&#8230;]",
       "lien": "https://www.socialnetlink.org/2026/11/27/senegal-law-2026-20-critical-information-infrastructure-digital-security/",
@@ -1040,7 +1018,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-085",
+      "id": "2026-11-28-083",
       "titre": "Cybersécurité : la loi sur la protection des infrastructures d’information critiques publiée au Journal officiel",
       "resume": "🇬🇧 English &#124; 🇫🇷 Français La loi n° 2026-20 du 10 septembre 2026 relative à la protection des infrastructures d’information critiques et à la sécurité numérique a été publiée au Journal officiel n° 7939 du 17 octobre 2026, a annoncé le ministère des Télécommunications et du Numérique. Le texte crée une Autorité nationale de cybersécurité [&#8230;]",
       "lien": "https://www.socialnetlink.org/2026/11/27/loi-2026-20-infrastructures-information-critiques-securite-numerique-journal-officiel/",
@@ -1051,7 +1029,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-086",
+      "id": "2026-11-28-084",
       "titre": "Telkom Awards R1.15 Million to South African Entrepreneurs at Innovation Awards",
       "resume": "Telkom is backing South Africa’s next generation of business innovators, recognising entrepreneurs who are creating jobs, developing technology solutions and tackling some of the country’s ......",
       "lien": "https://techafricanews.com/2026/11/27/telkom-awards-r1-15-million-south-african-entrepreneurs/",
@@ -1062,7 +1040,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-087",
+      "id": "2026-11-28-085",
       "titre": "A VC’s Quest To Fix The Massive Blind Spot In The Middle Of African Tech’s Debt Boom",
       "resume": "African technology companies raised USD 1.64 B in debt in 2025, up from The post A VC&#8217;s Quest To Fix The Massive Blind Spot In The Middle Of African Tech&#8217;s Debt Boom appeared first on WeeTracker .",
       "lien": "https://weetracker.com/2026/11/27/africa-tech-debt-boom-missing-middle-mezzanine-financing/",
@@ -1073,7 +1051,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-088",
+      "id": "2026-11-28-086",
       "titre": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
       "resume": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. Our 2027 Innovators Under 35 competition is now open Every year, MIT Technology Review honors 35 of the world&#8217;s brightest young scientists, entrepreneurs, and inventors in our Innovators Under 35 list.&#8230;",
       "lien": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
@@ -1084,7 +1062,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-089",
+      "id": "2026-11-28-087",
       "titre": "SAFINUM 2026/Cameroun : Développer des produits numériques d’épargne, de crédit et d’assurance",
       "resume": "[DIGITAL Business Africa] – Là où le numérique passe, le développement suit. Le secteur de la finance ne fait pas exception. Il suit la mouvance pour favoriser l&#8217;inclusion des populations.C&#8217;est le sens de la première édition du Salon de la Finance Numérique (SAFINUM 2026) qui s&#8217;est ouverte ce 26 novembre 2026 à Yaoundé. Son thème [&#8230;]",
       "lien": "https://www.digitalbusiness.africa/safinum-2026-cameroun-developper-des-produits-numeriques-depargne-de-credit-et-dassurance/",
@@ -1095,7 +1073,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-090",
+      "id": "2026-11-28-088",
       "titre": "Côte d’Ivoire Partners EBRD to Advance National AI Strategy",
       "resume": "Côte d’Ivoire has signed a cooperation agreement with the European Bank for Reconstruction and Development (EBRD) to advance artificial intelligence development, technological innovation and digital ......",
       "lien": "https://techafricanews.com/2026/11/27/cote-divoire-partners-ebrd-to-advance-national-ai-strategy/",
@@ -1106,7 +1084,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-091",
+      "id": "2026-11-28-089",
       "titre": "Intel faced a choice: Give Trump 10% or face the consequences",
       "resume": "Intel faced pressure to surrender a 10% stake to unlock billions in promised grants.",
       "lien": "https://arstechnica.com/tech-policy/2026/11/intel-faced-a-choice-give-trump-10-or-face-the-consequences/",
@@ -1117,7 +1095,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-092",
+      "id": "2026-11-28-090",
       "titre": "Mauritian Logistics Fintech Startup Korridor Secures Undisclosed Investment From Apis Partners",
       "resume": "Korridor, a Mauritius-headquartered logistics fintech serving African cross-border fleet operators, has secured investment The post Mauritian Logistics Fintech Startup Korridor Secures Undisclosed Investment From Apis Partners appeared first on WeeTracker .",
       "lien": "https://weetracker.com/2026/11/27/apis-partners-acquires-majority-stake-korridor/",
@@ -1128,7 +1106,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-093",
+      "id": "2026-11-28-091",
       "titre": "Zambian Agritech Qualikeeper Wins USD 75 K Qualcomm Grant For AI Livestock Tech",
       "resume": "Qualikeeper Investments Ltd., a Zambian agritech startup developing AI-powered livestock monitoring technology, has The post Zambian Agritech Qualikeeper Wins USD 75 K Qualcomm Grant For AI Livestock Tech appeared first on WeeTracker .",
       "lien": "https://weetracker.com/2026/11/27/qualikeeper-wins-75k-qualcomm-grant/",
@@ -1139,7 +1117,7 @@
       "ia": true
     },
     {
-      "id": "2026-11-28-094",
+      "id": "2026-11-28-092",
       "titre": "Senegal: FDSUT connects Tambacounda Regional Hospital to the internet",
       "resume": "🇬🇧 English &#124; 🇫🇷 Français Senegal’s Telecommunications Universal Service Development Fund (FDSUT) has connected Tambacounda Regional Hospital to the internet as part of President Bassirou Diomaye Faye’s economic tour. The hospital’s neonatal unit, one of the services connected, is due to be inaugurated on Saturday 28 November 2026. According to the FDSUT, connecting the hospital’s [&#8230;]",
       "lien": "https://www.socialnetlink.org/2026/11/27/senegal-fdsut-tambacounda-regional-hospital-internet/",
@@ -1150,7 +1128,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-095",
+      "id": "2026-11-28-093",
       "titre": "Tambacounda : le FDSUT connecte l’Hôpital régional à Internet",
       "resume": "🇬🇧 English &#124; 🇫🇷 Français Le Fonds de développement du service universel des télécommunications (FDSUT) a connecté l’Hôpital régional de Tambacounda à Internet, dans le cadre de la tournée économique du président Bassirou Diomaye Faye. L’unité de néonatologie, qui fait partie des services raccordés, doit être inaugurée le samedi 28 novembre 2026. Selon le FDSUT, [&#8230;]",
       "lien": "https://www.socialnetlink.org/2026/11/27/tambacounda-fdsut-connecte-hopital-regional-internet/",
@@ -1161,7 +1139,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-096",
+      "id": "2026-11-28-094",
       "titre": "SAFINUM 2026 : Avec 26 773 milliards de FCFA de transactions Mobile Money, le Cameroun veut franchir un nouveau cap dans la finance numérique",
       "resume": "Avec un agenda de transformation numérique du secteur financier évalué à 21,245 milliards de FCFA sur cinq ans, le Cameroun ambitionne de renforcer son leadership sous-régional dans les services financiers numériques. À l’ouverture de la première édition du Salon de la Finance Numérique (SAFINUM), le 26 novembre 2026 à Yaoundé, le ministre des Finances, Louis [&#8230;]",
       "lien": "https://www.digitalbusiness.africa/safinum-2026-avec-26-773-milliards-de-fcfa-de-transactions-mobile-money-le-cameroun-veut-franchir-un-nouveau-cap-dans-la-finance-numerique/",
@@ -1172,7 +1150,7 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-097",
+      "id": "2026-11-28-095",
       "titre": "Nigerian Fintech Payaza Acquires Ghanaian Commerce Startup Seesail Technologies",
       "resume": "Payaza, a Nigerian payments infrastructure company, has acquired Ghana-founded commerce platform Seesail Technologies, The post Nigerian Fintech Payaza Acquires Ghanaian Commerce Startup Seesail Technologies appeared first on WeeTracker .",
       "lien": "https://weetracker.com/2026/11/27/payaza-acquires-seesail-technologies/",
@@ -1183,57 +1161,13 @@
       "ia": false
     },
     {
-      "id": "2026-11-28-098",
+      "id": "2026-11-28-096",
       "titre": "Books, bikes, and The Burbs: These are Ars staff’s holiday gift picks for 2026",
       "resume": "We polled the Ars staff about their favorite pickups this year; here's the list.",
       "lien": "https://arstechnica.com/shopping/2026/11/books-bikes-and-the-burbs-these-are-ars-staffs-holiday-gift-picks-for-2026/",
       "source": "Ars Technica",
       "langue": "en",
       "date": "2026-11-27T11:30:04.000Z",
-      "afrique": false,
-      "ia": false
-    },
-    {
-      "id": "2026-11-28-099",
-      "titre": "WhatsApp va vous permettre d’acheter un forfait mobile pour vos vacances à l’étranger",
-      "resume": "Meta vous permettra de souscrire à un forfait mobile pour vos voyages à l&#8217;étranger via WhatsApp. Vous pourrez prochainement acheter des eSIM de voyage directement dans la messagerie. Une nouvelle fonctionnalité bientôt disponible sur WhatsApp Depuis quelques jours, le service de messagerie WhatsApp est en pleine transformation. Alors que les utilisateurs pourront bientôt programmer des messages [&#8230;]",
-      "lien": "https://siecledigital.fr/2026/11/27/whatsapp-va-vous-permettre-dacheter-un-forfait-mobile-pour-vos-vacances-a-letranger/",
-      "source": "Siècle Digital",
-      "langue": "fr",
-      "date": "2026-11-27T11:15:38.000Z",
-      "afrique": false,
-      "ia": false
-    },
-    {
-      "id": "2026-11-28-100",
-      "titre": "Supercoin’s Gideon Greaves sees a business in moving money without dollars",
-      "resume": "The commercial test is whether Supercoin can trade enough rand and shillings to give payment companies a better rate and deliver the money as quickly as their existing providers.",
-      "lien": "https://techcabal.com/2026/11/27/supercoin-gideon-greaves-payment-strategy/",
-      "source": "TechCabal",
-      "langue": "en",
-      "date": "2026-11-27T11:14:31.000Z",
-      "afrique": true,
-      "ia": false
-    },
-    {
-      "id": "2026-11-28-101",
-      "titre": "Le géant des logiciels SAP pourrait supprimer 10 000 postes pour accélérer son virage vers l’IA",
-      "resume": "Le géant allemand des logiciels SAP pourrait mettre en place un plan de restructuration qui conduirait à la suppression de près de 10 000 postes. Un moyen pour le groupe de concentrer son développement autour de l&#8217;IA. Le groupe SAP envisage un important plan de restructuration Après Microsoft qui a invité 60 000 de ses [&#8230;]",
-      "lien": "https://siecledigital.fr/2026/11/27/le-geant-des-logiciels-sap-pourrait-supprimer-10-000-postes-pour-accelerer-son-virage-vers-lia/",
-      "source": "Siècle Digital",
-      "langue": "fr",
-      "date": "2026-11-27T11:13:07.000Z",
-      "afrique": false,
-      "ia": true
-    },
-    {
-      "id": "2026-11-28-102",
-      "titre": "X rattrape son retard sur Instagram et TikTok en lançant son premier contrôle parental",
-      "resume": "Le temps passé sur les réseaux sociaux devient problématique pour de nombreux adolescents. Il suffit de se promener pour constater qu&#8217;ils sont nombreux à avoir la tête baissée et les yeux fixés sur leur écran. Même certains commerces déploient des pancartes pour inciter les personnes à laisser leur téléphone portable pendant leurs achats. Il n&#8217;est [&#8230;]",
-      "lien": "https://siecledigital.fr/2026/11/27/x-rattrape-son-retard-sur-instagram-et-tiktok-en-lancant-son-premier-controle-parental/",
-      "source": "Siècle Digital",
-      "langue": "fr",
-      "date": "2026-11-27T11:10:01.000Z",
       "afrique": false,
       "ia": false
     }
