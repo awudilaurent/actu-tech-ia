@@ -1,0 +1,31 @@
+{
+  "name": "actu-tech-ia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype : vidéos courtes verticales d'actualité tech et IA en motion design",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "rendu": "node scripts/rendu.mjs",
+    "rendu:exemple": "node scripts/rendu.mjs data/exemple.json",
+    "rendu:sans-voix": "node scripts/rendu.mjs data/exemple.json --sans-voix",
+    "apercu": "node scripts/rendu.mjs data/exemple.json --apercu",
+    "prononciation": "node scripts/test-prononciation.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.2.0",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "fast-xml-parser": "^5.12.1",
+    "googleapis": "^190.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.2",
+    "typescript": "^7.0.2"
+  }
+}

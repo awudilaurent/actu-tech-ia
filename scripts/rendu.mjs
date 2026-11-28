@@ -1,0 +1,86 @@
+// Génère la vidéo à partir d'un script du jour (JSON).
+// Usage :
+//   node scripts/rendu.mjs                      → data/AAAA-MM-JJ.json (date du jour)
+//   node scripts/rendu.mjs data/exemple.json    → un script précis
+//   … --sans-voix                               → sans voix off (plus rapide, pour tester l'animation)
+//   … --apercu                                  → quelques images fixes dans out/apercu/ au lieu de la vidéo
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+import {creerMoteur, genererScenes} from './voix.mjs';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
+const args = process.argv.slice(2);
+const aujourdhui = new Date().toISOString().slice(0, 10);
+const fichier = path.resolve(args.find((a) => a.endsWith('.json')) ?? path.join(racine, 'data', `${aujourdhui}.json`));
+if (!fs.existsSync(fichier)) throw new Error(`Script introuvable : ${fichier}`);
+const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+const cle = path.basename(fichier, '.json');
+
+// Vérifications simples avant de lancer un long rendu
+const GABARITS = ['titreChoc', 'titreInfo', 'entreprise', 'chiffre', 'comparaison', 'chronologie', 'citation', 'pointsCles', 'fin'];
+script.scenes.forEach((s, i) => {
+  if (!GABARITS.includes(s.gabarit)) throw new Error(`Scène ${i + 1} : gabarit inconnu « ${s.gabarit} » (possibles : ${GABARITS.join(', ')})`);
+  if (s.info && !s.source) console.warn(`⚠ Scène ${i + 1} : pas de source. Une info doit toujours citer sa source.`);
+});
+if (script.statut !== 'valide') console.warn(`⚠ Statut « ${script.statut ?? 'brouillon'} » : la vidéo portera un bandeau rouge (mets "statut": "valide" après relecture).`);
+
+// Musique (facultative) : un fichier différent chaque jour parmi ceux de public/music
+const dossierMusique = path.join(racine, 'public/music');
+const musiques = fs.existsSync(dossierMusique) ? fs.readdirSync(dossierMusique).filter((f) => /\.(mp3|wav|m4a)$/i.test(f)).sort() : [];
+const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000);
+
+// Voix off : Denise et Henri en alternance selon la date (ou "voix" imposée dans le script)
+let voix = null;
+if (config.voix?.active !== false && !args.includes('--sans-voix')) {
+  const liste = [config.voix?.edge?.voix ?? 'fr-FR-DeniseNeural'].flat();
+  const nomVoix = script.voix ?? liste[numJour % liste.length];
+  if (/Multilingual/i.test(nomVoix)) throw new Error(`${nomVoix} est une voix multilingue : elle lit certains mots à l'anglaise. Choisis une voix française.`);
+  const conf = {...config, voix: {...config.voix, edge: {...config.voix?.edge, voix: nomVoix}}};
+  const dossierPublic = path.join(racine, 'public');
+  fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
+  const moteur = await creerMoteur(conf);
+  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf);
+  console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : 'Piper, secours'})`);
+}
+
+const inputProps = {
+  ...script, nom: config.nom, compte: config.compte, voix,
+  musique: musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
+};
+
+const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
+const navigateur = process.env.CHROME_PATH || null;
+const composition = await selectComposition({serveUrl, id: 'Actu', inputProps, browserExecutable: navigateur});
+fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
+
+if (args.includes('--apercu')) {
+  const dossier = path.join(racine, 'out', 'apercu');
+  fs.mkdirSync(dossier, {recursive: true});
+  const n = Number(args[args.indexOf('--apercu') + 1]) || 12;
+  for (let k = 0; k < n; k++) {
+    const frame = Math.min(composition.durationInFrames - 1, Math.round(((k + 0.6) / n) * composition.durationInFrames));
+    const sortie = path.join(dossier, `${cle}-${String(frame).padStart(4, '0')}.png`);
+    await renderStill({composition, serveUrl, output: sortie, frame, inputProps, browserExecutable: navigateur});
+  }
+  console.log(`✔ Aperçu : ${dossier}`);
+} else {
+  const sortie = path.join(racine, 'out', `${cle}.mp4`);
+  let dernier = -1;
+  await renderMedia({
+    composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, browserExecutable: navigateur, x264Preset: 'veryfast',
+    onProgress: ({progress}) => { const p = Math.floor(progress * 10); if (p !== dernier) { dernier = p; process.stdout.write(`${p * 10}% `); } },
+  });
+  // Métadonnées pour la publication : les sources sont toujours listées dans la description
+  const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
+  fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
+    titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
+    description: `${script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${
+      sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}`).join('\n')}\n\n${config.hashtags}`,
+    statut: script.statut ?? 'brouillon',
+    fichier: path.basename(sortie),
+  }, null, 2));
+  console.log(`\n✔ ${sortie} (${(composition.durationInFrames / composition.fps).toFixed(1)} s)`);
+}

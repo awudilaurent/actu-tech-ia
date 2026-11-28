@@ -1,0 +1,30 @@
+// Format du script du jour (data/AAAA-MM-JJ.json). Chaque scène = un gabarit animé + une phrase de voix off.
+export type Source = {nom: string; date?: string; url?: string};
+
+type Base = {
+  voix?: string; // texte lu par la voix off (et affiché en sous-titres)
+  info?: number; // numéro de l'info (1, 2, 3) : couleur et compteur « INFO 2/3 »
+  afrique?: boolean; // affiche le badge AFRIQUE
+  source?: Source; // affichée en bas de l'écran pendant la scène
+};
+
+export type Scene = Base & (
+  | {gabarit: 'titreChoc'; surtitre?: string; lignes: string[]; surligne?: number}
+  | {gabarit: 'titreInfo'; titre: string; surtitre?: string}
+  | {gabarit: 'entreprise'; nom: string; titre: string; couleur?: string}
+  | {gabarit: 'chiffre'; valeur: number; decimales?: number; prefixe?: string; suffixe?: string; legende?: string}
+  | {gabarit: 'comparaison'; titre: string; gauche: Colonne; droite: Colonne; ecart?: string}
+  | {gabarit: 'chronologie'; titre?: string; etapes: {date: string; texte: string}[]}
+  | {gabarit: 'citation'; texte: string; auteur: string; role?: string}
+  | {gabarit: 'pointsCles'; titre: string; points: string[]}
+  | {gabarit: 'fin'; titre: string}
+);
+
+export type Colonne = {label: string; valeur: number; affiche: string};
+
+export type Script = {
+  date: string;
+  statut?: 'exemple' | 'brouillon' | 'valide'; // tant que ce n'est pas « valide », un bandeau l'indique
+  titreYoutube?: string;
+  scenes: Scene[];
+};

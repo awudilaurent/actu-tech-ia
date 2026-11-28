@@ -1,0 +1,36 @@
+name: Brouillon (titres du jour)
+
+on:
+  schedule:
+    - cron: '30 5 * * *' # chaque jour à 5 h 30 UTC (= 5 h 30 à Lomé)
+  workflow_dispatch: {} # lancé aussi depuis l'app (bouton « Récupérer les titres »)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brouillon
+  cancel-in-progress: false
+
+jobs:
+  titres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Titres des flux RSS
+        run: node scripts/brouillon.mjs
+      # Ce commit quotidien garde aussi les tâches programmées actives (GitHub les coupe après 60 jours sans commit)
+      - name: Enregistrement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brouillons/
+          git commit -m "Titres du $(date -u +%F)" || exit 0
+          git pull --rebase
+          git push

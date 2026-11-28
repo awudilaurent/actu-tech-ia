@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-27",
+  "statut": "exemple",
+  "titreYoutube": "Une IA qui parle wolof, éwé et haoussa ? | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": ["Une IA", "qui parle", "wolof, éwé", "et haoussa ?"],
+      "surligne": 2,
+      "voix": "Une intelligence artificielle qui parle wolof, éwé et haoussa ? Voici tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "entreprise",
+      "info": 1,
+      "nom": "NovaLab",
+      "titre": "lance un assistant vocal en 50 langues africaines",
+      "voix": "Première info : la startup NovaLab lance un assistant vocal qui comprend cinquante langues africaines.",
+      "source": {"nom": "Exemple Tech", "date": "27/11", "url": "https://exemple.org/novalab"}
+    },
+    {
+      "gabarit": "chiffre",
+      "info": 1,
+      "valeur": 50,
+      "suffixe": "langues",
+      "legende": "dont le wolof, l'éwé et le haoussa",
+      "voix": "Parmi elles, le wolof, l'éwé et le haoussa. Et il fonctionne même avec une connexion lente.",
+      "source": {"nom": "Exemple Tech", "date": "27/11", "url": "https://exemple.org/novalab"}
+    },
+    {
+      "gabarit": "comparaison",
+      "info": 2,
+      "titre": "Prix pour faire écrire 1 million de mots à une IA",
+      "gauche": {"label": "2024", "valeur": 10, "affiche": "10 $"},
+      "droite": {"label": "2026", "valeur": 0.8, "affiche": "0,80 $"},
+      "ecart": "÷ 12",
+      "voix": "Deuxième info : le prix de l'IA s'effondre. Faire écrire un million de mots coûtait dix dollars il y a deux ans. Aujourd'hui, moins d'un dollar.",
+      "source": {"nom": "Exemple IA Hebdo", "date": "26/11", "url": "https://exemple.org/prix-ia"}
+    },
+    {
+      "gabarit": "citation",
+      "info": 2,
+      "texte": "Bientôt, l'IA coûtera moins cher que l'électricité qui la fait tourner.",
+      "auteur": "Awa Diallo",
+      "role": "chercheuse (personnage fictif)",
+      "voix": "Pour une chercheuse, l'IA coûtera bientôt moins cher que l'électricité qui la fait tourner.",
+      "source": {"nom": "Exemple IA Hebdo", "date": "26/11", "url": "https://exemple.org/prix-ia"}
+    },
+    {
+      "gabarit": "entreprise",
+      "info": 3,
+      "afrique": true,
+      "nom": "SavanePay",
+      "titre": "relie le mobile money de 8 pays d'Afrique de l'Ouest",
+      "voix": "Troisième info, chez nous : SavanePay permet d'envoyer de l'argent entre huit pays d'Afrique de l'Ouest, avec un simple numéro de téléphone.",
+      "source": {"nom": "Exemple Afrique Tech", "date": "27/11", "url": "https://exemple.org/savanepay"}
+    },
+    {
+      "gabarit": "chronologie",
+      "info": 3,
+      "afrique": true,
+      "titre": "SavanePay en 3 dates",
+      "etapes": [
+        {"date": "2024", "texte": "Lancement au Sénégal"},
+        {"date": "2025", "texte": "Arrivée au Togo et au Bénin"},
+        {"date": "2026", "texte": "8 pays reliés"}
+      ],
+      "voix": "Lancée au Sénégal en 2024, l'application est arrivée au Togo l'an dernier. Elle relie aujourd'hui huit pays.",
+      "source": {"nom": "Exemple Afrique Tech", "date": "27/11", "url": "https://exemple.org/savanepay"}
+    },
+    {
+      "gabarit": "pointsCles",
+      "info": 3,
+      "afrique": true,
+      "titre": "Pour toi, ça change quoi ?",
+      "points": ["Envoyer de l'argent au pays voisin", "Moins de frais", "Pas besoin de compte en banque"],
+      "voix": "Pour toi, ça change quoi ? Tu pourras envoyer de l'argent au pays voisin, avec moins de frais, et sans compte en banque.",
+      "source": {"nom": "Exemple Afrique Tech", "date": "27/11", "url": "https://exemple.org/savanepay"}
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle te surprend le plus ?",
+      "voix": "Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain."
+    }
+  ]
+}

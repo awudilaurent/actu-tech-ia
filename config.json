@@ -1,0 +1,52 @@
+{
+  "nom": "Tech en 60",
+  "compte": "@techen60",
+  "hashtags": "#tech #IA #intelligenceartificielle #afrique #actu #shorts",
+  "voix": {
+    "active": true,
+    "moteur": "edge",
+    "edge": {
+      "voix": ["fr-FR-DeniseNeural", "fr-FR-HenriNeural"],
+      "debit": "+4%",
+      "hauteur": "+0Hz"
+    },
+    "piper": {
+      "modele": "fr_FR-siwis-medium",
+      "vitesse": 1.0
+    },
+    "pauses": {
+      "pointVirgule": 0.3,
+      "point": 0.45
+    },
+    "prononciation": {
+      "ChatGPT": "Tchate G P T",
+      "OpenAI": "Opène A I",
+      "GPT": "G P T",
+      "AI": "A I",
+      "IA": "I A",
+      "Gemini": "Djémini",
+      "Copilot": "Copaïlote",
+      "Nvidia": "Ènvidia",
+      "Meta": "Méta",
+      "Hugging Face": "Heuguine Fèïsse",
+      "Mistral": "Mistral",
+      "DeepSeek": "Dipe Sik",
+      "Starlink": "Stârlinke",
+      "WhatsApp": "Ouatsape",
+      "M-Pesa": "Èm Péssa",
+      "Wave": "Ouève",
+      "startup": "starteupe",
+      "startups": "starteupes",
+      "cloud": "claoude",
+      "chatbot": "tchate-botte",
+      "chatbots": "tchate-bottes",
+      "deepfake": "dipe-féïque",
+      "deepfakes": "dipe-féïques",
+      "smartphone": "smartefone",
+      "5G": "cinq G",
+      "4G": "quatre G",
+      "NovaLab": "Nova Labe",
+      "SavanePay": "Savane Pé"
+    }
+  }
+}
