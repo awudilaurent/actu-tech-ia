@@ -47,3 +47,15 @@ Si un mot est mal lu, ajoute-le dans `config.json`, rubrique `voix.prononciation
 - `src/Fond.tsx` : le fond animé
 - `scripts/voix.mjs` : la voix off (edge-tts, avec Piper hors ligne en secours)
 - `scripts/rendu.mjs` : la fabrication de la vidéo et des informations pour YouTube (`out/*.json`)
+
+## Le circuit quotidien (GitHub + app Studio)
+
+1. **5 h 30 (automatique)** : le workflow `brouillon.yml` lit les flux RSS de `data/flux.json` et enregistre les titres dans `brouillons/AAAA-MM-JJ.json`.
+2. **Toi, environ 15 minutes** : dans l'app **Studio** (https://awudilaurent.github.io/studio-videos/), tu choisis tes infos, tu reformules et tu vérifies. Ensuite :
+   - « Vidéo test » : l'app enregistre `data/AAAA-MM-JJ.json` avec le statut `brouillon`, et la vidéo porte un bandeau rouge ;
+   - « Valider et fabriquer » : l'app enregistre le statut `valide` et peut aussi publier la vidéo sur YouTube.
+3. **Automatique (5 à 10 minutes)** : le workflow `rendu.yml` fabrique la vidéo. Elle est rangée dans la branche `videos` (on y garde les 7 derniers jours), où l'app la lit pour l'afficher, la télécharger et la partager.
+
+Pour tester sans l'app : `gh workflow run rendu.yml -f date=exemple`.
+
+**Publication YouTube** : ajoute les secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET` et `YT_REFRESH_TOKEN` de la chaîne Tech en 60 dans les réglages du dépôt (Settings → Secrets → Actions). Sans eux, l'étape de publication est simplement ignorée. Le script refuse de publier une vidéo dont le statut n'est pas `valide`.
