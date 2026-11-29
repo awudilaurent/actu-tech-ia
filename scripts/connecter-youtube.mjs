@@ -40,7 +40,7 @@ const url = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams(
 console.log(`\n1. Une page Google s'ouvre. Choisis la chaîne à relier à ${depot}, puis accepte.`);
 console.log('   (Si Google affiche « Application non validée », clique sur « Paramètres avancés » puis « Accéder à… » : c\'est ta propre application.)\n');
 const ouvrir = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
-spawn(ouvrir[0], ouvrir[1], {stdio: 'ignore', detached: true}).unref();
+if (!args.includes('--sans-ouvrir')) spawn(ouvrir[0], ouvrir[1], {stdio: 'ignore', detached: true}).unref();
 console.log(`   Si rien ne s'ouvre, copie cette adresse dans ton navigateur :\n   ${url}\n`);
 
 const code = await new Promise((ok, ko) => {
