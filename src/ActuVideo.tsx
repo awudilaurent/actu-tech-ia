@@ -7,6 +7,7 @@ import '@fontsource/inter/800.css';
 import '@fontsource/inter/700-italic.css';
 import '@fontsource/space-grotesk/700.css';
 import {Fond, FONDS_TECH} from './Fond';
+import {STYLES_NARRATION, StyleNarration} from './Narrations';
 import {profilDuJour, ProfilPersonnage} from './Illustrations';
 import {Chiffre, Chronologie, Citation, Comparaison, Entreprise, Fin, PointsCles, TitreChoc, TitreInfo} from './Gabarits';
 import {BandeauSource, BarreHaut, SousTitres, Tampon} from './Habillage';
@@ -21,11 +22,12 @@ export type ActuProps = Script & {
   musique: string | null;
   personnage?: string; // graine du présentateur (par défaut : la date)
   decor?: string; // décor du fond (par défaut : rotation quotidienne)
+  narration?: string; // style de narration (par défaut : rotation quotidienne)
 };
 
 export const couleurScene = (s: Scene) => (s.afrique ? C.afrique : accent(s.info));
 
-const Gabarit: React.FC<{scene: Scene; couleur: string; duree: number; sources: Source[]; compte: string; graine: string; profil: ProfilPersonnage; piste?: Piste | null}> = ({scene, ...p}) => {
+const Gabarit: React.FC<{scene: Scene; couleur: string; duree: number; sources: Source[]; compte: string; graine: string; profil: ProfilPersonnage; piste?: Piste | null; narration: StyleNarration}> = ({scene, ...p}) => {
   switch (scene.gabarit) {
     case 'titreChoc': return <TitreChoc scene={scene} {...p} />;
     case 'titreInfo': return <TitreInfo scene={scene} {...p} />;
@@ -61,6 +63,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
       document.fonts.load('700 80px "Space Grotesk"'),
       document.fonts.load('800 80px "Inter"'),
       document.fonts.load('italic 700 80px "Inter"'),
+      document.fonts.load('700 60px "Caveat"'),
     ]).finally(() => continueRender(handle));
   }, [handle]);
 
@@ -69,6 +72,8 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   const profil = profilDuJour(props.personnage ?? props.date);
   const numJour = Math.floor(new Date(`${props.date}T12:00:00Z`).getTime() / 86400000) || 0;
   const decor = props.decor ?? FONDS_TECH[numJour % FONDS_TECH.length];
+  // style de narration du jour (fil, carte mentale, frise, tableau blanc) : jamais le même deux jours de suite
+  const narration: StyleNarration = (props.narration as StyleNarration | undefined) ?? STYLES_NARRATION[numJour % STYLES_NARRATION.length];
   const t = calculer(scenes, props.voix);
   const couleurs = scenes.map(couleurScene);
   const bornes = t.debuts.map((d, i) => (i === 0 ? 0 : d + 4));
@@ -88,7 +93,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
       {scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.gabarit}`}>
           <Camera duree={t.durees[i]} mouvement={MOUVEMENTS[(i + numJour) % MOUVEMENTS.length]}>
-            <Gabarit scene={s} couleur={couleurs[i]} duree={t.durees[i]} sources={sources} compte={props.compte} graine={props.date} profil={profil} piste={t.pistes[i]} />
+            <Gabarit scene={s} couleur={couleurs[i]} duree={t.durees[i]} sources={sources} compte={props.compte} graine={props.date} profil={profil} piste={t.pistes[i]} narration={narration} />
             {t.pistes[i] ? <SousTitres piste={t.pistes[i]!} couleur={couleurs[i]} /> : null}
             {s.source ? <BandeauSource source={s.source} couleur={couleurs[i]} /> : null}
           </Camera>

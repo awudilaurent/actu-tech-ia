@@ -7,10 +7,11 @@ import {C, CORPS, progres, ressort, TITRE} from './theme';
 import {decoupe} from './timing';
 import {Personnage, Pose, ProfilPersonnage} from './Illustrations';
 import {Dessin, choisirDessin, etapesDepuisVoix, FilNarratif} from './FilNarratif';
+import {Narration, StyleNarration} from './Narrations';
 import type {Piste} from './timing';
 import type {Scene, Source} from './types';
 
-type Props<G extends Scene['gabarit']> = {scene: Extract<Scene, {gabarit: G}>; couleur: string; duree: number; graine?: string; profil?: ProfilPersonnage; piste?: Piste | null};
+type Props<G extends Scene['gabarit']> = {scene: Extract<Scene, {gabarit: G}>; couleur: string; duree: number; graine?: string; profil?: ProfilPersonnage; piste?: Piste | null; narration?: StyleNarration};
 
 const Zone: React.FC<{children: React.ReactNode; centre?: boolean}> = ({children, centre = true}) => (
   <div style={{position: 'absolute', top: ZONE.haut, left: 80, right: 80, height: ZONE.bas - ZONE.haut, display: 'flex',
@@ -61,7 +62,7 @@ export const TitreChoc: React.FC<Props<'titreChoc'>> = ({scene, couleur, graine 
 
 // 1 bis. TITRE D'INFO : le titre en haut, puis le « fil narratif » — chaque idée devient un dessin au trait,
 // relié au suivant par une ligne qui se trace au rythme de la voix.
-export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, duree, piste}) => {
+export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, duree, piste, narration = 'fil'}) => {
   const frame = useCurrentFrame();
   const trait = progres(frame, 2, 16);
   const nbMots = decoupe(scene.titre).length;
@@ -77,7 +78,7 @@ export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, duree, 
         <div style={{flex: 1, height: 6, borderRadius: 3, background: couleur, transform: `scaleX(${trait})`, transformOrigin: 'left', opacity: 0.6}} />
       </div>
       <MotsAnimes texte={scene.titre} depart={4} pas={2} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.1, color: C.texte, marginBottom: 18}} />
-      <FilNarratif etapes={etapes} couleur={couleur} duree={duree} piste={piste} />
+      <Narration style={narration} etapes={etapes} couleur={couleur} duree={duree} piste={piste} titre={scene.titre} />
     </div>
   );
 };

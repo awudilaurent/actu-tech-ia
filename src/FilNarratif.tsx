@@ -67,7 +67,7 @@ export const etapesDepuisVoix = (voix: string, titre: string): Etape[] => {
 };
 
 // Moments où chaque étape apparaît : au début de la phrase correspondante (sinon répartis sur la scène)
-const moments = (n: number, duree: number, piste?: Piste | null) => {
+export const moments = (n: number, duree: number, piste?: Piste | null) => {
   const segs = piste?.segments ?? [];
   if (segs.length) {
     const fin = piste!.duree;
