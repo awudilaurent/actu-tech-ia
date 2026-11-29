@@ -3,7 +3,12 @@ name: Matin (titres, texte et vidéo du jour)
 on:
   schedule:
     - cron: '15 5 * * *' # chaque jour à 5 h 15 UTC (= 5 h 15 à Lomé) : vidéo prête vers 5 h 40
-  workflow_dispatch: {} # bouton « Préparer la vidéo maintenant » dans l'app
+  workflow_dispatch: # bouton « Préparer la vidéo maintenant » dans l'app
+    inputs:
+      refaire:
+        description: "Réécrire le script du jour (sauf s'il est déjà validé)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -47,7 +52,7 @@ jobs:
           ollama pull "$(node -p "require('./config.json').redaction.modele")"
 
       - name: 3. Rédaction du script du jour
-        run: node scripts/redaction.mjs
+        run: node scripts/redaction.mjs ${{ inputs.refaire && '--force' || '' }}
 
       - name: Enregistrement
         run: |

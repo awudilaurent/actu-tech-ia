@@ -12,7 +12,7 @@ type Base = {
 
 export type Scene = Base & (
   | {gabarit: 'titreChoc'; surtitre?: string; lignes: string[]; surligne?: number}
-  | {gabarit: 'titreInfo'; titre: string; surtitre?: string}
+  | {gabarit: 'titreInfo'; titre: string; surtitre?: string; etapes?: {icone: string; texte: string}[]}
   | {gabarit: 'entreprise'; nom: string; titre: string; couleur?: string}
   | {gabarit: 'chiffre'; valeur: number; decimales?: number; prefixe?: string; suffixe?: string; legende?: string}
   | {gabarit: 'comparaison'; titre: string; gauche: Colonne; droite: Colonne; ecart?: string}

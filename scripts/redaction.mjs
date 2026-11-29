@@ -15,6 +15,14 @@ const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 const MODELE = process.env.OLLAMA_MODEL ?? config.redaction?.modele ?? 'gemma3:4b';
 
 const sortie = path.join(racine, 'data', `${date}.json`);
+// Vocabulaire de dessins du « fil narratif » (src/icones.json, généré par scripts/icones.mjs)
+const ICONES = JSON.parse(fs.readFileSync(path.join(racine, 'src/icones.json'), 'utf8'));
+const NOMS_ICONES = Object.keys(ICONES);
+const LISTE_ICONES = Object.entries(ICONES).map(([n, d]) => `${n} (${d.desc})`).join(', ');
+if (fs.existsSync(sortie) && args.includes('--force') && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide') {
+  console.log('Le script du jour est déjà validé : on ne le remplace pas.');
+  process.exit(0);
+}
 if (fs.existsSync(sortie) && !args.includes('--force')) {
   console.log(`Le script ${path.relative(racine, sortie)} existe déjà : on n'y touche pas (--force pour le remplacer).`);
   process.exit(0);
@@ -32,8 +40,9 @@ const SCHEMA = {
   properties: {
     titre_ecran: {type: 'string'}, phrase1: {type: 'string'}, phrase2: {type: 'string'},
     accroche: {type: 'string'}, chiffre: {type: ['number', 'null']}, chiffre_unite: {type: 'string'},
+    etapes: {type: 'array', items: {type: 'object', properties: {icone: {type: 'string', enum: NOMS_ICONES}, texte: {type: 'string'}}, required: ['icone', 'texte']}},
   },
-  required: ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre', 'chiffre_unite'],
+  required: ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre', 'chiffre_unite', 'etapes'],
 };
 const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'actualité tech pour un public d'Afrique francophone.
 Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
@@ -52,7 +61,11 @@ Réponds en JSON avec :
 - "phrase2" : une phrase de contexte ou de conséquence tirée de l'article, 8 à 22 mots, ou "" si l'article n'en dit pas plus ;
 - "accroche" : une phrase d'accroche de 4 à 9 mots qui donne envie, fidèle aux faits ;
 - "chiffre" : le chiffre le plus marquant de l'article (nombre seul, sans unité), ou null s'il n'y en a pas ;
-- "chiffre_unite" : l'unité courte de ce chiffre en français (ex. « millions de dollars », « pays »), ou "".`;
+- "chiffre_unite" : l'unité courte de ce chiffre en français (ex. « millions de dollars », « pays »), ou "" ;
+- "etapes" : 3 étapes (2 à 4) qui racontent l'info en images, dans l'ordre où phrase1 puis phrase2 les disent.
+  Chaque étape = { "icone" : un dessin choisi dans la liste ci-dessous, "texte" : 2 à 5 mots en français qui résument cette idée }.
+  Exemple : [{"icone":"building","texte":"OpenAI porte plainte"},{"icone":"gavel","texte":"Apple accusé"},{"icone":"file-text","texte":"Secrets volés"}]
+Dessins possibles : ${LISTE_ICONES}.`;
 
 const demander = async (it) => {
   const r = await fetch(`${OLLAMA}/api/chat`, {
@@ -82,6 +95,12 @@ const verifier = (it, r) => {
   if (mots(r.phrase1) < 8 || mots(r.phrase1) > 32) problemes.push('phrase principale trop courte ou trop longue');
   if (mots(r.phrase2) > 28) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
+  // étapes : dessin connu, 2 à 6 mots, aucun nombre inventé ; sinon on les retire (la vidéo les déduit de la voix)
+  r.etapes = (Array.isArray(r.etapes) ? r.etapes : [])
+    .map((e) => ({icone: String(e.icone ?? ''), texte: nettoyer(e.texte)}))
+    .filter((e) => NOMS_ICONES.includes(e.icone) && mots(e.texte) >= 1 && mots(e.texte) <= 6 && nombres(e.texte).every((n) => connus.has(n)))
+    .slice(0, 4);
+  if (r.etapes.length < 2) r.etapes = [];
   if (r.phrase1.trim() === it.titre.trim()) problemes.push('recopie du titre');
   return problemes;
 };
@@ -111,9 +130,10 @@ const point = (t) => (t && !/[.!?…]$/.test(t) ? `${t}.` : t);
 
 // Sans IA : seulement des articles en français, titre et première phrase du résumé
 const sansIA = (it) => {
+  // (sans IA, pas d'étapes : la vidéo les déduit de la voix)
   if (it.langue !== 'fr') return null;
   const premiere = (it.resume ?? '').split(/(?<=[.!?])\s/)[0] ?? '';
-  return {titre_ecran: it.titre, phrase1: mots(premiere) >= 8 && mots(premiere) <= 35 ? premiere : it.titre, phrase2: '', accroche: '', chiffre: null, chiffre_unite: ''};
+  return {titre_ecran: it.titre, phrase1: mots(premiere) >= 8 && mots(premiere) <= 35 ? premiere : it.titre, phrase2: '', accroche: '', chiffre: null, chiffre_unite: '', etapes: []};
 };
 
 // ---------- Choix final : sujet proposé, sinon le suivant de la même catégorie ----------
@@ -172,11 +192,12 @@ const scenes = [{
 infos.forEach(({it, r}, k) => {
   const commun = {info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}};
   const intro = `${ORDINAUX[k]} info${it.afrique ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+  const etapes = r.etapes?.length ? {etapes: r.etapes} : {};
   if (r.chiffre != null && r.phrase2) {
-    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...commun});
+    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...etapes, ...commun});
     scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...commun});
   } else {
-    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...commun});
+    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...etapes, ...commun});
   }
 });
 scenes.push({gabarit: 'fin', titre: 'Laquelle te surprend le plus ?', voix: 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'});
