@@ -5,7 +5,8 @@ import {Easing, interpolate, useCurrentFrame, random} from 'remotion';
 import {BadgeAfrique, ZONE} from './Habillage';
 import {C, CORPS, progres, ressort, TITRE} from './theme';
 import {decoupe} from './timing';
-import {choisirObjet, NomObjet, Objet, Personnage, Pose, ProfilPersonnage} from './Illustrations';
+import {Personnage, Pose, ProfilPersonnage} from './Illustrations';
+import {Emoji, emojiObjet, emojiReaction, NomEmoji} from './Emoji';
 import type {Scene, Source} from './types';
 
 type Props<G extends Scene['gabarit']> = {scene: Extract<Scene, {gabarit: G}>; couleur: string; duree: number; graine?: string; profil?: ProfilPersonnage};
@@ -31,10 +32,12 @@ const MotsAnimes: React.FC<{texte: string; depart: number; pas?: number; style: 
 };
 
 // 1. TITRE CHOC
-export const TitreChoc: React.FC<Props<'titreChoc'>> = ({scene, couleur}) => {
+export const TitreChoc: React.FC<Props<'titreChoc'>> = ({scene, couleur, graine = 'x'}) => {
   const frame = useCurrentFrame();
+  const reaction = emojiReaction(`${graine}-choc`);
   return (
     <Zone>
+      <div style={{position: 'absolute', right: -30, top: -150, transform: `rotate(${Math.sin(frame / 8) * 8}deg)`}}><Emoji nom={reaction} taille={190} depart={14} /></div>
       {scene.surtitre ? (
         <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 40, letterSpacing: 6, color: couleur, marginBottom: 40,
           opacity: progres(frame, 0, 10)}}>{scene.surtitre.toUpperCase()}</div>
@@ -57,34 +60,59 @@ export const TitreChoc: React.FC<Props<'titreChoc'>> = ({scene, couleur}) => {
   );
 };
 
-// 1 bis. TITRE D'INFO : le titre de l'actu, en grand (le gabarit le plus simple, prérempli par l'app)
-export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, graine = 'x', profil}) => {
+// 1 bis. TITRE D'INFO en « mini-film » de 3 plans :
+//   plan 1 : l'émoji animé du sujet en grand, la caméra avance ;
+//   plan 2 : il glisse sur le côté, le présentateur du jour entre en marchant et le montre, une réaction apparaît ;
+//   plan 3 : la caméra resserre sur le titre.
+export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, duree, graine = 'x', profil}) => {
   const frame = useCurrentFrame();
+  const g = `${graine}-${scene.info}`;
+  const p2 = Math.round(duree * 0.34), p3 = Math.round(duree * 0.7);
   const trait = progres(frame, 2, 16);
   const nbMots = decoupe(scene.titre).length;
   const taille = nbMots > 12 ? 58 : nbMots > 8 ? 66 : 76;
-  // Illustration : un objet lié au sujet + le présentateur du jour, dans une pose qui change selon l'info
-  const objet = (scene.illustration as NomObjet | undefined) ?? choisirObjet(`${scene.titre} ${scene.voix ?? ''}`, `${graine}-${scene.info}`);
+  const objet = (scene.illustration as NomEmoji | undefined) ?? emojiObjet(`${scene.titre} ${scene.voix ?? ''}`, g);
+  const reaction = emojiReaction(g);
   const POSES: Pose[] = ['pointe', 'telephone', 'idee', 'hanches', 'salut'];
   const pose = (scene.pose as Pose | undefined) ?? POSES[(Math.floor(random(`${graine}-pose`) * POSES.length) + (scene.info ?? 0)) % POSES.length];
-  const objetAGauche = (scene.info ?? 0) % 2 === 1;
-  const illus = [
-    <Objet key="o" nom={objet} couleur={couleur} depart={4} taille={330} />,
-    profil ? <Personnage key="p" profil={profil} pose={pose} parle depart={8} taille={450} miroir={objetAGauche === (pose === 'pointe')} /> : null,
-  ];
+  const cote = (scene.info ?? 0) % 2 === 1 ? 1 : -1; // le présentateur arrive par la droite (1) ou la gauche (-1)
+
+  // Plan 1 → 2 : l'objet passe du centre (grand) au côté opposé (moyen)
+  const glisse = interpolate(frame, [p2 - 6, p2 + 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const tailleObjet = interpolate(glisse, [0, 1], [430, 300]);
+  const xObjet = interpolate(glisse, [0, 1], [0, -cote * 230]);
+  // Le présentateur entre en marchant (plan 2)
+  const marche = interpolate(frame, [p2, p2 + 22], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const pas = marche > 0.02 ? Math.sin(frame / 2.2) * 6 : 0;
+  // Plan 3 : resserrement sur le titre
+  const serre = interpolate(frame, [p3, p3 + 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+
   return (
     <Zone centre={false}>
-      <div style={{display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 20, width: '100%', height: 410, marginBottom: 24}}>
-        {objetAGauche ? illus : illus.reverse()}
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: 20, marginBottom: 18}}>
-        {scene.afrique ? <BadgeAfrique /> : null}
-        <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 34, letterSpacing: 5, color: couleur, opacity: progres(frame, 0, 10)}}>
-          {(scene.surtitre ?? (scene.info ? `INFO ${scene.info}` : 'INFO')).toUpperCase()}
+      <div style={{position: 'relative', width: '100%', height: 440, marginBottom: 20, transform: `translateY(${serre * -40}px) scale(${1 - serre * 0.12})`, transformOrigin: '50% 0%', opacity: 1 - serre * 0.35}}>
+        <div style={{position: 'absolute', left: '50%', bottom: 0, transform: `translateX(calc(-50% + ${xObjet}px))`}}>
+          <div style={{position: 'absolute', inset: '15%', borderRadius: '50%', background: couleur, opacity: 0.18, filter: 'blur(40px)'}} />
+          <Emoji nom={objet} taille={tailleObjet} depart={2} />
         </div>
+        {profil && frame >= p2 - 2 ? (
+          <div style={{position: 'absolute', left: '50%', bottom: 0, transform: `translateX(calc(-50% + ${cote * 170 + cote * marche * 520}px)) translateY(${-Math.abs(pas)}px)`}}>
+            <Personnage profil={profil} pose={marche > 0.3 ? 'hanches' : pose} parle depart={p2 - 2} taille={430} miroir={cote === 1} />
+            <div style={{position: 'absolute', top: -95, left: cote === 1 ? -60 : 170}}>
+              <Emoji nom={reaction} taille={130} depart={p2 + 26} />
+            </div>
+          </div>
+        ) : null}
       </div>
-      <div style={{width: `${trait * 200}px`, height: 10, borderRadius: 5, background: couleur, marginBottom: 24, boxShadow: `0 0 24px ${couleur}`}} />
-      <MotsAnimes texte={scene.titre} depart={6} pas={2} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.12, color: C.texte}} />
+      <div style={{transform: `scale(${1 + serre * 0.08})`, transformOrigin: '0% 50%'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 20, marginBottom: 18}}>
+          {scene.afrique ? <BadgeAfrique /> : null}
+          <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 34, letterSpacing: 5, color: couleur, opacity: progres(frame, 0, 10)}}>
+            {(scene.surtitre ?? (scene.info ? `INFO ${scene.info}` : 'INFO')).toUpperCase()}
+          </div>
+        </div>
+        <div style={{width: `${trait * 200}px`, height: 10, borderRadius: 5, background: couleur, marginBottom: 24, boxShadow: `0 0 24px ${couleur}`}} />
+        <MotsAnimes texte={scene.titre} depart={6} pas={2} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.12, color: C.texte}} />
+      </div>
     </Zone>
   );
 };
@@ -116,7 +144,7 @@ export const Entreprise: React.FC<Props<'entreprise'>> = ({scene, couleur}) => {
 };
 
 // 3. CHIFFRE ANIMÉ
-export const Chiffre: React.FC<Props<'chiffre'>> = ({scene, couleur}) => {
+export const Chiffre: React.FC<Props<'chiffre'>> = ({scene, couleur, graine = 'x'}) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [4, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.exp)});
   const dec = scene.decimales ?? (Number.isInteger(scene.valeur) ? 0 : 1);
@@ -126,6 +154,8 @@ export const Chiffre: React.FC<Props<'chiffre'>> = ({scene, couleur}) => {
   const pulse = frame > 40 ? 1 + 0.03 * Math.sin((frame - 40) / 6) : 1;
   return (
     <Zone>
+      <div style={{position: 'absolute', right: 0, top: 20}}><Emoji nom={emojiObjet(`${scene.suffixe ?? ''} ${scene.legende ?? ''} ${scene.voix ?? ''}`, `${graine}-ch`)} taille={190} depart={8} /></div>
+      <div style={{position: 'absolute', left: 0, bottom: 120}}><Emoji nom="fete" taille={200} depart={40} /></div>
       <div style={{position: 'relative', width: 640, height: 640, transform: `scale(${ressort(frame, 0, 100) * pulse})`}}>
         <svg width={640} height={640} style={{position: 'absolute', left: 0, top: 0}}>
           <g transform="rotate(-90 320 320)">
@@ -274,6 +304,7 @@ export const Fin: React.FC<Props<'fin'> & {sources: Source[]; compte: string}> =
       <MotsAnimes texte={scene.titre} depart={0} style={{fontFamily: TITRE, fontWeight: 700, fontSize: 84, lineHeight: 1.1, color: C.texte}} />
       <div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 10}}>
         {profil ? <Personnage profil={profil} pose="salut" depart={6} taille={380} /> : null}
+        <div style={{position: 'absolute', right: 30, top: 380, transform: `rotate(${Math.sin(frame / 3) * 14}deg)`}}><Emoji nom="cloche" taille={150} depart={24} /></div>
         <div style={{transform: `scale(${bouton * pulse})`, fontFamily: TITRE, fontWeight: 700, fontSize: 56, color: C.nuit,
           background: couleur, padding: '22px 52px', borderRadius: 60, boxShadow: `0 0 50px ${couleur}88`}}>
           ABONNE-TOI

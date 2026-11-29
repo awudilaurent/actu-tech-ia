@@ -117,8 +117,9 @@ export const SousTitres: React.FC<{piste: Piste; couleur: string}> = ({piste, co
           const dit = departs[i] <= t;
           const actif = i === courant;
           return (
-            <span key={i} style={{color: actif ? couleur : C.texte, opacity: dit ? 1 : 0.35, marginRight: '0.28em', display: 'inline-block',
-              transform: `scale(${actif ? 1 + 0.06 * progres(frame, departs[i] * FPS + MARGE_VOIX, departs[i] * FPS + MARGE_VOIX + 4) : 1})`}}>
+            <span key={i} style={{color: actif ? C.nuit : C.texte, background: actif ? couleur : 'transparent', borderRadius: 14, padding: actif ? '0 12px' : 0,
+              textShadow: actif ? 'none' : undefined, opacity: dit ? 1 : 0.35, marginRight: '0.22em', display: 'inline-block',
+              transform: `scale(${actif ? 1 + 0.1 * ressort(frame, departs[i] * FPS + MARGE_VOIX, 260) - 0.04 * progres(frame, departs[i] * FPS + MARGE_VOIX + 3, departs[i] * FPS + MARGE_VOIX + 9) : 1}) rotate(${actif ? -2 : 0}deg)`}}>
               {m}
             </span>
           );

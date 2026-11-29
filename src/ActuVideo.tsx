@@ -39,11 +39,28 @@ const Gabarit: React.FC<{scene: Scene; couleur: string; duree: number; sources: 
   }
 };
 
-// Sortie de scène : léger fondu + recul
-const Sortie: React.FC<{duree: number; children: React.ReactNode}> = ({duree, children}) => {
+// Caméra : chaque scène a son mouvement (avance, recule, glisse) + sortie en fondu
+const MOUVEMENTS = ['avance', 'gauche', 'recule', 'droite'] as const;
+const Camera: React.FC<{duree: number; mouvement: string; children: React.ReactNode}> = ({duree, mouvement, children}) => {
   const frame = useCurrentFrame();
+  const p = interpolate(frame, [0, duree], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const o = interpolate(frame, [duree - TRANSITION, duree], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  return <AbsoluteFill style={{opacity: o, transform: `scale(${0.96 + 0.04 * o})`}}>{children}</AbsoluteFill>;
+  const echelle = mouvement === 'avance' ? 1 + p * 0.06 : mouvement === 'recule' ? 1.06 - p * 0.06 : 1.03;
+  const x = mouvement === 'gauche' ? 24 - p * 48 : mouvement === 'droite' ? -24 + p * 48 : 0;
+  return <AbsoluteFill style={{opacity: o, transform: `translateX(${x}px) scale(${echelle})`}}>{children}</AbsoluteFill>;
+};
+
+// Volet de transition : une bande colorée balaie l'écran au moment du changement de scène
+const Volet: React.FC<{couleur: string}> = ({couleur}) => {
+  const frame = useCurrentFrame();
+  const x = interpolate(frame, [0, 16], [-140, 140]);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', top: '-20%', bottom: '-20%', width: '70%', left: `${x}%`, transform: 'skewX(-18deg)',
+        background: `linear-gradient(90deg, transparent, ${couleur} 25%, ${couleur} 75%, transparent)`, opacity: 0.95}} />
+      <div style={{position: 'absolute', top: '-20%', bottom: '-20%', width: '18%', left: `${x + 40}%`, transform: 'skewX(-18deg)', background: '#ffffff', opacity: 0.5}} />
+    </AbsoluteFill>
+  );
 };
 
 export const ActuVideo: React.FC<ActuProps> = (props) => {
@@ -80,13 +97,17 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
 
       {scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.gabarit}`}>
-          <Sortie duree={t.durees[i]}>
+          <Camera duree={t.durees[i]} mouvement={MOUVEMENTS[(i + numJour) % MOUVEMENTS.length]}>
             <Gabarit scene={s} couleur={couleurs[i]} duree={t.durees[i]} sources={sources} compte={props.compte} graine={props.date} profil={profil} />
             {t.pistes[i] ? <SousTitres piste={t.pistes[i]!} couleur={couleurs[i]} /> : null}
             {s.source ? <BandeauSource source={s.source} couleur={couleurs[i]} /> : null}
-          </Sortie>
+          </Camera>
           {props.voix?.[i] ? <Sequence from={MARGE_VOIX}><Audio src={staticFile(props.voix[i]!.src)} /></Sequence> : null}
         </Sequence>
+      ))}
+
+      {t.debuts.slice(1).map((d, k) => (
+        <Sequence key={`v${k}`} from={Math.max(0, d - 8)} durationInFrames={16}><Volet couleur={couleurs[k + 1]} /></Sequence>
       ))}
 
       <BarreHaut nom={props.nom} date={dateAffichee} info={courante?.info} nbInfos={nbInfos} couleur={couleurs[sceneCourante]}
