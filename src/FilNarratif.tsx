@@ -80,15 +80,22 @@ const moments = (n: number, duree: number, piste?: Piste | null) => {
 };
 
 // ---------- Le fil ----------
-const HAUTEUR = 600, LARGEUR = 920, PAS = 225;
+const HAUTEUR = 720, LARGEUR = 920, PAS = 200;
 export const FilNarratif: React.FC<{etapes: Etape[]; couleur: string; duree: number; piste?: Piste | null}> = ({etapes, couleur, duree, piste}) => {
   const frame = useCurrentFrame();
   const t = moments(etapes.length, duree, piste);
   const pos = etapes.map((_, i) => ({x: i % 2 === 0 ? 170 : LARGEUR - 170, y: 110 + i * PAS}));
   // Caméra : on garde l'étape en cours vers le milieu du cadre
   const actif = Math.max(0, t.filter((x) => x <= frame + 10).length - 1);
-  const cibles = pos.map((p) => Math.min(0, HAUTEUR * 0.66 - p.y)); // l'étape en cours aux 2/3 : la précédente reste visible au-dessus
-  const camY = t.length < 2 ? cibles[0] : interpolate(frame, t.map((x) => x - 8), cibles, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const cibles = pos.map((p) => Math.min(0, HAUTEUR - 130 - p.y)); // les étapes restent toutes visibles ; on descend seulement s'il n'y a plus de place
+  // la caméra reste posée sur chaque étape, puis glisse vers la suivante juste avant qu'elle apparaisse
+  const cles: number[] = [], valeurs: number[] = [];
+  t.forEach((x, i) => {
+    const debut = Math.max(x - 14, (cles[cles.length - 1] ?? -100) + 1);
+    cles.push(debut, Math.max(debut + 1, x + 2));
+    valeurs.push(cibles[i], cibles[i]);
+  });
+  const camY = interpolate(frame, cles, valeurs, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
 
   const courbe = (a: {x: number; y: number}, b: {x: number; y: number}) =>
     `M${a.x} ${a.y + 92} C ${a.x} ${a.y + 92 + PAS * 0.55}, ${b.x} ${b.y - 92 - PAS * 0.55}, ${b.x} ${b.y - 92}`;
