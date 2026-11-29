@@ -10,7 +10,7 @@
       "2026-11-29-033"
     ]
   },
-  "titreYoutube": "OpenAI Accuse Apple | 3 infos tech du jour",
+  "titreYoutube": "OpenAI accuse Apple | 3 infos tech du jour",
   "scenes": [
     {
       "gabarit": "titreChoc",
@@ -24,7 +24,7 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "OpenAI Accuse Apple",
+      "titre": "OpenAI accuse Apple",
       "voix": "Première info : OpenAI dépose plainte contre Apple, l'accusant de voler des secrets et d'exercer des pressions sur ses fournisseurs. Cette action judiciaire marque un tournant dans la relation tendue entre les deux entreprises.",
       "etapes": [
         {
@@ -49,7 +49,7 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "ChatGPT : Nouvelle Fonctionnalité",
+      "titre": "ChatGPT : nouvelle fonctionnalité",
       "voix": "Deuxième info : À partir de décembre, ChatGPT va changer. Il utilisera Codex pour vous aider à coder. Cela signifie que votre abonnement pourrait coûter plus cher si vous utilisez beaucoup de fonctions de codage.",
       "etapes": [
         {
