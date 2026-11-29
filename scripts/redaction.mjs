@@ -67,12 +67,17 @@ Réponds en JSON avec :
   Exemple : [{"icone":"building","texte":"OpenAI porte plainte"},{"icone":"gavel","texte":"Apple accusé"},{"icone":"file-text","texte":"Secrets volés"}]
 Dessins possibles : ${LISTE_ICONES}.`;
 
-const demander = async (it) => {
+const demander = async (it, precedent = null) => {
+  // precedent : une réponse vouvoyée, qu'on renvoie avec la consigne de tutoyer
+  const relance = precedent ? [
+    {role: 'assistant', content: JSON.stringify(precedent)},
+    {role: 'user', content: 'Tu as vouvoyé (vous, votre, vos). Réécris exactement le même JSON en tutoyant le spectateur : tu, ton, ta, tes, toi. Ne change pas les faits.'},
+  ] : [];
   const r = await fetch(`${OLLAMA}/api/chat`, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 2048},
-      messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: consigne(it)}]}),
+    body: JSON.stringify({model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 4096},
+      messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: consigne(it)}, ...relance]}),
     signal: AbortSignal.timeout(600_000),
   });
   if (!r.ok) throw new Error(`Ollama ${r.status}`);
@@ -95,6 +100,7 @@ const verifier = (it, r) => {
   if (mots(r.phrase1) < 8 || mots(r.phrase1) > 32) problemes.push('phrase principale trop courte ou trop longue');
   if (mots(r.phrase2) > 28) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
+  if (/(vous|votre|vos)/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
   // étapes : dessin connu, 2 à 6 mots, aucun nombre inventé ; sinon on les retire (la vidéo les déduit de la voix)
   r.etapes = (Array.isArray(r.etapes) ? r.etapes : [])
     .map((e) => ({icone: String(e.icone ?? ''), texte: nettoyer(e.texte)}))
@@ -150,6 +156,12 @@ const rediger = async (premier, filtre) => {
       if (avecIA) {
         const t0 = Date.now();
         r = await demander(it);
+        // vouvoiement : on la fait réessayer (2 fois au plus) en lui demandant de tutoyer
+        const vouvoie = (x) => /(vous|votre|vos)/i.test(`${x.phrase1} ${x.phrase2} ${x.accroche} ${x.titre_ecran}`);
+        for (let essai = 0; essai < 2 && vouvoie(r); essai++) {
+          console.log(`  ↻ vouvoiement détecté, nouvel essai en tutoyant`);
+          r = await demander(it, r);
+        }
         for (const k of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre_unite']) r[k] = nettoyer(r[k]);
         r.titre_ecran = casseFrancaise(r.titre_ecran, it.titre, it.resume ?? "");
         const pb = verifier(it, r);
