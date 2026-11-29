@@ -48,13 +48,17 @@ Si un mot est mal lu, ajoute-le dans `config.json`, rubrique `voix.prononciation
 - `scripts/voix.mjs` : la voix off (edge-tts, avec Piper hors ligne en secours)
 - `scripts/rendu.mjs` : la fabrication de la vidéo et des informations pour YouTube (`out/*.json`)
 
-## Le circuit quotidien (GitHub + app Studio)
+## Le circuit quotidien (100 % automatique, sauf la validation)
 
-1. **5 h 30 (automatique)** : le workflow `brouillon.yml` lit les flux RSS de `data/flux.json` et enregistre les titres dans `brouillons/AAAA-MM-JJ.json`.
-2. **Toi, environ 15 minutes** : dans l'app **Studio** (https://awudilaurent.github.io/studio-videos/), tu choisis tes infos, tu reformules et tu vérifies. Ensuite :
-   - « Vidéo test » : l'app enregistre `data/AAAA-MM-JJ.json` avec le statut `brouillon`, et la vidéo porte un bandeau rouge ;
-   - « Valider et fabriquer » : l'app enregistre le statut `valide` et peut aussi publier la vidéo sur YouTube.
-3. **Automatique (5 à 10 minutes)** : le workflow `rendu.yml` fabrique la vidéo. Elle est rangée dans la branche `videos` (on y garde les 7 derniers jours), où l'app la lit pour l'afficher, la télécharger et la partager.
+1. **5 h 15 (automatique, workflow `brouillon.yml`, environ 6 min)** :
+   - récupération des titres des flux RSS de `data/flux.json` ;
+   - choix des 3 sujets (`scripts/selection.mjs`) : 2 tech/IA et 1 Afrique, sujets repris par plusieurs médias, bons plans écartés ;
+   - écriture du texte en français (`scripts/redaction.mjs`) par une **IA locale gratuite** (Ollama + `gemma3:4b`, qui tourne dans GitHub Actions), avec des garde-fous : aucun nombre inventé, longueur limitée, texte en français. Si un sujet ne passe pas ces contrôles, il est remplacé par le suivant ;
+   - lancement de la fabrication de la vidéo (`rendu.yml`, environ 4 min). Le statut `a_valider` donne une vidéo propre, mais la publication reste bloquée.
+2. **Toi** : dans l'app **Studio** (https://awudilaurent.github.io/studio-videos/), tu vois les 3 infos, le texte et la vidéo, puis tu cliques **« Valider et publier »**.
+3. **Automatique (`publier.yml`, environ 1 min)** : publication sur YouTube de la vidéo déjà fabriquée.
+
+Tu peux aussi modifier le texte ou changer un sujet (facultatif, rubrique « Modifier » de l'app) : la vidéo est alors refabriquée.
 
 Pour tester sans l'app : `gh workflow run rendu.yml -f date=exemple`.
 
