@@ -33,7 +33,9 @@ export const calculer = (scenes: Scene[], voix?: (Piste | null)[] | null) => {
   const pistes = scenes.map((s, i) => voix?.[i] ?? (s.voix ? estimer(s.voix) : null));
   const durees = scenes.map((s, i) => {
     const parole = pistes[i] ? MARGE_VOIX + Math.ceil(pistes[i]!.duree * FPS) + FIN_SCENE : 0;
-    return Math.max(Math.round(MINIMUM[s.gabarit] * FPS), parole);
+    // scènes illustrées : 2,7 s de plus pour le récapitulatif (la caméra recule sur tout le tracé)
+    const recap = s.gabarit === 'titreInfo' ? 80 : 0;
+    return Math.max(Math.round(MINIMUM[s.gabarit] * FPS), parole + recap);
   });
   const debuts: number[] = [];
   let t = 0;
