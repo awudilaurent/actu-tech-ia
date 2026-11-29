@@ -67,7 +67,7 @@ jobs:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: |
           if [ "$(node -p "Boolean(require('./out/$DATE.json').youtube)")" = "true" ]; then
-            MSG="En ligne sur YouTube (en privé tant que l'audit YouTube n'est pas fait)."
+            MSG="En ligne sur YouTube."
           else
             MSG="Validée. YouTube pas encore relié : télécharge-la dans l'app."
           fi
