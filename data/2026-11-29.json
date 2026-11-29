@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-29",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "genere": "2026-11-29T00:14:05.724Z",
+    "sujets": [
+      "2026-11-29-068",
+      "2026-11-29-050",
+      "2026-11-29-069"
+    ]
+  },
+  "titreYoutube": "OpenAI accuse Apple de vol de secrets | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Apple et",
+        "OpenAI s'affrontent",
+        "en justice"
+      ],
+      "surligne": 2,
+      "voix": "Apple et OpenAI s'affrontent en justice. Voici tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "OpenAI accuse Apple de vol de secrets",
+      "voix": "Première info : OpenAI dénonce un vol de secrets et des pressions exercées par Apple sur ses fournisseurs. La tension entre les deux entreprises s'intensifie, menant à une confrontation devant la justice.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "27/11",
+        "url": "https://www.lemonde.fr/economie/article/2026/11/27/openai-accuse-apple-de-vol-de-secrets-et-de-pressions-sur-ses-fournisseurs_6815936_3234.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "ChatGPT : Codex s'ajoute à votre abonnement",
+      "voix": "Deuxième info : À partir de décembre, ChatGPT va intégrer Codex, un outil de génération de code, dans ses offres payantes. Cela signifie que l'utilisation de Codex pourrait impacter la durée de votre abonnement.",
+      "info": 2,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "28/11",
+        "url": "https://www.journaldugeek.com/2026/11/28/abonnes-chatgpt-a-partir-de-decembre-codex-va-se-servir-dans-votre-abonnement/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Nclude : 112 Millions pour Startups",
+      "voix": "Troisième info, chez nous : Le fonds d'investissement Nclude a levé plus de 112 millions de dollars.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Tech In Africa",
+        "date": "27/11",
+        "url": "https://www.techinafrica.com/egypts-nclude-unlocks-112-million-to-back-fintech-and-ai-startups-across-africa/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 112,
+      "suffixe": "millions de dollars",
+      "voix": "Cette somme renforcera le financement des startups tech en Afrique et au Moyen-Orient.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Tech In Africa",
+        "date": "27/11",
+        "url": "https://www.techinafrica.com/egypts-nclude-unlocks-112-million-to-back-fintech-and-ai-startups-across-africa/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle te surprend le plus ?",
+      "voix": "Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain."
+    }
+  ]
+}
