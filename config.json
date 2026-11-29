@@ -1,6 +1,7 @@
 {
   "nom": "Tech en 60",
   "compte": "@techen60",
+  "redaction": {"modele": "gemma3:4b"},
   "hashtags": "#tech #IA #intelligenceartificielle #afrique #actu #shorts",
   "voix": {
     "active": true,

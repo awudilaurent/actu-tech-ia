@@ -24,7 +24,7 @@ export type Colonne = {label: string; valeur: number; affiche: string};
 
 export type Script = {
   date: string;
-  statut?: 'exemple' | 'brouillon' | 'valide'; // tant que ce n'est pas « valide », un bandeau l'indique
+  statut?: 'exemple' | 'brouillon' | 'a_valider' | 'valide'; // exemple / brouillon : bandeau rouge ; a_valider : vidéo propre, mais publication bloquée
   titreYoutube?: string;
   scenes: Scene[];
 };

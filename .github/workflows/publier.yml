@@ -1,0 +1,61 @@
+name: Publication (après validation)
+
+on:
+  workflow_dispatch: # lancé par l'app quand tu cliques « Valider et publier »
+    inputs:
+      date:
+        description: 'Date (AAAA-MM-JJ)'
+        required: true
+
+run-name: Publication du ${{ inputs.date }}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier-${{ inputs.date }}
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATE: ${{ inputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifications
+        run: |
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
+          test -f "data/$DATE.json" || { echo "Script introuvable"; exit 1; }
+      - name: Récupération de la vidéo déjà fabriquée
+        run: |
+          git fetch origin videos --depth=1
+          mkdir -p out
+          git --work-tree=out checkout origin/videos -- "$DATE.mp4" "$DATE.json"
+          git reset -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Publication YouTube Shorts
+        run: node scripts/publier-youtube.mjs "$DATE"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Mise à jour de la fiche vidéo (statut, lien YouTube)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dossier=$(mktemp -d)
+          git --work-tree="$dossier" checkout origin/videos -- .
+          git reset -q
+          cp "out/$DATE.json" "$dossier/"
+          cd "$dossier"
+          rm -rf .git && git init -q -b videos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Publication du $DATE"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos

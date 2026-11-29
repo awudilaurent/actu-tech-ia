@@ -25,7 +25,7 @@ script.scenes.forEach((s, i) => {
   if (!GABARITS.includes(s.gabarit)) throw new Error(`Scène ${i + 1} : gabarit inconnu « ${s.gabarit} » (possibles : ${GABARITS.join(', ')})`);
   if (s.info && !s.source) console.warn(`⚠ Scène ${i + 1} : pas de source. Une info doit toujours citer sa source.`);
 });
-if (script.statut !== 'valide') console.warn(`⚠ Statut « ${script.statut ?? 'brouillon'} » : la vidéo portera un bandeau rouge (mets "statut": "valide" après relecture).`);
+if (script.statut === 'exemple' || script.statut === 'brouillon') console.warn(`⚠ Statut « ${script.statut ?? 'brouillon'} » : la vidéo portera un bandeau rouge (mets "statut": "valide" après relecture).`);
 
 // Musique (facultative) : un fichier différent chaque jour parmi ceux de public/music
 const dossierMusique = path.join(racine, 'public/music');

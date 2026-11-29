@@ -1,21 +1,24 @@
-name: Brouillon (titres du jour)
+name: Matin (titres, texte et vidéo du jour)
 
 on:
   schedule:
-    - cron: '30 5 * * *' # chaque jour à 5 h 30 UTC (= 5 h 30 à Lomé)
-  workflow_dispatch: {} # lancé aussi depuis l'app (bouton « Récupérer les titres »)
+    - cron: '15 5 * * *' # chaque jour à 5 h 15 UTC (= 5 h 15 à Lomé) : vidéo prête vers 5 h 40
+  workflow_dispatch: {} # bouton « Préparer la vidéo maintenant » dans l'app
 
 permissions:
   contents: write
+  actions: write # pour lancer le rendu de la vidéo
 
 concurrency:
-  group: brouillon
+  group: matin
   cancel-in-progress: false
 
 jobs:
-  titres:
+  matin:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
+    env:
+      OLLAMA_MODELS: /home/runner/.ollama/models
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,14 +26,43 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Titres des flux RSS
+
+      - name: 1. Titres des flux RSS et choix des 3 sujets
         run: node scripts/brouillon.mjs
-      # Ce commit quotidien garde aussi les tâches programmées actives (GitHub les coupe après 60 jours sans commit)
+
+      # IA locale et gratuite (aucune clé, aucune API payante) : elle tourne dans la machine GitHub le temps de rédiger
+      - name: Modèle d'IA en cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.ollama/models
+          key: ollama-${{ hashFiles('config.json') }}
+      - name: 2. Démarrage de l'IA locale (Ollama)
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama 2>/dev/null || true
+          mkdir -p "$OLLAMA_MODELS"
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 1; done
+          ollama pull "$(node -p "require('./config.json').redaction.modele")"
+
+      - name: 3. Rédaction du script du jour
+        run: node scripts/redaction.mjs
+
       - name: Enregistrement
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add brouillons/
-          git commit -m "Titres du $(date -u +%F)" || exit 0
+          git add brouillons/ data/
+          git commit -m "Titres et script du $(date -u +%F)" || exit 0
           git pull --rebase
           git push
+
+      - name: 4. Lancement de la fabrication de la vidéo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE=$(date -u +%F)
+          if [ "$(node -p "require('./data/$DATE.json').statut")" = "a_valider" ]; then
+            gh workflow run rendu.yml -f date="$DATE" -f publier=false
+          fi

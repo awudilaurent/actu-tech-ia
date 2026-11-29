@@ -1,0 +1,167 @@
+// Écrit automatiquement le script du jour (data/AAAA-MM-JJ.json) à partir des sujets choisis dans brouillons/AAAA-MM-JJ.json.
+// Le texte est rédigé par une IA LOCALE et gratuite (Ollama, qui tourne dans GitHub Actions) : traduction et reformulation
+// en français simple, à partir du titre et du résumé de l'article SEULEMENT.
+// Garde-fous : chaque nombre écrit doit exister dans la source, longueurs limitées, texte en français ; sinon le sujet est
+// remplacé par le suivant de la liste. Sans Ollama, on garde uniquement des articles en français (titre + résumé tels quels).
+// Usage : node scripts/redaction.mjs [--date AAAA-MM-JJ] [--force]
+import fs from 'node:fs';
+import path from 'node:path';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const args = process.argv.slice(2);
+const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Date().toISOString().slice(0, 10);
+const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
+const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
+const MODELE = process.env.OLLAMA_MODEL ?? config.redaction?.modele ?? 'gemma3:4b';
+
+const sortie = path.join(racine, 'data', `${date}.json`);
+if (fs.existsSync(sortie) && !args.includes('--force')) {
+  console.log(`Le script ${path.relative(racine, sortie)} existe déjà : on n'y touche pas (--force pour le remplacer).`);
+  process.exit(0);
+}
+const brouillon = JSON.parse(fs.readFileSync(path.join(racine, 'brouillons', `${date}.json`), 'utf8'));
+const items = brouillon.items.filter((i) => i.note > -50);
+const parId = new Map(items.map((i) => [i.id, i]));
+
+// ---------- Ollama ----------
+const ollamaDispo = async () => {
+  try { return (await fetch(`${OLLAMA}/api/tags`, {signal: AbortSignal.timeout(3000)})).ok; } catch { return false; }
+};
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    titre_ecran: {type: 'string'}, phrase1: {type: 'string'}, phrase2: {type: 'string'},
+    accroche: {type: 'string'}, chiffre: {type: ['number', 'null']}, chiffre_unite: {type: 'string'},
+  },
+  required: ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre', 'chiffre_unite'],
+};
+const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'actualité tech pour un public d'Afrique francophone.
+Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
+RÈGLE ABSOLUE : tu n'inventes rien. Tu utilises uniquement les faits présents dans l'article fourni.
+Aucun chiffre, nom, date ou citation qui n'est pas écrit dans l'article. Tu traduis les articles en anglais.
+Tu ne recopies pas les phrases de l'article : tu reformules avec tes mots.`;
+const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
+Titre : ${it.titre}
+Résumé : ${it.resume || '(aucun)'}
+
+Réponds en JSON avec :
+- "titre_ecran" : le titre de l'info en français, 4 à 10 mots, sans point final ;
+- "phrase1" : la phrase principale (qui fait quoi), 12 à 25 mots ;
+- "phrase2" : une phrase de contexte ou de conséquence tirée de l'article, 8 à 22 mots, ou "" si l'article n'en dit pas plus ;
+- "accroche" : une phrase d'accroche de 4 à 9 mots qui donne envie, fidèle aux faits ;
+- "chiffre" : le chiffre le plus marquant de l'article (nombre seul, sans unité), ou null s'il n'y en a pas ;
+- "chiffre_unite" : l'unité courte de ce chiffre en français (ex. « millions de dollars », « pays »), ou "".`;
+
+const demander = async (it) => {
+  const r = await fetch(`${OLLAMA}/api/chat`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 2048},
+      messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: consigne(it)}]}),
+    signal: AbortSignal.timeout(600_000),
+  });
+  if (!r.ok) throw new Error(`Ollama ${r.status}`);
+  return JSON.parse((await r.json()).message.content);
+};
+
+// ---------- Garde-fous ----------
+const nombres = (t) => (String(t).match(/\d[\d\s.,]*/g) ?? []).map((n) => n.replace(/[\s.,]/g, '')).filter(Boolean);
+const mots = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
+const FRANCAIS = /\b(le|la|les|des|une|du|est|sont|pour|avec|dans|sur|qui|que|et)\b/i;
+const verifier = (it, r) => {
+  const source = `${it.titre} ${it.resume}`;
+  const connus = new Set(nombres(source));
+  const problemes = [];
+  for (const champ of ['titre_ecran', 'phrase1', 'phrase2', 'accroche']) {
+    for (const n of nombres(r[champ] ?? '')) if (!connus.has(n) && !(n.length === 4 && n.startsWith('20'))) problemes.push(`nombre inventé « ${n} » dans ${champ}`);
+  }
+  if (r.chiffre != null && !connus.has(String(r.chiffre).replace(/[\s.,]/g, ''))) { r.chiffre = null; r.chiffre_unite = ''; }
+  if (mots(r.titre_ecran) < 3 || mots(r.titre_ecran) > 12) problemes.push('titre trop court ou trop long');
+  if (mots(r.phrase1) < 8 || mots(r.phrase1) > 32) problemes.push('phrase principale trop courte ou trop longue');
+  if (mots(r.phrase2) > 28) r.phrase2 = '';
+  if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
+  if (r.phrase1.trim() === it.titre.trim()) problemes.push('recopie du titre');
+  return problemes;
+};
+const nettoyer = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '');
+const point = (t) => (t && !/[.!?…]$/.test(t) ? `${t}.` : t);
+
+// Sans IA : seulement des articles en français, titre et première phrase du résumé
+const sansIA = (it) => {
+  if (it.langue !== 'fr') return null;
+  const premiere = (it.resume ?? '').split(/(?<=[.!?])\s/)[0] ?? '';
+  return {titre_ecran: it.titre, phrase1: mots(premiere) >= 8 && mots(premiere) <= 35 ? premiere : it.titre, phrase2: '', accroche: '', chiffre: null, chiffre_unite: ''};
+};
+
+// ---------- Choix final : sujet proposé, sinon le suivant de la même catégorie ----------
+const avecIA = await ollamaDispo();
+console.log(avecIA ? `✍️  Rédaction avec l'IA locale (${MODELE})` : '⚠ Ollama indisponible : rédaction simple, articles en français seulement.');
+
+const tries = [...items].sort((a, b) => b.note - a.note);
+const groupesPris = new Set();
+const rediger = async (premier, filtre) => {
+  const candidats = [premier, ...tries.filter((c) => c !== premier && filtre(c))].filter((c) => c && !groupesPris.has(c.groupe ?? c.id));
+  for (const it of candidats.filter((c) => avecIA || c.langue === "fr").slice(0, 4)) {
+    let r = null;
+    try {
+      if (avecIA) {
+        const t0 = Date.now();
+        r = await demander(it);
+        for (const k of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre_unite']) r[k] = nettoyer(r[k]);
+        const pb = verifier(it, r);
+        console.log(`  ${pb.length ? '✖' : '✔'} ${it.titre.slice(0, 70)} (${Math.round((Date.now() - t0) / 1000)} s)${pb.length ? ` : ${pb.join(', ')}` : ''}`);
+        if (pb.length) { r = null; continue; }
+      } else {
+        r = sansIA(it);
+        if (!r) continue;
+      }
+      groupesPris.add(it.groupe ?? it.id);
+      return {it, r};
+    } catch (e) {
+      console.warn(`  ✖ ${it.titre.slice(0, 70)} : ${e.message}`);
+    }
+  }
+  return null;
+};
+
+const selection = (brouillon.selection ?? []).map((id) => parId.get(id)).filter(Boolean);
+const tech = selection.filter((s) => !s.afrique);
+const afr = selection.find((s) => s.afrique);
+const infos = [];
+for (const s of tech) { const x = await rediger(s, (c) => !c.afrique); if (x) infos.push(x); }
+const xa = await rediger(afr ?? tries.find((c) => c.afrique), (c) => c.afrique);
+if (xa) infos.push(xa);
+if (infos.length < 2) { console.error('✖ Pas assez de sujets rédigés : script non créé.'); process.exit(1); }
+
+// ---------- Script ----------
+const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième'];
+const jjmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : `${date.slice(8, 10)}/${date.slice(5, 7)}`);
+const lignes = (t) => { const m = t.split(/\s+/); const l = []; for (let i = 0; i < m.length && l.length < 4; i += 2) l.push(m.slice(i, i + 2).join(' ')); return l; };
+const n = infos.length;
+const premier = infos[0].r;
+const titreChoc = premier.accroche && mots(premier.accroche) <= 9 ? premier.accroche : premier.titre_ecran;
+
+const scenes = [{
+  gabarit: 'titreChoc', surtitre: `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
+  voix: `${point(titreChoc)} Voici tes ${n === 3 ? 'trois' : n} infos tech du jour.`,
+}];
+infos.forEach(({it, r}, k) => {
+  const commun = {info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}};
+  const intro = `${ORDINAUX[k]} info${it.afrique ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+  if (r.chiffre != null && r.phrase2) {
+    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...commun});
+    scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...commun});
+  } else {
+    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...commun});
+  }
+});
+scenes.push({gabarit: 'fin', titre: 'Laquelle te surprend le plus ?', voix: 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'});
+
+const script = {
+  date, statut: 'a_valider', auto: {modele: avecIA ? MODELE : null, genere: new Date().toISOString(), sujets: infos.map(({it}) => it.id)},
+  titreYoutube: `${premier.titre_ecran} | ${n} infos tech du jour`.slice(0, 100),
+  scenes,
+};
+fs.mkdirSync(path.dirname(sortie), {recursive: true});
+fs.writeFileSync(sortie, `${JSON.stringify(script, null, 2)}\n`);
+console.log(`\n✔ ${path.relative(racine, sortie)} : ${infos.map(({r}) => r.titre_ecran).join(' / ')}`);

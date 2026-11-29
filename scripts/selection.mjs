@@ -94,6 +94,6 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
   const afrique = prendre((c) => c.afrique, nbAfrique);
   const selection = [...tech, ...afrique];
 
-  const infos = new Map(notes.map((n) => [n.id, {note: n.note, raisons: n.raisons, nbSources: n.nbSources}]));
+  const infos = new Map(notes.map((n) => [n.id, {note: n.note, raisons: n.raisons, nbSources: n.nbSources, groupe: n.groupe}]));
   return {selection: selection.map((s) => s.id), infos};
 };

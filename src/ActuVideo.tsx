@@ -84,7 +84,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
 
       <BarreHaut nom={props.nom} date={dateAffichee} info={courante?.info} nbInfos={nbInfos} couleur={couleurs[sceneCourante]}
         avance={frame / Math.max(1, t.total - 1)} />
-      {props.statut !== 'valide' ? <Tampon statut={props.statut ?? 'brouillon'} /> : null}
+      {props.statut === 'exemple' || props.statut === 'brouillon' || !props.statut ? <Tampon statut={props.statut ?? 'brouillon'} /> : null}
     </AbsoluteFill>
   );
 };
