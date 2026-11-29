@@ -4,11 +4,15 @@ import config from '../config.json';
 import exemple from '../data/exemple.json';
 import {ActuProps, ActuVideo} from './ActuVideo';
 import {calculer, FPS} from './timing';
+import {BanniereTech, LogoTech} from './Marque';
 import type {Script} from './types';
 
 const defaut: ActuProps = {...(exemple as Script), nom: config.nom, compte: config.compte, voix: null, musique: null};
 
 export const Root: React.FC = () => (
+  <>
+  <Composition id="Logo" component={LogoTech} width={800} height={800} fps={FPS} durationInFrames={1} />
+  <Composition id="Banniere" component={BanniereTech} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition
     id="Actu"
     component={ActuVideo}
@@ -19,4 +23,5 @@ export const Root: React.FC = () => (
     defaultProps={defaut}
     calculateMetadata={({props}) => ({durationInFrames: calculer(props.scenes, props.voix).total})}
   />
+  </>
 );
