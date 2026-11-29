@@ -39,7 +39,9 @@ const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'act
 Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
 RÈGLE ABSOLUE : tu n'inventes rien. Tu utilises uniquement les faits présents dans l'article fourni.
 Aucun chiffre, nom, date ou citation qui n'est pas écrit dans l'article. Tu traduis les articles en anglais.
-Tu ne recopies pas les phrases de l'article : tu reformules avec tes mots.`;
+Tu ne recopies pas les phrases de l'article : tu reformules avec tes mots.
+Si tu t'adresses au spectateur, tu le tutoies (« tu », « ton »), jamais « vous ».
+Les titres s'écrivent à la française : majuscule seulement au premier mot et aux noms propres.`;
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
 Titre : ${it.titre}
 Résumé : ${it.resume || '(aucun)'}
@@ -83,6 +85,27 @@ const verifier = (it, r) => {
   if (r.phrase1.trim() === it.titre.trim()) problemes.push('recopie du titre');
   return problemes;
 };
+// Noms propres souvent traduits (absents tels quels de la source anglaise)
+const NOMS_FR = new Set(('Afrique Europe Asie Amérique Chine Inde Japon Russie France Allemagne Royaume-Uni États-Unis Égypte Maroc Algérie Tunisie ' +
+  'Nigeria Kenya Ghana Togo Bénin Sénégal Cameroun Gabon Mali Niger Burkina Rwanda Éthiopie Ouganda Tanzanie Congo Ivoire Lomé Dakar Lagos Nairobi ' +
+  'Abidjan Accra Union Européenne Moyen-Orient Ouest Est Nord Sud').split(' '));
+const casseFrancaise = (titre, titreSource, resume = '') => {
+  const m = titre.split(' ');
+  const alpha = m.slice(1).filter((x) => /\p{L}/u.test(x));
+  const majuscules = alpha.filter((x) => /^\p{Lu}\p{Ll}/u.test(x)).length;
+  if (alpha.length < 3 || majuscules < alpha.length / 2) return titre; // déjà écrit à la française
+  // On garde la majuscule : 1er mot, sigles (IA, MTN), mots avec chiffre ou majuscule interne (OpenAI, iPhone),
+  // noms propres (mots écrits avec une majuscule au milieu d'une phrase de la source) et noms de pays / régions.
+  const sourceEnTitre = titreSource.split(/\s+/).slice(1).filter((x) => /^\p{Lu}/u.test(x)).length >= 3; // titre anglais « Title Case »
+  const textes = sourceEnTitre ? [resume] : [titreSource, resume];
+  const milieu = textes.flatMap((t) => t.split(/(?<=[.!?:])\s+/).flatMap((p) => p.split(/\s+/).slice(1)));
+  const nomsPropres = new Set(milieu.filter((x) => /^\p{Lu}/u.test(x)).map((x) => x.replace(/[^\p{L}\d]/gu, '')));
+  return m.map((x, i) => {
+    const nu = x.replace(/[^\p{L}\d-]/gu, '');
+    const garder = i === 0 || /^\p{Lu}{2,}/u.test(nu) || /\d/.test(nu) || /\p{Ll}\p{Lu}/u.test(nu) || nomsPropres.has(nu) || NOMS_FR.has(nu);
+    return garder ? x : x.toLowerCase();
+  }).join(' ');
+};
 const nettoyer = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '');
 const point = (t) => (t && !/[.!?…]$/.test(t) ? `${t}.` : t);
 
@@ -108,6 +131,7 @@ const rediger = async (premier, filtre) => {
         const t0 = Date.now();
         r = await demander(it);
         for (const k of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre_unite']) r[k] = nettoyer(r[k]);
+        r.titre_ecran = casseFrancaise(r.titre_ecran, it.titre, it.resume ?? "");
         const pb = verifier(it, r);
         console.log(`  ${pb.length ? '✖' : '✔'} ${it.titre.slice(0, 70)} (${Math.round((Date.now() - t0) / 1000)} s)${pb.length ? ` : ${pb.join(', ')}` : ''}`);
         if (pb.length) { r = null; continue; }
