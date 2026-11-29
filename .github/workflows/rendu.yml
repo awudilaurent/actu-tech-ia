@@ -84,3 +84,39 @@ jobs:
           name: video-${{ inputs.date }}
           path: out/
           retention-days: 7
+
+      - name: Notification « vidéo prête »
+        if: ${{ success() && !inputs.publier }}
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          STATUT=$(node -p "require('./data/$DATE.json').statut")
+          if [ "$STATUT" = "a_valider" ]; then
+            node scripts/notifier.mjs "☀️ Tech en 60 est prête" "Ta vidéo du jour t'attend : regarde-la et valide-la." "https://awudilaurent.github.io/studio-videos/#tech"
+          else
+            node scripts/notifier.mjs "🎬 Vidéo prête" "La vidéo du $DATE est fabriquée." "https://awudilaurent.github.io/studio-videos/#tech"
+          fi
+
+      - name: Notification « publiée »
+        if: ${{ success() && inputs.publier }}
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          if [ "$(node -p "Boolean(require('./out/$DATE.json').youtube)")" = "true" ]; then
+            MSG="En ligne sur YouTube (en privé tant que l'audit YouTube n'est pas fait)."
+          else
+            MSG="Validée. YouTube pas encore relié : télécharge-la dans l'app."
+          fi
+          node scripts/notifier.mjs "✔ Tech en 60 publiée" "$MSG" "https://awudilaurent.github.io/studio-videos/#tech"
+
+      - name: Notification en cas de problème
+        if: ${{ failure() }}
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          npm ci --ignore-scripts >/dev/null 2>&1 || true
+          node scripts/notifier.mjs "✖ Problème sur Tech en 60" "La fabrication de la vidéo du $DATE a échoué. Ouvre l'app pour réessayer." "https://awudilaurent.github.io/studio-videos/#tech"
+

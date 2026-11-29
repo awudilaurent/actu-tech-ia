@@ -1,0 +1,32 @@
+name: Notification de test
+
+on:
+  workflow_dispatch: # bouton « Tester » dans les réglages de l'app
+    inputs:
+      titre:
+        description: 'Titre'
+        default: '🔔 Test réussi'
+      texte:
+        description: 'Texte'
+        default: 'Les notifications de Studio fonctionnent sur cet appareil.'
+
+permissions:
+  contents: read
+
+jobs:
+  notifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/notifier.mjs "$TITRE" "$TEXTE"
+        env:
+          TITRE: ${{ inputs.titre }}
+          TEXTE: ${{ inputs.texte }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}

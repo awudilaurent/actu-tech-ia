@@ -71,3 +71,11 @@ jobs:
           if [ "$(node -p "require('./data/$DATE.json').statut")" = "a_valider" ]; then
             gh workflow run rendu.yml -f date="$DATE" -f publier=false
           fi
+
+      - name: Notification en cas de problème
+        if: ${{ failure() }}
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: node scripts/notifier.mjs "✖ Problème ce matin" "La préparation de Tech en 60 a échoué. Ouvre l'app et appuie sur « Préparer la vidéo maintenant »." "https://awudilaurent.github.io/studio-videos/#tech"
+

@@ -59,3 +59,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Publication du $DATE"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
+
+      - name: Notification « publiée »
+        if: ${{ success() }}
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          if [ "$(node -p "Boolean(require('./out/$DATE.json').youtube)")" = "true" ]; then
+            MSG="En ligne sur YouTube (en privé tant que l'audit YouTube n'est pas fait)."
+          else
+            MSG="Validée. YouTube pas encore relié : télécharge-la dans l'app."
+          fi
+          node scripts/notifier.mjs "✔ Tech en 60 publiée" "$MSG" "https://awudilaurent.github.io/studio-videos/#tech"
+
+      - name: Notification en cas de problème
+        if: ${{ failure() }}
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          npm ci --ignore-scripts >/dev/null 2>&1 || true
+          node scripts/notifier.mjs "✖ Publication échouée" "La publication du $DATE n'a pas marché. Ouvre l'app pour voir le détail." "https://awudilaurent.github.io/studio-videos/#tech"
+
