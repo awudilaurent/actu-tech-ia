@@ -100,7 +100,7 @@ const verifier = (it, r) => {
   if (mots(r.phrase1) < 8 || mots(r.phrase1) > 32) problemes.push('phrase principale trop courte ou trop longue');
   if (mots(r.phrase2) > 28) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
-  if (/(vous|votre|vos)/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
+  if (/b(vous|votre|vos)b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
   // étapes : dessin connu, 2 à 6 mots, aucun nombre inventé ; sinon on les retire (la vidéo les déduit de la voix)
   r.etapes = (Array.isArray(r.etapes) ? r.etapes : [])
     .map((e) => ({icone: String(e.icone ?? ''), texte: nettoyer(e.texte)}))
@@ -157,7 +157,7 @@ const rediger = async (premier, filtre) => {
         const t0 = Date.now();
         r = await demander(it);
         // vouvoiement : on la fait réessayer (2 fois au plus) en lui demandant de tutoyer
-        const vouvoie = (x) => /(vous|votre|vos)/i.test(`${x.phrase1} ${x.phrase2} ${x.accroche} ${x.titre_ecran}`);
+        const vouvoie = (x) => /b(vous|votre|vos)b/i.test(`${x.phrase1} ${x.phrase2} ${x.accroche} ${x.titre_ecran}`);
         for (let essai = 0; essai < 2 && vouvoie(r); essai++) {
           console.log(`  ↻ vouvoiement détecté, nouvel essai en tutoyant`);
           r = await demander(it, r);
