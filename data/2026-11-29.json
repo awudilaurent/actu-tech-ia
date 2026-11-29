@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "statut": "a_valider",
+  "statut": "valide",
   "auto": {
     "modele": "gemma3:4b",
     "genere": "2026-11-29T02:13:20.798Z",
