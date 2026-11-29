@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "genere": "2026-11-29T00:09:23.998Z",
+  "genere": "2026-11-29T02:07:08.650Z",
   "heures": 36,
   "flux": [
     {
@@ -41,12 +41,12 @@
     {
       "source": "Socialnetlink",
       "ok": true,
-      "nombre": 6
+      "nombre": 4
     },
     {
       "source": "Digital Business Africa",
       "ok": true,
-      "nombre": 1
+      "nombre": 0
     },
     {
       "source": "TechCabal",
@@ -56,7 +56,7 @@
     {
       "source": "WeeTracker",
       "ok": true,
-      "nombre": 1
+      "nombre": 0
     },
     {
       "source": "Tech In Africa",
@@ -66,7 +66,7 @@
     {
       "source": "TechAfrica News",
       "ok": true,
-      "nombre": 3
+      "nombre": 1
     },
     {
       "source": "Ventureburn",
@@ -96,7 +96,7 @@
     {
       "source": "MIT Technology Review",
       "ok": true,
-      "nombre": 1
+      "nombre": 0
     },
     {
       "source": "Hugging Face",
@@ -122,6 +122,23 @@
   "items": [
     {
       "id": "2026-11-29-001",
+      "titre": "Almost every great Black Friday deal is still available",
+      "resume": "Black Friday has passed, but that doesn’t mean you missed out. Far from it. Almost all of the same deals from yesterday are still available, but some retailers plan to end theirs once the clock turns to early Sunday morning. True, expired deals you had your eye on are likely to return for Cyber Monday, [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1045110/best-black-friday-still-happening-2026-deals-tech-gadgets-gift-ideas",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-11-29T00:29:18.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 0
+    },
+    {
+      "id": "2026-11-29-002",
       "titre": "Iran reportedly used Starlink in military operations against U.S.",
       "resume": "Sounds like SpaceX CEO Elon Musk was not happy when he found out.",
       "lien": "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
@@ -130,16 +147,16 @@
       "date": "2026-11-28T22:28:01.000Z",
       "afrique": false,
       "ia": false,
-      "note": 3.4,
+      "note": 3.2,
       "raisons": [
         "grand nom de la tech",
         "récent"
       ],
       "nbSources": 1,
-      "groupe": 0
+      "groupe": 1
     },
     {
-      "id": "2026-11-29-002",
+      "id": "2026-11-29-003",
       "titre": "Govee’s smart outdoor lights are 30 percent off just in time for the holidays",
       "resume": "If you’re starting to decorate for the holidays, Govee’s 50-foot Permanent Outdoor Lights 2 are currently on sale at Amazon and Govee for $125.99 ($54 off) for Black Friday, matching their lowest price to date. If you need a longer strand, the 100-foot string is down to $179.99 ($100 off) at Amazon, Walmart, and Govee, [&#8230;]",
       "lien": "https://www.theverge.com/gadgets/1044073/govee-permanent-outdoor-lights-2-black-friday-2026-deal-sale",
@@ -153,10 +170,10 @@
         "bon plan / promo : écarté"
       ],
       "nbSources": 1,
-      "groupe": 1
+      "groupe": 2
     },
     {
-      "id": "2026-11-29-003",
+      "id": "2026-11-29-004",
       "titre": "Pourquoi le Galaxy S25 Ultra risque de disparaître des magasins américains",
       "resume": "Une agence fédérale américaine estime que certains Galaxy S25 enfreignent un brevet photo détenu par le japonais Maxell. Samsung a jusqu'à fin janvier 2027 pour éviter une interdiction d'importation aux États-Unis, une menace qui épargne totalement les acheteurs européens.",
       "lien": "https://www.frandroid.com/marques/samsung/3344793_pourquoi-le-galaxy-s25-ultra-risque-de-disparaitre-des-magasins-americains",
@@ -165,16 +182,16 @@
       "date": "2026-11-28T20:54:48.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.7,
+      "note": 2.6,
       "raisons": [
         "en français",
         "récent"
       ],
       "nbSources": 1,
-      "groupe": 2
+      "groupe": 3
     },
     {
-      "id": "2026-11-29-004",
+      "id": "2026-11-29-005",
       "titre": "Anthropic denies that Claude is ‘trained to sabotage work’",
       "resume": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
       "lien": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
@@ -183,17 +200,17 @@
       "date": "2026-11-28T20:45:00.000Z",
       "afrique": false,
       "ia": true,
-      "note": 5.2,
+      "note": 5.1,
       "raisons": [
         "IA",
         "grand nom de la tech",
         "récent"
       ],
       "nbSources": 1,
-      "groupe": 3
+      "groupe": 4
     },
     {
-      "id": "2026-11-29-005",
+      "id": "2026-11-29-006",
       "titre": "« Dans un supermarché, on n’accepterait jamais de tels écarts pour un même produit » : l’Europe doit mettre fin au chaos des prix aux bornes de charge",
       "resume": "En Allemagne, recharger sa voiture électrique sans abonnement chez l'exploitant de la borne coûte en moyenne 22 % de plus, selon l'ADAC. Le puissant club automobile demande à Bruxelles d'y mettre un terme, au moment même où l'Europe révise ses règles. Et en France, la situation n'est pas plus reluisante.",
       "lien": "https://www.frandroid.com/survoltes/voitures-electriques/3344773_dans-un-supermarche-on-naccepterait-jamais-de-tels-ecarts-pour-un-meme-produit-leurope-doit-mettre-fin-au-chaos-des-prix-aux-bornes-de-charge",
@@ -202,16 +219,16 @@
       "date": "2026-11-28T20:37:07.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.7,
+      "note": 2.5,
       "raisons": [
         "en français",
         "récent"
       ],
       "nbSources": 1,
-      "groupe": 4
+      "groupe": 5
     },
     {
-      "id": "2026-11-29-006",
+      "id": "2026-11-29-007",
       "titre": "A tech girlie’s Black Friday guide to fabulous nails",
       "resume": "You may have noticed some chic press-on nails in The Verge’s product photography over the last few years. I say this because some of you have commented on posts asking where I get these nails. The answer: I buy them in bulk on various shopping holidays like Black Friday, Cyber Monday, and Amazon’s various Prime [&#8230;]",
       "lien": "https://www.theverge.com/gadgets/1045324/tech-girlies-press-on-nail-sets-accessories-black-friday",
@@ -225,10 +242,10 @@
         "bon plan / promo : écarté"
       ],
       "nbSources": 1,
-      "groupe": 5
+      "groupe": 6
     },
     {
-      "id": "2026-11-29-007",
+      "id": "2026-11-29-008",
       "titre": "People are pissed about Shrek 5’s new look",
       "resume": "A new Shrek 5 teaser was posted to X this morning, and many fans are not thrilled with the tweaks to the characters' classic looks. People had already been grumbling about the more modern animation style when a teaser dropped in June. But today's post, showing off an extended cast of characters, has drawn even [&#8230;]",
       "lien": "https://www.theverge.com/entertainment/1045450/people-are-pissed-about-shrek-5s-new-look",
@@ -237,15 +254,15 @@
       "date": "2026-11-28T20:04:57.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.7,
+      "note": 1.5,
       "raisons": [
         "récent"
       ],
       "nbSources": 1,
-      "groupe": 6
+      "groupe": 7
     },
     {
-      "id": "2026-11-29-008",
+      "id": "2026-11-29-009",
       "titre": "Birdbuddy’s latest smart feeders are still at their low Black Friday prices",
       "resume": "If you’ve been wondering which winged visitors have been frequenting your backyard, wonder no more as Birdbuddy’s entire lineup of smart feeders is discounted for Black Friday — including the recently released Nook and Home models. You have a few options to choose from, but our favorite, the Birdbuddy Nook, is on sale directly from [&#8230;]",
       "lien": "https://www.theverge.com/gadgets/1042303/birdbuddy-nook-home-smart-bird-feeders-black-friday-2026-deal-sale",
@@ -259,10 +276,10 @@
         "bon plan / promo : écarté"
       ],
       "nbSources": 1,
-      "groupe": 7
+      "groupe": 8
     },
     {
-      "id": "2026-11-29-009",
+      "id": "2026-11-29-010",
       "titre": "RingConn lance « The One Ring », une bague connectée Seigneur des Anneaux",
       "resume": "RingConn dégaine une édition « Seigneur des Anneaux » de sa bague connectée Gen 3 à 419 euros, soit 50 euros de plus que le modèle classique. Un joli clin d'œil pour les fans de Tolkien, qui oublie un détail : une batterie, ça vieillit.",
       "lien": "https://www.frandroid.com/produits-android/accessoires-objets-connectes/bagues-connectees/3344157_ringconn-lance-the-one-ring-une-bague-connectee-seigneur-des-anneaux",
@@ -271,27 +288,10 @@
       "date": "2026-11-28T19:04:44.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.6,
+      "note": 2.4,
       "raisons": [
         "en français",
         "récent"
-      ],
-      "nbSources": 1,
-      "groupe": 8
-    },
-    {
-      "id": "2026-11-29-010",
-      "titre": "Almost every great Black Friday deal is still happening this weekend",
-      "resume": "Black Friday has passed, but that doesn’t mean you missed out. Far from it. Almost all of the same deals from yesterday are still available, but some retailers plan to end theirs once the clock turns to early Sunday morning. True, expired deals you had your eye on are likely to return for Cyber Monday, [&#8230;]",
-      "lien": "https://www.theverge.com/gadgets/1045110/best-black-friday-still-happening-2026-deals-tech-gadgets-gift-ideas",
-      "source": "The Verge",
-      "langue": "en",
-      "date": "2026-11-28T19:02:00.000Z",
-      "afrique": false,
-      "ia": false,
-      "note": -99,
-      "raisons": [
-        "bon plan / promo : écarté"
       ],
       "nbSources": 1,
       "groupe": 9
@@ -306,7 +306,7 @@
       "date": "2026-11-28T19:01:00.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.6,
+      "note": 2.4,
       "raisons": [
         "en français",
         "récent"
@@ -324,7 +324,7 @@
       "date": "2026-11-28T18:54:58.000Z",
       "afrique": false,
       "ia": false,
-      "note": 0.1,
+      "note": -0.1,
       "raisons": [
         "grand nom de la tech",
         "récent",
@@ -360,7 +360,7 @@
       "date": "2026-11-28T18:30:00.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.5,
+      "note": 2.4,
       "raisons": [
         "en français",
         "récent"
@@ -395,7 +395,7 @@
       "date": "2026-11-28T18:05:00.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.5,
+      "note": 2.3,
       "raisons": [
         "en français",
         "récent"
@@ -413,7 +413,7 @@
       "date": "2026-11-28T17:46:47.000Z",
       "afrique": false,
       "ia": true,
-      "note": 7.5,
+      "note": 7.3,
       "raisons": [
         "repris par 2 médias",
         "IA",
@@ -467,7 +467,7 @@
       "date": "2026-11-28T17:15:00.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.4,
+      "note": 1.3,
       "raisons": [
         "récent"
       ],
@@ -484,7 +484,7 @@
       "date": "2026-11-28T17:01:18.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.4,
+      "note": 2.2,
       "raisons": [
         "en français",
         "récent"
@@ -502,7 +502,7 @@
       "date": "2026-11-28T17:00:27.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.4,
+      "note": 2.2,
       "raisons": [
         "en français",
         "récent"
@@ -554,7 +554,7 @@
       "date": "2026-11-28T16:47:11.000Z",
       "afrique": false,
       "ia": false,
-      "note": -0.6,
+      "note": -0.8,
       "raisons": [
         "en français",
         "récent",
@@ -573,7 +573,7 @@
       "date": "2026-11-28T16:43:39.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.4,
+      "note": 1.2,
       "raisons": [
         "récent"
       ],
@@ -607,7 +607,7 @@
       "date": "2026-11-28T16:04:47.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.8,
+      "note": 2.7,
       "raisons": [
         "grand nom de la tech",
         "récent"
@@ -625,7 +625,7 @@
       "date": "2026-11-28T16:00:39.000Z",
       "afrique": false,
       "ia": true,
-      "note": 4.3,
+      "note": 4.2,
       "raisons": [
         "IA",
         "en français",
@@ -661,7 +661,7 @@
       "date": "2026-11-28T14:59:29.000Z",
       "afrique": false,
       "ia": false,
-      "note": 3.7,
+      "note": 3.6,
       "raisons": [
         "grand nom de la tech",
         "en français",
@@ -680,7 +680,7 @@
       "date": "2026-11-28T14:20:00.000Z",
       "afrique": false,
       "ia": false,
-      "note": 0.7,
+      "note": 0.5,
       "raisons": [
         "grand nom de la tech",
         "en français",
@@ -700,7 +700,7 @@
       "date": "2026-11-28T14:15:34.000Z",
       "afrique": true,
       "ia": true,
-      "note": 4.2,
+      "note": 4,
       "raisons": [
         "IA",
         "Afrique",
@@ -719,10 +719,9 @@
       "date": "2026-11-28T14:02:30.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.2,
+      "note": 2,
       "raisons": [
-        "en français",
-        "récent"
+        "en français"
       ],
       "nbSources": 1,
       "groupe": 33
@@ -737,10 +736,9 @@
       "date": "2026-11-28T14:00:00.000Z",
       "afrique": false,
       "ia": true,
-      "note": 3.2,
+      "note": 3,
       "raisons": [
-        "IA",
-        "récent"
+        "IA"
       ],
       "nbSources": 1,
       "groupe": 34
@@ -755,10 +753,9 @@
       "date": "2026-11-28T13:02:45.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.1,
+      "note": 1.9,
       "raisons": [
-        "en français",
-        "récent"
+        "en français"
       ],
       "nbSources": 1,
       "groupe": 35
@@ -773,10 +770,9 @@
       "date": "2026-11-28T13:00:12.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2.1,
+      "note": 1.9,
       "raisons": [
-        "en français",
-        "récent"
+        "en français"
       ],
       "nbSources": 1,
       "groupe": 36
@@ -808,7 +804,7 @@
       "date": "2026-11-28T12:01:00.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2,
+      "note": 1.8,
       "raisons": [
         "en français"
       ],
@@ -825,7 +821,7 @@
       "date": "2026-11-28T12:00:20.000Z",
       "afrique": false,
       "ia": false,
-      "note": -2,
+      "note": -2.2,
       "raisons": [
         "test / guide : moins prioritaire"
       ],
@@ -842,7 +838,7 @@
       "date": "2026-11-28T12:00:14.000Z",
       "afrique": false,
       "ia": false,
-      "note": 2,
+      "note": 1.8,
       "raisons": [
         "en français"
       ],
@@ -859,7 +855,7 @@
       "date": "2026-11-28T11:45:54.000Z",
       "afrique": true,
       "ia": false,
-      "note": 2,
+      "note": 1.8,
       "raisons": [
         "Afrique"
       ],
@@ -876,7 +872,7 @@
       "date": "2026-11-28T11:11:21.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.9,
+      "note": 1.8,
       "raisons": [
         "en français"
       ],
@@ -893,7 +889,7 @@
       "date": "2026-11-28T11:03:20.000Z",
       "afrique": false,
       "ia": false,
-      "note": 3.4,
+      "note": 3.2,
       "raisons": [
         "grand nom de la tech",
         "en français"
@@ -911,7 +907,7 @@
       "date": "2026-11-28T10:56:54.000Z",
       "afrique": false,
       "ia": true,
-      "note": 3.9,
+      "note": 3.7,
       "raisons": [
         "IA",
         "en français"
@@ -929,7 +925,7 @@
       "date": "2026-11-28T10:42:24.000Z",
       "afrique": true,
       "ia": false,
-      "note": 1.9,
+      "note": 1.7,
       "raisons": [
         "Afrique"
       ],
@@ -946,7 +942,7 @@
       "date": "2026-11-28T10:12:44.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.8,
+      "note": 1.7,
       "raisons": [
         "en français"
       ],
@@ -963,7 +959,7 @@
       "date": "2026-11-28T10:11:44.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.8,
+      "note": 1.7,
       "raisons": [
         "en français"
       ],
@@ -997,7 +993,7 @@
       "date": "2026-11-28T10:00:50.000Z",
       "afrique": false,
       "ia": true,
-      "note": 5.3,
+      "note": 5.2,
       "raisons": [
         "IA",
         "grand nom de la tech",
@@ -1016,7 +1012,7 @@
       "date": "2026-11-28T09:34:07.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.8,
+      "note": 1.6,
       "raisons": [
         "en français"
       ],
@@ -1033,7 +1029,7 @@
       "date": "2026-11-28T09:02:34.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.7,
+      "note": 1.6,
       "raisons": [
         "en français"
       ],
@@ -1050,7 +1046,7 @@
       "date": "2026-11-28T09:00:21.000Z",
       "afrique": false,
       "ia": false,
-      "note": 3.2,
+      "note": 3.1,
       "raisons": [
         "grand nom de la tech",
         "en français"
@@ -1068,7 +1064,7 @@
       "date": "2026-11-28T08:53:03.000Z",
       "afrique": false,
       "ia": true,
-      "note": 5.2,
+      "note": 5.1,
       "raisons": [
         "IA",
         "grand nom de la tech",
@@ -1087,7 +1083,7 @@
       "date": "2026-11-28T08:40:25.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.7,
+      "note": 1.5,
       "raisons": [
         "en français"
       ],
@@ -1121,7 +1117,7 @@
       "date": "2026-11-28T08:00:49.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.7,
+      "note": 1.5,
       "raisons": [
         "en français"
       ],
@@ -1138,7 +1134,7 @@
       "date": "2026-11-28T07:02:03.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.6,
+      "note": 1.4,
       "raisons": [
         "en français"
       ],
@@ -1155,7 +1151,7 @@
       "date": "2026-11-28T07:00:16.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.6,
+      "note": 1.4,
       "raisons": [
         "en français"
       ],
@@ -1172,7 +1168,7 @@
       "date": "2026-11-28T05:30:17.000Z",
       "afrique": false,
       "ia": false,
-      "note": 1.4,
+      "note": 1.3,
       "raisons": [
         "en français"
       ],
@@ -1189,7 +1185,7 @@
       "date": "2026-11-28T04:00:26.000Z",
       "afrique": false,
       "ia": true,
-      "note": 3.3,
+      "note": 3.2,
       "raisons": [
         "IA",
         "en français"
@@ -1550,127 +1546,6 @@
       ],
       "nbSources": 1,
       "groupe": 78
-    },
-    {
-      "id": "2026-11-29-082",
-      "titre": "Senegal publishes its critical information infrastructure and digital security law in the Official Gazette",
-      "resume": "🇬🇧 English &#124; 🇫🇷 Français Senegal’s Law No. 2026-20 of 10 September 2026 on the protection of critical information infrastructure and digital security has been published in Official Gazette No. 7939 of 17 October 2026, the Ministry of Telecommunications and Digital Affairs announced. The law creates a national cybersecurity authority and establishes the principle that [&#8230;]",
-      "lien": "https://www.socialnetlink.org/2026/11/27/senegal-law-2026-20-critical-information-infrastructure-digital-security/",
-      "source": "Socialnetlink",
-      "langue": "fr",
-      "date": "2026-11-27T13:36:50.000Z",
-      "afrique": true,
-      "ia": false,
-      "note": 2,
-      "raisons": [
-        "Afrique",
-        "en français"
-      ],
-      "nbSources": 1,
-      "groupe": 79
-    },
-    {
-      "id": "2026-11-29-083",
-      "titre": "Cybersécurité : la loi sur la protection des infrastructures d’information critiques publiée au Journal officiel",
-      "resume": "🇬🇧 English &#124; 🇫🇷 Français La loi n° 2026-20 du 10 septembre 2026 relative à la protection des infrastructures d’information critiques et à la sécurité numérique a été publiée au Journal officiel n° 7939 du 17 octobre 2026, a annoncé le ministère des Télécommunications et du Numérique. Le texte crée une Autorité nationale de cybersécurité [&#8230;]",
-      "lien": "https://www.socialnetlink.org/2026/11/27/loi-2026-20-infrastructures-information-critiques-securite-numerique-journal-officiel/",
-      "source": "Socialnetlink",
-      "langue": "fr",
-      "date": "2026-11-27T13:36:48.000Z",
-      "afrique": true,
-      "ia": false,
-      "note": 2,
-      "raisons": [
-        "Afrique",
-        "en français"
-      ],
-      "nbSources": 1,
-      "groupe": 80
-    },
-    {
-      "id": "2026-11-29-084",
-      "titre": "Telkom Awards R1.15 Million to South African Entrepreneurs at Innovation Awards",
-      "resume": "Telkom is backing South Africa’s next generation of business innovators, recognising entrepreneurs who are creating jobs, developing technology solutions and tackling some of the country’s ......",
-      "lien": "https://techafricanews.com/2026/11/27/telkom-awards-r1-15-million-south-african-entrepreneurs/",
-      "source": "TechAfrica News",
-      "langue": "en",
-      "date": "2026-11-27T13:24:52.000Z",
-      "afrique": true,
-      "ia": false,
-      "note": 1,
-      "raisons": [
-        "Afrique"
-      ],
-      "nbSources": 1,
-      "groupe": 81
-    },
-    {
-      "id": "2026-11-29-085",
-      "titre": "A VC’s Quest To Fix The Massive Blind Spot In The Middle Of African Tech’s Debt Boom",
-      "resume": "African technology companies raised USD 1.64 B in debt in 2025, up from The post A VC&#8217;s Quest To Fix The Massive Blind Spot In The Middle Of African Tech&#8217;s Debt Boom appeared first on WeeTracker .",
-      "lien": "https://weetracker.com/2026/11/27/africa-tech-debt-boom-missing-middle-mezzanine-financing/",
-      "source": "WeeTracker",
-      "langue": "en",
-      "date": "2026-11-27T13:16:32.000Z",
-      "afrique": true,
-      "ia": false,
-      "note": 1,
-      "raisons": [
-        "Afrique"
-      ],
-      "nbSources": 1,
-      "groupe": 82
-    },
-    {
-      "id": "2026-11-29-086",
-      "titre": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
-      "resume": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. Our 2027 Innovators Under 35 competition is now open Every year, MIT Technology Review honors 35 of the world&#8217;s brightest young scientists, entrepreneurs, and inventors in our Innovators Under 35 list.&#8230;",
-      "lien": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
-      "source": "MIT Technology Review",
-      "langue": "en",
-      "date": "2026-11-27T13:00:00.000Z",
-      "afrique": false,
-      "ia": false,
-      "note": 0,
-      "raisons": [],
-      "nbSources": 1,
-      "groupe": 83
-    },
-    {
-      "id": "2026-11-29-087",
-      "titre": "SAFINUM 2026/Cameroun : Développer des produits numériques d’épargne, de crédit et d’assurance",
-      "resume": "[DIGITAL Business Africa] – Là où le numérique passe, le développement suit. Le secteur de la finance ne fait pas exception. Il suit la mouvance pour favoriser l&#8217;inclusion des populations.C&#8217;est le sens de la première édition du Salon de la Finance Numérique (SAFINUM 2026) qui s&#8217;est ouverte ce 26 novembre 2026 à Yaoundé. Son thème [&#8230;]",
-      "lien": "https://www.digitalbusiness.africa/safinum-2026-cameroun-developper-des-produits-numeriques-depargne-de-credit-et-dassurance/",
-      "source": "Digital Business Africa",
-      "langue": "fr",
-      "date": "2026-11-27T12:36:36.000Z",
-      "afrique": true,
-      "ia": false,
-      "note": 2,
-      "raisons": [
-        "Afrique",
-        "en français"
-      ],
-      "nbSources": 1,
-      "groupe": 84
-    },
-    {
-      "id": "2026-11-29-088",
-      "titre": "Côte d’Ivoire Partners EBRD to Advance National AI Strategy",
-      "resume": "Côte d’Ivoire has signed a cooperation agreement with the European Bank for Reconstruction and Development (EBRD) to advance artificial intelligence development, technological innovation and digital ......",
-      "lien": "https://techafricanews.com/2026/11/27/cote-divoire-partners-ebrd-to-advance-national-ai-strategy/",
-      "source": "TechAfrica News",
-      "langue": "en",
-      "date": "2026-11-27T12:23:12.000Z",
-      "afrique": true,
-      "ia": true,
-      "note": 3,
-      "raisons": [
-        "IA",
-        "Afrique"
-      ],
-      "nbSources": 1,
-      "groupe": 85
     }
   ]
 }

@@ -3,30 +3,43 @@
   "statut": "a_valider",
   "auto": {
     "modele": "gemma3:4b",
-    "genere": "2026-11-29T00:14:05.724Z",
+    "genere": "2026-11-29T02:13:20.798Z",
     "sujets": [
       "2026-11-29-068",
       "2026-11-29-050",
-      "2026-11-29-069"
+      "2026-11-29-033"
     ]
   },
-  "titreYoutube": "OpenAI accuse Apple de vol de secrets | 3 infos tech du jour",
+  "titreYoutube": "OpenAI Accuse Apple | 3 infos tech du jour",
   "scenes": [
     {
       "gabarit": "titreChoc",
       "surtitre": "Tes 3 infos tech du jour",
       "lignes": [
-        "Apple et",
-        "OpenAI s'affrontent",
-        "en justice"
+        "OpenAI Accuse",
+        "Apple"
       ],
-      "surligne": 2,
-      "voix": "Apple et OpenAI s'affrontent en justice. Voici tes trois infos tech du jour."
+      "surligne": 1,
+      "voix": "OpenAI Accuse Apple. Voici tes trois infos tech du jour."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "OpenAI accuse Apple de vol de secrets",
-      "voix": "Première info : OpenAI dénonce un vol de secrets et des pressions exercées par Apple sur ses fournisseurs. La tension entre les deux entreprises s'intensifie, menant à une confrontation devant la justice.",
+      "titre": "OpenAI Accuse Apple",
+      "voix": "Première info : OpenAI dépose plainte contre Apple, l'accusant de voler des secrets et d'exercer des pressions sur ses fournisseurs. Cette action judiciaire marque un tournant dans la relation tendue entre les deux entreprises.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Accusations d'OpenAI"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Plainte devant la justice"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Vol de secrets dénoncé"
+        }
+      ],
       "info": 1,
       "source": {
         "nom": "Le Monde Pixels",
@@ -36,8 +49,26 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "ChatGPT : Codex s'ajoute à votre abonnement",
-      "voix": "Deuxième info : À partir de décembre, ChatGPT va intégrer Codex, un outil de génération de code, dans ses offres payantes. Cela signifie que l'utilisation de Codex pourrait impacter la durée de votre abonnement.",
+      "titre": "ChatGPT : Nouvelle Fonctionnalité",
+      "voix": "Deuxième info : À partir de décembre, ChatGPT va changer. Il utilisera Codex pour vous aider à coder. Cela signifie que votre abonnement pourrait coûter plus cher si vous utilisez beaucoup de fonctions de codage.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "IA et codage"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Utilisation de Codex"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Coût de l'abonnement"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Évolution de l'abonnement"
+        }
+      ],
       "info": 2,
       "source": {
         "nom": "Journal du Geek",
@@ -47,27 +78,41 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Nclude : 112 Millions pour Startups",
-      "voix": "Troisième info, chez nous : Le fonds d'investissement Nclude a levé plus de 112 millions de dollars.",
+      "titre": "Robots apprennent la dextérité humaine",
+      "voix": "Troisième info, chez nous : Un jeune ingénieur sud-africain a créé une entreprise qui enseigne aux robots des gestes complexes, grâce à l’intelligence artificielle.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA pour l'apprentissage"
+        },
+        {
+          "icone": "brain",
+          "texte": "Capture des mouvements humains"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Robots apprennent à manipuler"
+        }
+      ],
       "info": 3,
       "afrique": true,
       "source": {
         "nom": "Tech In Africa",
-        "date": "27/11",
-        "url": "https://www.techinafrica.com/egypts-nclude-unlocks-112-million-to-back-fintech-and-ai-startups-across-africa/"
+        "date": "28/11",
+        "url": "https://www.techinafrica.com/lupa-robotics-raises-1-67-million-seed-round-to-teach-robots-human-dexterity/"
       }
     },
     {
       "gabarit": "chiffre",
-      "valeur": 112,
+      "valeur": 1.67,
       "suffixe": "millions de dollars",
-      "voix": "Cette somme renforcera le financement des startups tech en Afrique et au Moyen-Orient.",
+      "voix": "L’entreprise utilise des données pour permettre aux robots d’imiter les mouvements humains.",
       "info": 3,
       "afrique": true,
       "source": {
         "nom": "Tech In Africa",
-        "date": "27/11",
-        "url": "https://www.techinafrica.com/egypts-nclude-unlocks-112-million-to-back-fintech-and-ai-startups-across-africa/"
+        "date": "28/11",
+        "url": "https://www.techinafrica.com/lupa-robotics-raises-1-67-million-seed-round-to-teach-robots-human-dexterity/"
       }
     },
     {
