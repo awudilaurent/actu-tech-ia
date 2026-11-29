@@ -6,6 +6,8 @@ type Base = {
   info?: number; // numéro de l'info (1, 2, 3) : couleur et compteur « INFO 2/3 »
   afrique?: boolean; // affiche le badge AFRIQUE
   source?: Source; // affichée en bas de l'écran pendant la scène
+  illustration?: string; // objet illustré imposé (robot, telephone, argent…), sinon choisi selon les mots
+  pose?: string; // pose du présentateur (salut, pointe, telephone, hanches, idee)
 };
 
 export type Scene = Base & (

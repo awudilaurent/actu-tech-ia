@@ -1,13 +1,14 @@
 // Les gabarits de motion design. Chacun reçoit sa scène (voir src/types.ts), la couleur de l'info
 // et sa durée en images. Tout est dessiné en code : aucune image ni logo externe.
 import React from 'react';
-import {Easing, interpolate, useCurrentFrame} from 'remotion';
+import {Easing, interpolate, useCurrentFrame, random} from 'remotion';
 import {BadgeAfrique, ZONE} from './Habillage';
 import {C, CORPS, progres, ressort, TITRE} from './theme';
 import {decoupe} from './timing';
+import {choisirObjet, NomObjet, Objet, Personnage, Pose, ProfilPersonnage} from './Illustrations';
 import type {Scene, Source} from './types';
 
-type Props<G extends Scene['gabarit']> = {scene: Extract<Scene, {gabarit: G}>; couleur: string; duree: number};
+type Props<G extends Scene['gabarit']> = {scene: Extract<Scene, {gabarit: G}>; couleur: string; duree: number; graine?: string; profil?: ProfilPersonnage};
 
 const Zone: React.FC<{children: React.ReactNode; centre?: boolean}> = ({children, centre = true}) => (
   <div style={{position: 'absolute', top: ZONE.haut, left: 80, right: 80, height: ZONE.bas - ZONE.haut, display: 'flex',
@@ -57,18 +58,32 @@ export const TitreChoc: React.FC<Props<'titreChoc'>> = ({scene, couleur}) => {
 };
 
 // 1 bis. TITRE D'INFO : le titre de l'actu, en grand (le gabarit le plus simple, prérempli par l'app)
-export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur}) => {
+export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, graine = 'x', profil}) => {
   const frame = useCurrentFrame();
   const trait = progres(frame, 2, 16);
   const nbMots = decoupe(scene.titre).length;
-  const taille = nbMots > 14 ? 64 : nbMots > 9 ? 76 : 92;
+  const taille = nbMots > 12 ? 58 : nbMots > 8 ? 66 : 76;
+  // Illustration : un objet lié au sujet + le présentateur du jour, dans une pose qui change selon l'info
+  const objet = (scene.illustration as NomObjet | undefined) ?? choisirObjet(`${scene.titre} ${scene.voix ?? ''}`, `${graine}-${scene.info}`);
+  const POSES: Pose[] = ['pointe', 'telephone', 'idee', 'hanches', 'salut'];
+  const pose = (scene.pose as Pose | undefined) ?? POSES[(Math.floor(random(`${graine}-pose`) * POSES.length) + (scene.info ?? 0)) % POSES.length];
+  const objetAGauche = (scene.info ?? 0) % 2 === 1;
+  const illus = [
+    <Objet key="o" nom={objet} couleur={couleur} depart={4} taille={330} />,
+    profil ? <Personnage key="p" profil={profil} pose={pose} parle depart={8} taille={450} miroir={objetAGauche === (pose === 'pointe')} /> : null,
+  ];
   return (
     <Zone centre={false}>
-      {scene.afrique ? <div style={{marginBottom: 34}}><BadgeAfrique /></div> : null}
-      <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 38, letterSpacing: 5, color: couleur, opacity: progres(frame, 0, 10), marginBottom: 26}}>
-        {(scene.surtitre ?? (scene.info ? `INFO ${scene.info}` : 'INFO')).toUpperCase()}
+      <div style={{display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 20, width: '100%', height: 410, marginBottom: 24}}>
+        {objetAGauche ? illus : illus.reverse()}
       </div>
-      <div style={{width: `${trait * 220}px`, height: 12, borderRadius: 6, background: couleur, marginBottom: 40, boxShadow: `0 0 24px ${couleur}`}} />
+      <div style={{display: 'flex', alignItems: 'center', gap: 20, marginBottom: 18}}>
+        {scene.afrique ? <BadgeAfrique /> : null}
+        <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 34, letterSpacing: 5, color: couleur, opacity: progres(frame, 0, 10)}}>
+          {(scene.surtitre ?? (scene.info ? `INFO ${scene.info}` : 'INFO')).toUpperCase()}
+        </div>
+      </div>
+      <div style={{width: `${trait * 200}px`, height: 10, borderRadius: 5, background: couleur, marginBottom: 24, boxShadow: `0 0 24px ${couleur}`}} />
       <MotsAnimes texte={scene.titre} depart={6} pas={2} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.12, color: C.texte}} />
     </Zone>
   );
@@ -250,16 +265,19 @@ export const PointsCles: React.FC<Props<'pointsCles'>> = ({scene, couleur, duree
 };
 
 // 8. FIN : question au public, abonnement, sources du jour
-export const Fin: React.FC<Props<'fin'> & {sources: Source[]; compte: string}> = ({scene, couleur, sources, compte}) => {
+export const Fin: React.FC<Props<'fin'> & {sources: Source[]; compte: string}> = ({scene, couleur, sources, compte, profil}) => {
   const frame = useCurrentFrame();
   const bouton = ressort(frame, 14, 150);
   const pulse = 1 + 0.05 * Math.sin(frame / 5);
   return (
     <Zone>
-      <MotsAnimes texte={scene.titre} depart={0} style={{fontFamily: TITRE, fontWeight: 700, fontSize: 92, lineHeight: 1.1, color: C.texte}} />
-      <div style={{marginTop: 50, transform: `scale(${bouton * pulse})`, fontFamily: TITRE, fontWeight: 700, fontSize: 60, color: C.nuit,
-        background: couleur, padding: '24px 64px', borderRadius: 60, boxShadow: `0 0 50px ${couleur}88`}}>
-        ABONNE-TOI
+      <MotsAnimes texte={scene.titre} depart={0} style={{fontFamily: TITRE, fontWeight: 700, fontSize: 84, lineHeight: 1.1, color: C.texte}} />
+      <div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 10}}>
+        {profil ? <Personnage profil={profil} pose="salut" depart={6} taille={380} /> : null}
+        <div style={{transform: `scale(${bouton * pulse})`, fontFamily: TITRE, fontWeight: 700, fontSize: 56, color: C.nuit,
+          background: couleur, padding: '22px 52px', borderRadius: 60, boxShadow: `0 0 50px ${couleur}88`}}>
+          ABONNE-TOI
+        </div>
       </div>
       <div style={{marginTop: 22, fontFamily: CORPS, fontWeight: 600, fontSize: 40, color: C.doux, opacity: progres(frame, 20, 30)}}>{compte}</div>
       {sources.length ? (
