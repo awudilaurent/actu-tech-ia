@@ -1,16 +1,7 @@
 {
   "date": "2026-11-30",
-  "statut": "a_valider",
-  "auto": {
-    "modele": "gemma3:4b",
-    "genere": "2026-11-30T06:20:43.268Z",
-    "sujets": [
-      "2026-11-30-036",
-      "2026-11-30-019",
-      "2026-11-30-053"
-    ]
-  },
-  "titreYoutube": "IA valide le code, DNS quitte la France | 3 infos tech du jour",
+  "statut": "valide",
+  "titreYoutube": "IA valide le code, Quad9 (DNS) quitte la France | 3 infos tech du jour",
   "scenes": [
     {
       "gabarit": "titreChoc",
