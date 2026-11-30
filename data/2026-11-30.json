@@ -9,15 +9,15 @@
       "lignes": [
         "IA valide",
         "le code,",
-        "DNS quitte",
-        "la France"
+        "Quad9 (DNS)",
+        "quitte la France"
       ],
       "surligne": 2,
-      "voix": "IA valide le code, DNS quitte la France. Voici tes trois infos tech du jour."
+      "voix": "IA valide le code, Quad9 quitte la France. Voici tes trois infos tech du jour."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "IA valide le code, DNS quitte la France",
+      "titre": "IA valide le code, Quad9 (DNS) quitte la France",
       "voix": "Première info : Une nouvelle intelligence artificielle, développée par Anthropic, peut maintenant vérifier le code avant qu'il ne soit publié sur internet.",
       "etapes": [
         {
@@ -26,7 +26,7 @@
         },
         {
           "icone": "wifi",
-          "texte": "DNS quitte la France"
+          "texte": "Quad9 quitte la France"
         },
         {
           "icone": "user",

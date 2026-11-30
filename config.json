@@ -1,19 +1,24 @@
 {
   "nom": "Tech en 60",
   "compte": "@techen60afrique",
-  "redaction": {"modele": "gemma3:4b"},
+  "redaction": {
+    "modele": "gemma3:4b"
+  },
   "hashtags": "#tech #IA #intelligenceartificielle #afrique #actu #shorts",
   "voix": {
     "active": true,
     "moteur": "edge",
     "edge": {
-      "voix": ["fr-FR-DeniseNeural", "fr-FR-HenriNeural"],
+      "voix": [
+        "fr-FR-DeniseNeural",
+        "fr-FR-HenriNeural"
+      ],
       "debit": "+4%",
       "hauteur": "+0Hz"
     },
     "piper": {
       "modele": "fr_FR-siwis-medium",
-      "vitesse": 1.0
+      "vitesse": 1
     },
     "pauses": {
       "pointVirgule": 0.3,
@@ -47,7 +52,8 @@
       "5G": "cinq G",
       "4G": "quatre G",
       "NovaLab": "Nova Labe",
-      "SavanePay": "Savane Pé"
+      "SavanePay": "Savane Pé",
+      "Quad9": "Quad neuf"
     }
   }
 }
