@@ -1,8 +1,14 @@
 name: Matin (titres, texte et vidéo du jour)
 
 on:
+  # GitHub retarde souvent les tâches programmées : plusieurs créneaux à des minutes peu chargées.
+  # Le premier qui démarre prépare la vidéo ; les suivants voient que c'est fait et s'arrêtent.
   schedule:
-    - cron: '15 5 * * *' # chaque jour à 5 h 15 UTC (= 5 h 15 à Lomé) : vidéo prête vers 5 h 40
+    - cron: '7 5 * * *'   # 5 h 07 à Lomé : vidéo prête vers 5 h 20
+    - cron: '37 5 * * *'  # secours
+    - cron: '13 6 * * *'  # secours
+    - cron: '47 7 * * *'  # secours
+    - cron: '19 10 * * *' # dernier secours
   workflow_dispatch: # bouton « Préparer la vidéo maintenant » dans l'app
     inputs:
       refaire:
@@ -19,7 +25,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Le script du jour existe-t-il déjà ? (seulement pour les créneaux programmés)
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      fait: ${{ steps.deja.outputs.fait }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: data
+      - id: deja
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/$(date -u +%F).json" ]; then
+            echo "La vidéo du jour est déjà préparée : rien à faire."
+            echo "fait=oui" >> "$GITHUB_OUTPUT"
+          fi
+
   matin:
+    needs: verif
+    if: ${{ needs.verif.outputs.fait != 'oui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
