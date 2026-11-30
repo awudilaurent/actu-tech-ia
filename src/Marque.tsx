@@ -56,16 +56,16 @@ export const BanniereTech: React.FC = () => {
       <Hexagones w={2048} h={1152} r={70} />
       <AbsoluteFill style={{background: `radial-gradient(circle at 30% 50%, ${CYAN}33 0%, transparent 35%), radial-gradient(circle at 75% 50%, ${VIOLET}2a 0%, transparent 35%)`}} />
       {/* zone sûre centrale 1235×338 */}
-      <div style={{position: 'absolute', left: (2048 - 1235) / 2, top: (1152 - 338) / 2, width: 1235, height: 338, display: 'flex', alignItems: 'center', gap: 50}}>
+      <div style={{position: 'absolute', left: (2048 - 1235) / 2 + 60, top: (1152 - 338) / 2, width: 1235 - 120, height: 338, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30}}>
         <div style={{flex: '0 0 auto'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
             <div style={{width: 26, height: 26, borderRadius: 13, background: CYAN, boxShadow: `0 0 20px ${CYAN}`}} />
-            <span style={{fontFamily: '"Space Grotesk"', fontWeight: 700, fontSize: 104, color: '#fff', letterSpacing: 2}}>TECH EN <span style={{color: CYAN}}>60</span></span>
+            <span style={{fontFamily: '"Space Grotesk"', fontWeight: 700, fontSize: 92, color: '#fff', letterSpacing: 2}}>TECH EN <span style={{color: CYAN}}>60</span></span>
           </div>
-          <div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 38, color: '#cbd5f5', marginTop: 8}}>La tech et l’IA en 60 secondes, <span style={{color: ORANGE}}>vues d’Afrique</span></div>
+          <div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 33, color: '#cbd5f5', marginTop: 8}}>La tech et l’IA en 60 secondes, <span style={{color: ORANGE}}>vues d’Afrique</span></div>
           <div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 28, letterSpacing: 6, color: CYAN, marginTop: 16}}>3 INFOS · CHAQUE MATIN</div>
         </div>
-        <div style={{position: 'relative', width: 520, height: 300, flex: '0 0 auto'}}>
+        <div style={{position: 'relative', width: 470, height: 300, flex: '0 0 auto', transform: 'scale(0.88)', transformOrigin: 'left center'}}>
           <svg width={1000} height={300} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(0.52)', transformOrigin: '0 0', overflow: 'visible'}}>
             {xs.slice(1).map((x, i) => <path key={i} d={`M${xs[i] + 75} 290 C ${xs[i] + 140} 190, ${x - 140} 390, ${x - 75} 290`} fill="none" stroke={CYAN} strokeWidth={9} strokeLinecap="round" />)}
           </svg>
