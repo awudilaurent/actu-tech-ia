@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-01",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-01T10:43:38.168Z",
+    "sujets": [
+      "2026-12-01-midi-002"
+    ],
+    "titres": [
+      "Antigravity : enfreindre les règles de l’IA de Google ne coûtera plus votre compte Gmail"
+    ]
+  },
+  "titreYoutube": "Antigravity : Google relève le pied | Le Zoom de midi",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom de midi",
+      "lignes": [
+        "Plus de",
+        "panique pour",
+        "ton compte",
+        "Gmail !"
+      ],
+      "surligne": 2,
+      "voix": "Plus de panique pour ton compte Gmail ! Ce midi, on prend le temps de zoomer sur une seule info."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Antigravity : Google relève le pied",
+      "voix": "Ce qui se passe : Après une polémique, Google a modifié ses règles. Désormais, une infraction à Antigravity ne bloque plus ton compte Gmail. Seule l'accès à l'outil d'IA est suspendu, sans affecter le reste de ton compte Google.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA en échec"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Accès à Antigravity bloqué"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Gmail toujours accessible"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "signale",
+        "problemes": [
+          "Phrase 1 : L'article parle d'une suspension de l'accès à Antigravity, pas d'un blocage du compte Gmail.",
+          "Phrase 2 : L'article précise que seule l'accès à l'outil d'IA est suspendu, pas le reste du compte Google.",
+          "Pourquoi : L'article ne mentionne pas que cette décision vise à éviter de nouvelles tensions avec les utilisateurs d'Antigravity.",
+          "Pour toi : L'article ne précise pas que ton compte reste protégé, il parle seulement d'une suspension de l'accès à Antigravity."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "01/12",
+        "url": "https://www.frandroid.com/marques/google/3347719_antigravity-enfreindre-les-regles-de-lia-de-google-ne-coutera-plus-votre-compte-gmail"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "Accès Antigravity limité",
+        "Pas de blocage Gmail",
+        "Google adapte ses règles"
+      ],
+      "voix": "Pourquoi c’est important ? Selon Le Monde, cette décision vise à éviter de nouvelles tensions avec les utilisateurs d'Antigravity. Et pour toi ? Tu ne seras plus pénalisé pour des erreurs dans l'outil d'IA, ton compte reste protégé.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "01/12",
+        "url": "https://www.frandroid.com/marques/google/3347719_antigravity-enfreindre-les-regles-de-lia-de-google-ne-coutera-plus-votre-compte-gmail"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "On zoome sur quoi demain ?",
+      "voix": "Sur quelle info tu veux qu’on zoome demain ? Propose-la en commentaire."
+    }
+  ]
+}
