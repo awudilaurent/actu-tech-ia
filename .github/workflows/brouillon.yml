@@ -1,14 +1,13 @@
 name: Matin (titres, texte et vidéo du jour)
 
 on:
-  # GitHub retarde souvent les tâches programmées : plusieurs créneaux à des minutes peu chargées.
-  # Le premier qui démarre prépare la vidéo ; les suivants voient que c'est fait et s'arrêtent.
+  # GitHub retarde énormément les tâches programmées (parfois de 13 à 18 h) et en saute beaucoup.
+  # On tente donc toutes les 2 h, jour et nuit : le premier créneau qui tombe après minuit (heure de Lomé = UTC)
+  # prépare la vidéo du jour ; les suivants voient que c'est fait et s'arrêtent tout de suite.
   schedule:
-    - cron: '7 5 * * *'   # 5 h 07 à Lomé : vidéo prête vers 5 h 20
-    - cron: '37 5 * * *'  # secours
-    - cron: '13 6 * * *'  # secours
-    - cron: '47 7 * * *'  # secours
-    - cron: '19 10 * * *' # dernier secours
+    - cron: '7 */2 * * *'  # toutes les 2 h
+    - cron: '37 4 * * *'   # renfort du matin
+    - cron: '13 5 * * *'   # renfort du matin
   workflow_dispatch: # bouton « Préparer la vidéo maintenant » dans l'app
     inputs:
       refaire:
