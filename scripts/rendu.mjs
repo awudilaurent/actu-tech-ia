@@ -30,7 +30,8 @@ if (script.statut === 'exemple' || script.statut === 'brouillon') console.warn(`
 // Musique (facultative) : un fichier différent chaque jour parmi ceux de public/music
 const dossierMusique = path.join(racine, 'public/music');
 const musiques = fs.existsSync(dossierMusique) ? fs.readdirSync(dossierMusique).filter((f) => /\.(mp3|wav|m4a)$/i.test(f)).sort() : [];
-const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000);
+// décalé selon l'édition : la voix et la musique changent entre le matin, midi et le soir
+const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) + ({midi: 1, soir: 2}[script.edition] ?? 0);
 
 // Voix off : Denise et Henri en alternance selon la date (ou "voix" imposée dans le script)
 let voix = null;
@@ -77,6 +78,7 @@ if (args.includes('--apercu')) {
   const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
+    edition: script.edition ?? 'matin',
     description: `${script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${
       sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}`).join('\n')}\n\n${config.hashtags}`,
     statut: script.statut ?? 'brouillon',

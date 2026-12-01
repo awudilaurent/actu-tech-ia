@@ -11,7 +11,7 @@ import {STYLES_NARRATION, StyleNarration} from './Narrations';
 import {profilDuJour, ProfilPersonnage} from './Illustrations';
 import {Chiffre, Chronologie, Citation, Comparaison, Entreprise, Fin, PointsCles, TitreChoc, TitreInfo} from './Gabarits';
 import {BandeauSource, BarreHaut, SousTitres, Tampon} from './Habillage';
-import {accent, C} from './theme';
+import {accentEdition, C} from './theme';
 import {calculer, MARGE_VOIX, Piste, TRANSITION} from './timing';
 import type {Scene, Script, Source} from './types';
 
@@ -25,7 +25,9 @@ export type ActuProps = Script & {
   narration?: string; // style de narration (par défaut : rotation quotidienne)
 };
 
-export const couleurScene = (s: Scene) => (s.afrique ? C.afrique : accent(s.info));
+export const couleurScene = (s: Scene, edition?: string) => (s.afrique ? C.afrique : accentEdition(edition, s.info));
+// Décalage pour que les 3 vidéos d'un même jour n'aient ni le même décor, ni la même narration, ni les mêmes mouvements
+const DECALAGE: Record<string, number> = {matin: 0, midi: 1, soir: 2};
 
 const Gabarit: React.FC<{scene: Scene; couleur: string; duree: number; sources: Source[]; compte: string; graine: string; profil: ProfilPersonnage; piste?: Piste | null; narration: StyleNarration}> = ({scene, ...p}) => {
   switch (scene.gabarit) {
@@ -70,12 +72,12 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   const {scenes} = props;
   // Chaque jour : un présentateur différent et un décor différent
   const profil = profilDuJour(props.personnage ?? props.date);
-  const numJour = Math.floor(new Date(`${props.date}T12:00:00Z`).getTime() / 86400000) || 0;
+  const numJour = (Math.floor(new Date(`${props.date}T12:00:00Z`).getTime() / 86400000) || 0) + (DECALAGE[props.edition ?? 'matin'] ?? 0);
   const decor = props.decor ?? FONDS_TECH[numJour % FONDS_TECH.length];
   // style de narration du jour (fil, carte mentale, frise, tableau blanc) : jamais le même deux jours de suite
   const narration: StyleNarration = (props.narration as StyleNarration | undefined) ?? STYLES_NARRATION[numJour % STYLES_NARRATION.length];
   const t = calculer(scenes, props.voix);
-  const couleurs = scenes.map(couleurScene);
+  const couleurs = scenes.map((s) => couleurScene(s, props.edition));
   const bornes = t.debuts.map((d, i) => (i === 0 ? 0 : d + 4));
   const nbInfos = Math.max(0, ...scenes.map((s) => s.info ?? 0));
   const sources = scenes.map((s) => s.source).filter((s): s is Source => !!s)
@@ -101,7 +103,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
         </Sequence>
       ))}
 
-      <BarreHaut nom={props.nom} date={dateAffichee} info={courante?.info} nbInfos={nbInfos} couleur={couleurs[sceneCourante]}
+      <BarreHaut nom={props.nom} edition={props.edition} date={dateAffichee} info={courante?.info} nbInfos={nbInfos} couleur={couleurs[sceneCourante]}
         avance={frame / Math.max(1, t.total - 1)} />
       {props.statut === 'exemple' || props.statut === 'brouillon' || !props.statut ? <Tampon statut={props.statut ?? 'brouillon'} /> : null}
     </AbsoluteFill>

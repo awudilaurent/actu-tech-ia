@@ -1,26 +1,38 @@
-name: Matin (titres, texte et vidéo du jour)
+name: Édition du jour (titres, texte et vidéo)
 
 on:
   # GitHub retarde énormément les tâches programmées (parfois de 13 à 18 h) et en saute beaucoup.
-  # On tente donc toutes les 2 h, jour et nuit : le premier créneau qui tombe après minuit (heure de Lomé = UTC)
-  # prépare la vidéo du jour ; les suivants voient que c'est fait et s'arrêtent tout de suite.
+  # On tente donc toutes les 2 h, jour et nuit, plus des renforts avant chaque édition. Chaque créneau prépare
+  # l'édition de son heure (heure de Lomé = UTC) si elle n'est pas encore faite, sinon il s'arrête tout de suite :
+  #   0 h – 10 h → matin (3 infos) · 11 h – 15 h → midi (« Le Zoom ») · 16 h – 20 h → soir (« Le Flash »)
   schedule:
     - cron: '7 */2 * * *'  # toutes les 2 h
-    - cron: '37 4 * * *'   # renfort du matin
-    - cron: '13 5 * * *'   # renfort du matin
+    - cron: '37 4 * * *'   # renfort matin
+    - cron: '13 5 * * *'   # renfort matin
+    - cron: '13 11 * * *'  # renfort midi
+    - cron: '41 11 * * *'  # renfort midi
+    - cron: '13 16 * * *'  # renfort soir
+    - cron: '41 16 * * *'  # renfort soir
   workflow_dispatch: # bouton « Préparer la vidéo maintenant » dans l'app
     inputs:
       refaire:
-        description: "Réécrire le script du jour (sauf s'il est déjà validé)"
+        description: "Réécrire le script (sauf s'il est déjà validé)"
         type: boolean
         default: false
+      edition:
+        description: "Édition (auto = selon l'heure)"
+        type: choice
+        options: [auto, matin, midi, soir]
+        default: auto
+
+run-name: ${{ github.event_name == 'schedule' && 'Créneau programmé' || format('Édition {0}', inputs.edition || 'auto') }}
 
 permissions:
   contents: write
   actions: write # pour lancer le rendu de la vidéo
 
 concurrency:
-  group: matin
+  group: redaction
   cancel-in-progress: false
 
 jobs:
@@ -30,15 +42,31 @@ jobs:
     timeout-minutes: 3
     outputs:
       fait: ${{ steps.deja.outputs.fait }}
+      edition: ${{ steps.deja.outputs.edition }}
+      cle: ${{ steps.deja.outputs.cle }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: data
       - id: deja
+        env:
+          CHOIX: ${{ inputs.edition || 'auto' }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/$(date -u +%F).json" ]; then
-            echo "La vidéo du jour est déjà préparée : rien à faire."
-            echo "fait=oui" >> "$GITHUB_OUTPUT"
+          H=$((10#$(date -u +%H)))
+          ED="$CHOIX"
+          if [ "$ED" = "auto" ]; then
+            if [ $H -lt 11 ]; then ED=matin; elif [ $H -lt 16 ]; then ED=midi; elif [ $H -lt 21 ]; then ED=soir; else ED=aucune; fi
+          fi
+          JOUR=$(date -u +%F)
+          if [ "$ED" = "matin" ]; then CLE="$JOUR"; else CLE="$JOUR-$ED"; fi
+          echo "edition=$ED" >> "$GITHUB_OUTPUT"
+          echo "cle=$CLE" >> "$GITHUB_OUTPUT"
+          if [ "$ED" = "aucune" ]; then
+            echo "Trop tard pour une édition aujourd'hui : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/$CLE.json" ]; then
+            echo "L'édition $ED est déjà préparée : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "Édition à préparer : $ED ($CLE)"
           fi
 
   matin:
@@ -48,6 +76,8 @@ jobs:
     timeout-minutes: 40
     env:
       OLLAMA_MODELS: /home/runner/.ollama/models
+      EDITION: ${{ needs.verif.outputs.edition }}
+      CLE: ${{ needs.verif.outputs.cle }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,8 +86,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
 
-      - name: 1. Titres des flux RSS et choix des 3 sujets
-        run: node scripts/brouillon.mjs
+      - name: 1. Titres des flux RSS et choix des sujets
+        run: node scripts/brouillon.mjs --edition "$EDITION"
 
       # IA locale et gratuite (aucune clé, aucune API payante) : elle tourne dans la machine GitHub le temps de rédiger
       - name: Modèle d'IA en cache
@@ -76,15 +106,15 @@ jobs:
           ollama pull "$(node -p "require('./config.json').redaction.modele")"
           ollama pull "$(node -p "require('./config.json').redaction.verificateur")"
 
-      - name: 3. Rédaction du script du jour
-        run: node scripts/redaction.mjs ${{ inputs.refaire && '--force' || '' }}
+      - name: 3. Rédaction du script
+        run: node scripts/redaction.mjs --edition "$EDITION" ${{ inputs.refaire && '--force' || '' }}
 
       - name: Enregistrement
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add brouillons/ data/
-          git commit -m "Titres et script du $(date -u +%F)" || exit 0
+          git commit -m "Titres et script : $CLE" || exit 0
           git pull --rebase
           git push
 
@@ -92,9 +122,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          DATE=$(date -u +%F)
-          if [ "$(node -p "require('./data/$DATE.json').statut")" = "a_valider" ]; then
-            gh workflow run rendu.yml -f date="$DATE" -f publier=false
+          if [ "$(node -p "require('./data/$CLE.json').statut")" = "a_valider" ]; then
+            gh workflow run rendu.yml -f date="$CLE" -f publier=false
+          fi
+
+      # Pas assez d'infos nouvelles : pas de vidéo, mais tu es prévenu
+      - name: Notification « pas d'édition »
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          if [ "$(node -p "require('./data/$CLE.json').statut")" = "sans_edition" ]; then
+            if [ "$EDITION" = "midi" ]; then NOM="Pas de Zoom ce midi"; else NOM="Pas de Flash ce soir"; fi
+            RAISON=$(node -p "require('./data/$CLE.json').raison")
+            node scripts/notifier.mjs "⏸ $NOM" "Pas assez d'infos nouvelles ($RAISON). Rien à valider." "https://awudilaurent.github.io/studio-videos/#tech"
           fi
 
       - name: Notification en cas de problème
@@ -102,5 +143,5 @@ jobs:
         env:
           VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
-        run: node scripts/notifier.mjs "✖ Problème ce matin" "La préparation de Tech en 60 a échoué. Ouvre l'app et appuie sur « Préparer la vidéo maintenant »." "https://awudilaurent.github.io/studio-videos/#tech"
+        run: node scripts/notifier.mjs "✖ Problème ($EDITION)" "La préparation de l'édition $EDITION a échoué. Ouvre l'app pour la relancer." "https://awudilaurent.github.io/studio-videos/#tech"
 

@@ -6,7 +6,7 @@
 // Ce qui l'écarte : bons plans et promos, tests et comparatifs de produits, tutos, podcasts.
 // Résultat : 2 infos tech/IA (au moins une sur l'IA si possible) + 1 info Afrique, sur 3 sujets différents.
 
-const MOTS_VIDES = new Set(('les des une pour avec dans sur par aux est sont plus que qui quoi elle ils mais pas son ses leur leurs cette ' +
+const MOTS_VIDES = new Set(('un les des une pour avec dans sur par aux est sont plus que qui quoi elle ils mais pas son ses leur leurs cette ' +
   'tout tous comme être avoir fait faire nouveau nouvelle nouveaux voici pourquoi comment après avant entre sans sous chez ' +
   'the and for with from that this have has are was were will into your their about after over more than what when how why ' +
   'just new its it\'s they them who can could would should says said').split(' '));
@@ -19,14 +19,22 @@ const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 const motsCles = (titre) => {
   const brut = titre.match(/[\p{L}\d][\p{L}\d'’-]*/gu) ?? [];
   const mots = new Set();
+  mots.forts = new Set(); // noms propres, sigles, nombres
   for (const m of brut) {
-    const n = normaliser(m).replace(/['’]s$/, '');
+    const n = normaliser(m).replace(/^(l|d|qu|j|n|s|c|m|t)['’]/, '').replace(/['’]s$/, ''); // « d’Anthropic » → « anthropic »
     // noms propres, sigles et nombres : on les garde même courts (ex. « IA », « 5G », « MTN »)
     const fort = /^\p{Lu}/u.test(m) || /\d/.test(m);
     if (MOTS_VIDES.has(n)) continue;
-    if (n.length >= 4 || (fort && n.length >= 2)) mots.add(n.length > 6 ? n.slice(0, 6) : n); // racine grossière : « régulation » ≈ « régulateur »
+    if (n.length >= 4 || (fort && n.length >= 2)) { const r = n.length > 6 ? n.slice(0, 6) : n; mots.add(r); if (fort) mots.forts.add(r); } // racine grossière : « régulation » ≈ « régulateur »
   }
   return mots;
+};
+// Même sujet, même si les titres sont formulés très différemment : 2 mots-clés en commun dont au moins un nom propre
+// (ex. « l’attaque quantique d’Anthropic » et « Anthropic découvre une faille… ordinateurs quantiques »)
+const memeSujet = (a, b) => {
+  let commun = 0; let fort = false;
+  for (const m of a) if (b.has(m)) { commun++; if (a.forts?.has(m) || b.forts?.has(m)) fort = true; }
+  return commun >= 2 && (fort || similarite(a, b) >= 0.5);
 };
 const similarite = (a, b) => {
   let commun = 0;
@@ -34,8 +42,12 @@ const similarite = (a, b) => {
   return commun / Math.max(1, Math.min(a.size, b.size));
 };
 
-export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1} = {}) => {
+// Options : nbTech / nbAfrique (combien d'infos), zoom (une seule info, la plus riche), exclure (titres déjà traités
+// dans une édition précédente du jour : leurs sujets sont écartés), frais (poids de la fraîcheur, plus fort pour midi et soir).
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, exclure = [], frais: poidsFrais = 1} = {}) => {
   const candidats = items.map((it) => ({...it, mots: motsCles(it.titre)}));
+  const motsExclus = exclure.map(motsCles);
+  const dejaTraite = (c) => motsExclus.some((m) => memeSujet(c.mots, m));
 
   // Regroupe les titres qui parlent du même sujet (au moins 2 mots-clés forts en commun et 50 % de recouvrement)
   const groupes = [];
@@ -56,19 +68,23 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     const raisons = [];
     let note = 0;
     if (ECARTER.test(c.titre) || ECARTER.test(c.resume ?? '')) return {...c, note: -99, raisons: ['bon plan / promo : écarté']};
+    if (dejaTraite(c)) return {...c, note: -60, raisons: ['déjà traité dans une édition précédente']};
     if (c.nbSources > 1) { note += Math.min(6, (c.nbSources - 1) * 2.5); raisons.push(`repris par ${c.nbSources} médias`); }
     if (c.ia) { note += 2; raisons.push('IA'); }
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
+    if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
     if (c.langue === 'fr') { note += 1; raisons.push('en français'); }
     if (c.date) {
       const heures = (maintenant - new Date(c.date).getTime()) / 3.6e6;
-      const frais = Math.max(0, 2 - heures / 12); // 2 points si tout frais, 0 après 24 h
+      const frais = Math.max(0, 2 - heures / 12) * poidsFrais; // 2 points si tout frais, 0 après 24 h
       note += frais;
       if (heures < 12) raisons.push('récent');
     }
     if (PENALITE.test(c.titre)) { note -= 3; raisons.push('test / guide : moins prioritaire'); }
     if (c.titre.length < 25) note -= 1; // titre trop vague
+    // Zoom : il faut assez de matière dans l'article pour expliquer en profondeur
+    if (zoom) { if ((c.resume ?? '').length >= 180) { note += 1.5; raisons.push('assez de matière pour un zoom'); } else note -= 2; }
     return {...c, note: Math.round(note * 10) / 10, raisons};
   });
 
@@ -76,23 +92,29 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
   const tri = [...notes].sort((a, b) => b.note - a.note || (a.langue === 'fr' ? -1 : 1));
   const groupesPris = new Set();
   const sourcesPrises = new Set();
+  const choisis = [];
   const prendre = (filtre, n) => {
     const res = [];
     for (const c of tri) {
       if (res.length >= n) break;
       if (c.note < 0 || groupesPris.has(c.groupe) || !filtre(c)) continue;
+      if (choisis.some((d) => memeSujet(c.mots, d.mots))) continue; // pas deux fois le même sujet
       // même sujet disponible en français avec une note proche : on prend la version française
       if (c.langue !== 'fr' && tri.some((d) => d.groupe === c.groupe && d.langue === 'fr' && d.note >= c.note - 1.5 && filtre(d))) continue;
       if (sourcesPrises.has(c.source) && tri.some((d) => d !== c && filtre(d) && !groupesPris.has(d.groupe) && !sourcesPrises.has(d.source) && d.note >= c.note - 1)) continue;
-      res.push(c); groupesPris.add(c.groupe); sourcesPrises.add(c.source);
+      res.push(c); choisis.push(c); groupesPris.add(c.groupe); sourcesPrises.add(c.source);
     }
     return res;
   };
   // au moins une info IA, puis la meilleure info tech restante, puis l'info Afrique
-  const tech = prendre((c) => !c.afrique && c.ia, 1);
-  tech.push(...prendre((c) => !c.afrique, nbTech - tech.length));
-  const afrique = prendre((c) => c.afrique, nbAfrique);
-  const selection = [...tech, ...afrique];
+  let selection;
+  if (zoom) selection = prendre(() => true, 1);
+  else {
+    const tech = prendre((c) => !c.afrique && c.ia, 1);
+    tech.push(...prendre((c) => !c.afrique, nbTech - tech.length));
+    const afrique = prendre((c) => c.afrique, nbAfrique);
+    selection = [...tech, ...afrique];
+  }
 
   const infos = new Map(notes.map((n) => [n.id, {note: n.note, raisons: n.raisons, nbSources: n.nbSources, groupe: n.groupe}]));
   return {selection: selection.map((s) => s.id), infos};

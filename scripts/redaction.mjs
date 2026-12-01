@@ -3,20 +3,25 @@
 // en français simple, à partir du titre et du résumé de l'article SEULEMENT.
 // Garde-fous : chaque nombre écrit doit exister dans la source, longueurs limitées, texte en français ; sinon le sujet est
 // remplacé par le suivant de la liste. Sans Ollama, on garde uniquement des articles en français (titre + résumé tels quels).
-// Usage : node scripts/redaction.mjs [--date AAAA-MM-JJ] [--force]
+// Usage : node scripts/redaction.mjs [--edition matin|midi|soir] [--date AAAA-MM-JJ] [--force]
+// matin → data/AAAA-MM-JJ.json (3 infos) ; midi → data/AAAA-MM-JJ-midi.json (« Le Zoom ») ; soir → data/AAAA-MM-JJ-soir.json (« Le Flash »)
 import fs from 'node:fs';
 import path from 'node:path';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Date().toISOString().slice(0, 10);
+const EDITION = args.includes('--edition') ? args[args.indexOf('--edition') + 1] : 'matin';
+const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
+const ZOOM = EDITION === 'midi';
+const FLASH = EDITION === 'soir';
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
 const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 const MODELE = process.env.OLLAMA_MODEL ?? config.redaction?.modele ?? 'gemma3:4b';
 // 2e IA, d'une autre famille que la rédactrice, qui relit chaque info face à l'article
 const VERIFICATEUR = process.env.OLLAMA_VERIFICATEUR ?? config.redaction?.verificateur ?? 'qwen2.5:3b';
 
-const sortie = path.join(racine, 'data', `${date}.json`);
+const sortie = path.join(racine, 'data', `${cleEdition}.json`);
 // Vocabulaire de dessins du « fil narratif » (src/icones.json, généré par scripts/icones.mjs)
 const ICONES = JSON.parse(fs.readFileSync(path.join(racine, 'src/icones.json'), 'utf8'));
 const NOMS_ICONES = Object.keys(ICONES);
@@ -29,7 +34,7 @@ if (fs.existsSync(sortie) && !args.includes('--force')) {
   console.log(`Le script ${path.relative(racine, sortie)} existe déjà : on n'y touche pas (--force pour le remplacer).`);
   process.exit(0);
 }
-const brouillon = JSON.parse(fs.readFileSync(path.join(racine, 'brouillons', `${date}.json`), 'utf8'));
+const brouillon = JSON.parse(fs.readFileSync(path.join(racine, 'brouillons', `${cleEdition}.json`), 'utf8'));
 const items = brouillon.items.filter((i) => i.note > -50);
 const parId = new Map(items.map((i) => [i.id, i]));
 
@@ -46,6 +51,11 @@ const SCHEMA = {
   },
   required: ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre', 'chiffre_unite', 'etapes'],
 };
+// Le Zoom (midi) : une seule info, expliquée plus en profondeur
+if (ZOOM) {
+  Object.assign(SCHEMA.properties, {pourquoi: {type: 'string'}, pour_toi: {type: 'string'}, points: {type: 'array', items: {type: 'string'}}});
+  SCHEMA.required.push('pourquoi', 'pour_toi', 'points');
+}
 const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'actualité tech pour un public d'Afrique francophone.
 Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
 RÈGLE ABSOLUE : tu n'inventes rien. Tu utilises uniquement les faits présents dans l'article fourni.
@@ -71,7 +81,12 @@ Réponds en JSON avec :
 - "etapes" : 3 étapes (2 à 4) qui racontent l'info en images, dans l'ordre où phrase1 puis phrase2 les disent.
   Chaque étape = { "icone" : un dessin choisi dans la liste ci-dessous, "texte" : 2 à 5 mots en français qui résument cette idée }.
   Exemple : [{"icone":"building","texte":"OpenAI porte plainte"},{"icone":"gavel","texte":"Apple accusé"},{"icone":"file-text","texte":"Secrets volés"}]
-Dessins possibles : ${LISTE_ICONES}.`;
+Dessins possibles : ${LISTE_ICONES}.${ZOOM ? `
+Cette info sera expliquée EN PROFONDEUR (format « Le Zoom »). Ajoute aussi :
+- "pourquoi" : pourquoi c'est important, 10 à 25 mots, uniquement d'après l'article ;
+- "pour_toi" : ce que ça peut changer concrètement pour le spectateur, 8 à 22 mots, au conditionnel si l'article ne l'affirme pas, ou "" si l'article ne permet pas de le dire ;
+- "points" : 3 points à retenir, 2 à 5 mots chacun (ex. ["Nouvelle loi votée","Applis concernées","Dès janvier"]).` : ''}${FLASH ? `
+Format « Flash » : phrase1 doit se suffire à elle-même (12 à 22 mots), tout l'essentiel en une phrase.` : ''}`;
 
 const demander = async (it, precedent = null) => {
   // precedent : une réponse vouvoyée, qu'on renvoie avec la consigne de tutoyer
@@ -98,7 +113,7 @@ const verifier = (it, r) => {
   const source = `${it.titre} ${it.resume}`;
   const connus = new Set(nombres(source));
   const problemes = [];
-  for (const champ of ['titre_ecran', 'phrase1', 'phrase2', 'accroche']) {
+  for (const champ of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'pourquoi', 'pour_toi']) {
     for (const n of nombres(r[champ] ?? '')) if (!connus.has(n) && !(n.length === 4 && n.startsWith('20'))) problemes.push(`nombre inventé « ${n} » dans ${champ}`);
   }
   if (r.chiffre != null && !connus.has(String(r.chiffre).replace(/[\s.,]/g, ''))) { r.chiffre = null; r.chiffre_unite = ''; }
@@ -114,6 +129,15 @@ const verifier = (it, r) => {
     .slice(0, 4);
   if (r.etapes.length < 2) r.etapes = [];
   if (r.phrase1.trim() === it.titre.trim()) problemes.push('recopie du titre');
+  if (ZOOM) {
+    if (mots(r.pourquoi) < 6 || mots(r.pourquoi) > 30) problemes.push('« pourquoi » trop court ou trop long');
+    if (mots(r.pour_toi) > 28) r.pour_toi = '';
+    if (/\b(vous|votre|vos)\b/i.test(`${r.pourquoi} ${r.pour_toi}`)) problemes.push('vouvoiement');
+    r.points = (Array.isArray(r.points) ? r.points : []).map(nettoyer)
+      .filter((x) => mots(x) >= 1 && mots(x) <= 6 && nombres(x).every((n) => connus.has(n))).slice(0, 3);
+    if (r.points.length < 2) problemes.push('points à retenir manquants');
+  }
+  if (FLASH && mots(r.phrase1) > 26) problemes.push('phrase trop longue pour un flash');
   return problemes;
 };
 // Noms propres souvent traduits (absents tels quels de la source anglaise)
@@ -140,10 +164,13 @@ const casseFrancaise = (titre, titreSource, resume = '') => {
   }).join(' ');
 };
 // ---------- Relecture par une 2e IA (vérificatrice) ----------
+// Textes relus : ceux qui sont dits ou écrits dans la vidéo
+const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : ['titre_ecran', 'phrase1', 'phrase2'];
+const NOMS_V = {titre_ecran: 'titre', phrase1: 'phrase 1', phrase2: 'phrase 2', pourquoi: 'pourquoi c’est important', pour_toi: 'ce que ça change pour toi'};
 const SCHEMA_V = {
   type: 'object',
-  properties: {ok: {type: 'boolean'}, problemes: {type: 'array', items: {type: 'string'}}, titre_ecran: {type: 'string'}, phrase1: {type: 'string'}, phrase2: {type: 'string'}},
-  required: ['ok', 'problemes', 'titre_ecran', 'phrase1', 'phrase2'],
+  properties: {ok: {type: 'boolean'}, problemes: {type: 'array', items: {type: 'string'}}, ...Object.fromEntries(CHAMPS_V.map((c) => [c, {type: 'string'}]))},
+  required: ['ok', 'problemes', ...CHAMPS_V],
 };
 const relire = async (it, r) => {
   const par = VERIFICATEUR;
@@ -152,9 +179,7 @@ Titre : ${it.titre}
 Résumé : ${it.resume || '(aucun)'}
 
 Texte écrit pour la vidéo :
-- titre : ${r.titre_ecran}
-- phrase 1 : ${r.phrase1}
-- phrase 2 : ${r.phrase2 || '(vide)'}
+${CHAMPS_V.map((c) => `- ${NOMS_V[c]} (${c}) : ${r[c] || '(vide)'}`).join('\n')}
 
 Compare le texte à l'article et vérifie :
 1. chaque fait du texte est bien dans l'article (rien d'inventé) ;
@@ -162,7 +187,7 @@ Compare le texte à l'article et vérifie :
 3. ce qui n'est pas démontré (accusation, soupçon, rôle supposé, intention) est au conditionnel ou attribué à la source (« selon … ») ;
 4. personne n'est présenté comme coupable d'un délit.
 Réponds en JSON : "ok" (true seulement si tout est juste), "problemes" (liste courte en français, vide si ok),
-et "titre_ecran", "phrase1", "phrase2" : le texte corrigé, ou recopié à l'identique si tout est juste.
+et ${CHAMPS_V.map((c) => `"${c}"`).join(', ')} : le texte corrigé, ou recopié à l'identique si tout est juste (une partie vide reste vide).
 Garde le tutoiement, un français simple et des longueurs proches.`;
   try {
     const rep = await fetch(`${OLLAMA}/api/chat`, {
@@ -175,16 +200,17 @@ Garde le tutoiement, un français simple et des longueurs proches.`;
     if (!rep.ok) throw new Error(`Ollama ${rep.status}`);
     const v = JSON.parse((await rep.json()).message.content);
     const problemes = (Array.isArray(v.problemes) ? v.problemes : []).map((x) => nettoyer(x)).filter(Boolean).slice(0, 4);
-    const corrige = {...r, titre_ecran: nettoyer(v.titre_ecran) || r.titre_ecran, phrase1: nettoyer(v.phrase1) || r.phrase1, phrase2: nettoyer(v.phrase2)};
-    const change = corrige.titre_ecran !== r.titre_ecran || corrige.phrase1 !== r.phrase1 || (corrige.phrase2 || '') !== (r.phrase2 || '');
+    const corrige = {...r, titre_ecran: nettoyer(v.titre_ecran) || r.titre_ecran, phrase1: nettoyer(v.phrase1) || r.phrase1};
+    for (const c of CHAMPS_V.slice(2)) corrige[c] = nettoyer(v[c]);
+    if (ZOOM) corrige.pourquoi = corrige.pourquoi || r.pourquoi;
+    const change = CHAMPS_V.some((c) => (corrige[c] || '') !== (r[c] || ''));
     if (v.ok && !change) return {par, statut: 'ok', problemes: []};
     if (!change) return {par, statut: problemes.length ? 'signale' : 'ok', problemes};
     // le texte corrigé doit lui aussi passer les garde-fous (aucun nombre inventé, longueurs, français, tutoiement)
     const pb = verifier(it, corrige);
     if (pb.length) return {par, statut: 'rejete', problemes: [...problemes, ...pb]};
     r.titre_ecran = casseFrancaise(corrige.titre_ecran, it.titre, it.resume ?? '');
-    r.phrase1 = corrige.phrase1;
-    r.phrase2 = corrige.phrase2;
+    for (const c of CHAMPS_V.slice(1)) r[c] = corrige[c];
     return {par, statut: 'corrige', problemes: problemes.length ? problemes : ['formulation corrigée']};
   } catch (e) {
     console.warn(`  (vérificateur indisponible : ${e.message})`);
@@ -246,59 +272,137 @@ const rediger = async (premier, filtre) => {
   return null;
 };
 
+const NOMS_EDITION = {matin: 'Tech en 60', midi: 'Le Zoom de midi', soir: 'Le Flash du soir'};
+// Pas assez d'infos nouvelles (midi, soir) : pas de vidéo, mais une fiche « sans édition » pour que l'app et la
+// notification te le disent (et que les créneaux suivants ne recommencent pas pour rien)
+const sansEdition = (raison) => {
+  if (EDITION === 'matin') { console.error(`✖ ${raison} : script non créé.`); process.exit(1); }
+  fs.mkdirSync(path.dirname(sortie), {recursive: true});
+  fs.writeFileSync(sortie, `${JSON.stringify({date, edition: EDITION, statut: 'sans_edition', raison, genere: new Date().toISOString(), scenes: []}, null, 2)}\n`);
+  console.log(`⏸ Pas d'édition « ${NOMS_EDITION[EDITION]} » aujourd'hui : ${raison}`);
+  process.exit(0);
+};
+
 const selection = (brouillon.selection ?? []).map((id) => parId.get(id)).filter(Boolean);
-const tech = selection.filter((s) => !s.afrique);
-const afr = selection.find((s) => s.afrique);
 const infos = [];
-for (const s of tech) { const x = await rediger(s, (c) => !c.afrique); if (x) infos.push(x); }
-const xa = await rediger(afr ?? tries.find((c) => c.afrique), (c) => c.afrique);
-if (xa) infos.push(xa);
-if (infos.length < 2) { console.error('✖ Pas assez de sujets rédigés : script non créé.'); process.exit(1); }
+if (ZOOM) {
+  if (!avecIA) sansEdition('l’IA de rédaction n’a pas démarré');
+  const x = await rediger(selection[0] ?? tries[0], () => true);
+  if (x) infos.push(x);
+  if (!infos.length) sansEdition('aucune info nouvelle assez riche pour un zoom');
+} else {
+  const tech = selection.filter((s) => !s.afrique);
+  const afr = selection.find((s) => s.afrique);
+  for (const s of tech) { const x = await rediger(s, (c) => !c.afrique); if (x) infos.push(x); }
+  const xa = await rediger(afr ?? tries.find((c) => c.afrique), (c) => c.afrique);
+  if (xa) infos.push(xa);
+  if (infos.length < (FLASH ? 3 : 2)) sansEdition(`seulement ${infos.length} info(s) nouvelle(s) assez solide(s)`);
+}
 
 // ---------- Script ----------
 const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième'];
 const jjmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : `${date.slice(8, 10)}/${date.slice(5, 7)}`);
 const lignes = (t) => { const m = t.split(/\s+/); const l = []; for (let i = 0; i < m.length && l.length < 4; i += 2) l.push(m.slice(i, i + 2).join(' ')); return l; };
 const n = infos.length;
+const nLettres = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq'][n] ?? String(n);
 const premier = infos[0].r;
 const titreChoc = premier.accroche && mots(premier.accroche) <= 9 ? premier.accroche : premier.titre_ecran;
-
-const scenes = [{
-  gabarit: 'titreChoc', surtitre: `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
-  voix: `${point(titreChoc)} ${[`Voici tes ${n === 3 ? 'trois' : n} infos tech du jour.`, `C’est parti pour tes ${n === 3 ? 'trois' : n} infos tech du jour.`,
-    'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${n === 3 ? 'Trois' : n} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'][Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000) % 5]}`,
-}];
-infos.forEach(({it, r}, k) => {
-  const commun = {info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}};
-  const intro = `${ORDINAUX[k]} info${it.afrique ? ', chez nous' : ''} : ${point(r.phrase1)}`;
-  const etapes = {...(r.etapes?.length ? {etapes: r.etapes} : {}), ...(r.verification ? {verification: r.verification} : {})};
-  if (r.chiffre != null && r.phrase2) {
-    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...etapes, ...commun});
-    scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...commun});
-  } else {
-    scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...etapes, ...commun});
-  }
-});
-// Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
-const FINS = [
-  ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'],
-  ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater demain.'],
-  ['Ton avis compte !', 'Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite.'],
-  ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et rendez-vous demain.'],
-  ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi.'],
-  ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens demain pour trois nouvelles.'],
-  ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour tes infos de demain.'],
-  ['Une info à ajouter ?', 'Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi.'],
-  ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et à demain.'],
-  ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
-];
 const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
-const [titreFin, voixFin] = FINS[numJour % FINS.length];
+const tourne = (liste) => liste[numJour % liste.length];
+// « chez nous » seulement si l'info parle vraiment de l'Afrique (un média africain peut parler de l'Europe)
+const chezNous = (it) => (it.afriqueTexte ?? it.afrique);
+const commun = (it, k) => ({info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}});
+const extras = (r) => ({...(r.etapes?.length ? {etapes: r.etapes} : {}), ...(r.verification ? {verification: r.verification} : {})});
+
+// Titre YouTube : 100 caractères au plus, coupé entre deux mots (suffixe court si le titre est long)
+const titreYt = (titre, suffixe, suffixeCourt = suffixe) => {
+  if (titre.length + suffixe.length <= 100) return titre + suffixe;
+  const place = 100 - suffixeCourt.length;
+  return (titre.length <= place ? titre : `${titre.slice(0, place - 1).replace(/\s+\S*$/, '')}…`) + suffixeCourt;
+};
+const scenes = [];
+let FINS;
+let titreYoutube;
+if (ZOOM) {
+  // ---- LE ZOOM (midi) : une seule info, en 3 temps : ce qui se passe, pourquoi c'est important, ce que ça change pour toi
+  const {it, r} = infos[0];
+  scenes.push({gabarit: 'titreChoc', surtitre: 'Le Zoom de midi', lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
+    voix: `${point(titreChoc)} ${tourne(['Ce midi, on prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom de midi.',
+      'On zoome sur l’info qui compte ce midi.', 'Ton Zoom de midi commence : une info, bien expliquée.'])}`});
+  const c = commun(it, 0);
+  const quoi = `Ce qui se passe${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+  if (r.chiffre != null && r.phrase2) {
+    scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: quoi, ...extras(r), ...c});
+    scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c});
+  } else {
+    scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: [quoi, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
+  }
+  scenes.push({gabarit: 'pointsCles', titre: 'Pourquoi c’est important', points: r.points,
+    voix: [`Pourquoi c’est important ? ${point(r.pourquoi)}`, r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : ''].filter(Boolean).join(' '), ...c});
+  FINS = [
+    ['Tu en penses quoi ?', 'Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom.'],
+    ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et à demain midi.'],
+    ['Ça te concerne ?', 'Est-ce que ça te concerne directement ? Raconte-le en commentaire, et abonne-toi.'],
+    ['On zoome sur quoi demain ?', 'Sur quelle info tu veux qu’on zoome demain ? Propose-la en commentaire.'],
+    ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous demain midi.'],
+  ];
+  titreYoutube = titreYt(r.titre_ecran, ' | Le Zoom de midi');
+} else {
+  // ---- MATIN (3 infos détaillées) ou FLASH du soir (jusqu'à 5 infos, une phrase chacune)
+  const N = nLettres[0].toUpperCase() + nLettres.slice(1);
+  scenes.push({
+    gabarit: 'titreChoc', surtitre: FLASH ? `Le Flash du soir · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
+    voix: `${point(titreChoc)} ${FLASH
+      ? tourne([`C’est le Flash du soir : ${nLettres} infos, une phrase chacune.`, `Ton Flash du soir : ${nLettres} infos express.`,
+        'Ce qu’il fallait retenir cet après-midi, en accéléré.', `${N} infos en quarante secondes : c’est le Flash du soir.`])
+      : tourne([`Voici tes ${nLettres} infos tech du jour.`, `C’est parti pour tes ${nLettres} infos tech du jour.`,
+        'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${N} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'])}`,
+  });
+  const LIENS_FLASH = ['D’abord', 'Ensuite', 'Autre info', 'Pendant ce temps', 'Et pour finir'];
+  infos.forEach(({it, r}, k) => {
+    const c = commun(it, k);
+    if (FLASH) {
+      const lien = chezNous(it) ? 'Chez nous' : k === n - 1 ? 'Et pour finir' : LIENS_FLASH[k];
+      scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: `${lien} : ${point(r.phrase1)}`, ...extras(r), ...c});
+      return;
+    }
+    const intro = `${ORDINAUX[k]} info${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+    if (r.chiffre != null && r.phrase2) {
+      scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...extras(r), ...c});
+      scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c});
+    } else {
+      scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
+    }
+  });
+  // Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
+  FINS = FLASH ? [
+    ['Laquelle retiens-tu ?', 'Laquelle de ces infos tu retiens ce soir ? Dis-le en commentaire, et abonne-toi.'],
+    ['La plus importante ?', 'Pour toi, laquelle est la plus importante ? Réponds en commentaire, et à demain matin.'],
+    ['Une info oubliée ?', 'On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash.'],
+    ['Ta préférée ?', 'Ta préférée de la soirée ? Écris-la en commentaire, et rendez-vous demain.'],
+    ['Bonne soirée !', 'C’était le Flash du soir. Dis-moi en commentaire laquelle t’a surpris, et bonne soirée.'],
+  ] : [
+    ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'],
+    ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater demain.'],
+    ['Ton avis compte !', 'Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite.'],
+    ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et rendez-vous demain.'],
+    ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi.'],
+    ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens demain pour trois nouvelles.'],
+    ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour tes infos de demain.'],
+    ['Une info à ajouter ?', 'Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi.'],
+    ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et à demain.'],
+    ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
+  ];
+  titreYoutube = FLASH ? titreYt(premier.titre_ecran, ` et ${n - 1} autres infos | Le Flash du soir`, ' | Le Flash du soir') : titreYt(premier.titre_ecran, ` | ${n} infos tech du jour`);
+}
+const [titreFin, voixFin] = tourne(FINS);
 scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
 
 const script = {
-  date, statut: 'a_valider', auto: {modele: avecIA ? MODELE : null, verificateur: avecIA ? VERIFICATEUR : null, genere: new Date().toISOString(), sujets: infos.map(({it}) => it.id)},
-  titreYoutube: `${premier.titre_ecran} | ${n} infos tech du jour`.slice(0, 100),
+  date, edition: EDITION, statut: 'a_valider',
+  auto: {modele: avecIA ? MODELE : null, verificateur: avecIA ? VERIFICATEUR : null, genere: new Date().toISOString(),
+    sujets: infos.map(({it}) => it.id), titres: infos.map(({it}) => it.titre)},
+  titreYoutube,
   scenes,
 };
 fs.mkdirSync(path.dirname(sortie), {recursive: true});

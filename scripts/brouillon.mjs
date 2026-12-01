@@ -1,6 +1,8 @@
 // Récupère les titres tech et IA des dernières heures dans les flux RSS (data/flux.json)
 // et les enregistre dans brouillons/AAAA-MM-JJ.json. L'app « Studio » les affiche pour que tu choisisses tes 3 infos.
-// Usage : node scripts/brouillon.mjs [--heures 36] [--date AAAA-MM-JJ]
+// Usage : node scripts/brouillon.mjs [--edition matin|midi|soir] [--heures 36] [--date AAAA-MM-JJ]
+// Éditions : matin = 3 infos (dont 1 Afrique) ; midi = « Le Zoom » (1 info en profondeur) ; soir = « Le Flash » (5 infos express).
+// Midi et soir écartent les sujets déjà traités plus tôt dans la journée.
 import {XMLParser} from 'fast-xml-parser';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,8 +11,23 @@ import {choisirSujets} from './selection.mjs';
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const opt = (nom, defaut) => (args.includes(nom) ? args[args.indexOf(nom) + 1] : defaut);
-const HEURES = Number(opt('--heures', 36));
 const date = opt('--date', new Date().toISOString().slice(0, 10));
+const EDITION = opt('--edition', 'matin');
+if (!['matin', 'midi', 'soir'].includes(EDITION)) throw new Error(`Édition inconnue : ${EDITION}`);
+const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
+const HEURES = Number(opt('--heures', {matin: 36, midi: 20, soir: 16}[EDITION]));
+// Titres déjà traités aujourd'hui (éditions précédentes) : à écarter
+const titresTraites = () => {
+  const avant = {matin: [], midi: [date], soir: [date, `${date}-midi`]}[EDITION];
+  return avant.flatMap((k) => {
+    try {
+      const sc = JSON.parse(fs.readFileSync(path.join(racine, 'data', `${k}.json`), 'utf8'));
+      if (sc.auto?.titres) return sc.auto.titres;
+      const br = JSON.parse(fs.readFileSync(path.join(racine, 'brouillons', `${k}.json`), 'utf8'));
+      return (sc.auto?.sujets ?? []).map((id) => br.items.find((i) => i.id === id)?.titre).filter(Boolean);
+    } catch { return []; }
+  });
+};
 const MAX_PAR_FLUX = 10;
 
 const flux = JSON.parse(fs.readFileSync(path.join(racine, 'data/flux.json'), 'utf8'));
@@ -54,6 +71,7 @@ const lireFlux = async (f) => {
         titre, resume, lien, source: f.nom, langue: f.langue,
         date: Number.isNaN(quand.getTime()) ? null : quand.toISOString(),
         afrique: !!f.afrique || MOTS_AFRIQUE.test(tout),
+        afriqueTexte: MOTS_AFRIQUE.test(tout), // l'info parle de l'Afrique (et pas seulement : publiée par un média africain)
         ia: !!f.ia || MOTS_IA.test(tout),
       };
     });
@@ -81,15 +99,20 @@ const cle = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repl
 const vus = new Set();
 items = items.filter((it) => { const k = cle(it.titre); if (vus.has(k)) return false; vus.add(k); return true; });
 items.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
-items = items.map((it, i) => ({id: `${date}-${String(i + 1).padStart(3, '0')}`, ...it}));
+items = items.map((it, i) => ({id: `${cleEdition}-${String(i + 1).padStart(3, '0')}`, ...it}));
 
 // Sélection automatique des 3 sujets du jour (note + raisons pour chaque titre)
-const {selection, infos} = choisirSujets(items);
+const exclure = titresTraites();
+const {selection, infos} = choisirSujets(items, {
+  matin: {},
+  midi: {zoom: true, exclure, frais: 2},
+  soir: {nbTech: 4, nbAfrique: 1, exclure, frais: 2},
+}[EDITION]);
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 
-const sortie = path.join(racine, 'brouillons', `${date}.json`);
+const sortie = path.join(racine, 'brouillons', `${cleEdition}.json`);
 fs.mkdirSync(path.dirname(sortie), {recursive: true});
-fs.writeFileSync(sortie, JSON.stringify({date, genere: new Date().toISOString(), heures: HEURES, flux: etat, selection, items}, null, 2));
+fs.writeFileSync(sortie, JSON.stringify({date, edition: EDITION, exclus: exclure, genere: new Date().toISOString(), heures: HEURES, flux: etat, selection, items}, null, 2));
 
 for (const e of etat) console.log(`${e.ok ? '✔' : '✖'} ${e.source.padEnd(24)} ${e.ok ? `${e.nombre} titre(s)` : e.erreur}`);
 console.log(`\n${items.length} titres (${items.filter((i) => i.afrique).length} Afrique, ${items.filter((i) => i.ia).length} IA) → ${sortie}`);

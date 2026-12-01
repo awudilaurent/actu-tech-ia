@@ -4,7 +4,7 @@ on:
   workflow_dispatch: # lancé par l'app quand tu cliques « Valider et publier »
     inputs:
       date:
-        description: 'Date (AAAA-MM-JJ)'
+        description: 'Script : AAAA-MM-JJ (matin), AAAA-MM-JJ-midi ou AAAA-MM-JJ-soir'
         required: true
 
 run-name: Publication du ${{ inputs.date }}
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Vérifications
         run: |
-          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir)?$ ]] || { echo "Date invalide"; exit 1; }
           test -f "data/$DATE.json" || { echo "Script introuvable"; exit 1; }
       - name: Récupération de la vidéo déjà fabriquée
         run: |
@@ -66,12 +66,19 @@ jobs:
           VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: |
-          if [ "$(node -p "Boolean(require('./out/$DATE.json').youtube)")" = "true" ]; then
+          case "$(node -p "require('./data/$DATE.json').edition || 'matin'")" in
+            midi) NOM="Le Zoom de midi" ;;
+            soir) NOM="Le Flash du soir" ;;
+            *) NOM="Tech en 60" ;;
+          esac
+          if [ "$(node -p "require('./out/$DATE.json').publication")" = "programme" ]; then
+            MSG="Programmée sur YouTube : elle sortira à son heure."
+          elif [ "$(node -p "Boolean(require('./out/$DATE.json').youtube)")" = "true" ]; then
             MSG="En ligne sur YouTube."
           else
             MSG="Validée. YouTube pas encore relié : télécharge-la dans l'app."
           fi
-          node scripts/notifier.mjs "✔ Tech en 60 publiée" "$MSG" "https://awudilaurent.github.io/studio-videos/#tech"
+          node scripts/notifier.mjs "✔ $NOM publié" "$MSG" "https://awudilaurent.github.io/studio-videos/#tech"
 
       - name: Notification en cas de problème
         if: ${{ failure() }}

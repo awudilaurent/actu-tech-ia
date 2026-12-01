@@ -1,6 +1,6 @@
 // Publie la vidéo d'un jour sur YouTube Shorts (API gratuite), seulement si le script est validé.
 // Variables d'environnement : YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (sans elles : « YouTube non connecté »)
-// Usage : node scripts/publier-youtube.mjs AAAA-MM-JJ   (lit out/AAAA-MM-JJ.json et out/AAAA-MM-JJ.mp4)
+// Usage : node scripts/publier-youtube.mjs AAAA-MM-JJ[-midi|-soir]   (lit out/<clé>.json et out/<clé>.mp4)
 import {google} from 'googleapis';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,15 +29,23 @@ if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {
 const auth = new google.auth.OAuth2(YT_CLIENT_ID, YT_CLIENT_SECRET);
 auth.setCredentials({refresh_token: YT_REFRESH_TOKEN});
 const youtube = google.youtube({version: 'v3', auth});
+// Midi et soir : si tu valides en avance, la vidéo est programmée pour sortir à son heure (heure de Lomé = UTC)
+const HEURE = {midi: 12, soir: 17}[script.edition];
+const maintenant = new Date();
+const sortieA = HEURE ? new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth(), maintenant.getUTCDate(), HEURE, 0, 0)) : null;
+const programmer = Boolean(sortieA) && script.date === maintenant.toISOString().slice(0, 10) && sortieA - maintenant > 10 * 60 * 1000;
 const res = await youtube.videos.insert({
   part: ['snippet', 'status'],
   requestBody: {
     snippet: {title: meta.titre.slice(0, 100), description: meta.description, categoryId: '28', defaultLanguage: 'fr'},
-    status: {privacyStatus: 'public', selfDeclaredMadeForKids: false},
+    status: programmer
+      ? {privacyStatus: 'private', publishAt: sortieA.toISOString(), selfDeclaredMadeForKids: false}
+      : {privacyStatus: 'public', selfDeclaredMadeForKids: false},
   },
   media: {body: fs.createReadStream(path.join(racine, 'out', meta.fichier))},
 });
 meta.youtube = `https://youtube.com/shorts/${res.data.id}`;
-meta.publication = 'publie';
+meta.publication = programmer ? 'programme' : 'publie';
+if (programmer) meta.enLigneA = sortieA.toISOString();
 enregistrer();
-console.log(`✔ Publié : ${meta.youtube}`);
+console.log(`✔ ${programmer ? `Programmé pour ${sortieA.toISOString()}` : 'Publié'} : ${meta.youtube}`);

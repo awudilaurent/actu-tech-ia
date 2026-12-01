@@ -8,8 +8,8 @@ import type {Source} from './types';
 export const ZONE = {haut: 300, bas: 1150, sousTitres: 1190, source: 1440};
 
 // ---------- Barre du haut : nom du média, compteur d'info, progression ----------
-export const BarreHaut: React.FC<{nom: string; date: string; info?: number; nbInfos: number; couleur: string; avance: number}> = (
-  {nom, date, info, nbInfos, couleur, avance},
+export const BarreHaut: React.FC<{nom: string; edition?: string; date: string; info?: number; nbInfos: number; couleur: string; avance: number}> = (
+  {nom, edition, date, info, nbInfos, couleur, avance},
 ) => {
   const frame = useCurrentFrame();
   const entree = ressort(frame, 0, 90);
@@ -22,10 +22,10 @@ export const BarreHaut: React.FC<{nom: string; date: string; info?: number; nbIn
         </div>
         {info ? (
           <span style={{fontFamily: TITRE, fontWeight: 700, fontSize: 36, color: C.nuit, background: couleur, padding: '8px 22px', borderRadius: 40}}>
-            INFO {info}/{nbInfos}
+            {edition === 'midi' ? 'LE ZOOM' : edition === 'soir' ? `FLASH ${info}/${nbInfos}` : `INFO ${info}/${nbInfos}`}
           </span>
         ) : (
-          <span style={{fontFamily: CORPS, fontWeight: 600, fontSize: 34, color: C.doux}}>{date}</span>
+          <span style={{fontFamily: CORPS, fontWeight: 600, fontSize: 34, color: C.doux}}>{edition === 'midi' ? `${date} · midi` : edition === 'soir' ? `${date} · soir` : date}</span>
         )}
       </div>
       <div style={{marginTop: 26, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.12)', overflow: 'hidden'}}>
