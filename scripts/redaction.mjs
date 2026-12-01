@@ -13,6 +13,8 @@ const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Da
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
 const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 const MODELE = process.env.OLLAMA_MODEL ?? config.redaction?.modele ?? 'gemma3:4b';
+// 2e IA, d'une autre famille que la rédactrice, qui relit chaque info face à l'article
+const VERIFICATEUR = process.env.OLLAMA_VERIFICATEUR ?? config.redaction?.verificateur ?? 'qwen2.5:3b';
 
 const sortie = path.join(racine, 'data', `${date}.json`);
 // Vocabulaire de dessins du « fil narratif » (src/icones.json, généré par scripts/icones.mjs)
@@ -104,7 +106,7 @@ const verifier = (it, r) => {
   if (mots(r.phrase1) < 8 || mots(r.phrase1) > 32) problemes.push('phrase principale trop courte ou trop longue');
   if (mots(r.phrase2) > 28) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
-  if (/b(vous|votre|vos)b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
+  if (/\b(vous|votre|vos)\b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
   // étapes : dessin connu, 2 à 6 mots, aucun nombre inventé ; sinon on les retire (la vidéo les déduit de la voix)
   r.etapes = (Array.isArray(r.etapes) ? r.etapes : [])
     .map((e) => ({icone: String(e.icone ?? ''), texte: nettoyer(e.texte)}))
@@ -137,6 +139,59 @@ const casseFrancaise = (titre, titreSource, resume = '') => {
     return garder ? x : x.toLowerCase();
   }).join(' ');
 };
+// ---------- Relecture par une 2e IA (vérificatrice) ----------
+const SCHEMA_V = {
+  type: 'object',
+  properties: {ok: {type: 'boolean'}, problemes: {type: 'array', items: {type: 'string'}}, titre_ecran: {type: 'string'}, phrase1: {type: 'string'}, phrase2: {type: 'string'}},
+  required: ['ok', 'problemes', 'titre_ecran', 'phrase1', 'phrase2'],
+};
+const relire = async (it, r) => {
+  const par = VERIFICATEUR;
+  const consigneV = `Article (source : ${it.source})
+Titre : ${it.titre}
+Résumé : ${it.resume || '(aucun)'}
+
+Texte écrit pour la vidéo :
+- titre : ${r.titre_ecran}
+- phrase 1 : ${r.phrase1}
+- phrase 2 : ${r.phrase2 || '(vide)'}
+
+Compare le texte à l'article et vérifie :
+1. chaque fait du texte est bien dans l'article (rien d'inventé) ;
+2. le sens est exact : qui fait quoi à qui, rien n'est inversé ;
+3. ce qui n'est pas démontré (accusation, soupçon, rôle supposé, intention) est au conditionnel ou attribué à la source (« selon … ») ;
+4. personne n'est présenté comme coupable d'un délit.
+Réponds en JSON : "ok" (true seulement si tout est juste), "problemes" (liste courte en français, vide si ok),
+et "titre_ecran", "phrase1", "phrase2" : le texte corrigé, ou recopié à l'identique si tout est juste.
+Garde le tutoiement, un français simple et des longueurs proches.`;
+  try {
+    const rep = await fetch(`${OLLAMA}/api/chat`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({model: par, stream: false, format: SCHEMA_V, options: {temperature: 0, num_ctx: 3072},
+        messages: [{role: 'system', content: 'Tu es un vérificateur de faits rigoureux pour un média d’actualité. Tu compares un texte à sa source et tu corriges ses erreurs, sans rien ajouter.'},
+          {role: 'user', content: consigneV}]}),
+      signal: AbortSignal.timeout(600_000),
+    });
+    if (!rep.ok) throw new Error(`Ollama ${rep.status}`);
+    const v = JSON.parse((await rep.json()).message.content);
+    const problemes = (Array.isArray(v.problemes) ? v.problemes : []).map((x) => nettoyer(x)).filter(Boolean).slice(0, 4);
+    const corrige = {...r, titre_ecran: nettoyer(v.titre_ecran) || r.titre_ecran, phrase1: nettoyer(v.phrase1) || r.phrase1, phrase2: nettoyer(v.phrase2)};
+    const change = corrige.titre_ecran !== r.titre_ecran || corrige.phrase1 !== r.phrase1 || (corrige.phrase2 || '') !== (r.phrase2 || '');
+    if (v.ok && !change) return {par, statut: 'ok', problemes: []};
+    if (!change) return {par, statut: problemes.length ? 'signale' : 'ok', problemes};
+    // le texte corrigé doit lui aussi passer les garde-fous (aucun nombre inventé, longueurs, français, tutoiement)
+    const pb = verifier(it, corrige);
+    if (pb.length) return {par, statut: 'rejete', problemes: [...problemes, ...pb]};
+    r.titre_ecran = casseFrancaise(corrige.titre_ecran, it.titre, it.resume ?? '');
+    r.phrase1 = corrige.phrase1;
+    r.phrase2 = corrige.phrase2;
+    return {par, statut: 'corrige', problemes: problemes.length ? problemes : ['formulation corrigée']};
+  } catch (e) {
+    console.warn(`  (vérificateur indisponible : ${e.message})`);
+    return {par, statut: 'indisponible', problemes: []};
+  }
+};
+
 const nettoyer = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '');
 const point = (t) => (t && !/[.!?…]$/.test(t) ? `${t}.` : t);
 
@@ -163,7 +218,7 @@ const rediger = async (premier, filtre) => {
         const t0 = Date.now();
         r = await demander(it);
         // vouvoiement : on la fait réessayer (2 fois au plus) en lui demandant de tutoyer
-        const vouvoie = (x) => /b(vous|votre|vos)b/i.test(`${x.phrase1} ${x.phrase2} ${x.accroche} ${x.titre_ecran}`);
+        const vouvoie = (x) => /\b(vous|votre|vos)\b/i.test(`${x.phrase1} ${x.phrase2} ${x.accroche} ${x.titre_ecran}`);
         for (let essai = 0; essai < 2 && vouvoie(r); essai++) {
           console.log(`  ↻ vouvoiement détecté, nouvel essai en tutoyant`);
           r = await demander(it, r);
@@ -173,6 +228,11 @@ const rediger = async (premier, filtre) => {
         const pb = verifier(it, r);
         console.log(`  ${pb.length ? '✖' : '✔'} ${it.titre.slice(0, 70)} (${Math.round((Date.now() - t0) / 1000)} s)${pb.length ? ` : ${pb.join(', ')}` : ''}`);
         if (pb.length) { r = null; continue; }
+        // 2e avis : une AUTRE IA relit le texte face à l'article (sens exact, faits présents, conditionnel)
+        const v = await relire(it, r);
+        if (v.statut === 'rejete') { console.log(`  ✖ refusé par le vérificateur : ${v.problemes.join(' ; ')}`); r = null; continue; }
+        r.verification = v;
+        console.log(`  ${v.statut === 'ok' ? '✔ vérifié' : v.statut === 'corrige' ? '✎ corrigé par le vérificateur' : '… vérificateur indisponible'}${v.problemes.length ? ` : ${v.problemes.join(' ; ')}` : ''}`);
       } else {
         r = sansIA(it);
         if (!r) continue;
@@ -211,7 +271,7 @@ const scenes = [{
 infos.forEach(({it, r}, k) => {
   const commun = {info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}};
   const intro = `${ORDINAUX[k]} info${it.afrique ? ', chez nous' : ''} : ${point(r.phrase1)}`;
-  const etapes = r.etapes?.length ? {etapes: r.etapes} : {};
+  const etapes = {...(r.etapes?.length ? {etapes: r.etapes} : {}), ...(r.verification ? {verification: r.verification} : {})};
   if (r.chiffre != null && r.phrase2) {
     scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...etapes, ...commun});
     scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...commun});
@@ -237,7 +297,7 @@ const [titreFin, voixFin] = FINS[numJour % FINS.length];
 scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
 
 const script = {
-  date, statut: 'a_valider', auto: {modele: avecIA ? MODELE : null, genere: new Date().toISOString(), sujets: infos.map(({it}) => it.id)},
+  date, statut: 'a_valider', auto: {modele: avecIA ? MODELE : null, verificateur: avecIA ? VERIFICATEUR : null, genere: new Date().toISOString(), sujets: infos.map(({it}) => it.id)},
   titreYoutube: `${premier.titre_ecran} | ${n} infos tech du jour`.slice(0, 100),
   scenes,
 };

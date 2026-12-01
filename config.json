@@ -2,7 +2,8 @@
   "nom": "Tech en 60",
   "compte": "@techen60afrique",
   "redaction": {
-    "modele": "gemma3:4b"
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b"
   },
   "hashtags": "#tech #IA #intelligenceartificielle #afrique #actu #shorts",
   "voix": {
