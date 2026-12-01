@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-01",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-01T20:10:10.021Z",
+    "sujets": [
+      "2026-12-01-soir-001",
+      "2026-12-01-soir-006",
+      "2026-12-01-soir-093",
+      "2026-12-01-soir-094"
+    ],
+    "titres": [
+      "Amazon lance Ergo, une IA gratuite pensée pour tourner sur ses propres puces",
+      "Nvidia annonce Nemotron 4, sa nouvelle famille d’IA ouvertes pour agents, mais le premier modèle n’arrivera qu’en 2027",
+      "L’Arcom hausse le ton face à Meta, Telegram et X après leur refus de bloquer certains comptes russes",
+      "Nigeria to Tax Foreign AI and Digital Service Providers From 2027"
+    ]
+  },
+  "titreYoutube": "Amazon lance Ergo, IA gratuite et 3 autres infos | Le Flash du soir",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash du soir · 4 infos",
+      "lignes": [
+        "Amazon lance",
+        "Ergo, IA",
+        "gratuite"
+      ],
+      "surligne": 2,
+      "voix": "Amazon lance Ergo, IA gratuite. C’est le Flash du soir : quatre infos, une phrase chacune."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Amazon lance Ergo, IA gratuite",
+      "voix": "D’abord : Amazon a dévoilé Ergo, une intelligence artificielle dédiée à la programmation et accessible en téléchargement libre.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Nouvelle IA lancée"
+        },
+        {
+          "icone": "server",
+          "texte": "Fonctionne sur les serveurs"
+        },
+        {
+          "icone": "code",
+          "texte": "Conçue pour le code"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Phrase 1 : l'article ne mentionne pas que c'est une IA dédiée au code, il parle d'une IA pensée pour tourner sur ses propres puces.",
+          "Phrase 1 : l'article ne mentionne pas que c'est une IA gratuite, il parle d'un modèle d'IA dédié au code en téléchargement libre.",
+          "Phrase 1 : l'article ne mentionne pas que le fichier pèse 626 Go, il parle d'un fichier qui pèse 626 Go sur ses propres serveurs.",
+          "Phrase 1 : l'article ne mentionne pas que c'est sur ses propres serveurs qu'Amazon espère le voir tourner, il parle de tourner sur ses propres puces."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "01/12",
+        "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3349331_amazon-lance-ergo-une-ia-gratuite-pensee-pour-tourner-sur-ses-propres-puces"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Nvidia annonce Nemotron 4 : IA ouverte",
+      "voix": "Ensuite : Nvidia a dévoilé Nemotron 4, une nouvelle famille d'IA ouverte, selon Frandroid.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "Nouvelle IA"
+        },
+        {
+          "icone": "robot",
+          "texte": "Agents plus rapides"
+        },
+        {
+          "icone": "clock",
+          "texte": "Début 2027"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte écrit pour la vidéo ne respecte pas l'exactitude des faits. L'article indique que le premier modèle n'arrivera qu'en 2027, tandis que le texte écrit pour la vidéo affirme que le premier modèle sera disponible début 2027. C'est une différence significative."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Frandroid",
+        "date": "01/12",
+        "url": "https://www.frandroid.com/marques/nvidia/3349325_nvidia-annonce-nemotron-4-sa-nouvelle-famille-dia-ouvertes-pour-agents-mais-le-premier-modele-narrivera-quen-2027"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Arcom : Meta, Telegram et X mis en demeure",
+      "voix": "Autre info : L'Arcom hausse le ton face à Meta, Telegram et X, qui sont mis en demeure de bloquer certains comptes de médias russes sanctionnés par l'Union Européenne.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Contestation"
+        },
+        {
+          "icone": "messages",
+          "texte": "Demande de blocage"
+        },
+        {
+          "icone": "scale",
+          "texte": "Arcom prend position"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : L'Arcom exige que Meta, Telegram et X bloquent des comptes de médias russes sanctionnés par l'Union Européenne. L'article dit plutôt que l'Arcom hausse le ton face à ces géants du numérique, et non qu'ils bloquent des comptes."
+        ]
+      },
+      "info": 3,
+      "source": {
+        "nom": "01net",
+        "date": "01/12",
+        "url": "https://www.01net.com/actualites/larcom-hausse-le-ton-face-a-meta-telegram-et-x-apres-leur-refus-de-bloquer-certains-comptes-russes.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Nigeria taxe les IA et services numériques",
+      "voix": "Chez nous : Le Nigeria va désormais imposer des taxes aux entreprises étrangères de l'intelligence artificielle, du cloud et des logiciels, mais pas spécifiquement aux services de streaming.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA et services numériques"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Services en ligne imposés"
+        },
+        {
+          "icone": "world",
+          "texte": "Nouvelle taxe pour Nigeria"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 du texte écrit est incomplet et inexact. L'article parle de taxes sur les entreprises étrangères de l'intelligence artificielle, du cloud et des logiciels, mais pas spécifiquement des services de streaming. De plus, l'article mentionne que cette mesure sera mise en œuvre à partir de 2027, ce qui n'est pas mentionné dans la phrase1 du texte écrit."
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "TechAfrica News",
+        "date": "01/12",
+        "url": "https://techafricanews.com/2026/12/01/nigeria-to-tax-foreign-ai-and-digital-service-providers-from-2027/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ta préférée ?",
+      "voix": "Ta préférée de la soirée ? Écris-la en commentaire, et rendez-vous demain."
+    }
+  ]
+}
