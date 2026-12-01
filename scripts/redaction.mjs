@@ -50,7 +50,11 @@ RÈGLE ABSOLUE : tu n'inventes rien. Tu utilises uniquement les faits présents 
 Aucun chiffre, nom, date ou citation qui n'est pas écrit dans l'article. Tu traduis les articles en anglais.
 Tu ne recopies pas les phrases de l'article : tu reformules avec tes mots.
 Si tu t'adresses au spectateur, tu le tutoies (« tu », « ton »), jamais « vous ».
-Les titres s'écrivent à la française : majuscule seulement au premier mot et aux noms propres.`;
+Les titres s'écrivent à la française : majuscule seulement au premier mot et aux noms propres.
+PRUDENCE (obligatoire) :
+- Respecte exactement qui fait quoi à qui dans l'article (ne jamais inverser : « A soutient B » n'est pas « B soutient A »).
+- Pour tout ce qui n'est pas un fait démontré (accusation, soupçon, rumeur, scandale, rôle supposé, intention, chiffre estimé), utilise le CONDITIONNEL (« aurait », « serait ») et cite la source (« selon Le Monde… »).
+- N'affirme jamais qu'une personne est coupable ou impliquée dans un délit : écris « serait accusé », « est soupçonné », et précise qui est soupçonné.`;
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
 Titre : ${it.titre}
 Résumé : ${it.resume || '(aucun)'}
