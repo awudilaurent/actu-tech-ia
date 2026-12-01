@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-01",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "genere": "2026-12-01T07:27:50.618Z",
+    "sujets": [
+      "2026-12-01-022",
+      "2026-12-01-048",
+      "2026-12-01-065"
+    ]
+  },
+  "titreYoutube": "Jensen huang et trump : un lien surprenant | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Jensen huang",
+        "et trump",
+        ": un",
+        "lien surprenant"
+      ],
+      "surligne": 2,
+      "voix": "Jensen huang et trump : un lien surprenant. Voici tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Jensen huang et trump : un lien surprenant",
+      "voix": "Première info : Le patron de Nvidia, Jensen Huang, soutient activement le président américain Donald Trump. Il est impliqué dans un scandale lié à des relations extraconjugales et à des soupçons d'espionnage.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Intelligence artificielle"
+        },
+        {
+          "icone": "building",
+          "texte": "Soutien politique"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Scandale en cours"
+        }
+      ],
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "01/12",
+        "url": "https://www.lemonde.fr/international/article/2026/12/01/comment-jensen-huang-est-devenu-indispensable-a-donald-trump_6817012_3210.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Amazon lance ses agents IA",
+      "voix": "Deuxième info : Amazon développe des agents d'IA capables d'aider à modifier des documents, des feuilles de calcul et des présentations. Ces agents d'IA peuvent effectuer des corrections et ajouter des commentaires directement sur ces types de fichiers.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "IA aide à l'écriture"
+        },
+        {
+          "icone": "device-laptop",
+          "texte": "Modification de documents"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Fonctionnalités en ligne"
+        }
+      ],
+      "info": 2,
+      "source": {
+        "nom": "Ars Technica",
+        "date": "30/11",
+        "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Impôts : vos publications, sources d'Informations",
+      "voix": "Troisième info, chez nous : Le gouvernement camerounais prévoit d’autoriser les agents fiscaux à utiliser les contenus publiés sur les réseaux sociaux pour collecter des informations. Cela inclut les publications accessibles sur Facebook, TikTok, Instagram, YouTube et d’autres plateformes numériques.",
+      "etapes": [
+        {
+          "icone": "server",
+          "texte": "Données publiques"
+        },
+        {
+          "icone": "eye",
+          "texte": "Surveillance des réseaux"
+        },
+        {
+          "icone": "database",
+          "texte": "Informations fiscales"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Nouvelle méthode de contrôle"
+        }
+      ],
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "30/11",
+        "url": "https://www.digitalbusiness.africa/fiscalite-le-cameroun-veut-autoriser-les-impots-a-exploiter-vos-publications-sur-facebook-tiktok-et-les-autres-reseaux-sociaux/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle te surprend le plus ?",
+      "voix": "Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain."
+    }
+  ]
+}

@@ -1,0 +1,2762 @@
+{
+  "date": "2026-12-01",
+  "genere": "2026-12-01T07:18:01.609Z",
+  "heures": 36,
+  "flux": [
+    {
+      "source": "Numerama",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Frandroid",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "01net",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Le Monde Pixels",
+      "ok": true,
+      "nombre": 8
+    },
+    {
+      "source": "Siècle Digital",
+      "ok": true,
+      "nombre": 6
+    },
+    {
+      "source": "ActuIA",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Journal du Geek",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Socialnetlink",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Digital Business Africa",
+      "ok": true,
+      "nombre": 7
+    },
+    {
+      "source": "TechCabal",
+      "ok": true,
+      "nombre": 9
+    },
+    {
+      "source": "WeeTracker",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Tech In Africa",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "TechAfrica News",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Ventureburn",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Rest of World",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "The Verge",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "TechCrunch",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Ars Technica",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "MIT Technology Review",
+      "ok": true,
+      "nombre": 5
+    },
+    {
+      "source": "Hugging Face",
+      "ok": true,
+      "nombre": 5
+    },
+    {
+      "source": "Google AI",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "OpenAI",
+      "ok": true,
+      "nombre": 3
+    }
+  ],
+  "selection": [
+    "2026-12-01-022",
+    "2026-12-01-048",
+    "2026-12-01-065"
+  ],
+  "items": [
+    {
+      "id": "2026-12-01-001",
+      "titre": "La batterie de la Switch 2 européenne est bien plus facile à remplacer",
+      "resume": "La Switch 2 européenne a quelque chose en plus : il est plus facile de remplacer les batteries de la console et de ses Joy-Con. iFixit a démonté cette nouvelle version, et le résultat est là. Dommage pour le reste du monde (et pour l'environnement).",
+      "lien": "https://www.journaldugeek.com/2026/12/01/la-batterie-de-la-switch-2-europeenne-est-bien-plus-facile-a-remplacer/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-01T07:03:46.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 0
+    },
+    {
+      "id": "2026-12-01-002",
+      "titre": "One UI 10 : Samsung garderait finalement le nom de sa surcouche",
+      "resume": "Galaxy OS, ce ne sera sans doute pas pour tout de suite. Le code de One UI 9.5 mentionne déjà One UI 10 à plusieurs reprises, ce qui remet sérieusement en cause la rumeur d'un changement de nom.",
+      "lien": "https://www.frandroid.com/marques/samsung/3347457_one-ui-10-samsung-garderait-finalement-le-nom-de-sa-surcouche",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T07:02:07.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 1
+    },
+    {
+      "id": "2026-12-01-003",
+      "titre": "Audi met un moteur essence dans son gigantesque SUV électrique : voici pourquoi",
+      "resume": "Audi sort l’E7X, un monstrueux SUV équipé d’une motorisation assez particulière. L’engin embarque en effet un bloc essence servant à alimenter un moteur électrique qui entraîne à son tour les roues du véhicule. De quoi mettre de côté les problèmes d’autonomie.",
+      "lien": "https://www.01net.com/actualites/audi-met-moteur-essence-dans-gigantesque-suv-electrique-voici-pourquoi.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-01T07:01:56.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 2
+    },
+    {
+      "id": "2026-12-01-004",
+      "titre": "WhatsApp ne fonctionne plus sur les iPhone restés sous une ancienne version d’iOS",
+      "resume": "WhatsApp ne fonctionne plus sur les iPhone restés sous une version d’iOS antérieure à la 15.5, et l’application déconnecte les comptes qu’elle juge compromis par un logiciel malveillant.",
+      "lien": "https://www.frandroid.com/os/ios/3347463_whatsapp-ne-fonctionne-plus-sur-les-iphone-restes-sous-une-ancienne-version-dios",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T07:01:49.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 3
+    },
+    {
+      "id": "2026-12-01-005",
+      "titre": "Téléviseur Ambilight, Zenbook OLED, Galaxy S26 FE : E.Leclerc baisse le prix de trois beaux cadeaux tech pour Noël [Sponso]",
+      "resume": "E.Leclerc pense à celles et ceux qui n’ont pas trouvé leur bonheur pendant le Black Friday avec des offres tech intéressantes : un téléviseur Philips QLED 4K à 643 €, un PC portable ASUS Zenbook endurant à -230 € et un smartphone Samsung Galaxy performant qui perd 150 €.",
+      "lien": "https://www.frandroid.com/produits-android/tv-connectee-produits/3342765_televiseur-ambilight-zenbook-oled-galaxy-s26-fe-e-leclerc-baisse-le-prix-de-trois-beaux-cadeaux-tech-pour-noel",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T07:01:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 4
+    },
+    {
+      "id": "2026-12-01-006",
+      "titre": "Eight Sleep offers free replacements after update disables some of its older devices",
+      "resume": "Multiple Eight Sleep users reported this month that their devices have been bricked.",
+      "lien": "https://techcrunch.com/2026/11/30/eight-sleep-offers-free-replacements-after-update-disables-some-of-its-older-devices/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-12-01T06:54:40.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 5
+    },
+    {
+      "id": "2026-12-01-007",
+      "titre": "Samsung prépare une alerte « humidité détectée » qui pousserait à sauvegarder son smartphone Galaxy avant qu’il ne lâche",
+      "resume": "Samsung prépare une alerte qui, lorsqu'un Galaxy détecte de l'humidité, pousserait à sauvegarder ses données dans le cloud avant une éventuelle panne. Bonne idée sur le papier, mais pour l'instant, ce n'est que du code découvert dans une application.",
+      "lien": "https://www.frandroid.com/marques/samsung/3347455_samsung-prepare-une-alerte-humidite-detectee-qui-pousserait-a-sauvegarder-son-smartphone-galaxy-avant-quil-ne-lache",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T06:52:52.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 6
+    },
+    {
+      "id": "2026-12-01-008",
+      "titre": "OpenAI accuse Apple de lui avoir volé des secrets : la guerre de l’iPhone et de ChatGPT s’envenime",
+      "resume": "La bataille judiciaire entre Apple et OpenAI change de dimension : les deux géants s'accusent désormais mutuellement, dans le même procès, d'avoir pillé leurs secrets industriels.",
+      "lien": "https://www.frandroid.com/culture-tech/juridique/3347427_openai-accuse-apple-de-lui-avoir-vole-des-secrets-la-guerre-de-liphone-et-de-chatgpt-senvenime",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T06:36:45.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 6.4,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 7
+    },
+    {
+      "id": "2026-12-01-009",
+      "titre": "« Aucune conséquence concrète » : non, Anthropic n’a pas trouvé une faille dans le chiffrement du web",
+      "resume": "Après beaucoup de peur et de spéculations, Anthropic a détaillé la nature des découvertes faites par son IA dans le secteur de la cybersécurité. Alors qu’on s’attendait à une faille critique dans l'algorithme de chiffrement RSA-2048, il n’en est rien heureusement.",
+      "lien": "https://www.frandroid.com/culture-tech/web/3347431_aucune-consequence-concrete-non-anthropic-na-pas-trouve-une-faille-dans-le-chiffrement-du-web",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T06:35:23.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 6.4,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 8
+    },
+    {
+      "id": "2026-12-01-010",
+      "titre": "Tesla peut se réjouir : les Pays-Bas dressent un bilan positif du FSD",
+      "resume": "Sept mois après l’homologation du FSD aux Pays-Bas, la RDW ne rapporte aucun incident majeur. Cet avis pourrait peser sur le vote européen qui devrait avoir lieu le 15 décembre prochain.",
+      "lien": "https://www.01net.com/actualites/tesla-peut-se-rejouir-les-pays-bas-dressent-un-bilan-positif-du-fsd.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-01T06:33:34.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 9
+    },
+    {
+      "id": "2026-12-01-011",
+      "titre": "L’iPod nano de 2012 se met à iOS",
+      "resume": "Il avait déjà la tête d’un iPod touch miniature. Voilà que le dernier iPod nano peut aussi faire tourner les applications de l’iPhone, grâce à un portage (non officiel bien sûr). De quoi relancer une partie de Doodle Jump sur un écran de 2,5 pouces !",
+      "lien": "https://www.journaldugeek.com/2026/12/01/lipod-nano-de-2012-se-met-a-ios/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-01T06:30:20.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 10
+    },
+    {
+      "id": "2026-12-01-012",
+      "titre": "Jouer à des jeux Windows sur Mac : pourquoi le passage de Wine en natif sur puces Apple Silicon promet jusqu’à 20 FPS en plus",
+      "resume": "Wine, le moteur libre qui permet de lancer des jeux et logiciels Windows sur Mac, fonctionne désormais sans Rosetta 2 sur les puces Apple Silicon. Un tournant vital pour les joueurs, alors qu'Apple s'apprête à restreindre son traducteur Intel dès macOS 28.",
+      "lien": "https://www.frandroid.com/os/macos/3347429_jouer-a-des-jeux-windows-sur-mac-pourquoi-le-passage-de-wine-en-natif-sur-puces-apple-silicon-promet-jusqua-20-fps-en-plus",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T06:29:56.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 11
+    },
+    {
+      "id": "2026-12-01-013",
+      "titre": "👨🏿‍🚀TechCabal Daily – Nigeria’s wireless tax",
+      "resume": "In today's edition: Nigeria to tax foreign digital firms &#124;&#124; Kenyans invest $65 million in Dangote IPO &#124;&#124; Ghana caps transfers after cyberattacks &#124;&#124; SADC seeks common data protection rules",
+      "lien": "https://techcabal.com/2026/12/01/%f0%9f%91%a8%f0%9f%8f%bf%f0%9f%9a%80techcabal-daily-nigerias-wireless-tax/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-12-01T06:25:37.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 12
+    },
+    {
+      "id": "2026-12-01-014",
+      "titre": "Orange divise par deux le prix de sa fibre, une offre qui ne concerne pas tout le monde",
+      "resume": "Orange propose aux 18-26 ans sa fibre jusqu'à 2 Gb/s avec Livebox 6 pour 24,99 euros par mois au lieu de 49,99 euros. La remise de 25 euros s'applique chaque mois jusqu'aux 26 ans révolus du client.",
+      "lien": "https://www.frandroid.com/bons-plans/3346833_orange-divise-par-deux-le-prix-de-sa-fibre-une-offre-qui-ne-concerne-pas-tout-le-monde",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T06:14:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 13
+    },
+    {
+      "id": "2026-12-01-015",
+      "titre": "Pourquoi votre PC portable Windows se vide quand il est en veille (là où un MacBook ne bouge pas) et comment y remédier",
+      "resume": "Sur un PC portable Windows récent, la mise en veille laisse désormais l'ordinateur vivre écran éteint, exactement comme un smartphone. Quand tout tourne rond, il ne perd que quelques pourcents par nuit, mais un seul mauvais réglage suffit à le retrouver brûlant et à plat au fond du sac.",
+      "lien": "https://www.frandroid.com/produits-android/ordinateurs/pc-portables/3346495_pourquoi-votre-pc-portable-windows-se-vide-la-nuit-la-ou-un-macbook-ne-bouge-pas-et-comment-y-remedier",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-01T06:10:20.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 14
+    },
+    {
+      "id": "2026-12-01-016",
+      "titre": "Some of the best Sony, LG, and TCL TVs are still over 50 percent off for Cyber Monday",
+      "resume": "Most of us spend a lot of time with our TVs, be it watching movies, TV shows, and the news or playing games. It’s part of being a fan of technology. And while they’re big purchases, they can last for years. But eventually, the time comes when we need a new one. Has that time [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T06:08:37.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 2,
+      "groupe": 15
+    },
+    {
+      "id": "2026-12-01-017",
+      "titre": "Cyberattaque au CHU de Bordeaux : les données de patients ont été dérobées, la série noire continue",
+      "resume": "Le CHU de Bordeaux a été victime d'une cyberattaque. Des pirates ont dérobé environ 30 Go de données, dont 2 Go d'informations issues du dossier patient informatisé. L'hôpital ignore encore combien de personnes sont concernées. Une semaine plus tôt, le CHU de la Guadeloupe avait lui aussi été pris pour cible par des cybercriminels.",
+      "lien": "https://www.01net.com/actualites/cyberattaque-chu-bordeaux-donnees-patients-derobees-serie-noire-continue.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-01T06:03:08.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 16
+    },
+    {
+      "id": "2026-12-01-018",
+      "titre": "Apple ressort ses produits (RED), mais l’iPhone passe son tour",
+      "resume": "Du rouge, un peu ou beaucoup selon le produit. Apple relance sa collection (RED) avec cinq éditions spéciales à l’occasion de la Journée mondiale de lutte contre le sida. Une partie des bénéfices sera reversée au Fonds mondial.",
+      "lien": "https://www.journaldugeek.com/2026/12/01/apple-ressort-ses-produits-red-mais-liphone-passe-son-tour/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-01T06:02:29.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 17
+    },
+    {
+      "id": "2026-12-01-019",
+      "titre": "« Top 5 des suppléments pour perdre 18 kg » : derrière les publicités « minceur » omniprésentes sur Internet, les pratiques douteuses d’une entreprise lituanienne",
+      "resume": "En partenariat avec plusieurs médias internationaux, « Le Monde » lève sur le voile sur Kilo, une entreprise lituanienne qui génère des centaines de millions d’euros de chiffre d’affaires grâce à des annonces douteuses pour perdre du poids.",
+      "lien": "https://www.lemonde.fr/pixels/article/2026/12/01/top-5-des-supplements-pour-perdre-18-kg-derriere-les-publicites-minceur-omnipresentes-sur-internet-les-pratiques-douteuses-d-une-entreprise-lituanienne_6817146_4408996.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-01T06:00:06.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 18
+    },
+    {
+      "id": "2026-12-01-020",
+      "titre": "The best last-minute deals to grab for Cyber Monday",
+      "resume": "Editor’s note: That’s a wrap on our Cyber Monday 2026 coverage! We will no longer be updating this post; however, if you’d like to peruse all our shopping coverage — including the discounts you may have missed — be sure to check out our guide to Cyber Monday 2026. Cyber Monday is drawing to a [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T06:00:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 2,
+      "groupe": 15
+    },
+    {
+      "id": "2026-12-01-021",
+      "titre": "Africa’s Loftyinc Capital closes $60M fund to back early-stage startups",
+      "resume": "Loftyinc Capital announced Tuesday the close of a $60 million fund called “Alpha.”",
+      "lien": "https://techcrunch.com/2026/11/30/africas-loftyinc-capital-announces-60m-fund-to-back-companies-across-the-continent/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-12-01T06:00:00.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 19
+    },
+    {
+      "id": "2026-12-01-022",
+      "titre": "Comment Jensen Huang est devenu indispensable à Donald Trump",
+      "resume": "Au cœur d’un retentissant scandale, l’emblématique patron de Nvidia est un des grands soutiens du président des Etats-Unis, qui l’a imposé de nouveau à la tête de son groupe, onze jours après qu’il a dû démissionner le 12 novembre. Il doit s’expliquer devant le Congrès à partir de mardi sur ses aventures extraconjugales avec une femme soupçonnée d’être une espionne chinoise.",
+      "lien": "https://www.lemonde.fr/international/article/2026/12/01/comment-jensen-huang-est-devenu-indispensable-a-donald-trump_6817012_3210.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-01T04:45:10.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 7.3,
+      "raisons": [
+        "repris par 2 médias",
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 2,
+      "groupe": 20
+    },
+    {
+      "id": "2026-12-01-023",
+      "titre": "« On devient tous des influenceurs malgré nous » : pour être repéré au travail, cette injonction à être visible en ligne qui fatigue les jeunes actifs",
+      "resume": "Des industries créatives aux supermarchés, plus grand monde n’échappe à la nécessité de montrer sa tête sur les réseaux sociaux pour se faire remarquer professionnellement. Des jeunes consacrent un temps considérable à vendre leur activité et leur image en ligne, au risque de perdre de vue le cœur initial de leur métier.",
+      "lien": "https://www.lemonde.fr/campus/article/2026/12/01/on-devient-tous-des-influenceurs-malgre-nous-pour-etre-repere-au-travail-cette-injonction-a-etre-visible-en-ligne-qui-fatigue-les-jeunes-actifs_6816981_4401467.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-01T04:30:10.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.8,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 21
+    },
+    {
+      "id": "2026-12-01-024",
+      "titre": "Au Canada, le gouvernement dit avoir été victime d’une cyberattaque menée avec « des outils assistés par l’IA »",
+      "resume": "La ministre des affaires étrangères a notamment fait état d’une « faille de cybersécurité » portant atteinte au portail de contrôle des licences d’exportations d’armes.",
+      "lien": "https://www.lemonde.fr/international/article/2026/12/01/au-canada-le-gouvernement-dit-avoir-ete-victime-d-une-cyberattaque-menee-avec-l-aide-de-l-ia_6816979_3210.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-01T04:25:26.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.8,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 22
+    },
+    {
+      "id": "2026-12-01-025",
+      "titre": "Bose’s latest QuietComfort Headphones are still nearly half off for Cyber Monday",
+      "resume": "Cyber Monday is almost over, but there’s still time to save on an excellent set of headphones. The Bose QC Headphones Gen 2 are on sale in select colors at multiple retailers and directly from Bose, which offers several exclusive shades. Specifically, the mint (Amazon, Best Buy), green (Amazon, Best Buy), and brown (Amazon, Best [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1047576/bose-quietcomfort-headphones-gen-2-cyber-monday-2026-deal-sale",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T03:12:56.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 23
+    },
+    {
+      "id": "2026-12-01-026",
+      "titre": "These are the Switch 2 deals we’d pick up before Cyber Monday closes out",
+      "resume": "Cyber Monday is in its final hours, but you still have time to save on a selection of great gaming gear, especially if you’re a Nintendo fan. Right now, for example, you can pick up a Switch 2 with a copy of Mario Kart World for $50 off, which is a rare discount and a [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1047327/nintendo-switch-2-cyber-monday-2026-accessory-console-deals-sale",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T02:46:53.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 2,
+      "groupe": 15
+    },
+    {
+      "id": "2026-12-01-027",
+      "titre": "IA : Anthropic assure avoir ralenti le rythme de développement de son nouveau modèle pour davantage vérifier sa sécurité",
+      "resume": "Ce report est prévu jusqu’à janvier 2027, fait savoir le PDG de l’entreprise, Dario Amodei, qui précise que cette décision n’est pas liée à des incidents. Le groupe procédera ensuite à une évaluation pour décider d’une éventuelle prolongation.",
+      "lien": "https://www.lemonde.fr/pixels/article/2026/12/01/ia-anthropic-annonce-ralentir-de-six-semaines-le-rythme-de-developpement-de-son-nouveau-modele_6816814_4408996.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-01T01:41:27.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 6,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 24
+    },
+    {
+      "id": "2026-12-01-028",
+      "titre": "Many of our favorite holiday gifts are heavily discounted for Cyber Monday",
+      "resume": "Cyber Monday can be a great time to get some holiday shopping done, but sifting through thousands upon thousands of discounts can take a while. Luckily for you, we’ve revisited our past holiday gift guides and rounded up the best discounts on the litany of presents we’ve recommended over the past several years. Our picks [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1046897/best-cyber-monday-gift-deals-2026",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T01:00:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 25
+    },
+    {
+      "id": "2026-12-01-029",
+      "titre": "The SE 3 is the Apple Watch most people should buy on Cyber Monday",
+      "resume": "Thanks to an ongoing Black Friday / Cyber Monday promotion, the Apple Watch SE 3 is on sale in the 40mm / GPS configuration at Amazon and Target starting around $179 ($70 off), $20 less than its previous low. The 44mm variant, meanwhile, is on sale at Amazon and Target starting at around $209 (also [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1040313/apple-watch-se-3-black-friday-2026-deal-sale",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T00:44:30.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 26
+    },
+    {
+      "id": "2026-12-01-030",
+      "titre": "The 72 best last-minute Cyber Monday deals still available for $100 or less",
+      "resume": "Between holiday travel, gifts, and the rising cost of almost everything, expenses can quickly add up this time of year. Thankfully, you don’t have to dip too far into your savings to take advantage of some of the best Cyber Monday deals we’ve seen… as long as you act fast. Below, we’ve rounded up a [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1043445/black-friday-best-cheap-tech-deals-under-100-2026",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T00:24:30.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 2,
+      "groupe": 15
+    },
+    {
+      "id": "2026-12-01-031",
+      "titre": "8BitDo’s Ultimate 2 is a Verge-favorite controller that’s rarely under $50 dollars",
+      "resume": "Looking for a compact, capable gaming controller at an excellent price? The 8BitDo Ultimate 2 Bluetooth is currently on sale for between $45 and $48 at Amazon, depending on color, and $52.49 at Best Buy, a nice discount from its usual price of $69.99. With TMR joysticks, adjustable trigger pull distances, and customizable back buttons, [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1046779/8bitdo-ultimate-2-bluetooth-controller-cyber-monday-2026-deal-sale",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-01T00:00:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.4,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 27
+    },
+    {
+      "id": "2026-12-01-032",
+      "titre": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
+      "resume": "\"We made our accounting folks extremely ecstatic.\"",
+      "lien": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T23:29:26.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 28
+    },
+    {
+      "id": "2026-12-01-033",
+      "titre": "Allstate’s tech outage enters second week as some systems come back online",
+      "resume": "Employees are turning to Reddit for tech support as the insurer has yet to publicly explain what caused the outage.",
+      "lien": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T23:27:25.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 29
+    },
+    {
+      "id": "2026-12-01-034",
+      "titre": "I love this gaming ‘laptop,’ and now that it’s $500 off for Cyber Monday, you can too",
+      "resume": "I have an unhealthy love for the Asus ROG Flow Z13. I was so intrigued by the chunky “Surface Pro for gamers” tablet / laptop hybrid when I reviewed it that it’s lived rent-free in my head ever since. It’s a pricey Windows tablet built for gaming, and it uses a specialized AMD APU with [&#8230;]",
+      "lien": "https://www.theverge.com/games/1047177/asus-rog-flow-z13-gaming-laptop-tablet-cyber-monday-2026-deal-sale",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-11-30T23:10:39.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 30
+    },
+    {
+      "id": "2026-12-01-035",
+      "titre": "Anthropic says its AI hasn’t broken current encryption standards",
+      "resume": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [&#8230;]",
+      "lien": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-11-30T23:06:28.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.8,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 31
+    },
+    {
+      "id": "2026-12-01-036",
+      "titre": "Nine European gadgets worth gifting this holiday season",
+      "resume": "While browsing the aisles of consumer gadgets show IFA Berlin, we found some very cool European gadgets that would make great gifts for the tech lovers in your life.",
+      "lien": "https://techcrunch.com/2026/11/30/nine-european-gadgets-worth-gifting-this-holiday-season/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T22:40:40.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 32
+    },
+    {
+      "id": "2026-12-01-037",
+      "titre": "Kepler Raises $430M to Expand Satellite Network and Space Infrastructure",
+      "resume": "Kepler Raises $430M Series D Financing Canadian space infrastructure provider Kepler Communications has secured $430 million in a Series D round of equity financing led by Georgian. The Toronto-based company The post Kepler Raises $430M to Expand Satellite Network and Space Infrastructure appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/kepler-communications-430m-satellite-network/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T22:34:51.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.3,
+      "raisons": [
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 33
+    },
+    {
+      "id": "2026-12-01-038",
+      "titre": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+      "resume": "Platform review process can't keep up with \"the recent substantial increase in games.\"",
+      "lien": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T22:19:21.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 3.3,
+      "raisons": [
+        "IA",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 34
+    },
+    {
+      "id": "2026-12-01-039",
+      "titre": "FlyerFT Secures $45M to Expand Wealth Management Trading and AI Platform",
+      "resume": "FlyerFT Secures $45M Strategic Investment Flyer Financial Technologies, known as FlyerFT, has secured $45 million in strategic investment led by Primus Capital. The investment gives Primus a minority stake in The post FlyerFT Secures $45M to Expand Wealth Management Trading and AI Platform appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/flyerft-45m-wealth-management-investment/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T22:15:47.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 4.2,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 35
+    },
+    {
+      "id": "2026-12-01-040",
+      "titre": "State of Open Source on Hugging Face: Fall 2026",
+      "resume": "",
+      "lien": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "source": "Hugging Face",
+      "langue": "en",
+      "date": "2026-11-30T22:15:02.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 3.2,
+      "raisons": [
+        "IA",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 36
+    },
+    {
+      "id": "2026-12-01-041",
+      "titre": "China’s new export rules may block US access to robotics hardware",
+      "resume": "US companies like Tesla still depend heavily on China’s robotics supply chain.",
+      "lien": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T22:07:30.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.2,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 37
+    },
+    {
+      "id": "2026-12-01-042",
+      "titre": "HPS Investment Partners Raises $570M to Support $7B CLO Issuance",
+      "resume": "HPS Closes Inaugural CLO Equity Fund HPS Investment Partners, a BlackRock firm that manages credit-focused alternative investment strategies, has raised over $570 million for its inaugural captive CLO equity fund. The post HPS Investment Partners Raises $570M to Support $7B CLO Issuance appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/hps-investment-partners-570m-clo-equity-fund/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T22:01:28.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.2,
+      "raisons": [
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 38
+    },
+    {
+      "id": "2026-12-01-043",
+      "titre": "Apple launches its first (RED) products in three years",
+      "resume": "(RED) Apple products return for World AIDS day.",
+      "lien": "https://arstechnica.com/gadgets/2026/11/apple-launches-its-first-red-products-in-three-years/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T21:27:12.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.7,
+      "raisons": [
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 39
+    },
+    {
+      "id": "2026-12-01-044",
+      "titre": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+      "resume": "A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or enforcement.",
+      "lien": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T21:17:40.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.7,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 40
+    },
+    {
+      "id": "2026-12-01-045",
+      "titre": "Core Scientific Secures $1.125B to Expand AI Data Centre Infrastructure",
+      "resume": "Core Scientific Secures $1.125B Credit Agreement Core Scientific has secured a $1.125 billion delayed-draw bridge credit facility. The financing is for its high-density colocation data center developments that serve artificial The post Core Scientific Secures $1.125B to Expand AI Data Centre Infrastructure appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/core-scientific-secures-1-125b-ai-data-centres/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T21:12:44.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 4.2,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 41
+    },
+    {
+      "id": "2026-12-01-046",
+      "titre": "Nvidia is reportedly considering ‘sweeping changes’ to its board following the Jensen Huang crisis",
+      "resume": "The chipmaker's reported decision to make big changes to its board takes place in the wake of the scandal involving its CEO and Alice Huang, a woman accused of being a Chinese spy.",
+      "lien": "https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T20:59:55.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.6,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 42
+    },
+    {
+      "id": "2026-12-01-047",
+      "titre": "CMI Financial Group Secures $100M to Launch FlexPath Mortgages",
+      "resume": "CMI Secures $100M to Launch FlexPath CMI Financial Group has received a $100 million institutional investment to fund its FlexPath mortgage program. The Canadian non-bank lender will be providing the The post CMI Financial Group Secures $100M to Launch FlexPath Mortgages appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/cmi-financial-group-100m-flexpath-mortgage-program/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T20:31:26.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.1,
+      "raisons": [
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 43
+    },
+    {
+      "id": "2026-12-01-048",
+      "titre": "Amazon takes another shot at productivity software, this time with AI agents",
+      "resume": "AI agents can make edits, leave comments on documents, spreadsheets, presentations.",
+      "lien": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T20:13:36.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 7.1,
+      "raisons": [
+        "repris par 2 médias",
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 2,
+      "groupe": 44
+    },
+    {
+      "id": "2026-12-01-049",
+      "titre": "Allink Biotherapeutics Raises $70M to Advance Cancer Drug Development",
+      "resume": "AllinkBio Raises $70M Series B Funding Shanghai-based Allink Biotherapeutics (AllinkBio) has raised more than $70 million in Series B funding. The clinical-stage biotechnology company develops antibody-drug conjugates (ADCs) and multispecific The post Allink Biotherapeutics Raises $70M to Advance Cancer Drug Development appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/allinkbio-raises-70m-series-b-adc-development/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T20:12:13.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.1,
+      "raisons": [
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 45
+    },
+    {
+      "id": "2026-12-01-050",
+      "titre": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
+      "resume": "OpenAI's latest model found the obscure French nobleman behind an anonymous 1808 sketchbook.",
+      "lien": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T20:09:28.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.6,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 46
+    },
+    {
+      "id": "2026-12-01-051",
+      "titre": "Apis Partners takes majority stake in African logistics fintech Korridor",
+      "resume": "UK private equity firm Apis Partners has acquired a majority stake in Korridor, a Mauritius-headquartered fintech that handles payments for cross-border truck fleets in Africa. Neither side has disclosed the deal value or the exact size of the stake. The investment comes from Apis&#8217;s third growth fund, which closed at $1.23 billion in May 2026. [&#8230;] The post Apis Partners takes majority stake in African…",
+      "lien": "https://www.techinafrica.com/apis-partners-takes-majority-stake-in-african-logistics-fintech-korridor/",
+      "source": "Tech In Africa",
+      "langue": "en",
+      "date": "2026-11-30T20:06:14.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 47
+    },
+    {
+      "id": "2026-12-01-052",
+      "titre": "South Africa’s Hyperion raises $1.5m seed to build enterprise AI for African businesses",
+      "resume": "South African startup Hyperion has raised $1.5 million in seed funding to build artificial intelligence products for enterprises. The company hasn&#8217;t said who led the round. The raise marks a clear change in direction. Hyperion started out in developer training and online education; it taught Python and ran an online learning system built for students [&#8230;] The post South Africa&#8217;s Hyperion raises…",
+      "lien": "https://www.techinafrica.com/south-africas-hyperion-raises-1-5m-seed-to-build-enterprise-ai-for-african-businesses/",
+      "source": "Tech In Africa",
+      "langue": "en",
+      "date": "2026-11-30T20:03:52.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 4.1,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 48
+    },
+    {
+      "id": "2026-12-01-053",
+      "titre": "DSA: Brussels makes Meta simplify reporting of illegal content on Facebook and Instagram",
+      "resume": "The European Commission has made Meta's commitments binding: illegal content can be reported in two clicks instead of 11 to 20, and appeals can be better argued. Meta has four months to comply.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/dsa-meta-commitments-reporting-illegal-content/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T20:00:05.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.6,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 49
+    },
+    {
+      "id": "2026-12-01-054",
+      "titre": "DSA : Bruxelles oblige Meta à simplifier le signalement des contenus illicites sur Facebook et Instagram",
+      "resume": "La Commission européenne a rendu contraignants les engagements de Meta : signalement d'un contenu illicite en deux clics au lieu de 11 à 20, recours mieux argumentés. Le groupe a quatre mois pour les appliquer.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/dsa-meta-engagements-signalement-contenus-illicites/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T20:00:00.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.6,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 49
+    },
+    {
+      "id": "2026-12-01-055",
+      "titre": "The best Black Friday deals Ars could find, updated for Cyber Monday",
+      "resume": "Perhaps some commerce to help all the Turkey Day leftovers go down easier?",
+      "lien": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T19:45:37.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 2,
+      "groupe": 15
+    },
+    {
+      "id": "2026-12-01-056",
+      "titre": "Trump FCC chair shrugs off ABC's court win, vows to keep punishing TV networks",
+      "resume": "FCC targeting TV broadcasters \"on dozens of different fronts,\" Brendan Carr says.",
+      "lien": "https://arstechnica.com/tech-policy/2026/11/trump-fcc-chair-shrugs-off-abcs-court-win-vows-to-keep-punishing-tv-networks/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T19:38:05.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 50
+    },
+    {
+      "id": "2026-12-01-057",
+      "titre": "Automattic’s troubles continue with more layoffs, sources say",
+      "resume": "Sources tell TechCrunch that Automattic let go of north of 30 employees in November, following an earlier round of cuts in October.",
+      "lien": "https://techcrunch.com/2026/11/30/automattics-troubles-continue-with-more-layoffs-sources-say/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T19:14:57.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1,
+      "raisons": [],
+      "nbSources": 1,
+      "groupe": 51
+    },
+    {
+      "id": "2026-12-01-058",
+      "titre": "Lotte E&C Raises $822M to Fund Construction Project Completions",
+      "resume": "Lotte E&#38;C Raises $822M in Construction Financing South Korean construction company Lotte Engineering &#38; Construction has raised approximately $822 million in financing ahead of a busy completion schedule next year. The post Lotte E&C Raises $822M to Fund Construction Project Completions appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/lotte-ec-raises-822m-construction-projects/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T19:13:18.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 52
+    },
+    {
+      "id": "2026-12-01-059",
+      "titre": "Anthropic repousse volontairement la sortie de son prochain modèle d’IA pour Claude, voici la raison",
+      "resume": "Anthropic a décidé de mettre en pause le développement de sa prochaine IA, afin de se focaliser sur la sécurité et l'alignement.",
+      "lien": "https://www.journaldugeek.com/2026/11/30/anthropic-repousse-volontairement-la-sortie-de-son-prochain-modele-dia-pour-claude-voici-la-raison/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T19:11:36.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 5.5,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 53
+    },
+    {
+      "id": "2026-12-01-060",
+      "titre": "iPhone 18 Pro, Pixel 11 Pro, Galaxy S26 Ultra : avec la même IA locale, le temps de réponse va presque du simple au quadruple",
+      "resume": "Après notre classement des meilleures IA du cloud , place aux modèles capables de tourner directement dans votre smartphone, en mode avion et sans envoyer vos données sur un serveur. Un poids plume y crée la surprise, mais la vraie leçon concerne votre prochain téléphone : à modèle identique, l'iPhone 18 Pro répond presque quatre fois plus vite que le Pixel 11 Pro .",
+      "lien": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3347417_iphone-18-pro-pixel-11-pro-galaxy-s26-ultra-avec-la-meme-ia-locale-le-temps-de-reponse-va-presque-du-simple-au-quadruple",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-11-30T19:11:02.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 5.5,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 54
+    },
+    {
+      "id": "2026-12-01-061",
+      "titre": "Comment les jeux vidéo développés avec l’IA envahissent la plateforme Steam",
+      "resume": "La boutique de référence pour le jeu vidéo sur PC fait face à une prolifération inédite de titres développés à la va-vite. Une menace nouvelle pour les studios qui, déjà fragilisés, estiment que leurs jeux sont ainsi invisibilisés, copiés et dévalorisés.",
+      "lien": "https://www.lemonde.fr/pixels/article/2026/11/30/comment-les-jeux-video-developpes-avec-l-ia-envahissent-la-plateforme-steam_6816680_4408996.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-11-30T19:00:11.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4,
+      "raisons": [
+        "IA",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 55
+    },
+    {
+      "id": "2026-12-01-062",
+      "titre": "Un rapport remis à la Commission européenne prône une accélération de l’usage de l’IA dans l’industrie ou l’agriculture",
+      "resume": "Jim Hagemann Snabe, président du conseil de surveillance de Siemens et rapporteur spécial de la Commission pour le développement de l’intelligence artificielle dans l’industrie, a rendu son rapport lundi 30 novembre. Pour lui, il faut aller vite et accepter des révolutions, y compris la fin de l’industrie automobile.",
+      "lien": "https://www.lemonde.fr/economie/article/2026/11/30/un-rapport-remis-a-la-commission-prone-une-acceleration-de-l-usage-de-l-ia-dans-l-industrie-ou-l-agriculture_6816678_3234.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-11-30T18:45:02.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4,
+      "raisons": [
+        "IA",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 56
+    },
+    {
+      "id": "2026-12-01-063",
+      "titre": "Iron Man par EA : une annonce imminente aux Game Awards ?",
+      "resume": "Iron Man va-t-il enfin sortir de l'ombre ? Quatre ans après son annonce, un insider promet un grand retour d'ici deux semaines, et les Game Awards tombent à pic.",
+      "lien": "https://www.journaldugeek.com/2026/11/30/iron-man-par-ea-une-annonce-imminente-aux-game-awards/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T18:34:52.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.9,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 57
+    },
+    {
+      "id": "2026-12-01-064",
+      "titre": "Nvidia pressured to release Trump transcript before Congress grills Jensen Huang",
+      "resume": "Jensen Huang faces lawmakers who suspect he sold out US for Nvidia’s gain.",
+      "lien": "https://arstechnica.com/tech-policy/2026/11/nvidia-ceo-faces-congressional-grilling-on-china-spying-megaspeed-trump-ties/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T18:28:09.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 6.9,
+      "raisons": [
+        "repris par 2 médias",
+        "IA",
+        "grand nom de la tech"
+      ],
+      "nbSources": 2,
+      "groupe": 20
+    },
+    {
+      "id": "2026-12-01-065",
+      "titre": "Fiscalité : le Cameroun veut autoriser les Impôts à exploiter vos publications sur Facebook, TikTok et les autres réseaux sociaux",
+      "resume": "Les publications des contribuables camerounais sur Facebook, TikTok, Instagram, YouTube, X et d’autres plateformes numériques pourraient bientôt constituer des sources de renseignements pour l’administration fiscale. Le projet de loi de finances 2027 prévoit d’autoriser les agents des Impôts à collecter et à exploiter les contenus librement accessibles au public, notamment ceux relatifs aux activités, au [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/fiscalite-le-cameroun-veut-autoriser-les-impots-a-exploiter-vos-publications-sur-facebook-tiktok-et-les-autres-reseaux-sociaux/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T18:24:19.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 6.4,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 58
+    },
+    {
+      "id": "2026-12-01-066",
+      "titre": "AI has helped crack the No. 1 problem in math. What now?",
+      "resume": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. At a conference in the UK’s Houses of Parliament last week, Timothy Gowers, a mathematician at the University of Cambridge who won the Fields Medal (the most prestigious prize in math) in&#8230;",
+      "lien": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+      "source": "MIT Technology Review",
+      "langue": "en",
+      "date": "2026-11-30T18:19:07.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.9,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 59
+    },
+    {
+      "id": "2026-12-01-067",
+      "titre": "The Star Wars: Starfighter teaser is finally here",
+      "resume": "Gosling plays a cynical rogue with a mysterious past \"on a crash course with destiny.\"",
+      "lien": "https://arstechnica.com/culture/2026/11/the-star-wars-starfighter-teaser-is-finally-here/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T18:18:28.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3.4,
+      "raisons": [
+        "repris par 2 médias"
+      ],
+      "nbSources": 2,
+      "groupe": 60
+    },
+    {
+      "id": "2026-12-01-068",
+      "titre": "Cameroun : le gouvernement prévoit une retenue à la source de 5,5 % sur les rémunérations des fintechs",
+      "resume": "Alors que le Cameroun ambitionne de promouvoir les entreprises de technologie financière pour accélérer l’inclusion financière, le gouvernement envisage de renforcer leur fiscalité. Le projet de loi de finances 2027 introduit une retenue à la source de 5 %, majorée des centimes additionnels communaux, soit un taux effectif de 5,5 %, sur les commissions, frais [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/cameroun-le-gouvernement-prevoit-une-retenue-a-la-source-de-55-sur-les-remunerations-des-fintechs/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T18:16:48.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "Afrique",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 61
+    },
+    {
+      "id": "2026-12-01-069",
+      "titre": "Les fintechs devront communiquer chaque mois aux Douanes camerounaises les données financières liées au commerce extérieur",
+      "resume": "Le gouvernement camerounais entend mettre les entreprises de technologie financière à contribution dans la lutte contre la fraude douanière, le blanchiment des capitaux et le financement du terrorisme. Dans son projet de loi de finances 2027, il prévoit d’imposer aux opérateurs spécialisés dans les paiements et les transferts de fonds par voie numérique la transmission [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/les-fintechs-devront-communiquer-chaque-mois-aux-douanes-camerounaises-les-donnees-financieres-liees-au-commerce-exterieur/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T18:11:20.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "Afrique",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 62
+    },
+    {
+      "id": "2026-12-01-070",
+      "titre": "Cameroun – Loi de finances 2027 : nouvelles obligations douanières pour Amazon, Alibaba, Temu et les plateformes d’e-commerce",
+      "resume": "Dans son projet de loi de finances 2027, le Cameroun entend renforcer le contrôle des marchandises échangées via le commerce électronique transfrontalier. Les plateformes et places de marché numériques devront transmettre à l’administration des Douanes des informations détaillées sur les commandes, les factures, les paiements, les vendeurs et les destinataires, au plus tard 24 heures [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/cameroun-loi-de-finances-2027-nouvelles-obligations-douanieres-pour-amazon-alibaba-temu-et-les-plateformes-de-commerce/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T18:08:01.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 63
+    },
+    {
+      "id": "2026-12-01-071",
+      "titre": "Que se passe-t-il au cœur d’un trou noir ? Pour le savoir, des physiciens ont simulé l’envoi d’une sonde quantique à l’intérieur",
+      "resume": "Une particule quantique qui tomberait dans un trou noir connaît-elle le même destin qu'une pierre ? Des physiciens ont tenté de répondre à cette question par le calcul.",
+      "lien": "https://www.journaldugeek.com/2026/11/30/que-se-passe-t-il-coeur-trou-noir-pour-savoir-physiciens-simule-lenvoi-sonde-quantique-linterieur/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T18:02:05.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.9,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 64
+    },
+    {
+      "id": "2026-12-01-072",
+      "titre": "Technological New Deal: Sonatel and Senegal sign three-year agreement as operator plans CFA 600 billion investment",
+      "resume": "Senegal's telecoms ministry and Sonatel signed a three-year memorandum on 27 November to speed up the Technological New Deal. The operator plans more than CFA 600 billion in network investment by 2030.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/sonatel-technological-new-deal-agreement-600-billion/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:59:41.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 65
+    },
+    {
+      "id": "2026-12-01-073",
+      "titre": "New Deal technologique : Sonatel et l’État signent un protocole de trois ans, l’opérateur annonce 600 milliards FCFA d’investissements",
+      "resume": "Le ministère des Télécommunications et du Numérique et Sonatel ont signé le 27 novembre un protocole de trois ans pour accélérer le New Deal technologique. L'opérateur annonce plus de 600 milliards FCFA d'investissements réseaux d'ici 2030.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/sonatel-new-deal-technologique-protocole-600-milliards/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:59:39.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 66
+    },
+    {
+      "id": "2026-12-01-074",
+      "titre": "Fiscalité des géants du numérique : le Cameroun maintient l’impôt de 3 % sur les revenus et introduit une option de taxation à 30 % sur les bénéfices",
+      "resume": "Après avoir instauré, en 2026, un régime fiscal spécifique pour les entreprises du numérique opérant depuis l’étranger, le Cameroun entend faire évoluer son dispositif. Le projet de loi de finances 2027 maintient le taux d’imposition de 3 % sur les revenus réalisés sur le territoire camerounais, mais introduit une alternative : la possibilité, pour les [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/fiscalite-des-geants-du-numerique-le-cameroun-maintient-limpot-de-3-sur-les-revenus-et-introduit-une-option-de-taxation-a-30-sur-les-benefices/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T17:59:00.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "Afrique",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 67
+    },
+    {
+      "id": "2026-12-01-075",
+      "titre": "SALTIS 2026: Senegal’s Institut des Algorithmes to hold its AI fair in Dakar on 8–10 December",
+      "resume": "The 5th edition of SALTIS, organised by the Institut des Algorithmes du Sénégal, takes place on 8–10 December 2026 at the Grand Théâtre National in Dakar.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/saltis-2026-ai-fair-dakar/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:56:33.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 4.9,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 68
+    },
+    {
+      "id": "2026-12-01-076",
+      "titre": "SALTIS 2026 : le salon de l’IA de l’Institut des Algorithmes du Sénégal se tiendra du 8 au 10 décembre à Dakar",
+      "resume": "La 5e édition du SALTIS, organisée par l’Institut des Algorithmes du Sénégal, se tient du 8 au 10 décembre 2026 au Grand Théâtre national de Dakar.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/saltis-2026-salon-ia-dakar/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:56:32.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 4.9,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 68
+    },
+    {
+      "id": "2026-12-01-077",
+      "titre": "Mobile money: AXIAN Digibank & Fintech taps Huawei to upgrade its Mixx and MVola platforms",
+      "resume": "AXIAN Digibank &#038; Fintech has signed an agreement with Huawei to modernise its Mixx and MVola e-wallet platforms across five African markets.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/axian-huawei-mobile-money-mixx-mvola-en/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:56:28.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 69
+    },
+    {
+      "id": "2026-12-01-078",
+      "titre": "Mobile money : AXIAN Digibank & Fintech confie à Huawei la modernisation des plateformes Mixx et MVola",
+      "resume": "AXIAN Digibank &#038; Fintech a signé avec Huawei un accord pour moderniser ses plateformes de portefeuille électronique Mixx et MVola sur cinq marchés africains.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/axian-huawei-mobile-money-mixx-mvola/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:56:27.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 69
+    },
+    {
+      "id": "2026-12-01-079",
+      "titre": "MTN seeks banking licences in Nigeria, Ghana and Rwanda for its fintech arm",
+      "resume": "MTN chief executive Ralph Mupita told Semafor the group is seeking a regional banking licence in Nigeria and financial services licences in Ghana and Rwanda.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/mtn-banking-licences-nigeria-ghana-rwanda/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:56:26.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 70
+    },
+    {
+      "id": "2026-12-01-080",
+      "titre": "MTN veut des licences bancaires au Nigeria, au Ghana et au Rwanda pour sa fintech",
+      "resume": "Le directeur général de MTN, Ralph Mupita, a indiqué à Semafor que le groupe cherche une licence bancaire régionale au Nigeria et des licences de services financiers au Ghana et au Rwanda.",
+      "lien": "https://www.socialnetlink.org/2026/11/30/mtn-licences-bancaires-nigeria-ghana-rwanda/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-11-30T17:56:24.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 4.4,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 70
+    },
+    {
+      "id": "2026-12-01-081",
+      "titre": "Astrobase Raises $75M to Develop Reusable Rockets for Orbital Launch",
+      "resume": "Astrobase Raises $75M Series A Funding Space firm Astrobase raises $75 million for its reusable rocket project. The all-equity Series A financing round was led by Peak XV Partners. The The post Astrobase Raises $75M to Develop Reusable Rockets for Orbital Launch appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/astrobase-raises-75m-reusable-rockets/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T17:51:18.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.9,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 71
+    },
+    {
+      "id": "2026-12-01-082",
+      "titre": "Google announces expansion of SMS verification to unlock suspended accounts",
+      "resume": "Someone's account got suspended. Google moved quickly to clear Antigravity's good name.",
+      "lien": "https://arstechnica.com/google/2026/11/google-announces-expansion-of-sms-verification-to-unlock-suspended-accounts/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-11-30T17:39:34.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.4,
+      "raisons": [
+        "grand nom de la tech"
+      ],
+      "nbSources": 1,
+      "groupe": 72
+    },
+    {
+      "id": "2026-12-01-083",
+      "titre": "Where to Buy Bitcoin with KYC: Top 5 Platforms in 2026",
+      "resume": "Know Your Customer (KYC) is an identity verification process that all regulated exchanges must complete to prevent fraud and ensure financial compliance before selling Bitcoin to their users. Identification speed, The post Where to Buy Bitcoin with KYC: Top 5 Platforms in 2026 appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/where-to-buy-bitcoin-with-kyc-top-5-platforms-in-2026/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T17:36:16.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.9,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 73
+    },
+    {
+      "id": "2026-12-01-084",
+      "titre": "Test Rowenta X-Clean Vision Pro : après lui, on ne lave plus ses sols de la même manière",
+      "resume": "Rowenta abandonne sa nomenclature habituelle, et c'est une réussite.",
+      "lien": "https://www.journaldugeek.com/test/test-rowenta-x-clean-vision-pro-apres-lui-on-ne-lave-plus-ses-sols-de-la-meme-maniere/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T17:30:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -1.2,
+      "raisons": [
+        "en français",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 74
+    },
+    {
+      "id": "2026-12-01-085",
+      "titre": "UK says cyberattack on pensions department was ‘AI-enabled’",
+      "resume": "British prime minister Andy Burnham told lawmakers that the hack targeting the U.K. welfare department was a \"serious incident.\"",
+      "lien": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T17:28:24.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.8,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 75
+    },
+    {
+      "id": "2026-12-01-086",
+      "titre": "Prêt à décoller ? La bande-annonce de Star Wars Starfighter va vous scotcher à votre siège !",
+      "resume": "On ne l'attendait pas et pourtant, la bande-annonce de Star Wars : Starfighter est venue nous rappeler pourquoi le film était sans doute l'un des plus gros paris de 2027 !",
+      "lien": "https://www.journaldugeek.com/2026/11/30/pret-a-decoller-la-bande-annonce-de-star-wars-starfighter-va-vous-scotcher-a-votre-siege/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T17:27:19.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.3,
+      "raisons": [
+        "repris par 2 médias",
+        "en français"
+      ],
+      "nbSources": 2,
+      "groupe": 60
+    },
+    {
+      "id": "2026-12-01-087",
+      "titre": "Course à la Lune : Pourquoi Trump veut 2 milliards de dollars de plus pour la NASA face à la Chine",
+      "resume": "Avec la concurrence de la Chine qui vise la Lune dès 2029, la Maison-Blanche demande au Congrès 2 milliards de dollars supplémentaires pour Artémis. Les élus ont jusqu'au 11 décembre pour trancher.",
+      "lien": "https://www.01net.com/actualites/course-a-la-lune-pourquoi-trump-veut-2-milliards-de-dollars-de-plus-pour-la-nasa-face-a-la-chine.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T17:11:31.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.8,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 76
+    },
+    {
+      "id": "2026-12-01-088",
+      "titre": "Les Daft Punk débarque dans Rayman Legends Retold avec One More Time",
+      "resume": "Un niveau musical inédit de Rayman Legends Retold vient d'être dévoilé par Ubisoft. Les fans de Daft Punk vont être ravis.",
+      "lien": "https://www.journaldugeek.com/2026/11/30/les-daft-punk-debarque-dans-rayman-legends-retold-avec-one-more-time/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T17:00:43.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.8,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 77
+    },
+    {
+      "id": "2026-12-01-089",
+      "titre": "Essai BMW i3 : la nouvelle Série 3 électrique vaut-elle ses 10 000 € de plus qu’une Tesla Model 3 ?",
+      "resume": "La BMW i3 est la première Série 3 100 % électrique. Elle annonce jusqu'à 912 km d'autonomie WLTP et démarre à 59 900 €. Sur le papier, elle se classerait bien à la tête des meilleures berlines. J'ai roulé 425 km avec la version 50 xDrive et je peux assurer qu'on se rapproche de la perfection.",
+      "lien": "https://www.numerama.com/vroom/2385537-essai-bmw-i3-la-nouvelle-serie-3-electrique-vaut-elle-ses-10-000-e-de-plus-quune-tesla-model-3.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T17:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 5.3,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 78
+    },
+    {
+      "id": "2026-12-01-090",
+      "titre": "New AI-driven chemistry discovery points the way to ‘alien science’",
+      "resume": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
+      "lien": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-11-30T17:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.8,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 79
+    },
+    {
+      "id": "2026-12-01-091",
+      "titre": "How agents are reshaping software engineering",
+      "resume": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+      "lien": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+      "source": "Google AI",
+      "langue": "en",
+      "date": "2026-11-30T17:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 5.3,
+      "raisons": [
+        "repris par 2 médias",
+        "IA"
+      ],
+      "nbSources": 2,
+      "groupe": 44
+    },
+    {
+      "id": "2026-12-01-092",
+      "titre": "Cyber Monday : avant que les prix remontent, voici les meilleures offres Amazon, Fnac, Boulanger et Cdiscount (EN DIRECT)",
+      "resume": "Vous avez laissé passer le Black Friday ? Le Cyber Monday vous offre une dernière chance. Ce lundi, Amazon, la Fnac, Boulanger et Cdiscount jouent leurs ultimes cartes, et nous ajoutons en direct les meilleures offres du jour.",
+      "lien": "https://www.numerama.com/tech/2385563-cyber-monday-les-dernieres-offres-du-black-friday-chez-amazon-fnac-boulanger-et-cdiscount-en-direct.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T16:56:26.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 80
+    },
+    {
+      "id": "2026-12-01-093",
+      "titre": "Here’s what you need to know about AI’s potential threat to encryption",
+      "resume": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have&#8230;",
+      "lien": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+      "source": "MIT Technology Review",
+      "langue": "en",
+      "date": "2026-11-30T16:40:30.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.8,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 81
+    },
+    {
+      "id": "2026-12-01-094",
+      "titre": "« La seule façon de garantir que tout le monde respecte les règles » : Dario Amodei déroule ses cinq principes pour imposer un rythme aux géants de l’IA",
+      "resume": "Le patron d'Anthropic a publié ce lundi 30 novembre la suite de son essai « We Must Pace the Frontier ». Il y propose cinq principes pour une loi encadrant les modèles d'IA les plus avancés.",
+      "lien": "https://www.numerama.com/tech/2388089-la-seule-facon-de-garantir-que-tout-le-monde-respecte-les-regles-dario-amodei-deroule-ses-cinq-principes-pour-imposer-un-rythme-aux-geants-de-lia.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T16:35:28.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 3.8,
+      "raisons": [
+        "IA",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 82
+    },
+    {
+      "id": "2026-12-01-095",
+      "titre": "GTA 6 a droit à une importante mise à jour : voici tout ce qui change dans le jeu événement",
+      "resume": "Rockstar a dévoilé une nouvelle mise à jour pour GTA 6. D’un poids d’environ 1,18 Go, elle corrige d'innombrables bugs. Voici la liste complète des correctifs apportés.",
+      "lien": "https://www.01net.com/actualites/rockstar-devoile-importante-mise-jour-pour-gta-6-voici-correctifs-apportes.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T16:33:53.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.3,
+      "raisons": [
+        "repris par 2 médias",
+        "en français"
+      ],
+      "nbSources": 2,
+      "groupe": 83
+    },
+    {
+      "id": "2026-12-01-096",
+      "titre": "4 nouveaux panneaux de signalisation arrivent sur nos routes : voici ce qu’ils signifient",
+      "resume": "Publié au Journal officiel le mardi 24 novembre dernier, un arrêté ministériel fixe l'arrivée de nouveaux panneaux de signalisation sur les routes de France. On fait le point.",
+      "lien": "https://www.01net.com/actualites/4-nouveaux-panneaux-signalisation-arrivent-sur-nos-routes-voici-ce-quils-signifient.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T16:23:38.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.8,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 84
+    },
+    {
+      "id": "2026-12-01-097",
+      "titre": "GTA 6 reçoit déjà un nouveau patch, et celui-là est énorme avec plus d’une centaine de changements",
+      "resume": "Une semaine après la précédente, Rockstar pousse une nouvelle mise à jour de GTA 6. Cette fois, la liste des correctifs est bien plus longue.",
+      "lien": "https://www.journaldugeek.com/2026/11/30/gta-6-recoit-deja-un-nouveau-patch-et-celui-la-est-enorme-avec-plus-dune-centaine-de-changements/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-11-30T16:21:50.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.8,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 85
+    },
+    {
+      "id": "2026-12-01-098",
+      "titre": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "resume": "",
+      "lien": "https://huggingface.co/blog/allenai/olmicro",
+      "source": "Hugging Face",
+      "langue": "en",
+      "date": "2026-11-30T16:17:39.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.7,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 86
+    },
+    {
+      "id": "2026-12-01-099",
+      "titre": "Si vous visiez un TV OLED de 2026 pour les fêtes, le LG G6 55″ vient de baisser son prix pour le Cyber Monday",
+      "resume": "[Deal du jour] À moins d'un mois de Noël, Darty baisse le prix du TV LG OLED55G6, le modèle 55 pouces de la gamme OLED evo 2026, qui passe à 1 299 € au lieu de 1 788 € pour le Cyber Monday.",
+      "lien": "https://www.numerama.com/tech/2388157-si-vous-visiez-un-tv-oled-de-2026-pour-les-fetes-le-lg-g6-55-vient-de-baisser-son-prix-pour-le-cyber-monday.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T16:16:01.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 87
+    },
+    {
+      "id": "2026-12-01-100",
+      "titre": "Des labos d’IA assis sur une « bombe » cryptographique prête à exploser ? 21 cryptographes créent un collectif pour gérer la crise si elle arrive",
+      "resume": "Vingt et un cryptographes, dont Dan Boneh (Stanford) et Matthew Green (Johns Hopkins), ont fondé le Cryptography Incident Review Group, un collectif chargé d'évaluer les percées dans le cassage du chiffrement, dévoilé le 29 novembre. Il apparaît quatre jours après qu'un informaticien réputé s'est dit « quasi certain » que des laboratoires d'IA cachent des résultats en cryptographie.",
+      "lien": "https://www.numerama.com/tech/2387585-des-labos-dia-assis-sur-une-bombe-cryptographique-prete-a-exploser-21-cryptographes-creent-un-collectif-pour-gerer-la-crise-si-elle-arrive.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T16:08:40.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 3.7,
+      "raisons": [
+        "IA",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 88
+    },
+    {
+      "id": "2026-12-01-101",
+      "titre": "« Je n’en dirai pas plus » : un cryptographe français affirme avoir vu la percée de Claude qu’Anthropic s’apprêterait à dévoiler, et ce n’est pas ce que l’on croyait",
+      "resume": "Après l&#8217;hypothèse de Riemann, Claude aurait frappé en cryptographie. Le cryptographe Nadim Kobeissi a affirmé, le 30 novembre, avoir lu la percée qu&#8217;Anthropic s&#8217;apprêterait à dévoiler cette semaine. Il la juge « très significative », mais elle ne ressemble pas à ce que les réseaux sociaux imaginaient. Après plusieurs jours de spéculations, quelqu&#8217;un dit enfin [&#8230;]",
+      "lien": "https://www.numerama.com/tech/2387957-je-nen-dirai-pas-plus-un-cryptographe-francais-affirme-avoir-vu-la-percee-de-claude-quanthropic-sappreterait-a-devoiler-et-ce-nest-pas-ce-que-lon.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T15:55:58.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 5.2,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 89
+    },
+    {
+      "id": "2026-12-01-102",
+      "titre": "Apple Music Replay 2026 est disponible : comment accéder à votre rétrospective de l’année ?",
+      "resume": "Quelques heures après Deezer, Apple Music dégaine à son tour sa rétrospective annuelle. Apple Music Replay 2026 arrive avec un « Highlight Reel » repensé et un nouveau tableau de bord qui retrace toutes vos écoutes depuis votre inscription. Apple améliore son interface face à la concurrence.",
+      "lien": "https://www.numerama.com/pop-culture/2388137-apple-music-replay-2026-est-disponible-comment-acceder-a-votre-retrospective-de-lannee.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T15:54:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3.2,
+      "raisons": [
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 90
+    },
+    {
+      "id": "2026-12-01-103",
+      "titre": "Egypt Sets Airport Rollout Dates for New Digital Visa System",
+      "resume": "Egypt will increase its standard visa fee to USD 33 per person from 1 January 2027 and roll out its new digital Visa-on-Arrival System to ......",
+      "lien": "https://techafricanews.com/2026/11/30/egypt-digital-visa-system-airport-rollout-dates/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T15:50:57.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.7,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 91
+    },
+    {
+      "id": "2026-12-01-104",
+      "titre": "Burgan Bank Partners with Kuwait Creativity Centre to Support Young Innovators",
+      "resume": "Burgan Bank has announced the launch of a strategic partnership with the Sabah Al-Ahmad Center for Giftedness and Creativity (SACGC) , a center affiliated with the ......",
+      "lien": "https://techafricanews.com/2026/11/30/burgan-bank-partners-with-kuwait-creativity-centre-to-support-young-innovators/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T15:38:09.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.7,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 92
+    },
+    {
+      "id": "2026-12-01-105",
+      "titre": "One song, two markets, different splits: Tracing the money behind Nigerian hits",
+      "resume": "Nigerian artists generated more than ₦60 billion ($44 million) in Spotify royalties in 2025. But a song can earn as much from 100,000 plays in the UK or US as it does from one million plays at home.",
+      "lien": "https://techcabal.com/2026/11/30/why-spotify-streams-pay-less-in-nigeria/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T15:27:09.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.7,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 93
+    },
+    {
+      "id": "2026-12-01-106",
+      "titre": "Le passe Navigo mensuel va passer à 93,40 € dès le 1er janvier 2027",
+      "resume": "Île-de-France Mobilités a confirmé ce lundi 30 novembre 2026 une hausse de 2,8 % de ses tarifs pour 2027, qui porte le passe Navigo mensuel à 93,40 €. C'est 2,60 € de plus qu'en 2026.",
+      "lien": "https://www.numerama.com/vroom/2388033-le-passe-navigo-mensuel-va-passer-a-9340-e-des-le-1er-janvier-2027.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T15:21:39.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.7,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 94
+    },
+    {
+      "id": "2026-12-01-107",
+      "titre": "« Ils essaieront de saboter le travail à chaque étape » : des développeurs accusent Claude de torpiller leurs projets d’IA",
+      "resume": "Depuis une semaine, la polémique enfle sur X autour de Claude Code. Anthropic dément tout sabotage, mais reconnaît avoir déjà bridé son modèle par le passé.",
+      "lien": "https://www.numerama.com/cyberguerre/2387891-ils-essaieront-de-saboter-le-travail-a-chaque-etape-des-developpeurs-accusent-claude-de-torpiller-leurs-projets-dia.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T15:15:56.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 5.2,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 95
+    },
+    {
+      "id": "2026-12-01-108",
+      "titre": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "resume": "",
+      "lien": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "source": "Hugging Face",
+      "langue": "en",
+      "date": "2026-11-30T15:10:01.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.7,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 96
+    },
+    {
+      "id": "2026-12-01-109",
+      "titre": "We're rolling out a new model training control for Search Services History.",
+      "resume": "Manage your Google data with a new setting that lets you opt out of AI training while keeping your Search, Maps, and Shopping history. Update yours.",
+      "lien": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+      "source": "Google AI",
+      "langue": "en",
+      "date": "2026-11-30T15:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.6,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 97
+    },
+    {
+      "id": "2026-12-01-110",
+      "titre": "Samsung Galaxy S27 Ultra : cette amélioration photo pourrait faire toute la différence",
+      "resume": "Le Samsung Galaxy S27 Ultra pourrait profiter d’importantes améliorations en photo et en vidéo nocturnes, avec des images plus lumineuses et riches en détails. Ces progrès pourraient faire oublier certains compromis attendus sur la configuration photo du smartphone.",
+      "lien": "https://www.01net.com/actualites/samsung-galaxy-s27-ultra-cette-amelioration-photo-pourrait-faire-toute-la-difference.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T14:58:02.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3.1,
+      "raisons": [
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 98
+    },
+    {
+      "id": "2026-12-01-111",
+      "titre": "How HBC’s FourthMainland Fund decides which African creative businesses deserve capital",
+      "resume": "Jennifer Mairo explains what convinced Fourthmainland Fund that creative businesses are investable and how the fund judges its commercial potential.",
+      "lien": "https://techcabal.com/2026/11/30/fourthmainland-fund-ask-an-investor/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T14:57:02.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.6,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 99
+    },
+    {
+      "id": "2026-12-01-112",
+      "titre": "GTA 6 reçoit une mise à jour avec 117 correctifs",
+      "resume": "La semaine débute par une nouvelle mise à jour de GTA 6, déployée ce lundi 30 novembre 2026 sur PS5, Xbox Series S et Xbox Series X. Rockstar Games y liste 117 correctifs.",
+      "lien": "https://www.numerama.com/pop-culture/2387871-gta-6-recoit-une-mise-a-jour-avec-117-correctifs.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-11-30T14:54:30.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 4.1,
+      "raisons": [
+        "repris par 2 médias",
+        "en français"
+      ],
+      "nbSources": 2,
+      "groupe": 83
+    },
+    {
+      "id": "2026-12-01-113",
+      "titre": "Nigeria’s new phone checker flags 1.75 million fake devices",
+      "resume": "Nigeria’s new phone verification system has flagged 1.75 million fake or cloned devices since October 7. But can the NCC’s national IMEI database curb counterfeiting, protect consumers and restore trust in the handset market?",
+      "lien": "https://techcabal.com/2026/11/30/phone-checker-flags-1-75m-fake-devices/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T14:47:02.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.6,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 100
+    },
+    {
+      "id": "2026-12-01-114",
+      "titre": "Alice Muhuhu is using AI to make cardiac monitoring more accessible across Africa",
+      "resume": "Alice Muhuhu did not set out to build a health-tech company. But an experience during a cardiology exchange programme at the University of Warsaw, Poland changed how she viewed cardiac care and the role technology could play in saving lives.",
+      "lien": "https://techcabal.com/2026/11/30/alice-muhuhu-ai-cardiac-monitoring-africa/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T14:15:10.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 3.6,
+      "raisons": [
+        "IA",
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 101
+    },
+    {
+      "id": "2026-12-01-115",
+      "titre": "« Créé par un robot » : Google bloque par erreur le compte d’un utilisateur",
+      "resume": "Face à des situations de blocages de comptes automatiques de plus en plus systématiques, Google veut privilégier la vérification par SMS. De quoi permettre à davantage d'utilisateurs de débloquer eux-mêmes leur compte Google suspendu par erreur.",
+      "lien": "https://www.01net.com/actualites/cree-par-un-robot-google-bloque-par-erreur-le-compte-dun-utilisateur.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T14:00:39.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3.1,
+      "raisons": [
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 102
+    },
+    {
+      "id": "2026-12-01-116",
+      "titre": "AutoFA: Towards Targeted AI Improvement",
+      "resume": "",
+      "lien": "https://huggingface.co/blog/nvidia/autofa",
+      "source": "Hugging Face",
+      "langue": "en",
+      "date": "2026-11-30T13:56:10.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.6,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 103
+    },
+    {
+      "id": "2026-12-01-117",
+      "titre": "HomePod mini, AirTag, AirPods : Apple ressuscite ses produits (RED) avec cinq nouveautés",
+      "resume": "Pour la Journée mondiale de lutte contre le sida et les 20 ans de son partenariat avec (RED), Apple lance une collection de cinq produits, du HomePod mini 2 aux AirPods Max 2. Un retour inattendu, alors que la marque ne vendait plus aucun produit (RED) depuis le printemps.",
+      "lien": "https://www.01net.com/actualites/homepod-mini-airtag-airpods-apple-ressuscite-ses-produits-red-avec-cinq-nouveautes.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T13:48:27.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3,
+      "raisons": [
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 104
+    },
+    {
+      "id": "2026-12-01-118",
+      "titre": "Ghana Proposes 15 Bills to Reform Digital Ecosystem Laws",
+      "resume": "Ghana’s Ministry of Communication, Digital Technology and Innovations has engaged Parliament’s Select Committee on Information and Communications on 15 proposed legislative reforms aimed at updating ......",
+      "lien": "https://techafricanews.com/2026/11/30/ghana-proposes-15-bills-to-reform-digital-ecosystem-laws/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T13:22:54.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.5,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 105
+    },
+    {
+      "id": "2026-12-01-119",
+      "titre": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
+      "resume": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. AI learns from us. How can we learn from AI? In this excerpt from their new book, The Prediction Revolution: AI and the Future of Science, out December 3, AI reporter&#8230;",
+      "lien": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
+      "source": "MIT Technology Review",
+      "langue": "en",
+      "date": "2026-11-30T13:10:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4,
+      "raisons": [
+        "IA",
+        "grand nom de la tech"
+      ],
+      "nbSources": 1,
+      "groupe": 106
+    },
+    {
+      "id": "2026-12-01-120",
+      "titre": "Airtel Nigeria Reaches 1.24 Million Young People Through UNICEF Digital Learning Initiative",
+      "resume": "Airtel Nigeria has reported reaching more than 1.24 million children and young people through its digital learning and connectivity partnership with UNICEF ’s Generation Unlimited (GenU) ......",
+      "lien": "https://techafricanews.com/2026/11/30/airtel-nigeria-reaches-1-24-million-young-people-through-unicef-digital-learning-initiative/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T13:08:36.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 3,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech"
+      ],
+      "nbSources": 1,
+      "groupe": 107
+    },
+    {
+      "id": "2026-12-01-121",
+      "titre": "Des sites risquent de ne plus fonctionner sur iPhone et Mac dès aujourd’hui",
+      "resume": "Une clé de chiffrement censée compter une centaine de chiffres valait exactement 4. Ce lundi 30 novembre, les appareils Apple s’apprêtent à tourner le dos à toute une autorité de certification, et les sites à la traîne s’afficheront en erreur.",
+      "lien": "https://www.01net.com/actualites/des-sites-risquent-de-ne-plus-fonctionner-sur-iphone-et-mac-des-aujourdhui.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-11-30T13:02:32.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 3,
+      "raisons": [
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 108
+    },
+    {
+      "id": "2026-12-01-122",
+      "titre": "Greater Zurich: A frontier lab for physical AI",
+      "resume": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a split second, but knowing how to grip it firmly without&#8230;",
+      "lien": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
+      "source": "MIT Technology Review",
+      "langue": "en",
+      "date": "2026-11-30T13:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.5,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 109
+    },
+    {
+      "id": "2026-12-01-123",
+      "titre": "Ziina Raises $52M to Expand Financial Services Across the Middle East",
+      "resume": "Ziina Raises $52M to Expand its Fintech Platform Middle Eastern startups have seen a decline in international funding and at a time like that a UAE based fintech company Ziina The post Ziina Raises $52M to Expand Financial Services Across the Middle East appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/ziina-raises-52m-expand-financial-services-middle-east/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-11-30T12:53:02.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.5,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 110
+    },
+    {
+      "id": "2026-12-01-124",
+      "titre": "Why 1.8 million calls went unanswered on South Africa’s police emergency line",
+      "resume": "Nearly 1.8 million calls to South Africa’s police emergency line were abandoned during the 2025/26 financial year, exposing a gap between demand for urgent assistance and the system’s ability to answer every call.",
+      "lien": "https://techcabal.com/2026/11/30/police-emergency-calls-tech-south-africa/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T12:48:37.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.5,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 111
+    },
+    {
+      "id": "2026-12-01-125",
+      "titre": "Higher Memory and Component Costs Are Reshaping How Africans Upgrade Their Phones",
+      "resume": "After three consecutive years of third-quarter growth, smartphone shipments across Africa fell 40% year-on-year in Q3 2026 to 13.7 million units, down from 22.8 million ......",
+      "lien": "https://techafricanews.com/2026/11/30/higher-memory-and-component-costs-are-reshaping-how-africans-upgrade-their-phones/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T12:28:21.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.4,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 112
+    },
+    {
+      "id": "2026-12-01-126",
+      "titre": "Soweto’s Google-sized ambition",
+      "resume": "Four Eastern Cape students are building a fintech to help students manage their bursaries. This edition also looks at why Cell C bought a mobile brand that runs on rival MTN’s network and what nearly 1.8 million abandoned calls reveal about South Africa’s police emergency line.",
+      "lien": "https://techcabal.com/2026/11/30/tc-mzansi-sowetos-google-sized-ambition/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T11:54:35.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "Afrique",
+        "grand nom de la tech"
+      ],
+      "nbSources": 1,
+      "groupe": 113
+    },
+    {
+      "id": "2026-12-01-127",
+      "titre": "Paratus Strengthens East African Connectivity Through Uganda Network",
+      "resume": "Paratus Group is strengthening its presence in East Africa through its Uganda operations, which connect the country&#8217;s inland markets to the group&#8217;s wider regional network. ......",
+      "lien": "https://techafricanews.com/2026/11/30/paratus-strengthens-east-african-connectivity-uganda-network/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T11:34:16.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.4,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 114
+    },
+    {
+      "id": "2026-12-01-128",
+      "titre": "WIOCC Secures Strategic Investment to Expand Digital Infrastructure Across Africa",
+      "resume": "WIOCC Group, Africa’s leading digital infrastructure platform and a portfolio company of African Capital Alliance, has secured a strategic investment from a consortium comprising Africa ......",
+      "lien": "https://techafricanews.com/2026/11/30/wiocc-secures-strategic-investment-expand-digital-infrastructure-africa/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T11:30:43.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.4,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 115
+    },
+    {
+      "id": "2026-12-01-129",
+      "titre": "Près de six communes françaises sur dix s’estiment mal préparées aux cyberattaques",
+      "resume": "D&#8217;après une récente étude, près de six communes françaises sur dix de moins de 25 000 habitants s&#8217;estiment mal préparées à faire face à une cyberattaque. Les plus petites communes se sentent particulièrement vulnérables face à la multiplication de ce type d&#8217;attaques. Les petites communes particulièrement vulnérables aux cyberattaques Alors que les cyberattaques se multiplient [&#8230;]",
+      "lien": "https://siecledigital.fr/2026/11/30/pres-de-six-communes-francaises-sur-dix-sestiment-mal-preparees-aux-cyberattaques/",
+      "source": "Siècle Digital",
+      "langue": "fr",
+      "date": "2026-11-30T11:17:48.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 116
+    },
+    {
+      "id": "2026-12-01-130",
+      "titre": "Edge AI in wonderland",
+      "resume": "",
+      "lien": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+      "source": "Hugging Face",
+      "langue": "en",
+      "date": "2026-11-30T11:16:32.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 1.3,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 117
+    },
+    {
+      "id": "2026-12-01-131",
+      "titre": "OpenAI accuse Apple de tout faire pour empêcher le lancement de ses futurs appareils IA",
+      "resume": "Les affaires de vol de secrets industriels ne sont pas rares dans le monde de la technologie. Ces informations représentent le nerf de la guerre pour les entreprises qui développent de nouveaux produits. Le secteur de l&#8217;intelligence artificielle n&#8217;échappe pas à ces litiges. Alors qu&#8217;Apple avait déposé plainte contre OpenAI pour vol de secrets industriels, [&#8230;]",
+      "lien": "https://siecledigital.fr/2026/11/30/openai-accuse-apple-de-tout-faire-pour-empecher-le-lancement-de-ses-futurs-appareils-ia/",
+      "source": "Siècle Digital",
+      "langue": "fr",
+      "date": "2026-11-30T11:15:39.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.8,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 118
+    },
+    {
+      "id": "2026-12-01-132",
+      "titre": "Amazon entre dans la bataille des suites bureautiques et défie Microsoft et Google",
+      "resume": "Alors que Google Docs rythme le quotidien de nombreuses entreprises, Amazon a décidé de défier Google et Microsoft en lançant ses propres solutions. Vous connaissez des plateformes comme cette marketplace, qui peuvent vous livrer tout ce que vous désirez en une journée, mais le groupe possède bien d&#8217;autres produits, notamment ceux liés à l&#8217;IA. D&#8217;ailleurs, [&#8230;]",
+      "lien": "https://siecledigital.fr/2026/11/30/amazon-entre-dans-la-bataille-des-suites-bureautiques-et-defie-microsoft-et-google/",
+      "source": "Siècle Digital",
+      "langue": "fr",
+      "date": "2026-11-30T11:10:42.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.8,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 119
+    },
+    {
+      "id": "2026-12-01-133",
+      "titre": "Temu contraint de revoir ses pratiques pour mieux protéger les consommateurs européens",
+      "resume": "À la suite d&#8217;une enquête menée par les autorités européennes, le géant du e-commerce Temu est contraint de revoir ses pratiques commerciales afin de mieux protéger les consommateurs. Temu obligé de revoir ses pratiques après une enquête de la Commission européenne Cela fait plusieurs mois maintenant que la plateforme de e-commerce Temu est dans le [&#8230;]",
+      "lien": "https://siecledigital.fr/2026/11/30/temu-contraint-de-revoir-ses-pratiques-pour-mieux-proteger-les-consommateurs-europeens/",
+      "source": "Siècle Digital",
+      "langue": "fr",
+      "date": "2026-11-30T11:07:48.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 120
+    },
+    {
+      "id": "2026-12-01-134",
+      "titre": "Après avoir paralysé des entreprises dans le monde entier, Microsoft veut limiter ses futures pannes à une heure",
+      "resume": "Les 12 et 13 novembre 2026, Microsoft a connu l&#8217;une des pannes les plus importantes de son histoire. Si le groupe de Redmond a mis plus de 24 heures à rétablir ses services, il espère à l&#8217;avenir pouvoir le faire en une heure seulement. Pour y parvenir, Microsoft compte notamment s&#8217;appuyer sur l&#8217;intelligence artificielle. Microsoft [&#8230;]",
+      "lien": "https://siecledigital.fr/2026/11/30/apres-avoir-paralyse-des-entreprises-dans-le-monde-entier-microsoft-veut-limiter-ses-futures-pannes-a-une-heure/",
+      "source": "Siècle Digital",
+      "langue": "fr",
+      "date": "2026-11-30T11:03:17.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 4.8,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 121
+    },
+    {
+      "id": "2026-12-01-135",
+      "titre": "As U.S.-China tensions rise, Silicon Valley gathers around the mahjong table",
+      "resume": "Bay Area techies are embracing the 19th-century game for networking and organizers hope it will spark greater appreciation for Chinese culture.",
+      "lien": "https://restofworld.org/2026/mahjong-san-fancisco-tech-chinese-culture/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
+      "source": "Rest of World",
+      "langue": "en",
+      "date": "2026-11-30T11:00:00.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 0.3,
+      "raisons": [],
+      "nbSources": 1,
+      "groupe": 122
+    },
+    {
+      "id": "2026-12-01-136",
+      "titre": "PP-26 de l’ UIT : Consensus sur l’IA, la résilience numérique et les communications lunaires",
+      "resume": "[DIGITAL Business Africa] &#8211; 10 jours d&#8217;intenses discussions. Au final, des résolutions stratégiques qui vont développer la gouvernance numérique mondiale. La Conférence de plénipotentiaires de l&#8217;UIT 2026 a pris fin ce 27 novembre 2026 à Doha au Quatar. À l&#8217;issue de ces travaux, les États membres de l&#8217; Union internationale des Télécommunications ont trouvé un [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/pp-26-de-l-uit-consensus-sur-lia-la-resilience-numerique-et-les-communications-lunaires/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T10:59:29.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 4.3,
+      "raisons": [
+        "IA",
+        "Afrique",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 123
+    },
+    {
+      "id": "2026-12-01-137",
+      "titre": "Elon Musk obtient le feu vert pour envoyer un million de satellites dans l’espace et y installer des data centers",
+      "resume": "Donald Trump vient d&#8217;autoriser SpaceX à envoyer jusqu&#8217;à un million de satellites dans l&#8217;espace pour y installer des data centers. Un projet qui suscite déjà de nombreuses inquiétudes au vu de ses conséquences potentielles sur l&#8217;environnement. Elon Musk obtient le feu vert du gouvernement pour son nouveau projet Elon Musk, qui possède une fortune colossale, [&#8230;]",
+      "lien": "https://siecledigital.fr/2026/11/30/elon-musk-obtient-le-feu-vert-pour-envoyer-un-million-de-satellites-dans-lespace-et-y-installer-des-data-centers/",
+      "source": "Siècle Digital",
+      "langue": "fr",
+      "date": "2026-11-30T10:52:30.000Z",
+      "afrique": false,
+      "ia": false,
+      "note": 2.8,
+      "raisons": [
+        "grand nom de la tech",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 124
+    },
+    {
+      "id": "2026-12-01-138",
+      "titre": "Bank of Ghana Cuts Transaction Limits After Cyber Attacks Disrupt Banking Services",
+      "resume": "The Bank of Ghana (BoG) has introduced emergency measures, including temporary cuts to daily transaction limits, following cyber attacks that disrupted banking apps and digital ......",
+      "lien": "https://techafricanews.com/2026/11/30/bank-of-ghana-cuts-transaction-limits-cyber-attacks/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T10:41:04.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 125
+    },
+    {
+      "id": "2026-12-01-139",
+      "titre": "Cameroun : L’ ENSPY, vivier de talents dans le numérique, mise en vitrine au SAPEM",
+      "resume": "[DIGITAL Business Africa] – Des égards à l&#8217;endroit de l&#8217;École nationale supérieure polytechnique de Yaoundé. Beaucoup ne s&#8217;attendaient peut-être pas à ce que l’ENSPY soit présentée comme un modèle d’excellence en Afrique, voire dans le monde. Le Salon africain pour la promotion des études dans le Monde (SAPEM), ouvert ce 28 novembre 2026 à Yaoundé, [&#8230;]",
+      "lien": "https://www.digitalbusiness.africa/127354/",
+      "source": "Digital Business Africa",
+      "langue": "fr",
+      "date": "2026-11-30T10:35:52.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 126
+    },
+    {
+      "id": "2026-12-01-140",
+      "titre": "Ziina Secures $52 Million to Expand Digital Financial Services in UAE",
+      "resume": "Ziina, the U.A.E.-based financial services platform serving consumers and businesses, has raised US$52 million in a Series B funding round after growing its annual recurring ......",
+      "lien": "https://techafricanews.com/2026/11/30/ziina-secures-52-million-expand-digital-financial-services-uae/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T10:32:57.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 127
+    },
+    {
+      "id": "2026-12-01-141",
+      "titre": "Eride Technologies Introduces Digital Platform for South African Immigration Cases",
+      "resume": "Eride Technologies, a Johannesburg-based technology company, has introduced E-Migration Assist, a Software-as-a-Service (SaaS) immigration compliance and case management platform engineered to the standard of leading ......",
+      "lien": "https://techafricanews.com/2026/11/30/eride-technologies-digital-platform-south-african-immigration-cases/",
+      "source": "TechAfrica News",
+      "langue": "en",
+      "date": "2026-11-30T10:16:17.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1.2,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 128
+    },
+    {
+      "id": "2026-12-01-142",
+      "titre": "AI learns from us. How can we learn from AI?",
+      "resume": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal, which explored how AI was fundamentally changing science. The resulting book, The Prediction Revolution: AI and the Future of Science is coming out on December 3 in the US. In this excerpt, Huckins explores&#8230;",
+      "lien": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
+      "source": "MIT Technology Review",
+      "langue": "en",
+      "date": "2026-11-30T10:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.2,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 129
+    },
+    {
+      "id": "2026-12-01-143",
+      "titre": "Netomi unlocks the agentic web for the enterprise",
+      "resume": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
+      "lien": "https://openai.com/business/customer-stories/netomi-2026",
+      "source": "OpenAI",
+      "langue": "en",
+      "date": "2026-11-30T08:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2.1,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 130
+    },
+    {
+      "id": "2026-12-01-144",
+      "titre": "AFRIDATA secures Lagos Free Zone partnership for proposed $1bn data centre project",
+      "resume": "INFRAGORA has signed a preliminary agreement with Lagos Free Zone to develop an AI-ready data centre campus as part of AFRIDATA’s proposed $650 million–$1 billion investment in Nigeria’s digital infrastructure. The project targets 100MW of computing and cloud capacity across Lagos and Asaba, with the first phase expected to become operational in 2028.",
+      "lien": "https://techcabal.com/2026/11/30/afridata-lagos-free-zone-1bn-data-centre/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T07:56:24.000Z",
+      "afrique": true,
+      "ia": true,
+      "note": 3.1,
+      "raisons": [
+        "IA",
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 131
+    },
+    {
+      "id": "2026-12-01-145",
+      "titre": "👨🏿‍🚀TechCabal Daily – iOCO scores a hat-trick",
+      "resume": "In today's edition: iOCO makes third acquisition &#124;&#124; Nigeria targets $1.5 billion monthly remittances &#124;&#124; Canal+ sues Disney for $150m &#124;&#124; Mauritel opens network control centre",
+      "lien": "https://techcabal.com/2026/11/30/%f0%9f%91%a8%f0%9f%8f%bf%f0%9f%9a%80techcabal-daily-ioco-scores-a-hat-trick/",
+      "source": "TechCabal",
+      "langue": "en",
+      "date": "2026-11-30T06:12:54.000Z",
+      "afrique": true,
+      "ia": false,
+      "note": 1,
+      "raisons": [
+        "Afrique"
+      ],
+      "nbSources": 1,
+      "groupe": 12
+    },
+    {
+      "id": "2026-12-01-146",
+      "titre": "IA : l’essor exponentiel des data centers en Ile-de-France devient un enjeu énergétique et environnemental majeur",
+      "resume": "L’Institut Paris Région, l’agence d’urbanisme financée par le conseil régional, alerte sur les multiples défis liés aux centres de données pour l’intelligence artificielle, dont la puissance électrique pourrait être presque multipliée par six d’ici à 2035 sur le territoire francilien.",
+      "lien": "https://www.lemonde.fr/economie/article/2026/11/30/ia-comment-l-essor-exponentiel-des-data-centers-en-ile-de-france-devient-un-enjeu-energetique-et-environnemental-majeur_6816599_3234.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-11-30T05:00:17.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 3,
+      "raisons": [
+        "IA",
+        "en français"
+      ],
+      "nbSources": 1,
+      "groupe": 132
+    },
+    {
+      "id": "2026-12-01-147",
+      "titre": "People must remain in control of the future",
+      "resume": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
+      "lien": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "source": "OpenAI",
+      "langue": "en",
+      "date": "2026-11-30T00:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 133
+    },
+    {
+      "id": "2026-12-01-148",
+      "titre": "Smart Biz iT builds a cyber coach for small businesses with dots",
+      "resume": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
+      "lien": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+      "source": "OpenAI",
+      "langue": "en",
+      "date": "2026-11-30T00:00:00.000Z",
+      "afrique": false,
+      "ia": true,
+      "note": 2,
+      "raisons": [
+        "IA"
+      ],
+      "nbSources": 1,
+      "groupe": 134
+    }
+  ]
+}
