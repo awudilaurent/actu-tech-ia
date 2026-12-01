@@ -22,7 +22,7 @@
         "(Nvidia)"
       ],
       "surligne": 2,
-      "voix": "Donald Trump, soutien du patron de Nvidia ? Voici tes trois infos tech du jour."
+      "voix": "Donald Trump, soutien du patron de Nvidia ? Trois infos tech, en une minute."
     },
     {
       "gabarit": "titreInfo",
@@ -110,8 +110,8 @@
     },
     {
       "gabarit": "fin",
-      "titre": "Laquelle te surprend le plus ?",
-      "voix": "Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain."
+      "titre": "Ton coup de cœur du jour ?",
+      "voix": "Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et à demain."
     }
   ]
 }

@@ -205,7 +205,8 @@ const titreChoc = premier.accroche && mots(premier.accroche) <= 9 ? premier.accr
 
 const scenes = [{
   gabarit: 'titreChoc', surtitre: `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
-  voix: `${point(titreChoc)} Voici tes ${n === 3 ? 'trois' : n} infos tech du jour.`,
+  voix: `${point(titreChoc)} ${[`Voici tes ${n === 3 ? 'trois' : n} infos tech du jour.`, `C’est parti pour tes ${n === 3 ? 'trois' : n} infos tech du jour.`,
+    'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${n === 3 ? 'Trois' : n} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'][Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000) % 5]}`,
 }];
 infos.forEach(({it, r}, k) => {
   const commun = {info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}};
@@ -218,7 +219,22 @@ infos.forEach(({it, r}, k) => {
     scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...etapes, ...commun});
   }
 });
-scenes.push({gabarit: 'fin', titre: 'Laquelle te surprend le plus ?', voix: 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'});
+// Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
+const FINS = [
+  ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'],
+  ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater demain.'],
+  ['Ton avis compte !', 'Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite.'],
+  ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et rendez-vous demain.'],
+  ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi.'],
+  ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens demain pour trois nouvelles.'],
+  ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour tes infos de demain.'],
+  ['Une info à ajouter ?', 'Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi.'],
+  ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et à demain.'],
+  ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
+];
+const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
+const [titreFin, voixFin] = FINS[numJour % FINS.length];
+scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
 
 const script = {
   date, statut: 'a_valider', auto: {modele: avecIA ? MODELE : null, genere: new Date().toISOString(), sujets: infos.map(({it}) => it.id)},
