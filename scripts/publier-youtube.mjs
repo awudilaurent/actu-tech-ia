@@ -17,6 +17,8 @@ if (script.statut !== 'valide') {
 meta.statut = 'valide';
 const enregistrer = () => fs.writeFileSync(fichierMeta, JSON.stringify(meta, null, 2));
 
+// --remplacer : la vidéo publiée contenait une erreur ; on publie la version corrigée (l'ancienne est supprimée à la main dans YouTube Studio)
+if (meta.youtube && process.argv.includes('--remplacer')) { meta.ancienYoutube = meta.youtube; delete meta.youtube; console.log(`Remplacement de ${meta.ancienYoutube}`); }
 if (meta.youtube) { console.log(`Déjà publié : ${meta.youtube}`); enregistrer(); process.exit(0); }
 const {YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN} = process.env;
 if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {

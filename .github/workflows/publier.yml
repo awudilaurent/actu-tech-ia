@@ -6,6 +6,10 @@ on:
       date:
         description: 'Script : AAAA-MM-JJ (matin), AAAA-MM-JJ-midi ou AAAA-MM-JJ-soir'
         required: true
+      remplacer:
+        description: 'Republier une version corrigée (même si une vidéo est déjà en ligne)'
+        type: boolean
+        default: false
 
 run-name: Publication du ${{ inputs.date }}
 
@@ -40,7 +44,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Publication YouTube Shorts
-        run: node scripts/publier-youtube.mjs "$DATE"
+        run: node scripts/publier-youtube.mjs "$DATE" ${{ inputs.remplacer && '--remplacer' || '' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
