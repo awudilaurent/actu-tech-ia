@@ -31,7 +31,7 @@
       "gabarit": "titreInfo",
       "surtitre": "Ce qui se passe",
       "titre": "Antigravity : Google relève le pied",
-      "voix": "Ce qui se passe : Après une polémique, Google a modifié ses règles. Désormais, une infraction à Antigravity ne bloque plus ton compte Gmail. Seule l'accès à l'outil d'IA est suspendu, sans affecter le reste de ton compte Google.",
+      "voix": "Ce qui se passe : selon Frandroid, après une polémique, Google a modifié les règles de son outil d’IA Antigravity. Désormais, une infraction ne bloque plus ton compte Gmail : seul l’accès à Antigravity est suspendu, sans toucher au reste de ton compte Google.",
       "etapes": [
         {
           "icone": "robot",
@@ -47,13 +47,10 @@
         }
       ],
       "verification": {
-        "par": "qwen2.5:3b",
-        "statut": "signale",
+        "par": "relecture humaine (Claude)",
+        "statut": "corrige",
         "problemes": [
-          "Phrase 1 : L'article parle d'une suspension de l'accès à Antigravity, pas d'un blocage du compte Gmail.",
-          "Phrase 2 : L'article précise que seule l'accès à l'outil d'IA est suspendu, pas le reste du compte Google.",
-          "Pourquoi : L'article ne mentionne pas que cette décision vise à éviter de nouvelles tensions avec les utilisateurs d'Antigravity.",
-          "Pour toi : L'article ne précise pas que ton compte reste protégé, il parle seulement d'une suspension de l'accès à Antigravity."
+          "explication inventée retirée (« selon Le Monde ») ; texte recalé sur l’article de Frandroid"
         ]
       },
       "info": 1,
@@ -71,7 +68,7 @@
         "Pas de blocage Gmail",
         "Google adapte ses règles"
       ],
-      "voix": "Pourquoi c’est important ? Selon Le Monde, cette décision vise à éviter de nouvelles tensions avec les utilisateurs d'Antigravity. Et pour toi ? Tu ne seras plus pénalisé pour des erreurs dans l'outil d'IA, ton compte reste protégé.",
+      "voix": "Pourquoi c’est important ? Un utilisateur d’Antigravity avait perdu tout son compte Google, ce qui avait provoqué une polémique. Et pour toi ? Si tu utilises cet outil, une erreur ne devrait plus te faire perdre ton Gmail.",
       "info": 1,
       "source": {
         "nom": "Frandroid",
