@@ -69,6 +69,10 @@ jobs:
           dossier=$(mktemp -d)
           git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
           git reset -q
+          # vidéo refaite après publication : on garde le lien YouTube déjà connu (sinon l'app croirait qu'elle n'est pas publiée)
+          if [ -f "$dossier/$DATE.json" ]; then
+            node -e "const fs=require('fs');const [a,n]=process.argv.slice(1);const old=JSON.parse(fs.readFileSync(a));const neu=JSON.parse(fs.readFileSync(n));for(const k of ['youtube','publication','enLigneA'])if(old[k]&&!neu[k])neu[k]=old[k];fs.writeFileSync(n,JSON.stringify(neu,null,2))" "$dossier/$DATE.json" "out/$DATE.json"
+          fi
           cp "out/$DATE.mp4" "out/$DATE.json" "$dossier/"
           cd "$dossier"
           ls *.mp4 | sort -r | tail -n +22 | while read f; do rm -f "$f" "${f%.mp4}.json"; done
