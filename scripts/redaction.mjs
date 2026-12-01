@@ -121,7 +121,9 @@ const casseFrancaise = (titre, titreSource, resume = '') => {
   if (alpha.length < 2 || majuscules < alpha.length / 2) return titre; // déjà écrit à la française
   // On garde la majuscule : 1er mot, sigles (IA, MTN), mots avec chiffre ou majuscule interne (OpenAI, iPhone),
   // noms propres (mots écrits avec une majuscule au milieu d'une phrase de la source) et noms de pays / régions.
-  const sourceEnTitre = titreSource.split(/\s+/).slice(1).filter((x) => /^\p{Lu}/u.test(x)).length >= 3; // titre anglais « Title Case »
+  // titre anglais « Title Case » : presque tous les mots ont une majuscule (un titre français avec des noms propres n'est pas concerné)
+  const motsTitre = titreSource.split(/\s+/).slice(1).filter((x) => /\p{L}/u.test(x));
+  const sourceEnTitre = motsTitre.length >= 3 && motsTitre.filter((x) => /^\p{Lu}/u.test(x)).length / motsTitre.length > 0.6;
   const textes = sourceEnTitre ? [resume] : [titreSource, resume];
   const milieu = textes.flatMap((t) => t.split(/(?<=[.!?:])\s+/).flatMap((p) => p.split(/\s+/).slice(1)));
   const nomsPropres = new Set(milieu.filter((x) => /^\p{Lu}/u.test(x)).map((x) => x.replace(/[^\p{L}\d]/gu, '')));

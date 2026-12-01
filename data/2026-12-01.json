@@ -10,36 +10,40 @@
       "2026-12-01-065"
     ]
   },
-  "titreYoutube": "Jensen huang et trump : un lien surprenant | 3 infos tech du jour",
+  "titreYoutube": "Jensen Huang, l’allié de Trump, en plein scandale | 3 infos tech du jour",
   "scenes": [
     {
       "gabarit": "titreChoc",
       "surtitre": "Tes 3 infos tech du jour",
       "lignes": [
-        "Jensen huang",
-        "et trump",
-        ": un",
-        "lien surprenant"
+        "Jensen Huang,",
+        "l’allié",
+        "de Trump",
+        "dans le scandale"
       ],
       "surligne": 2,
-      "voix": "Jensen huang et trump : un lien surprenant. Voici tes trois infos tech du jour."
+      "voix": "Jensen Huang, l’allié de Trump, en plein scandale. Voici tes trois infos tech du jour."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Jensen huang et trump : un lien surprenant",
-      "voix": "Première info : Le patron de Nvidia, Jensen Huang, soutient activement le président américain Donald Trump. Il est impliqué dans un scandale lié à des relations extraconjugales et à des soupçons d'espionnage.",
+      "titre": "Jensen Huang, allié de Trump, en plein scandale",
+      "voix": "Première info : le patron de Nvidia, Jensen Huang, est l’un des grands soutiens de Donald Trump. Après sa démission liée à un scandale, le président l’a remis à la tête de son entreprise.",
       "etapes": [
         {
-          "icone": "robot",
-          "texte": "Intelligence artificielle"
+          "icone": "cpu",
+          "texte": "Patron de Nvidia"
         },
         {
-          "icone": "building",
-          "texte": "Soutien politique"
+          "icone": "heart-handshake",
+          "texte": "Soutien de Trump"
         },
         {
           "icone": "gavel",
-          "texte": "Scandale en cours"
+          "texte": "Scandale et démission"
+        },
+        {
+          "icone": "refresh",
+          "texte": "Remis à son poste"
         }
       ],
       "info": 1,
