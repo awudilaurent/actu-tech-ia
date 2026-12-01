@@ -12,9 +12,10 @@
     "edge": {
       "voix": [
         "fr-FR-DeniseNeural",
+        "fr-FR-DeniseNeural",
         "fr-FR-HenriNeural"
       ],
-      "debit": "+4%",
+      "debit": "+0%",
       "hauteur": "+0Hz"
     },
     "piper": {

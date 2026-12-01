@@ -65,9 +65,10 @@ Si tu t'adresses au spectateur, tu le tutoies (« tu », « ton »), jamais « v
 Les titres s'écrivent à la française : majuscule seulement au premier mot et aux noms propres.
 PRUDENCE (obligatoire) :
 - Respecte exactement qui fait quoi à qui dans l'article (ne jamais inverser : « A soutient B » n'est pas « B soutient A »).
-- Pour tout ce qui n'est pas un fait démontré (accusation, soupçon, rumeur, scandale, rôle supposé, intention, chiffre estimé), utilise le CONDITIONNEL (« aurait », « serait ») et cite la source (« selon Le Monde… »).
+- Pour tout ce qui n'est pas un fait démontré (accusation, soupçon, rumeur, scandale, rôle supposé, intention, chiffre estimé), utilise le CONDITIONNEL (« aurait », « serait ») et cite la source par son nom exact, donné avec l'article (« selon [nom du média] »). Ne cite jamais un autre média que celui-là.
 - N'affirme jamais qu'une personne est coupable ou impliquée dans un délit : écris « serait accusé », « est soupçonné », et précise qui est soupçonné.`;
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
+Si tu cites la source, écris exactement « selon ${it.source} ».
 Titre : ${it.titre}
 Résumé : ${it.resume || '(aucun)'}
 
@@ -83,7 +84,8 @@ Réponds en JSON avec :
   Exemple : [{"icone":"building","texte":"OpenAI porte plainte"},{"icone":"gavel","texte":"Apple accusé"},{"icone":"file-text","texte":"Secrets volés"}]
 Dessins possibles : ${LISTE_ICONES}.${ZOOM ? `
 Cette info sera expliquée EN PROFONDEUR (format « Le Zoom »). Ajoute aussi :
-- "pourquoi" : pourquoi c'est important, 10 à 25 mots, uniquement d'après l'article ;
+- "pourquoi" : pourquoi c'est important, 10 à 25 mots, uniquement d'après l'article. N'invente AUCUN motif, intention ou but :
+  si l'article ne dit pas pourquoi, explique ce que l'article montre (ce qui change, pour qui, ce qui s'est passé avant) ;
 - "pour_toi" : ce que ça peut changer concrètement pour le spectateur, 8 à 22 mots, au conditionnel si l'article ne l'affirme pas, ou "" si l'article ne permet pas de le dire ;
 - "points" : 3 points à retenir, 2 à 5 mots chacun (ex. ["Nouvelle loi votée","Applis concernées","Dès janvier"]).` : ''}${FLASH ? `
 Format « Flash » : phrase1 doit se suffire à elle-même (12 à 22 mots), tout l'essentiel en une phrase.` : ''}`;
@@ -122,6 +124,12 @@ const verifier = (it, r) => {
   if (mots(r.phrase2) > 28) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
   if (/\b(vous|votre|vos)\b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
+  // « selon Le Monde » alors que l'article vient de Frandroid : source inventée
+  const toutTexte = ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'pourquoi', 'pour_toi'].map((c) => r[c] ?? '').join(' ');
+  for (const m of toutTexte.matchAll(/[Ss]elon (?:[Ll]e |[Ll]a |[Ll]es |[Ll]['’])?([\p{Lu}][\p{L}\d’'-]*(?: [\p{Lu}][\p{L}\d’'-]*)*)/gu)) {
+    const nom = m[1].toLowerCase();
+    if (!`${it.source} ${source}`.toLowerCase().includes(nom)) problemes.push(`source inventée « selon ${m[1]} »`);
+  }
   // étapes : dessin connu, 2 à 6 mots, aucun nombre inventé ; sinon on les retire (la vidéo les déduit de la voix)
   r.etapes = (Array.isArray(r.etapes) ? r.etapes : [])
     .map((e) => ({icone: String(e.icone ?? ''), texte: nettoyer(e.texte)}))
@@ -237,6 +245,7 @@ const tries = [...items].sort((a, b) => b.note - a.note);
 const groupesPris = new Set();
 const rediger = async (premier, filtre) => {
   const candidats = [premier, ...tries.filter((c) => c !== premier && filtre(c))].filter((c) => c && !groupesPris.has(c.groupe ?? c.id));
+  let secours = null; // info signalée par la 2e IA : gardée seulement si aucune autre ne passe (jamais pour le Zoom)
   for (const it of candidats.filter((c) => avecIA || c.langue === "fr").slice(0, 4)) {
     let r = null;
     try {
@@ -258,6 +267,12 @@ const rediger = async (premier, filtre) => {
         const v = await relire(it, r);
         if (v.statut === 'rejete') { console.log(`  ✖ refusé par le vérificateur : ${v.problemes.join(' ; ')}`); r = null; continue; }
         r.verification = v;
+        if (v.statut === 'signale') {
+          console.log(`  ⚠ signalé par le vérificateur : ${v.problemes.join(' ; ')} → on essaie un autre sujet`);
+          if (!ZOOM && !secours) secours = {it, r};
+          r = null;
+          continue;
+        }
         console.log(`  ${v.statut === 'ok' ? '✔ vérifié' : v.statut === 'corrige' ? '✎ corrigé par le vérificateur' : '… vérificateur indisponible'}${v.problemes.length ? ` : ${v.problemes.join(' ; ')}` : ''}`);
       } else {
         r = sansIA(it);
@@ -269,6 +284,7 @@ const rediger = async (premier, filtre) => {
       console.warn(`  ✖ ${it.titre.slice(0, 70)} : ${e.message}`);
     }
   }
+  if (secours) { groupesPris.add(secours.it.groupe ?? secours.it.id); return secours; }
   return null;
 };
 
