@@ -106,7 +106,7 @@ const exclure = titresTraites();
 const {selection, infos} = choisirSujets(items, {
   matin: {},
   midi: {zoom: true, exclure, frais: 2},
-  soir: {nbTech: 4, nbAfrique: 1, exclure, frais: 2},
+  soir: {nbTech: 3, nbAfrique: 1, exclure, frais: 2},
 }[EDITION]);
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 

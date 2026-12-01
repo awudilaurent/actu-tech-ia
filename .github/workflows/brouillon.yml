@@ -73,7 +73,7 @@ jobs:
     needs: verif
     if: ${{ needs.verif.outputs.fait != 'oui' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     env:
       OLLAMA_MODELS: /home/runner/.ollama/models
       EDITION: ${{ needs.verif.outputs.edition }}

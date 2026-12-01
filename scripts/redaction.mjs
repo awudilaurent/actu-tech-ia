@@ -6,6 +6,7 @@
 // Usage : node scripts/redaction.mjs [--edition matin|midi|soir] [--date AAAA-MM-JJ] [--force]
 // matin → data/AAAA-MM-JJ.json (3 infos) ; midi → data/AAAA-MM-JJ-midi.json (« Le Zoom ») ; soir → data/AAAA-MM-JJ-soir.json (« Le Flash »)
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -39,6 +40,23 @@ const items = brouillon.items.filter((i) => i.note > -50);
 const parId = new Map(items.map((i) => [i.id, i]));
 
 // ---------- Ollama ----------
+// Appel sans limite de 5 min (le fetch de Node coupe au bout de 300 s d'attente, or l'IA tourne sans carte graphique
+// et charger le 2e modèle peut être long) : limite à 10 min
+const ollamaChat = (corps) => new Promise((resoudre, rejeter) => {
+  const donnees = JSON.stringify(corps);
+  const req = http.request(`${OLLAMA}/api/chat`, {method: 'POST', headers: {'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(donnees)}}, (res) => {
+    let texte = '';
+    res.setEncoding('utf8');
+    res.on('data', (m) => { texte += m; });
+    res.on('end', () => {
+      if (res.statusCode !== 200) return rejeter(new Error(`Ollama ${res.statusCode}`));
+      try { resoudre(JSON.parse(JSON.parse(texte).message.content)); } catch (e) { rejeter(e); }
+    });
+  });
+  req.setTimeout(600_000, () => req.destroy(new Error('Ollama : plus de 10 min sans réponse')));
+  req.on('error', rejeter);
+  req.end(donnees);
+});
 const ollamaDispo = async () => {
   try { return (await fetch(`${OLLAMA}/api/tags`, {signal: AbortSignal.timeout(3000)})).ok; } catch { return false; }
 };
@@ -96,15 +114,8 @@ const demander = async (it, precedent = null) => {
     {role: 'assistant', content: JSON.stringify(precedent)},
     {role: 'user', content: 'Tu as vouvoyé (vous, votre, vos). Réécris exactement le même JSON en tutoyant le spectateur : tu, ton, ta, tes, toi. Ne change pas les faits.'},
   ] : [];
-  const r = await fetch(`${OLLAMA}/api/chat`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 4096},
-      messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: consigne(it)}, ...relance]}),
-    signal: AbortSignal.timeout(600_000),
-  });
-  if (!r.ok) throw new Error(`Ollama ${r.status}`);
-  return JSON.parse((await r.json()).message.content);
+  return ollamaChat({model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 4096},
+    messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: consigne(it)}, ...relance]});
 };
 
 // ---------- Garde-fous ----------
@@ -145,7 +156,7 @@ const verifier = (it, r) => {
       .filter((x) => mots(x) >= 1 && mots(x) <= 6 && nombres(x).every((n) => connus.has(n))).slice(0, 3);
     if (r.points.length < 2) problemes.push('points à retenir manquants');
   }
-  if (FLASH && mots(r.phrase1) > 26) problemes.push('phrase trop longue pour un flash');
+  if (FLASH && mots(r.phrase1) > 30) problemes.push('phrase trop longue pour un flash');
   return problemes;
 };
 // Noms propres souvent traduits (absents tels quels de la source anglaise)
@@ -173,7 +184,7 @@ const casseFrancaise = (titre, titreSource, resume = '') => {
 };
 // ---------- Relecture par une 2e IA (vérificatrice) ----------
 // Textes relus : ceux qui sont dits ou écrits dans la vidéo
-const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : ['titre_ecran', 'phrase1', 'phrase2'];
+const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : FLASH ? ['titre_ecran', 'phrase1'] : ['titre_ecran', 'phrase1', 'phrase2'];
 const NOMS_V = {titre_ecran: 'titre', phrase1: 'phrase 1', phrase2: 'phrase 2', pourquoi: 'pourquoi c’est important', pour_toi: 'ce que ça change pour toi'};
 const SCHEMA_V = {
   type: 'object',
@@ -198,15 +209,9 @@ Réponds en JSON : "ok" (true seulement si tout est juste), "problemes" (liste c
 et ${CHAMPS_V.map((c) => `"${c}"`).join(', ')} : le texte corrigé, ou recopié à l'identique si tout est juste (une partie vide reste vide).
 Garde le tutoiement, un français simple et des longueurs proches.`;
   try {
-    const rep = await fetch(`${OLLAMA}/api/chat`, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({model: par, stream: false, format: SCHEMA_V, options: {temperature: 0, num_ctx: 3072},
-        messages: [{role: 'system', content: 'Tu es un vérificateur de faits rigoureux pour un média d’actualité. Tu compares un texte à sa source et tu corriges ses erreurs, sans rien ajouter.'},
-          {role: 'user', content: consigneV}]}),
-      signal: AbortSignal.timeout(600_000),
-    });
-    if (!rep.ok) throw new Error(`Ollama ${rep.status}`);
-    const v = JSON.parse((await rep.json()).message.content);
+    const v = await ollamaChat({model: par, stream: false, format: SCHEMA_V, options: {temperature: 0, num_ctx: 3072},
+      messages: [{role: 'system', content: 'Tu es un vérificateur de faits rigoureux pour un média d’actualité. Tu compares un texte à sa source et tu corriges ses erreurs, sans rien ajouter.'},
+        {role: 'user', content: consigneV}]});
     const problemes = (Array.isArray(v.problemes) ? v.problemes : []).map((x) => nettoyer(x)).filter(Boolean).slice(0, 4);
     const corrige = {...r, titre_ecran: nettoyer(v.titre_ecran) || r.titre_ecran, phrase1: nettoyer(v.phrase1) || r.phrase1};
     for (const c of CHAMPS_V.slice(2)) corrige[c] = nettoyer(v[c]);
@@ -243,11 +248,16 @@ console.log(avecIA ? `✍️  Rédaction avec l'IA locale (${MODELE})` : '⚠ Ol
 
 const tries = [...items].sort((a, b) => b.note - a.note);
 const groupesPris = new Set();
+const echecs = new Set(); // sujets déjà ratés : on ne les retente pas pour l'info suivante (chaque essai coûte ~3 min)
+const debut = Date.now();
 const rediger = async (premier, filtre) => {
-  const candidats = [premier, ...tries.filter((c) => c !== premier && filtre(c))].filter((c) => c && !groupesPris.has(c.groupe ?? c.id));
+  const candidats = [premier, ...tries.filter((c) => c !== premier && filtre(c))].filter((c) => c && !groupesPris.has(c.groupe ?? c.id) && !echecs.has(c.id));
   let secours = null; // info signalée par la 2e IA : gardée seulement si aucune autre ne passe (jamais pour le Zoom)
   for (const it of candidats.filter((c) => avecIA || c.langue === "fr").slice(0, 4)) {
     let r = null;
+    // garde-fou de durée : au-delà de 35 min, on s'arrête avec ce qu'on a (GitHub coupe à 75 min)
+    if (avecIA && Date.now() - debut > 35 * 60_000) { console.log('  ⏱ temps écoulé : on garde les infos déjà prêtes'); break; }
+    echecs.add(it.id);
     try {
       if (avecIA) {
         const t0 = Date.now();
@@ -259,6 +269,7 @@ const rediger = async (premier, filtre) => {
           r = await demander(it, r);
         }
         for (const k of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre_unite']) r[k] = nettoyer(r[k]);
+        if (FLASH) r.phrase2 = ''; // le Flash ne dit qu'une phrase par info
         r.titre_ecran = casseFrancaise(r.titre_ecran, it.titre, it.resume ?? "");
         const pb = verifier(it, r);
         console.log(`  ${pb.length ? '✖' : '✔'} ${it.titre.slice(0, 70)} (${Math.round((Date.now() - t0) / 1000)} s)${pb.length ? ` : ${pb.join(', ')}` : ''}`);
