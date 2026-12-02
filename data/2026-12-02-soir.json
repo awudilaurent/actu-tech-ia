@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-02",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-02T16:40:52.731Z",
+    "sujets": [
+      "2026-12-02-soir-128",
+      "2026-12-02-soir-020",
+      "2026-12-02-soir-077",
+      "2026-12-02-soir-171"
+    ],
+    "titres": [
+      "Spotify Wrapped 2026 tells you how musically promiscuous you are",
+      "BRED Banque populaire suspend l’accès à son site Internet et à son appli après une attaque informatique et « une fuite de données »",
+      "OpenAI rolls out Dots agent to ChatGPT Plus",
+      "South African crypto platform Altify hit by system intrusion"
+    ]
+  },
+  "titreYoutube": "Spotify Wrapped 2026 : une nouvelle ère musicale et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Spotify Wrapped",
+        "2026 :",
+        "une nouvelle",
+        "ère musicale"
+      ],
+      "surligne": 2,
+      "voix": "Spotify Wrapped 2026 : une nouvelle ère musicale. Ton Flash : quatre infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Spotify Wrapped 2026 : une nouvelle ère musicale",
+      "voix": "D’abord : Spotify lance neuf nouvelles fonctionnalités pour son Wrapped 2026, transformant ainsi le recap de consommation musicale en une compétition et explorant des approches plus originales.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA au cœur du projet"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Tes nouvelles fonctionnalités lancées"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Ta compétition musicale en hausse"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Titre : l'article parle de Spotify Wrapped 2026, non de Spotify Wrapped 2026, selon l'article c'est Spotify Wrapped 2026 qui lance les neuf nouvelles fonctionnalités."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "The Verge",
+        "date": "02/12",
+        "url": "https://www.theverge.com/entertainment/1048520/spotify-wrapped-2026"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "BRED Banque suspend son site et appli",
+      "voix": "Ensuite : La BRED Banque populaire a interrompu l'accès à son site internet et à son application mobile suite à une attaque informatique et une fuite de données.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Application bloquée"
+        },
+        {
+          "icone": "code",
+          "texte": "Attaque informatique"
+        },
+        {
+          "icone": "building-bank",
+          "texte": "BRED réagit"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 du texte écrit pour la vidéo contient des informations non confirmées par l'article"
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "02/12",
+        "url": "https://www.lemonde.fr/pixels/article/2026/12/02/la-bred-suspend-l-acces-a-son-site-internet-et-a-son-appli-apres-avoir-ete-visee-par-une-attaque-informatique_6817572_4408996.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "ChatGPT Plus : nouvelles Dots",
+      "voix": "Autre info : OpenAI ajoute les 'Dots', de nouveaux agents conversationnels, à l'application ChatGPT Plus pour les utilisateurs mobiles.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Nouveaux agents conversationnels"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Design de l'application mis à jour"
+        },
+        {
+          "icone": "code",
+          "texte": "Fonctionnalités supplémentaires disponibles"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : L'article parle d'agents conversationnels appelés 'Dots', tandis que le texte écrit parle de 'Dots', de nouveaux agents conversationnels. L'article ne mentionne pas de mise à jour de l'application mobile avec un tab pour 'Dots'."
+        ]
+      },
+      "info": 3,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "02/12",
+        "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Altify : Cyberattaque et tentatives de retrait",
+      "voix": "Chez nous : Un attaquant a utilisé des méthodes d'intelligence artificielle pour tenter de retirer des points de récompense sous forme de bitcoin sur la plateforme Altify.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA pour fraude"
+        },
+        {
+          "icone": "code",
+          "texte": "Tentative de retrait"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Points Altify ciblés"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 du texte écrit pour la vidéo contient une information qui n'est pas exactement dans l'article. L'article parle d'attaquant qui a tenté de retirer des points de récompense sous forme de bitcoin, tandis que la phrase1 du texte écrit pour la vidéo parle d'un attaquant qui a tente de retirer des points de récompense sous forme de bitcoin. L'article ne mentionne pas de tentatives de retrait illégaux, mais plutôt de tentatives de retrait. La phrase1 du texte écrit pour la vidéo est donc légèrement différente de l'article."
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "TechCentral",
+        "date": "02/12",
+        "url": "https://techcentral.co.za/altify-crypto-platform-system-intrusion/288985/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle t’a surpris ?",
+      "voix": "C’était le Flash. Dis-moi en commentaire laquelle t’a surpris, et abonne-toi."
+    }
+  ]
+}
