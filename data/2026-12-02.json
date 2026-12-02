@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-02",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-02T07:49:20.259Z",
+    "sujets": [
+      "2026-12-02-029",
+      "2026-12-02-022",
+      "2026-12-02-061"
+    ],
+    "titres": [
+      "Auditionné à huis clos par le Congrès, le PDG de Nvidia, Jensen Huang, dément avoir violé les règles américaines d’exportation, sans convaincre",
+      "Claude Dispatch va disparaître : voici ce qu’il faut faire avant la fermeture",
+      "Nigerian Food Delivery Startup Chowdeck Raises USD 21 M Series B To Expand Across Africa"
+    ]
+  },
+  "titreYoutube": "Jensen Huang dément, Congrès insatisfait | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Nvidia sous",
+        "pression :",
+        "démenti ou",
+        "violation ?"
+      ],
+      "surligne": 2,
+      "voix": "Nvidia sous pression : démenti ou violation ? Ton point tech du jour commence maintenant."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Jensen Huang dément, Congrès insatisfait",
+      "voix": "Première info : Le PDG de Nvidia, Jensen Huang, a été auditionné à huis clos par les commissions de la Chambre des représentants. Il a nié avoir violé les règles américaines d'exportation concernant les puces.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Audition longue et intense"
+        },
+        {
+          "icone": "code",
+          "texte": "Nvidia nie les infractions"
+        },
+        {
+          "icone": "scale",
+          "texte": "Congrès persiste dans son enquête"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase2"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "02/12",
+        "url": "https://www.lemonde.fr/international/article/2026/12/02/auditionne-a-huis-clos-par-le-congres-le-pdg-de-nvidia-jensen-huang-dement-avoir-viole-les-regles-americaines-d-exportation-sans-convaincre_6817483_3210.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Claude Dispatch : fin de l'ère",
+      "voix": "Deuxième info : Anthropic arrête Claude Dispatch. Tu dois sauvegarder tes conversations et reconfigurer tes automatisations avant le 7 décembre.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Fin de l'outil"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Sauvegarde tes données"
+        },
+        {
+          "icone": "code",
+          "texte": "Adapte tes automatisations"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase2: Le texte écrit pour la vidéo attribue une intention à Anthropic (« disparaît progressivement pour laisser place à de nouvelles fonctionnalités ») qui n'est pas explicitement soutenu par l'article. L'article ne mentionne pas d'intention ou de rôle spécifique d'Anthropic dans la disparition de Claude Dispatch."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "01net",
+        "date": "02/12",
+        "url": "https://www.01net.com/actualites/claude-dispatch-va-disparaitre-voici-ce-quil-faut-faire-avant-la-fermeture.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Chowdeck : nouvelle fraîcheur en Afrique",
+      "voix": "Troisième info, chez nous : Le startup nigérian Chowdeck a levé 21 millions de dollars pour étendre ses services de livraison de repas et de commerce de proximité à travers l'Afrique.",
+      "etapes": [
+        {
+          "icone": "rocket",
+          "texte": "Expansion rapide"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Financement important"
+        },
+        {
+          "icone": "world",
+          "texte": "Afrique ciblée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 indique que Chowdeck a levé 21 millions de dollars, alors que l'article ne mentionne que 21 millions de dollars de série B. De plus, l'article ne mentionne pas de développement de plateforme. La phrase2 est également incorrecte en indiquant que Chowdeck développera sa plateforme. Les informations sur la levée de fonds et le développement de services sont correctes dans l'article. Les phrases 1 et 2 devraient être corrigées pour refléter ces informations."
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "WeeTracker",
+        "date": "01/12",
+        "url": "https://weetracker.com/2026/12/01/chowdeck-raises-21m-series-b-expand-africa/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 21,
+      "suffixe": "millions de dollars",
+      "voix": "Cette nouvelle levée de fonds permettra à Chowdeck de proposer de nouveaux services aux consommateurs africains.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "WeeTracker",
+        "date": "01/12",
+        "url": "https://weetracker.com/2026/12/01/chowdeck-raises-21m-series-b-expand-africa/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ça change quoi pour toi ?",
+      "voix": "Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite."
+    }
+  ]
+}
