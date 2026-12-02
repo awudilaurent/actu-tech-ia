@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-02",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-02T11:34:43.159Z",
+    "sujets": [
+      "2026-12-02-midi-136"
+    ],
+    "titres": [
+      "Décès de Warren Buffett, d'Apple à Alphabet, l'empreinte tech d'un géant"
+    ]
+  },
+  "titreYoutube": "Buffett : leçon tech apple | Le Zoom",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom",
+      "lignes": [
+        "Un géant",
+        "tech s'éteint,",
+        "laissant un",
+        "héritage financier."
+      ],
+      "surligne": 2,
+      "voix": "Un géant tech s'éteint, laissant un héritage financier. Une info, expliquée simplement : c’est le Zoom."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Buffett : leçon tech apple",
+      "voix": "Ce qui se passe : Warren Buffett est décédé, laissant un héritage technologique important aux dirigeants d'Apple et d'Alphabet.",
+      "etapes": [
+        {
+          "icone": "cpu",
+          "texte": "Héritage Tech"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Investissement Prudent"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Modèles Économiques"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Phrase1 : l'information sur l'héritage d'Apple et d'Alphabet est incomplète. L'article mentionne uniquement Apple et Google (Alphabet).",
+          "Phrase2 : l'information sur Google Cloud est erronée. L'article parle de Google Cloud Platform (GCP), pas de Google Cloud.",
+          "Pourquoi : l'information sur Google Cloud est erronée. L'article parle de Google Cloud Platform (GCP), pas de Google Cloud.",
+          "Pour_toi : l'information sur Google Cloud est erronée. L'article parle de Google Cloud Platform (GCP), pas de Google Cloud."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "02/12",
+        "url": "https://www.zdnet.fr/actualites/deces-de-warren-buffett-dapple-a-alphabet-lempreinte-tech-dun-geant-509084.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 1000,
+      "suffixe": "milliards de dollars",
+      "voix": "Il leur transmet une méthode d'investissement basée sur la compréhension des modèles économiques, comme Google Cloud Platform (GCP).",
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "02/12",
+        "url": "https://www.zdnet.fr/actualites/deces-de-warren-buffett-dapple-a-alphabet-lempreinte-tech-dun-geant-509084.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "Un géant tech disparaît",
+        "Un héritage financier",
+        "L'importance des modèles économiques"
+      ],
+      "voix": "Pourquoi c’est important ? Selon ZDNet France, cet héritage est une méthode d'investissement basée sur la compréhension des modèles économiques, comme Google Cloud Platform (GCP). Et pour toi ? Tu pourrais analyser les stratégies d'investissement de ces entreprises, mais cela reste une information sur leur héritage.",
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "02/12",
+        "url": "https://www.zdnet.fr/actualites/deces-de-warren-buffett-dapple-a-alphabet-lempreinte-tech-dun-geant-509084.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu étais au courant ?",
+      "voix": "Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom."
+    }
+  ]
+}
