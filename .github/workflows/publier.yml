@@ -71,8 +71,8 @@ jobs:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: |
           case "$(node -p "require('./data/$DATE.json').edition || 'matin'")" in
-            midi) NOM="Le Zoom de midi" ;;
-            soir) NOM="Le Flash du soir" ;;
+            midi) NOM="Le Zoom" ;;
+            soir) NOM="Le Flash" ;;
             *) NOM="Tech en 60" ;;
           esac
           if [ "$(node -p "require('./out/$DATE.json').publication")" = "programme" ]; then

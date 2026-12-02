@@ -137,7 +137,7 @@ jobs:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: |
           if [ "$(node -p "require('./data/$CLE.json').statut")" = "sans_edition" ]; then
-            if [ "$EDITION" = "midi" ]; then NOM="Pas de Zoom ce midi"; else NOM="Pas de Flash ce soir"; fi
+            if [ "$EDITION" = "midi" ]; then NOM="Pas de Zoom aujourd'hui"; else NOM="Pas de Flash aujourd'hui"; fi
             RAISON=$(node -p "require('./data/$CLE.json').raison")
             node scripts/notifier.mjs "⏸ $NOM" "Pas assez d'infos nouvelles ($RAISON). Rien à valider." "https://awudilaurent.github.io/studio-videos/#tech"
           fi

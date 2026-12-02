@@ -25,7 +25,7 @@ export const BarreHaut: React.FC<{nom: string; edition?: string; date: string; i
             {edition === 'midi' ? 'LE ZOOM' : edition === 'soir' ? `FLASH ${info}/${nbInfos}` : `INFO ${info}/${nbInfos}`}
           </span>
         ) : (
-          <span style={{fontFamily: CORPS, fontWeight: 600, fontSize: 34, color: C.doux}}>{edition === 'midi' ? `${date} · midi` : edition === 'soir' ? `${date} · soir` : date}</span>
+          <span style={{fontFamily: CORPS, fontWeight: 600, fontSize: 34, color: C.doux}}>{date}</span>
         )}
       </div>
       <div style={{marginTop: 26, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.12)', overflow: 'hidden'}}>

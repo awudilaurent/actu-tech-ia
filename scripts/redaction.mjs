@@ -299,7 +299,8 @@ const rediger = async (premier, filtre) => {
   return null;
 };
 
-const NOMS_EDITION = {matin: 'Tech en 60', midi: 'Le Zoom de midi', soir: 'Le Flash du soir'};
+// Aucun repère d'heure ni de jour dans les textes (ni « ce midi », ni « à demain ») : la vidéo reste juste même publiée en retard
+const NOMS_EDITION = {matin: 'Tes 3 infos tech du jour', midi: 'Le Zoom', soir: 'Le Flash'};
 // Pas assez d'infos nouvelles (midi, soir) : pas de vidéo, mais une fiche « sans édition » pour que l'app et la
 // notification te le disent (et que les créneaux suivants ne recommencent pas pour rien)
 const sansEdition = (raison) => {
@@ -353,9 +354,9 @@ let titreYoutube;
 if (ZOOM) {
   // ---- LE ZOOM (midi) : une seule info, en 3 temps : ce qui se passe, pourquoi c'est important, ce que ça change pour toi
   const {it, r} = infos[0];
-  scenes.push({gabarit: 'titreChoc', surtitre: 'Le Zoom de midi', lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
-    voix: `${point(titreChoc)} ${tourne(['Ce midi, on prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom de midi.',
-      'On zoome sur l’info qui compte ce midi.', 'Ton Zoom de midi commence : une info, bien expliquée.'])}`});
+  scenes.push({gabarit: 'titreChoc', surtitre: 'Le Zoom', lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
+    voix: `${point(titreChoc)} ${tourne(['On prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom.',
+      'On zoome sur l’info qui compte.', 'Ton Zoom commence : une info, bien expliquée.'])}`});
   const c = commun(it, 0);
   const quoi = `Ce qui se passe${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
   if (r.chiffre != null && r.phrase2) {
@@ -368,20 +369,20 @@ if (ZOOM) {
     voix: [`Pourquoi c’est important ? ${point(r.pourquoi)}`, r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : ''].filter(Boolean).join(' '), ...c});
   FINS = [
     ['Tu en penses quoi ?', 'Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom.'],
-    ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et à demain midi.'],
+    ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et abonne-toi.'],
     ['Ça te concerne ?', 'Est-ce que ça te concerne directement ? Raconte-le en commentaire, et abonne-toi.'],
-    ['On zoome sur quoi demain ?', 'Sur quelle info tu veux qu’on zoome demain ? Propose-la en commentaire.'],
-    ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous demain midi.'],
+    ['Le prochain Zoom ?', 'Sur quelle info tu veux qu’on zoome la prochaine fois ? Propose-la en commentaire.'],
+    ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom.'],
   ];
-  titreYoutube = titreYt(r.titre_ecran, ' | Le Zoom de midi');
+  titreYoutube = titreYt(r.titre_ecran, ' | Le Zoom');
 } else {
   // ---- MATIN (3 infos détaillées) ou FLASH du soir (jusqu'à 5 infos, une phrase chacune)
   const N = nLettres[0].toUpperCase() + nLettres.slice(1);
   scenes.push({
-    gabarit: 'titreChoc', surtitre: FLASH ? `Le Flash du soir · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
+    gabarit: 'titreChoc', surtitre: FLASH ? `Le Flash · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
     voix: `${point(titreChoc)} ${FLASH
-      ? tourne([`C’est le Flash du soir : ${nLettres} infos, une phrase chacune.`, `Ton Flash du soir : ${nLettres} infos express.`,
-        'Ce qu’il fallait retenir cet après-midi, en accéléré.', `${N} infos en quarante secondes : c’est le Flash du soir.`])
+      ? tourne([`C’est le Flash : ${nLettres} infos, une phrase chacune.`, `Ton Flash : ${nLettres} infos express.`,
+        'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
       : tourne([`Voici tes ${nLettres} infos tech du jour.`, `C’est parti pour tes ${nLettres} infos tech du jour.`,
         'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${N} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'])}`,
   });
@@ -403,24 +404,24 @@ if (ZOOM) {
   });
   // Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
   FINS = FLASH ? [
-    ['Laquelle retiens-tu ?', 'Laquelle de ces infos tu retiens ce soir ? Dis-le en commentaire, et abonne-toi.'],
-    ['La plus importante ?', 'Pour toi, laquelle est la plus importante ? Réponds en commentaire, et à demain matin.'],
+    ['Laquelle retiens-tu ?', 'Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi.'],
+    ['La plus importante ?', 'Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi.'],
     ['Une info oubliée ?', 'On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash.'],
-    ['Ta préférée ?', 'Ta préférée de la soirée ? Écris-la en commentaire, et rendez-vous demain.'],
-    ['Bonne soirée !', 'C’était le Flash du soir. Dis-moi en commentaire laquelle t’a surpris, et bonne soirée.'],
+    ['Ta préférée ?', 'Ta préférée parmi ces infos ? Écris-la en commentaire, et rendez-vous au prochain Flash.'],
+    ['Laquelle t’a surpris ?', 'C’était le Flash. Dis-moi en commentaire laquelle t’a surpris, et abonne-toi.'],
   ] : [
-    ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour tes infos tech de demain.'],
-    ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater demain.'],
+    ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour ne rien rater.'],
+    ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater.'],
     ['Ton avis compte !', 'Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite.'],
-    ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et rendez-vous demain.'],
+    ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et abonne-toi.'],
     ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi.'],
-    ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens demain pour trois nouvelles.'],
-    ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour tes infos de demain.'],
+    ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens pour les trois prochaines.'],
+    ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour la suite.'],
     ['Une info à ajouter ?', 'Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi.'],
-    ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et à demain.'],
+    ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et abonne-toi.'],
     ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
   ];
-  titreYoutube = FLASH ? titreYt(premier.titre_ecran, ` et ${n - 1} autres infos | Le Flash du soir`, ' | Le Flash du soir') : titreYt(premier.titre_ecran, ` | ${n} infos tech du jour`);
+  titreYoutube = FLASH ? titreYt(premier.titre_ecran, ` et ${n - 1} autres infos | Le Flash`, ' | Le Flash') : titreYt(premier.titre_ecran, ` | ${n} infos tech du jour`);
 }
 const [titreFin, voixFin] = tourne(FINS);
 scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});

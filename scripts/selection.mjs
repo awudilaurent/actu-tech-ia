@@ -78,7 +78,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     const ent = entreprise(c.titre);
     if (ent && entreprisesRecentes.has(ent)) { note -= 2.5; raisons.push(`${ent} : déjà vu récemment`); }
     if (c.nbSources > 1) { note += Math.min(6, (c.nbSources - 1) * 2.5); raisons.push(`repris par ${c.nbSources} médias`); }
-    if (c.ia) { note += 1; raisons.push('IA'); } // l'IA compte, mais pas au point d'écraser le reste
+    if (c.ia) { note += 2; raisons.push('IA'); } // l'IA est le cœur de la chaîne (la variété vient des règles « pas de redite » et « une info par entreprise »)
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
