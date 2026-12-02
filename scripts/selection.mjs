@@ -44,7 +44,12 @@ const similarite = (a, b) => {
 
 // Options : nbTech / nbAfrique (combien d'infos), zoom (une seule info, la plus riche), exclure (titres déjà traités
 // dans une édition précédente du jour : leurs sujets sont écartés), frais (poids de la fraîcheur, plus fort pour midi et soir).
-export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, exclure = [], frais: poidsFrais = 1} = {}) => {
+// Entreprise principale d'un titre (pour ne pas en parler deux fois dans la même vidéo, ni tous les jours)
+const entreprise = (t) => (t.match(GRANDS_NOMS)?.[0] ?? '').toLowerCase().replace(/chatgpt/, 'openai').replace(/gemini/, 'google').replace(/whatsapp|instagram|facebook/, 'meta').replace(/copilot/, 'microsoft').replace(/iphone/, 'apple').replace(/claude/, 'anthropic').replace(/spacex|starlink|elon musk/, 'musk');
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, exclure = [], recents = [], frais: poidsFrais = 1} = {}) => {
+  // sujets des 2 jours d'avant : écartés ; entreprises dont on a déjà parlé récemment : moins prioritaires
+  const motsRecents = recents.map(motsCles);
+  const entreprisesRecentes = new Set([...recents, ...exclure].map(entreprise).filter(Boolean));
   const candidats = items.map((it) => ({...it, mots: motsCles(it.titre)}));
   const motsExclus = exclure.map(motsCles);
   const dejaTraite = (c) => motsExclus.some((m) => memeSujet(c.mots, m));
@@ -69,8 +74,11 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     let note = 0;
     if (ECARTER.test(c.titre) || ECARTER.test(c.resume ?? '')) return {...c, note: -99, raisons: ['bon plan / promo : écarté']};
     if (dejaTraite(c)) return {...c, note: -60, raisons: ['déjà traité dans une édition précédente']};
+    if (motsRecents.some((m) => memeSujet(c.mots, m))) return {...c, note: -55, raisons: ['sujet déjà traité ces 2 derniers jours']};
+    const ent = entreprise(c.titre);
+    if (ent && entreprisesRecentes.has(ent)) { note -= 2.5; raisons.push(`${ent} : déjà vu récemment`); }
     if (c.nbSources > 1) { note += Math.min(6, (c.nbSources - 1) * 2.5); raisons.push(`repris par ${c.nbSources} médias`); }
-    if (c.ia) { note += 2; raisons.push('IA'); }
+    if (c.ia) { note += 1; raisons.push('IA'); } // l'IA compte, mais pas au point d'écraser le reste
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
@@ -99,6 +107,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
       if (res.length >= n) break;
       if (c.note < 0 || groupesPris.has(c.groupe) || !filtre(c)) continue;
       if (choisis.some((d) => memeSujet(c.mots, d.mots))) continue; // pas deux fois le même sujet
+      if (entreprise(c.titre) && choisis.some((d) => entreprise(d.titre) === entreprise(c.titre))) continue; // ni deux fois la même entreprise
       // même sujet disponible en français avec une note proche : on prend la version française
       if (c.langue !== 'fr' && tri.some((d) => d.groupe === c.groupe && d.langue === 'fr' && d.note >= c.note - 1.5 && filtre(d))) continue;
       if (sourcesPrises.has(c.source) && tri.some((d) => d !== c && filtre(d) && !groupesPris.has(d.groupe) && !sourcesPrises.has(d.source) && d.note >= c.note - 1)) continue;

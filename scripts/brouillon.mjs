@@ -17,8 +17,11 @@ if (!['matin', 'midi', 'soir'].includes(EDITION)) throw new Error(`Édition inco
 const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
 const HEURES = Number(opt('--heures', {matin: 36, midi: 20, soir: 16}[EDITION]));
 // Titres déjà traités aujourd'hui (éditions précédentes) : à écarter
-const titresTraites = () => {
-  const avant = {matin: [], midi: [date], soir: [date, `${date}-midi`]}[EDITION];
+// Titres traités récemment : les éditions précédentes du jour, et toutes celles des 2 jours d'avant
+// (pour ne pas parler de Nvidia ou d'Amazon tous les jours)
+const jourAvant = (n) => new Date(new Date(`${date}T12:00:00Z`).getTime() - n * 86400000).toISOString().slice(0, 10);
+const editionsDe = (d) => [d, `${d}-midi`, `${d}-soir`];
+const titresTraites = (avant) => {
   return avant.flatMap((k) => {
     try {
       const sc = JSON.parse(fs.readFileSync(path.join(racine, 'data', `${k}.json`), 'utf8'));
@@ -34,6 +37,8 @@ const flux = JSON.parse(fs.readFileSync(path.join(racine, 'data/flux.json'), 'ut
 const parser = new XMLParser({ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#t', cdataPropName: false, processEntities: true, htmlEntities: true});
 
 const MOTS_AFRIQUE = /\b(afrique|africa|african|africain|africaine|togo|lomé|bénin|benin|nigeria|nigérian|kenya|ghana|sénégal|senegal|côte d'ivoire|ivory coast|cameroun|cameroon|rwanda|éthiopie|ethiopia|égypte|egypt|maroc|morocco|tunisie|algérie|afrique du sud|south africa|mali|burkina|niger|congo|rdc|gabon|tanzanie|tanzania|ouganda|uganda|m-pesa|mobile money|cedeao|ecowas|uemoa)\b/i;
+// Médias généralistes (économie africaine…) : on ne garde que ce qui parle de tech
+const MOTS_TECH = /\b(tech|technologie|numérique|digital|digitale|internet|télécom|télécoms|telecom|opérateur|mobile money|paiement mobile|fintech|startup|start-up|intelligence artificielle|ia|ai|données|data|cyber|cybersécurité|fibre|satellite|5g|4g|smartphone|application|plateforme|logiciel|cloud|e-commerce|électronique|ordinateur|réseau social|réseaux sociaux|innovation|robot|drone|crypto|blockchain|software|app)\b/i;
 const MOTS_IA = /\b(ia|ai|intelligence artificielle|artificial intelligence|openai|chatgpt|gpt-\d|gemini|claude|anthropic|mistral|llama|llm|deepseek|copilot|machine learning|apprentissage|chatbot|agent|agents|nvidia|deepfake|modèle de langage|generative|génératif|générative)\b/i;
 
 const texte = (v) => {
@@ -61,7 +66,7 @@ const lireFlux = async (f) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = parser.parse(await res.text());
     const brut = xml.rss?.channel?.item ?? xml['rdf:RDF']?.item ?? xml.feed?.entry ?? [];
-    return [brut].flat().slice(0, MAX_PAR_FLUX).map((it) => {
+    return [brut].flat().slice(0, f.filtreTech ? 30 : MAX_PAR_FLUX).map((it) => {
       const titre = nettoyer(it.title);
       const resume = couper(nettoyer(it.description ?? it.summary ?? it['content:encoded'] ?? it.content ?? ''), 420);
       const lien = texte(it.link) && typeof it.link !== 'object' ? texte(it.link) : lienAtom(it.link) || texte(it.guid);
@@ -86,7 +91,8 @@ const etat = [];
 let items = [];
 resultats.forEach((r, i) => {
   if (r.status === 'fulfilled') {
-    const recents = r.value.filter((it) => it.titre && (!it.date || new Date(it.date).getTime() >= limite));
+    const recents = r.value.filter((it) => it.titre && (!it.date || new Date(it.date).getTime() >= limite))
+      .filter((it) => !flux[i].filtreTech || MOTS_TECH.test(`${it.titre} ${it.resume}`)).slice(0, MAX_PAR_FLUX);
     items.push(...recents);
     etat.push({source: flux[i].nom, ok: true, nombre: recents.length});
   } else {
@@ -102,11 +108,12 @@ items.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 items = items.map((it, i) => ({id: `${cleEdition}-${String(i + 1).padStart(3, '0')}`, ...it}));
 
 // Sélection automatique des 3 sujets du jour (note + raisons pour chaque titre)
-const exclure = titresTraites();
+const exclure = titresTraites({matin: [], midi: [date], soir: [date, `${date}-midi`]}[EDITION]);
+const recents = titresTraites([...editionsDe(jourAvant(1)), ...editionsDe(jourAvant(2))]);
 const {selection, infos} = choisirSujets(items, {
-  matin: {},
-  midi: {zoom: true, exclure, frais: 2},
-  soir: {nbTech: 3, nbAfrique: 1, exclure, frais: 2},
+  matin: {recents},
+  midi: {zoom: true, exclure, recents, frais: 2},
+  soir: {nbTech: 3, nbAfrique: 1, exclure, recents, frais: 2},
 }[EDITION]);
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 

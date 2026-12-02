@@ -19,6 +19,10 @@ on:
         description: "Réécrire le script (sauf s'il est déjà validé)"
         type: boolean
         default: false
+      auto:
+        description: "Lancement automatique (réveil externe) : ne refait pas une édition déjà prête"
+        type: boolean
+        default: false
       edition:
         description: "Édition (auto = selon l'heure)"
         type: choice
@@ -63,7 +67,7 @@ jobs:
           echo "cle=$CLE" >> "$GITHUB_OUTPUT"
           if [ "$ED" = "aucune" ]; then
             echo "Trop tard pour une édition aujourd'hui : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/$CLE.json" ]; then
+          elif { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto }}" = "true" ]; } && [ -f "data/$CLE.json" ]; then
             echo "L'édition $ED est déjà préparée : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
           else
             echo "Édition à préparer : $ED ($CLE)"
