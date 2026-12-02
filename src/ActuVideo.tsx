@@ -29,7 +29,7 @@ export const couleurScene = (s: Scene, edition?: string) => (s.afrique ? C.afriq
 // Décalage pour que les 3 vidéos d'un même jour n'aient ni le même décor, ni la même narration, ni les mêmes mouvements
 const DECALAGE: Record<string, number> = {matin: 0, midi: 1, soir: 2};
 
-const Gabarit: React.FC<{scene: Scene; couleur: string; duree: number; sources: Source[]; compte: string; graine: string; profil: ProfilPersonnage; piste?: Piste | null; narration: StyleNarration}> = ({scene, ...p}) => {
+const Gabarit: React.FC<{scene: Scene; couleur: string; duree: number; sources: Source[]; compte: string; graine: string; profil: ProfilPersonnage; piste?: Piste | null; narration: StyleNarration; variante: number; titres: string[]}> = ({scene, ...p}) => {
   switch (scene.gabarit) {
     case 'titreChoc': return <TitreChoc scene={scene} {...p} />;
     case 'titreInfo': return <TitreInfo scene={scene} {...p} />;
@@ -95,7 +95,8 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
       {scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.gabarit}`}>
           <Camera duree={t.durees[i]} mouvement={MOUVEMENTS[(i + numJour) % MOUVEMENTS.length]}>
-            <Gabarit scene={s} couleur={couleurs[i]} duree={t.durees[i]} sources={sources} compte={props.compte} graine={props.date} profil={profil} piste={t.pistes[i]} narration={narration} />
+            <Gabarit scene={s} couleur={couleurs[i]} duree={t.durees[i]} sources={sources} compte={props.compte} graine={props.date} profil={profil} piste={t.pistes[i]} narration={narration}
+              variante={numJour} titres={scenes.filter((x) => x.gabarit === 'titreInfo').map((x) => (x as {titre: string}).titre)} />
             {t.pistes[i] ? <SousTitres piste={t.pistes[i]!} couleur={couleurs[i]} /> : null}
             {s.source ? <BandeauSource source={s.source} couleur={couleurs[i]} /> : null}
           </Camera>

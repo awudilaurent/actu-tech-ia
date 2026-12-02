@@ -47,6 +47,17 @@ const res = await youtube.videos.insert({
   media: {body: fs.createReadStream(path.join(racine, 'out', meta.fichier))},
 });
 meta.youtube = `https://youtube.com/shorts/${res.data.id}`;
+// Miniature : l'image du début (titre-choc) plutôt qu'une image prise au hasard (souvent la fin)
+const couverture = path.join(racine, 'out', meta.fichier.replace('.mp4', '.jpg'));
+if (fs.existsSync(couverture)) {
+  try {
+    await youtube.thumbnails.set({videoId: res.data.id, media: {mimeType: 'image/jpeg', body: fs.createReadStream(couverture)}});
+    meta.miniature = true;
+    console.log('🖼  Miniature envoyée');
+  } catch (e) {
+    console.warn(`⚠ Miniature refusée par YouTube (${e.message}) : YouTube choisit lui-même l'image.`);
+  }
+}
 meta.publication = programmer ? 'programme' : 'publie';
 if (programmer) meta.enLigneA = sortieA.toISOString();
 enregistrer();

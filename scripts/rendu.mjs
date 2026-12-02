@@ -74,6 +74,12 @@ if (args.includes('--apercu')) {
     composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, browserExecutable: navigateur, x264Preset: 'veryfast',
     onProgress: ({progress}) => { const p = Math.floor(progress * 10); if (p !== dernier) { dernier = p; process.stdout.write(`${p * 10}% `); } },
   });
+  // Couverture : l'image du titre-choc (le début), pour que YouTube ne prenne pas la fin comme miniature
+  try {
+    await renderStill({composition, serveUrl, output: sortie.replace('.mp4', '.jpg'), frame: Math.min(45, composition.durationInFrames - 1), inputProps,
+      browserExecutable: navigateur, imageFormat: 'jpeg', jpegQuality: 90});
+    console.log(`🖼  Couverture : ${path.basename(sortie.replace('.mp4', '.jpg'))}`);
+  } catch (e) { console.warn(`⚠ Couverture non créée : ${e.message}`); }
   // Métadonnées pour la publication : les sources sont toujours listées dans la description
   const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({

@@ -262,25 +262,124 @@ export const PointsCles: React.FC<Props<'pointsCles'>> = ({scene, couleur, duree
   );
 };
 
-// 8. FIN : question au public, abonnement, sources du jour
-export const Fin: React.FC<Props<'fin'> & {sources: Source[]; compte: string}> = ({scene, couleur, sources, compte, duree}) => {
+// 8. FIN : question au public, abonnement, sources — 4 mises en scène qui tournent (jamais la même deux vidéos de suite)
+//   fil    : les gestes (like, commentaire, abonnement) dessinés dans le style de narration du jour ;
+//   bulle  : une grande bulle de commentaire où la question s'écrit lettre par lettre ;
+//   recap  : les titres de la vidéo en cartes numérotées, puis la question ;
+//   bouton : un gros bouton « S'abonner » qui se fait cliquer et une cloche qui sonne.
+export const STYLES_FIN = ['fil', 'bulle', 'recap', 'bouton'] as const;
+const GESTES = [
+  [{icone: 'thumb-up', texte: 'Like'}, {icone: 'messages', texte: 'Ton avis en commentaire'}, {icone: 'bell', texte: 'Abonne-toi'}],
+  [{icone: 'messages', texte: 'Réponds en commentaire'}, {icone: 'user-plus', texte: 'Partage à un ami'}, {icone: 'bell', texte: 'Active la cloche'}],
+  [{icone: 'heart-handshake', texte: 'Soutiens la chaîne'}, {icone: 'messages', texte: 'Donne ton avis'}, {icone: 'star', texte: 'Abonne-toi'}],
+];
+const Sources: React.FC<{sources: Source[]; frame: number}> = ({sources, frame}) => (sources.length ? (
+  <div style={{position: 'absolute', bottom: -10, left: 0, right: 0, textAlign: 'center', opacity: progres(frame, 30, 44), fontFamily: CORPS, fontSize: 28, color: C.doux}}>
+    Sources : {sources.map((x) => x.nom).join(' · ')}
+  </div>
+) : null);
+
+export const Fin: React.FC<Props<'fin'> & {sources: Source[]; compte: string; variante?: number; titres?: string[]}> = (
+  {scene, couleur, sources, compte, duree, narration = 'fil', variante = 0, titres = [], piste},
+) => {
   const frame = useCurrentFrame();
-  const etapes = [
-    {icone: 'thumb-up', texte: 'Like'},
-    {icone: 'messages', texte: 'Ton avis en commentaire'},
-    {icone: 'bell', texte: 'Abonne-toi'},
-  ];
-  return (
-    <div style={{position: 'absolute', top: ZONE.haut - 40, left: 80, right: 80, height: ZONE.bas - ZONE.haut + 60}}>
-      <MotsAnimes texte={scene.titre} depart={0} style={{fontFamily: TITRE, fontWeight: 700, fontSize: 70, lineHeight: 1.1, color: C.texte, marginBottom: 10}} />
-      <div style={{fontFamily: CORPS, fontWeight: 600, fontSize: 36, color: couleur, marginBottom: 6, opacity: progres(frame, 10, 20)}}>{compte}</div>
-      <FilNarratif etapes={etapes} couleur={couleur} duree={duree} />
-      {sources.length ? (
-        <div style={{position: 'absolute', bottom: -10, left: 0, right: 0, textAlign: 'center', opacity: progres(frame, 30, 44), fontFamily: CORPS, fontSize: 28, color: C.doux}}>
-          Sources : {sources.map((x) => x.nom).join(' · ')}
+  const style = STYLES_FIN[((variante % STYLES_FIN.length) + STYLES_FIN.length) % STYLES_FIN.length];
+  const cadre = {position: 'absolute' as const, top: ZONE.haut - 40, left: 80, right: 80, height: ZONE.bas - ZONE.haut + 60};
+  const question = (taille = 70) => <MotsAnimes texte={scene.titre} depart={0} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.1, color: C.texte, marginBottom: 10}} />;
+  const nomCompte = (d = 10) => <div style={{fontFamily: CORPS, fontWeight: 600, fontSize: 36, color: couleur, opacity: progres(frame, d, d + 10)}}>{compte}</div>;
+
+  if (style === 'bulle') {
+    // la question s'écrit dans une bulle de commentaire, puis un cœur apparaît
+    const n = Math.floor(progres(frame, 8, Math.max(30, duree * 0.45)) * scene.titre.length);
+    const s = ressort(frame, 2, 110);
+    const coeur = ressort(frame, Math.max(34, duree * 0.5), 160);
+    return (
+      <div style={cadre}>
+        <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: couleur, opacity: progres(frame, 0, 10)}}>À TOI LA PAROLE</div>
+        <div style={{position: 'relative', marginTop: 50, padding: '50px 56px', borderRadius: 48, background: 'rgba(255,255,255,0.06)', border: `4px solid ${couleur}`,
+          transform: `scale(${0.85 + 0.15 * s})`, opacity: s, transformOrigin: 'left bottom'}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 22, marginBottom: 26}}>
+            <Dessin nom="messages" taille={70} progres={progres(frame, 4, 20)} couleur={couleur} />
+            <span style={{fontFamily: CORPS, fontWeight: 600, fontSize: 34, color: C.doux}}>Ton commentaire</span>
+          </div>
+          <div style={{fontFamily: TITRE, fontWeight: 700, fontSize: 66, lineHeight: 1.15, color: C.texte, minHeight: 160}}>
+            {scene.titre.slice(0, n)}<span style={{opacity: Math.floor(frame / 8) % 2 ? 1 : 0, color: couleur}}>|</span>
+          </div>
+          <div style={{position: 'absolute', left: 70, bottom: -46, width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderTop: `46px solid ${couleur}`}} />
+          <div style={{position: 'absolute', right: 40, bottom: -60, transform: `scale(${coeur})`}}>
+            <Dessin nom="heart-handshake" taille={110} progres={coeur} couleur={couleur} />
+          </div>
         </div>
-      ) : null}
+        <div style={{marginTop: 120}}>{nomCompte(20)}</div>
+        <Sources sources={sources} frame={frame} />
+      </div>
+    );
+  }
+
+  if (style === 'recap' && titres.length) {
+    // les titres de la vidéo défilent en cartes numérotées, puis la question
+    const pas = Math.max(8, Math.min(16, (duree * 0.4) / titres.length));
+    const finCartes = 6 + titres.length * pas;
+    return (
+      <div style={cadre}>
+        <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: couleur, opacity: progres(frame, 0, 10), marginBottom: 26}}>EN RÉSUMÉ</div>
+        {titres.slice(0, 5).map((t, i) => {
+          const e = ressort(frame, 6 + i * pas, 140);
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 24, marginBottom: 20, padding: '18px 24px', borderRadius: 24, background: 'rgba(255,255,255,0.06)',
+              opacity: e, transform: `translateX(${(1 - e) * 120}px)`}}>
+              <div style={{flexShrink: 0, width: 62, height: 62, borderRadius: 31, background: couleur, color: C.nuit, fontFamily: TITRE, fontWeight: 700, fontSize: 36,
+                display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
+              <span style={{fontFamily: CORPS, fontWeight: 600, fontSize: titres.length > 3 ? 34 : 40, lineHeight: 1.2, color: C.texte}}>{t}</span>
+            </div>
+          );
+        })}
+        <div style={{marginTop: 30, opacity: progres(frame, finCartes, finCartes + 12)}}>
+          <div style={{fontFamily: TITRE, fontWeight: 700, fontSize: 60, lineHeight: 1.1, color: couleur}}>{scene.titre}</div>
+        </div>
+        <Sources sources={sources} frame={frame} />
+      </div>
+    );
+  }
+
+  if (style === 'bouton') {
+    // un curseur vient cliquer « S'abonner », le bouton devient « Abonné » et la cloche sonne
+    const t0 = Math.max(26, duree * 0.35);
+    const arrivee = progres(frame, t0 - 18, t0);
+    const clic = frame >= t0;
+    const appui = clic ? 1 - 0.08 * Math.max(0, 1 - (frame - t0) / 6) : 1;
+    const cloche = clic ? Math.sin((frame - t0) / 2.2) * 22 * Math.max(0, 1 - (frame - t0) / 40) : 0;
+    return (
+      <div style={cadre}>
+        {question(72)}
+        <div style={{position: 'relative', marginTop: 90, display: 'flex', alignItems: 'center', gap: 40}}>
+          <div style={{padding: '34px 70px', borderRadius: 70, fontFamily: TITRE, fontWeight: 700, fontSize: 64, letterSpacing: 1,
+            background: clic ? 'rgba(255,255,255,0.12)' : couleur, color: clic ? C.texte : C.nuit, transform: `scale(${appui * ressort(frame, 8, 120)})`,
+            boxShadow: clic ? 'none' : `0 0 50px ${couleur}`}}>
+            {clic ? 'ABONNÉ ✓' : 'S’ABONNER'}
+          </div>
+          <div style={{transform: `rotate(${cloche}deg)`, transformOrigin: '50% 10%', opacity: progres(frame, 12, 22)}}>
+            <Dessin nom="bell" taille={120} progres={progres(frame, 12, 30)} couleur={couleur} />
+          </div>
+          <svg width={80} height={100} viewBox="0 0 80 100" style={{position: 'absolute', left: 400 + (1 - arrivee) * 260, top: 105 + (1 - arrivee) * 220, opacity: arrivee}}>
+            <path d="M8 4 L8 78 L26 62 L40 94 L54 88 L40 56 L66 56 Z" fill={C.texte} stroke={C.nuit} strokeWidth={5} strokeLinejoin="round" />
+          </svg>
+        </div>
+        <div style={{marginTop: 90}}>{nomCompte(14)}</div>
+        <Sources sources={sources} frame={frame} />
+      </div>
+    );
+  }
+
+  // « fil » (et recap sans titres) : les gestes dessinés dans le style de narration du jour
+  return (
+    <div style={cadre}>
+      {question(70)}
+      {nomCompte(10)}
+      <div style={{position: 'relative', height: 720, marginTop: 10}}>
+        <Narration style={narration} etapes={GESTES[Math.floor(variante / STYLES_FIN.length) % GESTES.length]} couleur={couleur} duree={duree} piste={piste} titre={scene.titre} />
+      </div>
+      <Sources sources={sources} frame={frame} />
     </div>
   );
 };
-

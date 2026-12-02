@@ -37,6 +37,7 @@ jobs:
           git fetch origin videos --depth=1
           mkdir -p out
           git --work-tree=out checkout origin/videos -- "$DATE.mp4" "$DATE.json"
+          git --work-tree=out checkout origin/videos -- "$DATE.jpg" 2>/dev/null || echo "Pas de couverture pour $DATE"
           git reset -q
       - uses: actions/setup-node@v4
         with:
