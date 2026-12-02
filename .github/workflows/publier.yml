@@ -50,6 +50,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Publication Facebook (Reel)
+        continue-on-error: true
+        run: node scripts/publier-facebook.mjs "out/$DATE.json"
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       - name: Mise à jour de la fiche vidéo (statut, lien YouTube)
         env:
           GH_TOKEN: ${{ github.token }}

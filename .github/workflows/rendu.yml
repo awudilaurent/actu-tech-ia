@@ -62,6 +62,13 @@ jobs:
 
       # Les vidéos des 7 derniers jours sont rangées dans la branche « videos » (un seul commit, réécrit à chaque fois :
       # le dépôt ne grossit pas). L'app les lit là pour les afficher et les télécharger.
+      - name: Publication Facebook (Reel)
+        if: ${{ inputs.publier }}
+        continue-on-error: true
+        run: node scripts/publier-facebook.mjs "out/$DATE.json"
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       - name: Rangement dans la branche videos
         env:
           GH_TOKEN: ${{ github.token }}
