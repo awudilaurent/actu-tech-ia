@@ -56,6 +56,12 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      - name: Publication Instagram (Reel)
+        continue-on-error: true
+        run: node scripts/publier-instagram.mjs "out/$DATE.json"
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       - name: Mise à jour de la fiche vidéo (statut, lien YouTube)
         env:
           GH_TOKEN: ${{ github.token }}
