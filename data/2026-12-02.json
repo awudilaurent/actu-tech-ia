@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "edition": "matin",
-  "statut": "a_valider",
+  "statut": "valide",
   "auto": {
     "modele": "gemma3:4b",
     "verificateur": "qwen2.5:3b",
