@@ -57,6 +57,8 @@ export const chercherSourcePrimaire = async (it) => {
   if (!it.lien) return null;
   const entites = nomsPropres(`${it.titre} ${it.resume ?? ''}`);
   if (!entites.length) return null;
+  // sujet principal : le premier nom propre du titre (« Microsoft » dans « Microsoft's Suleyman calls Anthropic's… »)
+  const principal = nomsPropres(it.titre)[0];
   let article;
   try { article = await lire(it.lien); } catch { return null; }
   const hoteMedia = hote(article.url);
@@ -73,11 +75,15 @@ export const chercherSourcePrimaire = async (it) => {
     vus.add(l.url);
     const coeur = normaliser(h.replace(/\.(com|fr|org|net|io|ai|co|eu|gov|gouv|tg|ng|ke|za|africa|int)(\.[a-z]{2})?$/, ''));
     let note = 0;
-    if (entites.some((e) => coeur.replace(/[^a-z0-9]/g, '').includes(e) || e.includes(coeur.split('.').pop()))) note += 3; // openai.com pour « OpenAI »
-    if (OFFICIEL_DOMAINE.test(h)) note += 2;
+    const siteDeLEntite = entites.some((e) => coeur.replace(/[^a-z0-9]/g, '').includes(e) || e.includes(coeur.split('.').pop())); // openai.com pour « OpenAI »
+    const siteOfficiel = OFFICIEL_DOMAINE.test(h);
+    // seul le site de l'entité dont parle l'info, ou un site public (gouvernement, régulateur…), peut être une source officielle
+    if (!siteDeLEntite && !siteOfficiel) continue;
+    if (siteDeLEntite) note += 3;
+    if (siteOfficiel) note += 3;
     if (OFFICIEL_CHEMIN.test(new URL(l.url).pathname)) note += 2;
     if (/communiqu|annonc|announc|blog|officiel|official|rapport|report|selon|according/i.test(l.texte)) note += 1;
-    if (new URL(l.url).pathname.length < 2) note -= 2; // simple page d'accueil : pas une annonce précise
+    if (/^\/?([a-z]{2}(-[a-z]{2})?\/?)?$/i.test(new URL(l.url).pathname)) continue; // page d'accueil (« / », « /en », « /fr/ ») : pas une annonce précise
     if (note >= 3) candidats.push({...l, note});
   }
   candidats.sort((a, b) => b.note - a.note);
@@ -88,6 +94,7 @@ export const chercherSourcePrimaire = async (it) => {
       // même sujet ? au moins 2 des noms propres de l'info doivent apparaître sur la page officielle
       const trouves = entites.filter((e) => texte.includes(e));
       if (trouves.length < Math.min(2, entites.length)) continue;
+      if (principal && !texte.includes(principal)) continue; // la page doit parler du sujet de l'info, pas seulement de l'entreprise
       const titre = texteDe(meta(page.html, 'og:title') ?? '') || texteDe(page.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
       const description = texteDe(meta(page.html, 'og:description') ?? meta(page.html, 'description') ?? '');
       const paragraphes = [...page.html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => texteDe(m[1]).trim()).filter((p) => p.length > 60).slice(0, 4).join(' ');
