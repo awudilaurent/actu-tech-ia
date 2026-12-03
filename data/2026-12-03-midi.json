@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-03",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-03T11:47:58.936Z",
+    "sujets": [
+      "2026-12-03-midi-039"
+    ],
+    "titres": [
+      "C’est quoi le chiffrement post-quantique que réclame la NSA ?"
+    ]
+  },
+  "titreYoutube": "Chiffrement quantique : alerte NSA | Le Zoom",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom",
+      "lignes": [
+        "La NSA",
+        "lance l'alerte",
+        ": le",
+        "chiffrement change"
+      ],
+      "surligne": 2,
+      "voix": "La NSA lance l'alerte : le chiffrement change ! On zoome sur l’info qui compte."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Chiffrement quantique : alerte NSA",
+      "voix": "Ce qui se passe : La NSA a alerté sur l'utilisation de trois nouveaux algorithmes de chiffrement post-quantique. Ces algorithmes ont été normalisés par le NIST en août 2024. Ces algorithmes post-quantiques sont une réponse à la menace que représentent les ordinateurs quantiques pour la sécurité actuelle des données.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Nouvelles normes"
+        },
+        {
+          "icone": "code",
+          "texte": "Algorithmes normalisés"
+        },
+        {
+          "icone": "world",
+          "texte": "Réponse à la NSA"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "indisponible",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "03/12",
+        "url": "https://www.frandroid.com/culture-tech/securite-applications/3351423_cest-quoi-le-chiffrement-post-quantique-que-reclame-la-nsa"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "NSA lance l'alerte",
+        "NIST normalise les algorithmes",
+        "Chiffrement post-quantique"
+      ],
+      "voix": "Pourquoi c’est important ? Selon Frandroid, l'alerte de la NSA indique que les algorithmes de chiffrement actuels pourraient devenir vulnérables face aux progrès de l'informatique quantique. Et pour toi ? Il est possible que ton appareil soit bientôt concerné par ce nouveau chiffrement, il faudra donc surveiller les mises à jour.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "03/12",
+        "url": "https://www.frandroid.com/culture-tech/securite-applications/3351423_cest-quoi-le-chiffrement-post-quantique-que-reclame-la-nsa"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu en penses quoi ?",
+      "voix": "Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom."
+    }
+  ]
+}
