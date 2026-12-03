@@ -46,6 +46,7 @@ export const BandeauSource: React.FC<{source: Source; couleur: string}> = ({sour
         padding: '12px 28px', borderRadius: 14, display: 'flex', gap: 14, alignItems: 'center'}}>
         <span style={{fontWeight: 800, color: couleur, letterSpacing: 2}}>SOURCE</span>
         <span style={{fontWeight: 600}}>{source.nom}</span>
+        {source.via ? <span style={{color: C.doux}}>· via {source.via}</span> : null}
         {source.date ? <span style={{color: C.doux}}>· {source.date}</span> : null}
       </div>
     </div>

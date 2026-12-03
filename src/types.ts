@@ -1,5 +1,5 @@
 // Format du script du jour (data/AAAA-MM-JJ.json). Chaque scène = un gabarit animé + une phrase de voix off.
-export type Source = {nom: string; date?: string; url?: string};
+export type Source = {nom: string; date?: string; url?: string; via?: string; viaUrl?: string}; // via : le média qui a relayé la source officielle
 
 type Base = {
   voix?: string; // texte lu par la voix off (et affiché en sous-titres)

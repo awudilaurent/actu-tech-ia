@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import {chercherSourcePrimaire} from './source-primaire.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -85,10 +86,18 @@ PRUDENCE (obligatoire) :
 - Respecte exactement qui fait quoi à qui dans l'article (ne jamais inverser : « A soutient B » n'est pas « B soutient A »).
 - Pour tout ce qui n'est pas un fait démontré (accusation, soupçon, rumeur, scandale, rôle supposé, intention, chiffre estimé), utilise le CONDITIONNEL (« aurait », « serait ») et cite la source par son nom exact, donné avec l'article (« selon [nom du média] »). Ne cite jamais un autre média que celui-là.
 - N'affirme jamais qu'une personne est coupable ou impliquée dans un délit : écris « serait accusé », « est soupçonné », et précise qui est soupçonné.`;
+// Source officielle trouvée (communiqué, blog officiel, site du régulateur…) : elle passe avant le média
+const blocOfficiel = (it) => (it.primaire ? `
+
+Source OFFICIELLE (site de ${it.primaire.nom} : ${it.primaire.url})
+Titre : ${it.primaire.titre}
+Extrait : ${it.primaire.resume}
+Appuie-toi d'abord sur cette source officielle ; si elle diffère de l'article du média, c'est elle qui a raison.` : '');
+const nomsSources = (it) => [it.primaire?.nom, it.source].filter(Boolean).map((n) => `« selon ${n} »`).join(' ou ');
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
-Si tu cites la source, écris exactement « selon ${it.source} ».
+Si tu cites la source, écris exactement ${nomsSources(it)}.
 Titre : ${it.titre}
-Résumé : ${it.resume || '(aucun)'}
+Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}
 
 Réponds en JSON avec :
 - "titre_ecran" : le titre de l'info en français, 4 à 10 mots, sans point final ;
@@ -123,7 +132,7 @@ const nombres = (t) => (String(t).match(/\d[\d\s.,]*/g) ?? []).map((n) => n.repl
 const mots = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
 const FRANCAIS = /\b(le|la|les|des|une|du|est|sont|pour|avec|dans|sur|qui|que|et)\b/i;
 const verifier = (it, r) => {
-  const source = `${it.titre} ${it.resume}`;
+  const source = `${it.titre} ${it.resume} ${it.primaire ? `${it.primaire.nom} ${it.primaire.titre} ${it.primaire.resume}` : ''}`;
   const connus = new Set(nombres(source));
   const problemes = [];
   for (const champ of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'pourquoi', 'pour_toi']) {
@@ -193,9 +202,9 @@ const SCHEMA_V = {
 };
 const relire = async (it, r) => {
   const par = VERIFICATEUR;
-  const consigneV = `Article (source : ${it.source})
+  const consigneV = `Article (source : ${it.source}${it.primaire ? `, source officielle : ${it.primaire.nom}` : ''})
 Titre : ${it.titre}
-Résumé : ${it.resume || '(aucun)'}
+Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}
 
 Texte écrit pour la vidéo :
 ${CHAMPS_V.map((c) => `- ${NOMS_V[c]} (${c}) : ${r[c] || '(vide)'}`).join('\n')}
@@ -261,6 +270,11 @@ const rediger = async (premier, filtre) => {
     try {
       if (avecIA) {
         const t0 = Date.now();
+        // source officielle : cherchée une seule fois par sujet
+        if (it.primaire === undefined) {
+          it.primaire = await chercherSourcePrimaire(it).catch(() => null);
+          console.log(it.primaire ? `  🔗 source officielle : ${it.primaire.nom} — ${it.primaire.url}` : '  (pas de source officielle trouvée : on garde le média)');
+        }
         r = await demander(it);
         // vouvoiement : on la fait réessayer (2 fois au plus) en lui demandant de tutoyer
         const vouvoie = (x) => /\b(vous|votre|vos)\b/i.test(`${x.phrase1} ${x.phrase2} ${x.accroche} ${x.titre_ecran}`);
@@ -339,7 +353,10 @@ const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
 const tourne = (liste) => liste[numJour % liste.length];
 // « chez nous » seulement si l'info parle vraiment de l'Afrique (un média africain peut parler de l'Europe)
 const chezNous = (it) => (it.afriqueTexte ?? it.afrique);
-const commun = (it, k) => ({info: k + 1, ...(it.afrique ? {afrique: true} : {}), source: {nom: it.source, date: jjmm(it.date), url: it.lien}});
+// la source affichée est la source officielle quand on l'a trouvée et vérifiée, le média devient « via »
+const commun = (it, k) => ({info: k + 1, ...(it.afrique ? {afrique: true} : {}),
+  source: it.primaire ? {nom: it.primaire.nom, date: jjmm(it.date), url: it.primaire.url, via: it.source, viaUrl: it.lien}
+    : {nom: it.source, date: jjmm(it.date), url: it.lien}});
 const extras = (r) => ({...(r.etapes?.length ? {etapes: r.etapes} : {}), ...(r.verification ? {verification: r.verification} : {})});
 
 // Titre YouTube : 100 caractères au plus, coupé entre deux mots (suffixe court si le titre est long)
