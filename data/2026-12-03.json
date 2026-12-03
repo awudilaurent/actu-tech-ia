@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-03",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-03T04:53:02.760Z",
+    "sujets": [
+      "2026-12-03-056",
+      "2026-12-03-091",
+      "2026-12-03-146"
+    ],
+    "titres": [
+      "Motional’s robotaxis are now fully driverless on Uber in Las Vegas",
+      "Piscine, pelouse et énergie : iGarden fait entrer l’IA dans le jardin avec AI Garden",
+      "Ciena at Africa Tech Festival 2026: What 1.5 Billion People Mean for African Compute"
+    ]
+  },
+  "titreYoutube": "Robotaxis sans conducteurs à Las Vegas | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Robotaxis sans",
+        "conducteurs à",
+        "Las Vegas"
+      ],
+      "surligne": 2,
+      "voix": "Robotaxis sans conducteurs à Las Vegas. Voici tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Robotaxis sans conducteurs à Las Vegas",
+      "voix": "Première info : Les robotaxis de Motional, utilisant des Hyundai IONIQ 5, effectuent désormais des trajets autonomes à Las Vegas, sans chauffeur.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Robotaxis en circulation"
+        },
+        {
+          "icone": "brain",
+          "texte": "Fonctionnement autonome"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Accès sans frais supplémentaires"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase2 : L'article ne mentionne pas d'arrêt de service suite au manque de financement d'Aptiv, mais plutôt à la cessation de financement d'Aptiv. La phrase attribue une intention à Motional qui n'est pas confirmée dans l'article."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "The Next Web",
+        "date": "02/12",
+        "url": "https://thenextweb.com/news/motional-driverless-robotaxi-uber-las-vegas"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "iGarden : IA au Jardin",
+      "voix": "Deuxième info : iGarden présente AI Garden, une IA qui gère ton jardin, du nettoyage de piscine à l'entretien des espaces verts. L'innovation permet de créer un parc aquatique à domicile et d'automatiser la gestion de ton jardin.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA pour piscine"
+        },
+        {
+          "icone": "brain",
+          "texte": "Gestion de ton jardin"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Application pour contrôler"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "signale",
+        "problemes": [
+          "phrase1 : l'article ne mentionne pas de création de parc aquatique à domicile, seulement un parc aquatique installé chez soi. phrase2 : l'article ne mentionne pas d'automatisation de la gestion du jardin, seulement la gestion du jardin par l'IA."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Clubic",
+        "date": "02/12",
+        "url": "https://www.clubic.com/actualite-641011-piscine-pelouse-et-energie-igarden-fait-entrer-l-ia-dans-le-jardin-avec-ai-garden.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Ciena : L'IA et l'Afrique",
+      "voix": "Troisième info, chez nous : Ciena parle de l'IA et de la connectivité, face à 1,5 milliard de personnes en Afrique.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA et connectivité"
+        },
+        {
+          "icone": "world",
+          "texte": "1,5 milliard de personnes"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Ciena se concentre"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 est incomplète dans l'article. La mention de la date 2026 manque dans le titre de l'article. La phrase2 est incomplète dans l'article. La phrase2 attribue une intention à Ciena sans support dans l'article."
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechAfrica News",
+        "date": "02/12",
+        "url": "https://techafricanews.com/2026/12/02/ciena-at-africa-tech-festival-2026-what-1-5-billion-people-mean-for-african-compute/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle te surprend le plus ?",
+      "voix": "Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour ne rien rater."
+    }
+  ]
+}
