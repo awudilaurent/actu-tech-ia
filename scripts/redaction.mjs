@@ -272,8 +272,9 @@ const rediger = async (premier, filtre) => {
         const t0 = Date.now();
         // source officielle : cherchée une seule fois par sujet
         if (it.primaire === undefined) {
-          it.primaire = await chercherSourcePrimaire(it).catch(() => null);
-          console.log(it.primaire ? `  🔗 source officielle : ${it.primaire.nom} — ${it.primaire.url}` : '  (pas de source officielle trouvée : on garde le média)');
+          // déjà connue : l'info vient d'une page officielle, ou la page officielle traite le même sujet ; sinon on la cherche dans l'article
+          it.primaire = it.officiel ? null : it.officielLie ?? await chercherSourcePrimaire(it).catch(() => null);
+          console.log(it.officiel ? `  🏛 info publiée directement par ${it.source}` : it.primaire ? `  🔗 source officielle : ${it.primaire.nom} — ${it.primaire.url}` : '  (pas de source officielle trouvée : on garde le média)');
         }
         r = await demander(it);
         // vouvoiement : on la fait réessayer (2 fois au plus) en lui demandant de tutoyer

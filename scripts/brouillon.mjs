@@ -6,7 +6,7 @@
 import {XMLParser} from 'fast-xml-parser';
 import fs from 'node:fs';
 import path from 'node:path';
-import {choisirSujets} from './selection.mjs';
+import {choisirSujets, motsCles} from './selection.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -66,14 +66,15 @@ const lireFlux = async (f) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = parser.parse(await res.text());
     const brut = xml.rss?.channel?.item ?? xml['rdf:RDF']?.item ?? xml.feed?.entry ?? [];
-    return [brut].flat().slice(0, f.filtreTech ? 30 : MAX_PAR_FLUX).map((it) => {
+    const dateDe = (it) => new Date(texte(it.pubDate ?? it.published ?? it.updated ?? it['dc:date'])).getTime() || 0;
+    return [brut].flat().sort((a, b) => dateDe(b) - dateDe(a)).slice(0, f.filtreTech ? 30 : MAX_PAR_FLUX).map((it) => {
       const titre = nettoyer(it.title);
       const resume = couper(nettoyer(it.description ?? it.summary ?? it['content:encoded'] ?? it.content ?? ''), 420);
       const lien = texte(it.link) && typeof it.link !== 'object' ? texte(it.link) : lienAtom(it.link) || texte(it.guid);
       const quand = new Date(texte(it.pubDate ?? it.published ?? it.updated ?? it['dc:date']));
       const tout = `${titre} ${resume}`;
       return {
-        titre, resume, lien, source: f.nom, langue: f.langue,
+        titre, resume, lien, source: f.nom, langue: f.langue, ...(f.officiel ? {officiel: true} : {}),
         date: Number.isNaN(quand.getTime()) ? null : quand.toISOString(),
         afrique: !!f.afrique || MOTS_AFRIQUE.test(tout),
         afriqueTexte: MOTS_AFRIQUE.test(tout), // l'info parle de l'Afrique (et pas seulement : publiée par un média africain)
@@ -116,6 +117,26 @@ const {selection, infos} = choisirSujets(items, {
   soir: {nbTech: 3, nbAfrique: 1, exclure, recents, frais: 2},
 }[EDITION]);
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
+// Rattachement prudent : même groupe ET au moins 2 mots-clés communs dont un « rare » (pas un nom à la mode ce jour-là,
+// comme « Jensen Huang » cité dans 7 articles différents) et sans compter le nom de la source officielle elle-même
+const frequence = new Map();
+for (const it of items) for (const m of motsCles(it.titre)) frequence.set(m, (frequence.get(m) ?? 0) + 1);
+const rare = (m) => (frequence.get(m) ?? 0) <= Math.max(3, items.length * 0.02);
+const memeAnnonce = (media, off) => {
+  const nomSource = motsCles(off.source);
+  const a = motsCles(media.titre); const b = motsCles(off.titre);
+  const communs = [...a].filter((m) => b.has(m) && !nomSource.has(m));
+  // chaque titre cite une entreprise que l'autre ne cite pas (« AWS et OpenAI » / « AWS et Anthropic ») : ce n'est pas la même annonce
+  const propresA = [...(a.forts ?? [])].filter((m) => !nomSource.has(m) && !b.has(m));
+  const propresB = [...(b.forts ?? [])].filter((m) => !nomSource.has(m) && !a.has(m));
+  if (propresA.length && propresB.length) return false;
+  return communs.length >= 2 && communs.some(rare);
+};
+const officiels = items.filter((it) => it.officiel);
+items = items.map((it) => {
+  const o = !it.officiel && officiels.find((x) => x.groupe === it.groupe && memeAnnonce(it, x));
+  return o ? {...it, officielLie: {nom: o.source, url: o.lien, titre: o.titre, resume: o.resume}} : it;
+});
 
 const sortie = path.join(racine, 'brouillons', `${cleEdition}.json`);
 fs.mkdirSync(path.dirname(sortie), {recursive: true});

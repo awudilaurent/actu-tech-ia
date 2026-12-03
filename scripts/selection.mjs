@@ -13,10 +13,12 @@ const MOTS_VIDES = new Set(('un les des une pour avec dans sur par aux est sont 
 
 const ECARTER = /\b(bon plan|bons plans|promo|promos|promotion|soldes|réduction|remise|code promo|prix cassé|prix en chute|à prix|moins cher|black friday|cyber monday|french days|prime day|deal|deals|meilleures? offres?|vente flash|coupon|sponsoris|partenaire|horoscope|giveaway|concours)\b/i;
 const PENALITE = /\b(test|tests|avis|comparatif|meilleur|meilleurs|meilleure|meilleures|guide d'achat|tuto|tutoriel|comment faire|astuce|astuces|podcast|review|hands-on|best|vs\.?|how to|quiz|en images|photos)\b/i;
+// Sujets pour développeurs : intéressants, mais pas pour le grand public
+const TECHNIQUE = /\b(API|SDK|developers?|d[ée]veloppeurs?|benchmarks?|framework|open[- ]weights?|fine-tun\w*|inference|VLM|LLMs?|embeddings?|tokens?)\b/i;
 const GRANDS_NOMS = /\b(openai|chatgpt|google|gemini|apple|iphone|meta|whatsapp|instagram|facebook|microsoft|copilot|nvidia|samsung|tesla|amazon|anthropic|claude|mistral|deepseek|tiktok|x\.com|elon musk|starlink|spacex|mtn|orange|safaricom|m-pesa|wave|jumia|airtel|huawei|xiaomi|intel|amd|qualcomm|arm|tsmc|youtube|netflix|spotify|uber|bolt)\b/i;
 
 const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const motsCles = (titre) => {
+export const motsCles = (titre) => {
   const brut = titre.match(/[\p{L}\d][\p{L}\d'’-]*/gu) ?? [];
   const mots = new Set();
   mots.forts = new Set(); // noms propres, sigles, nombres
@@ -79,6 +81,8 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     if (ent && entreprisesRecentes.has(ent)) { note -= 2.5; raisons.push(`${ent} : déjà vu récemment`); }
     if (c.nbSources > 1) { note += Math.min(6, (c.nbSources - 1) * 2.5); raisons.push(`repris par ${c.nbSources} médias`); }
     if (c.ia) { note += 2; raisons.push('IA'); } // l'IA est le cœur de la chaîne (la variété vient des règles « pas de redite » et « une info par entreprise »)
+    if (c.officiel) { note += 1; raisons.push('source officielle'); }
+    if (TECHNIQUE.test(c.titre)) { note -= 2; raisons.push('trop technique pour le grand public'); }
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
@@ -121,7 +125,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
   else {
     const tech = prendre((c) => !c.afrique && c.ia, 1);
     tech.push(...prendre((c) => !c.afrique, nbTech - tech.length));
-    const afrique = prendre((c) => c.afrique, nbAfrique);
+    const afrique = prendre((c) => c.afrique && c.afriqueTexte !== false, nbAfrique); // l'info doit parler de l'Afrique, pas seulement venir d'un média africain
     selection = [...tech, ...afrique];
   }
 
