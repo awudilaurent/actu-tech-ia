@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-03",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-03T16:54:42.873Z",
+    "sujets": [
+      "2026-12-03-soir-149",
+      "2026-12-03-soir-145",
+      "2026-12-03-soir-175",
+      "2026-12-03-soir-043"
+    ],
+    "titres": [
+      "RSA 2048, courbe elliptique, ML-KEM et ML-DSA : 5 minutes de cryptographie pour comprendre la menace sur le chiffrement d’Internet",
+      "‘Do Not Ignore This’: Tech Giants Sound Urgent Alarm on New Threats to Encryption",
+      "ZDNET Morning 03/12/2026 : Attaque contre Shadow, Tesla négocie avec Intel, Usages fragmentés de l'IA en entreprise,...",
+      "Nairobi Securities Exchange Partners Circle to Explore Blockchain in Kenya’s Capital Markets"
+    ]
+  },
+  "titreYoutube": "Cryptage Internet : menace imminente et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Cryptage Internet",
+        ": menace",
+        "imminente"
+      ],
+      "surligne": 2,
+      "voix": "Cryptage Internet : menace imminente. L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Cryptage Internet : menace imminente",
+      "voix": "D’abord : L'IA pourrait utiliser des techniques de cryptage avancées comme RSA 2048, l'elliptic curve, ML-KEM et ML-DSA pour compromettre la sécurité de tes données en ligne selon certains experts.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA en action"
+        },
+        {
+          "icone": "code",
+          "texte": "Cryptage avancé"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité compromise"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Presse-citron",
+        "date": "03/12",
+        "url": "https://www.presse-citron.net/rsa-2048-courbe-elliptique-ml-kem-et-ml-dsa-5-minutes-de-cryptographie-pour-comprendre-la-menace-sur-le-chiffrement-dinternet/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tech giants alèrent d'Avertissement",
+      "voix": "Ensuite : Les experts en IA Anthropic, OpenAI et Microsoft mettent en garde sur la nécessité d'utiliser immédiatement le cryptage post-quantique, malgré les inquiétudes liées à l'IA.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA est menacée"
+        },
+        {
+          "icone": "code",
+          "texte": "Change ton cryptage"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Nouvelle norme"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : Le texte écrit pour la vidéo présente une légère inversion des rôles. Dans l'article, Anthropic, OpenAI et Microsoft sont cités comme ceux qui"
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Wired",
+        "date": "03/12",
+        "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tesla négocie avec Intel",
+      "voix": "Autre info : Tesla s'associe à Intel pour développer de nouvelles fonctionnalités d'IA, tandis que l'entreprise Shadow est victime d'une attaque informatique selon l'article original.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Partenariat IA"
+        },
+        {
+          "icone": "bug",
+          "texte": "Attaque informatique"
+        },
+        {
+          "icone": "brain",
+          "texte": "IA fragmentée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La source de l'attaque contre Shadow n'est pas mentionnée dans l'article original. L'article parle plutôt de Tesla négocie avec Intel et de l'usage fragmenté de l'IA en entreprise. La phrase1 du texte écrit pour la vidéo est donc incomplète et ne correspond pas exactement à l'article. L'article ne mentionne pas de détails sur l'attaque contre Shadow, donc la phrase1 ne peut pas être exacte. La phrase1 devrait donc être corrigée en tenant compte de ce qui est mentionné dans l'article original."
+        ]
+      },
+      "info": 3,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "03/12",
+        "url": "https://www.zdnet.fr/actualites/zdnet-morning-03-12-2026-attaque-contre-shadow-tesla-negocie-avec-intel-usages-fragmentes-de-lia-en-entreprise-509195.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "NSE et Circle s'associent pour la blockchain",
+      "voix": "Chez nous : La Bourse de Nairobi et Circle s'associent pour explorer l'utilisation de la blockchain dans les marchés financiers kenyans.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Partenariat établi"
+        },
+        {
+          "icone": "code",
+          "texte": "Exploration de la blockchain"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Utilisation de USDC et Arc"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Nouvelles opportunités financières"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Phrase1 : L'article ne mentionne pas Circle Internet Group, mais Circle (qui est une société de paiement) et USDC (une unité de compte décentralisée)"
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "TechAfrica News",
+        "date": "03/12",
+        "url": "https://techafricanews.com/2026/12/03/nairobi-securities-exchange-partners-circle-blockchain-kenya-capital-markets/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle retiens-tu ?",
+      "voix": "Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi."
+    }
+  ]
+}
