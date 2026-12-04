@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-04",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-04T11:27:34.446Z",
+    "sujets": [
+      "2026-12-04-midi-071"
+    ],
+    "titres": [
+      "Le dernier modèle d’IA de Mistral est conçu pour simuler des accidents de voiture"
+    ]
+  },
+  "titreYoutube": "IA crash : prédiction des accidents | Le Zoom",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom",
+      "lignes": [
+        "IA crash",
+        ": prédiction",
+        "des accidents"
+      ],
+      "surligne": 2,
+      "voix": "IA crash : prédiction des accidents. Ton Zoom commence : une info, bien expliquée."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "IA crash : prédiction des accidents",
+      "voix": "Ce qui se passe : Mistral AI dévoile Crashtral, un modèle d'IA qui prédit comment un véhicule se déforme lors d'un choc frontal avec une précision à l'échelle du millimètre. Ce modèle de base physique, issu de la famille Forged, permettra aux entreprises du secteur automobile de mieux concevoir les véhicules.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA Crash : Prédiction"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Modèle physique avancé"
+        },
+        {
+          "icone": "car",
+          "texte": "Prédiction de la déformation"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Titre différent",
+          "Phrase1 incorrecte",
+          "Phrase2 incorrecte",
+          "Pourquoi incorrect"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Mistral",
+        "date": "04/12",
+        "url": "https://mistral.ai/fr/news/mistral-crash-dynamics/",
+        "via": "Clubic",
+        "viaUrl": "https://www.clubic.com/actualite-642655-le-dernier-modele-d-ia-de-mistral-est-concu-pour-simuler-des-accidents-de-voiture.html"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "Modèle physique spécialisé",
+        "Version préliminaire en janvier 2027",
+        "Poids ouverts"
+      ],
+      "voix": "Pourquoi c’est important ? Selon la source officielle de Mistral, le modèle Crashtral est conçu pour simuler des accidents de voiture et généraliser la physique des crashes à différents véhicules. Et pour toi ? Tu pourrais voir l'évolution de la sécurité automobile grâce à cette nouvelle technologie.",
+      "info": 1,
+      "source": {
+        "nom": "Mistral",
+        "date": "04/12",
+        "url": "https://mistral.ai/fr/news/mistral-crash-dynamics/",
+        "via": "Clubic",
+        "viaUrl": "https://www.clubic.com/actualite-642655-le-dernier-modele-d-ia-de-mistral-est-concu-pour-simuler-des-accidents-de-voiture.html"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Bonne ou mauvaise nouvelle ?",
+      "voix": "Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et abonne-toi."
+    }
+  ]
+}
