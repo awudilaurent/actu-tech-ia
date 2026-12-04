@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-04",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-04T06:17:51.462Z",
+    "sujets": [
+      "2026-12-04-045",
+      "2026-12-04-110",
+      "2026-12-04-223"
+    ],
+    "titres": [
+      "Method Security raises $140M at a $1.4B valuation to scale AI cyber defence",
+      "Craintes sur l'IA : DeepSeek va limiter l'open source en Chine !",
+      "RD Congo : « CNSSAP + », le guichet numérique destiné aux assurés lancé"
+    ]
+  },
+  "titreYoutube": "Method : IA pour la Sécurité | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "L'IA au",
+        "service de",
+        "la défense",
+        "contre les"
+      ],
+      "surligne": 2,
+      "voix": "L'IA au service de la défense contre les cyberattaques. C’est parti pour tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Method : IA pour la Sécurité",
+      "voix": "Première info : Une startup spécialisée dans la cybersécurité, Method Security, a levé 140 millions de dollars pour développer une plateforme d’intelligence artificielle afin de tester les réseaux de ses clients.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA pour tester"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Simuler des attaques"
+        },
+        {
+          "icone": "building",
+          "texte": "Renforcer la sécurité"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1",
+          "phrase2"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Method",
+        "date": "03/12",
+        "url": "https://www.method.security/blog/series-b",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/method-security-140m-series-b-1-4b-valuation-thrive-elad-gil"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 140,
+      "suffixe": "millions de dollars",
+      "voix": "Cette plateforme permet aux entreprises de simuler des attaques sur leurs propres réseaux, afin de renforcer leur sécurité.",
+      "info": 1,
+      "source": {
+        "nom": "Method",
+        "date": "03/12",
+        "url": "https://www.method.security/blog/series-b",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/method-security-140m-series-b-1-4b-valuation-thrive-elad-gil"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "DeepSeek : changement pour l'Open source",
+      "voix": "Deuxième info : DeepSeek, une entreprise chinoise spécialisée dans l'IA, pourrait limiter l'accès aux modèles d'intelligence artificielle pour les utilisateurs en Chine. Selon Clubic, cela remet en question les pratiques habituelles de l'open source. Cette décision pourrait avoir des conséquences sur le partage des technologies d'IA dans le pays, ce qui soulève des questions sur le contrôle des modèles.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA en Chine"
+        },
+        {
+          "icone": "code",
+          "texte": "DeepSeek limite l'accès"
+        },
+        {
+          "icone": "world",
+          "texte": "Impact sur l'open source"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "indisponible",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Clubic",
+        "date": "03/12",
+        "url": "https://www.clubic.com/actualite-642664-craintes-sur-l-ia-deepseek-va-limiter-l-open-source-en-chine.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "CNSSAP + : nouvelle app pour le RD Congo",
+      "voix": "Troisième info, chez nous : Une nouvelle application, CNSSAP +, a été lancée le 1ᵉʳ décembre 2026. Elle permet aux assurés de consulter leurs cotisations et leurs droits. L'application mobile offre aussi la possibilité de vérifier les prestations sociales et les droits associés.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Nouvelle application mobile"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Consulte tes droits"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Accès simplifié en ligne"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La date de lancement incorrecte dans le texte écrit pour la vidéo (1er décembre 2026) ne correspond pas à celle donnée dans l'article (1ᵉʳ décembre 2026).",
+          "Le texte écrit pour la vidéo indique que l'application permet de vérifier tes prestations sociales et tes droits associés, ce qui est incorrect selon l'article qui dit qu'elle permet de vérifier les prestations sociales et les droits associés."
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "03/12",
+        "url": "https://www.digitalbusiness.africa/rd-congo-cnssap-le-guichet-numerique-destine-aux-assures-lance/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle t’a le plus marqué ?",
+      "voix": "Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+    }
+  ]
+}
