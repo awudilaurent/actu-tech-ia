@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-04",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-04T16:45:14.679Z",
+    "sujets": [
+      "2026-12-04-soir-029",
+      "2026-12-04-soir-068",
+      "2026-12-04-soir-009",
+      "2026-12-04-soir-102"
+    ],
+    "titres": [
+      "Microsoft Teams : un collègue IA avec un vrai visage pourra bientôt animer les réunions à votre place",
+      "Les données de 4 millions de patients dans la nature : ce grand CHU victime d’une cyberattaque",
+      "229 failles Chrome d’un coup : Google colmate à nouveau une montagne de vulnérabilités",
+      "AI in schools: in Guangzhou, Moustapha Mamba Guirassy sets out Senegal’s plan to train 105,000 education staff"
+    ]
+  },
+  "titreYoutube": "Microsoft Teams : IA avec visage et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "L'IA prend",
+        "le micro",
+        "dans tes",
+        "réunions Teams"
+      ],
+      "surligne": 2,
+      "voix": "L'IA prend le micro dans tes réunions Teams ! Quatre infos en quarante secondes : c’est le Flash."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Microsoft Teams : IA avec visage",
+      "voix": "D’abord : Microsoft Teams va bientôt avoir un agent d'IA avec un avatar réaliste, une voix de synthèse et une voix, pour animer tes réunions.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA dans Teams"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Avatar réaliste"
+        },
+        {
+          "icone": "brain",
+          "texte": "Voix de synthèse"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte écrit pour la vidéo ne correspond pas exactement à l'article source. L'article parle d'un agent d'IA avec un avatar réaliste et une voix de synthèse, mais le texte écrit pour la vidéo parle d'un agent d'IA avec un avatar réaliste et une voix. Il manque l'information sur la voix de synthèse."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "TECHCOMMUNITY.MICROSOFT.COM",
+        "date": "04/12",
+        "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/bringing-ai-agents-with-lifelike-avatars-and-natural-voices-into-microsoft-teams/4578035",
+        "via": "Frandroid",
+        "viaUrl": "https://www.frandroid.com/marques/microsoft/3353913_microsoft-teams-un-collegue-ia-avec-un-vrai-visage-pourra-bientot-animer-les-reunions-a-votre-place"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "CHU de Bordeaux : données de patients volées",
+      "voix": "Ensuite : Le CHU de Bordeaux a été victime d'une cyberattaque. Selon Presse-citron, les données personnelles et médicales de 4 millions de patients auraient été dérobées.",
+      "etapes": [
+        {
+          "icone": "database",
+          "texte": "Base de données compromise"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Données des patients exposées"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Alerte sécurité maximale"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : Le CHU de Bordeaux a subi une cyberattaque massive. Selon Presse-citron, les données personnelles et médicales de 4 millions de patients auraient été compromises. Le texte écrit pour la vidéo a inversé la responsabilité de la cyberattaque. L'article ne mentionne pas que le CHU de Bordeaux a subi une cyberattaque, mais plutôt que le CHU de Bordeaux a été victime d'une cyberattaque. De plus, l'article ne parle pas de compromission des données, mais plutôt de leur dérobement. Les données auraient été dérobées, pas compromises."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Presse-citron",
+        "date": "04/12",
+        "url": "https://www.presse-citron.net/les-donnees-de-4-millions-de-patients-dans-la-nature-ce-grand-chu-victime-dune-cyberattaque/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "229 failles Chrome : mise à jour urgente",
+      "voix": "Autre info : Google a publié une mise à jour de sécurité pour Chrome corrigeant 229 failles, dont 21 considérées comme critiques, signalées par des chercheurs d'Anthropic et d'OpenAI.",
+      "etapes": [
+        {
+          "icone": "code",
+          "texte": "Correction de bugs"
+        },
+        {
+          "icone": "brain",
+          "texte": "Collaboration chercheurs IA"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité renforcée Chrome"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Phrase1: Le texte écrit pour la vidéo attribue une responsabilité à Anthropic et OpenAI sans mentionner que ces failles ont été signalées par des chercheurs d'Anthropic et d'OpenAI. De plus, il indique que ces failles ont été signalées selon Anthropic et OpenAI, ce qui est incorrect. Le texte écrit pour la vidéo attribue une responsabilité à Anthropic et OpenAI, alors que l'article indique que ces failles ont été signalées par des chercheurs d'Anthropic et d'OpenAI. De plus, il indique que ces failles ont été signalées selon Anthropic et OpenAI, ce qui est incorrect."
+        ]
+      },
+      "info": 3,
+      "source": {
+        "nom": "Chrome Releases",
+        "date": "04/12",
+        "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "via": "01net",
+        "viaUrl": "https://www.01net.com/actualites/229-failles-chrome-google-colmate-nouveau-montagne-vulnerabilites.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "AI à l'école : plan sénégalais",
+      "voix": "Chez nous : Le ministre de l'éducation sénégalais a présenté à Guangzhou un plan de formation de 105 000 employés de l'éducation avec l'intelligence artificielle.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA à l'école"
+        },
+        {
+          "icone": "brain",
+          "texte": "Formation des enseignants"
+        },
+        {
+          "icone": "wifi",
+          "texte": "Données sécurisées"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte présente une légère erreur dans le nombre de personnes à former : il parle de 105 000 enseignants, alors que l'article parle de 105 000 employés de l'éducation. De plus, il attribue à Moustapha Mamba Guirassy le rôle de ministre de l'éducation, ce qui n'est pas exact selon l'article."
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "04/12",
+        "url": "https://www.socialnetlink.org/2026/12/04/guirassy-everest-forum-ai-education-guangzhou/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "La plus importante ?",
+      "voix": "Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi."
+    }
+  ]
+}
