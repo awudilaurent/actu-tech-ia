@@ -13,7 +13,7 @@
       "Le dernier modèle d’IA de Mistral est conçu pour simuler des accidents de voiture"
     ]
   },
-  "titreYoutube": "IA crash : prédiction des accidents | Le Zoom",
+  "titreYoutube": "IA crash : prédiction des accidents",
   "scenes": [
     {
       "gabarit": "titreChoc",
@@ -24,7 +24,7 @@
         "des accidents"
       ],
       "surligne": 2,
-      "voix": "IA crash : prédiction des accidents. Ton Zoom commence : une info, bien expliquée."
+      "voix": "IA crash : prédiction des accidents. "
     },
     {
       "gabarit": "titreInfo",
