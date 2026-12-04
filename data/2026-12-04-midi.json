@@ -72,7 +72,7 @@
         "Version préliminaire en janvier 2027",
         "Poids ouverts"
       ],
-      "voix": "Pourquoi c’est important ? Selon la source officielle de Mistral, le modèle Crashtral est conçu pour simuler des accidents de voiture et généraliser la physique des crashes à différents véhicules. Et pour toi ? Tu pourrais voir l'évolution de la sécurité automobile grâce à cette nouvelle technologie.",
+      "voix": "Pourquoi c’est important ? Selon la source officielle de Mistral, le modèle Crashtral est conçu pour simuler des accidents de voiture et généraliser la physique des crashes à différents véhicules.Tu pourrais voir l'évolution de la sécurité automobile grâce à cette nouvelle technologie.",
       "info": 1,
       "source": {
         "nom": "Mistral",
@@ -85,7 +85,7 @@
     {
       "gabarit": "fin",
       "titre": "Bonne ou mauvaise nouvelle ?",
-      "voix": "Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et abonne-toi."
+      "voix": "Bonne ou une mauvaise nouvelle ? Réponds en commentaire, et abonne-toi."
     }
   ]
 }
