@@ -19,7 +19,7 @@
       "AI in schools: in Guangzhou, Moustapha Mamba Guirassy sets out Senegal’s plan to train 105,000 education staff"
     ]
   },
-  "titreYoutube": "Microsoft Teams : IA avec visage et 3 autres infos | Le Flash",
+  "titreYoutube": "Microsoft Teams : IA avec visage | Le CHU de Bordeaux victime d'une cyberattaque",
   "scenes": [
     {
       "gabarit": "titreChoc",
@@ -31,11 +31,11 @@
         "réunions Teams"
       ],
       "surligne": 2,
-      "voix": "L'IA prend le micro dans tes réunions Teams ! Quatre infos en quarante secondes : c’est le Flash."
+      "voix": "L'IA prend le micro dans tes réunions Teams"
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Microsoft Teams : IA avec visage",
+      "titre": "Microsoft Teams : IA avec visage ",
       "voix": "D’abord : Microsoft Teams va bientôt avoir un agent d'IA avec un avatar réaliste, une voix de synthèse et une voix, pour animer tes réunions.",
       "etapes": [
         {
@@ -169,7 +169,7 @@
     {
       "gabarit": "fin",
       "titre": "La plus importante ?",
-      "voix": "Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi."
+      "voix": "Tu as aimé cette vidéo ?  abonne-toi."
     }
   ]
 }
