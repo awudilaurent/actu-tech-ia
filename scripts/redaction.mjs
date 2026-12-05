@@ -172,7 +172,8 @@ const verifier = (it, r) => {
   }
   if (r.chiffre != null && !connus.has(String(r.chiffre).replace(/[\s.,]/g, ''))) { r.chiffre = null; r.chiffre_unite = ''; }
   if (mots(r.titre_ecran) < 3 || mots(r.titre_ecran) > 12) problemes.push('titre trop court ou trop long');
-  if (mots(r.phrase1) < 10 || mots(r.phrase1) > 42) problemes.push('phrase principale trop courte ou trop longue');
+  // (l'info choc n'affiche pas phrase1 : elle ne sert que de secours pour l'explication)
+  if (!CHOC && (mots(r.phrase1) < 10 || mots(r.phrase1) > 42)) problemes.push('phrase principale trop courte ou trop longue');
   if (mots(r.phrase2) > 42) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
   if (/\b(vous|votre|vos)\b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
@@ -202,7 +203,13 @@ const verifier = (it, r) => {
     r.phrase_choc = nettoyer(r.phrase_choc); r.contexte = nettoyer(r.contexte); r.mot_cle = nettoyer(r.mot_cle);
     if (mots(r.phrase_choc) < 4 || mots(r.phrase_choc) > 16) problemes.push('phrase choc trop courte ou trop longue');
     // l'explication est obligatoire : sans elle, l'info choc ne vaut rien
-    if (mots(r.contexte) < 14 || mots(r.contexte) > 48) problemes.push('explication manquante, trop courte ou trop longue');
+    if (mots(r.contexte) < 14 || mots(r.contexte) > 48) {
+      // explication ratée : on prend la phrase principale (claire et complète), avec la suite si elle tient
+      const secours = [r.phrase1, r.phrase2].filter(Boolean).map((x) => point(x)).join(' ');
+      r.contexte = mots(secours) <= 48 ? secours : point(r.phrase1 ?? '');
+      if (mots(r.contexte) < 12 || mots(r.contexte) > 48) problemes.push('explication manquante, trop courte ou trop longue');
+      else console.log('  (explication reprise de la phrase principale)');
+    }
     for (const n of nombres(`${r.phrase_choc} ${r.contexte}`)) if (!connus.has(n) && !(n.length === 4 && n.startsWith('20'))) problemes.push(`nombre inventé « ${n} » dans la phrase choc`);
     if (/\b(vous|votre|vos)\b/i.test(`${r.phrase_choc} ${r.contexte}`)) problemes.push('vouvoiement');
     if (!r.mot_cle || !r.phrase_choc.toLowerCase().includes(r.mot_cle.toLowerCase())) r.mot_cle = r.phrase_choc.split(/\s+/).sort((a, b) => b.length - a.length)[0] ?? '';

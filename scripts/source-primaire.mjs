@@ -17,6 +17,9 @@ const MEDIAS = new Set([
   'theguardian.com', 'nytimes.com', 'wsj.com', 'cnbc.com', 'cnn.com', 'bbc.com', 'bbc.co.uk', 'engadget.com', 'wired.com', 'zdnet.com', 'cnet.com', 'businessinsider.com',
   'arstechnica.com', 'theverge.com', 'techcrunch.com', 'venturebeat.com', 'macrumors.com', '9to5mac.com', '9to5google.com', 'androidauthority.com', 'numerama.com',
   'frandroid.com', '01net.com', 'clubic.com', 'presse-citron.net', 'journaldugeek.com', 'lesnumeriques.com', 'siecledigital.fr', 'phonandroid.com', 'tomsguide.fr',
+  'digitaltrends.com', 'gizmodo.com', 'mashable.com', 'axios.com', 'techradar.com', 'pcmag.com', 'forbes.com', 'tomshardware.com', 'tomsguide.com',
+  'androidpolice.com', 'xda-developers.com', 'futurism.com', 'newatlas.com', '404media.co', 'semafor.com', 'politico.com', 'politico.eu', 'apnews.com',
+  'washingtonpost.com', 'ft.com', 'economist.com', 'nbcnews.com', 'cbsnews.com', 'theinformation.com', 'fastcompany.com', 'thenextweb.com', 'restofworld.org',
   'jeuneafrique.com', 'rfi.fr', 'africanews.com', 'techcabal.com', 'techpoint.africa', 'disrupt-africa.com', 'weetracker.com', 'socialnetlink.org',
 ]);
 // Adresses qui ressemblent à une annonce officielle
