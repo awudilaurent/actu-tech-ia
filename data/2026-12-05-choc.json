@@ -1,8 +1,55 @@
 {
   "date": "2026-12-05",
   "edition": "choc",
-  "statut": "sans_edition",
-  "raison": "aucune info nouvelle assez forte",
-  "genere": "2026-12-05T23:20:19.926Z",
-  "scenes": []
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-05T23:36:14.343Z",
+    "sujets": [
+      "2026-12-05-choc-019"
+    ],
+    "titres": [
+      "Anthropic et OpenAI confirment : des chiffrements qui protègent internet ont des faiblesses, mais pas au point de nous faire paniquer tout de suite"
+    ]
+  },
+  "titreYoutube": "OpenAI et Anthropic, deux entreprises d'IA, ont découvert des failles | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "OpenAI et Anthropic, deux entreprises d'IA, ont découvert des failles",
+      "motCle": "IA",
+      "contexte": "OpenAI et Anthropic, deux entreprises spécialisées dans l'intelligence artificielle, ont découvert des faiblesses dans certains codes qui protègent internet. Selon Anthropic et OpenAI, ces faiblesses sont présentes dans les mathématiques utilisées par ces codes et n'affectent pas les normes de sécurité actuelles.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "IA trouve des failles"
+        },
+        {
+          "icone": "code",
+          "texte": "Codes internet vulnérables"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité renforcée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase_choc",
+          "contexte"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Anthropic",
+        "date": "05/12",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "via": "Journal du Geek",
+        "viaUrl": "https://www.journaldugeek.com/2026/12/05/anthropic-openai-confirment-chiffrements-internet-affaiblis/"
+      }
+    }
+  ]
 }
