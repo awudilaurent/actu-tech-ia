@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-05",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-05T17:00:57.045Z",
+    "sujets": [
+      "2026-12-05-soir-049",
+      "2026-12-05-soir-019",
+      "2026-12-05-soir-036",
+      "2026-12-05-soir-025"
+    ],
+    "titres": [
+      "Un logiciel espion a passé six mois sur l’App Store",
+      "Vos objets connectés peuvent profiter de l'IA sans être remplacés, à une condition",
+      "Avec l’IA, votre argent va se mettre à parler : qui garantira la justesse de ses données ?",
+      "The Yale library worker who saved her wages to back African founders"
+    ]
+  },
+  "titreYoutube": "Logiciel espion : ton iPhone surveillé et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Logiciel espion",
+        ": ton",
+        "iPhone surveillé"
+      ],
+      "surligne": 2,
+      "voix": "Logiciel espion : ton iPhone surveillé. C’est le Flash : quatre infos, une phrase chacune."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Logiciel espion : ton iPhone surveillé",
+      "voix": "D’abord : Une application espion, MySupport, a été découverte sur l’App Store après six mois d’utilisation, suivant tes déplacements et copiant tes photos.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Application espion"
+        },
+        {
+          "icone": "eye",
+          "texte": "Surveillance de tes données"
+        },
+        {
+          "icone": "building",
+          "texte": "Retrait de l’App Store"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 du texte écrit pour la vidéo ne correspond pas exactement à l'article. L'article précise que l'application pouvait enregistrer les sons ambiants, suivre les déplacements de l'utilisateur et copier ses photos, tandis que la phrase1 de la vidéo affirme que l'application suivait les déplacements de l'utilisateur et copiait ses photos. L'article ne mentionne pas explicitement que l'application enregistrait les sons ambiants."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "05/12",
+        "url": "https://www.journaldugeek.com/2026/12/05/un-logiciel-espion-a-passe-six-mois-sur-lapp-store/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Vos objets connectés s'améliorent",
+      "voix": "Ensuite : Le thermostat Nest peut toujours être utilisé comme avant, selon l'article original.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Utilise ton téléphone"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Thermostat : toujours fonctionnel"
+        },
+        {
+          "icone": "code",
+          "texte": "Application : simplifiée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase1 du texte écrit pour la vidéo contient une information qui n'est pas exactement dans l'article. L'article parle de la disparition de la molette du thermostat dans l'application, tandis que la phrase1 du texte écrit pour la vidéo affirme que le thermostat Nest peut toujours être utilisé comme avant, même si l'application a été simplifiée. Cela peut causer une confusion sur la nature de la modification de l'application."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Clubic",
+        "date": "05/12",
+        "url": "https://www.clubic.com/dossier-642736-vos-objets-connectes-peuvent-profiter-de-l-ia-sans-etre-remplaces-a-une-condition.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'IA gère ton argent : qui est responsable ?",
+      "voix": "Autre info : Les assistants d'IA commencent à lire tes comptes bancaires, selon Numerama. La question de la responsabilité en cas d'erreur se pose.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA gère les comptes"
+        },
+        {
+          "icone": "brain",
+          "texte": "Question de la responsabilité"
+        },
+        {
+          "icone": "building-bank",
+          "texte": "Responsabilité à définir"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : L'article parle plutôt d'IA qui lit les comptes, pas de l'IA qui les gère. De plus, il y a une confusion entre les assistants d'IA et l'IA qui gère les comptes. Les assistants d'IA lisent les comptes, mais ne les gèrent pas. La phrase1 devrait donc être : 'Les assistants d'IA commencent à lire tes comptes bancaires, selon Numerama. La question de la responsabilité en cas d'erreur se pose.'"
+        ]
+      },
+      "info": 3,
+      "source": {
+        "nom": "Numerama",
+        "date": "05/12",
+        "url": "https://www.numerama.com/tech/2388561-avec-lia-votre-argent-va-se-mettre-a-parler-qui-garantira-la-justesse-de-ses-donnees.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Yale : Une bibliothécaire finance des startups",
+      "voix": "Chez nous : Une bibliothécaire de la prestigieuse bibliothèque de Yale a économisé 1000 dollars par semestre pour financer des startups africaines.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Travail à Yale"
+        },
+        {
+          "icone": "coins",
+          "texte": "Épargne pour l'Afrique"
+        },
+        {
+          "icone": "rocket",
+          "texte": "Financement d'une startup"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "signale",
+        "problemes": [
+          "La phrase1 est incomplète et ne correspond pas exactement à l'article. L'article mentionne Jemimah Orevaoghene, pas une bibliothécaire anonyme. De plus, l'article précise que Jemimah a économisé 1000 dollars par semestre, ce qui est différent de 1000 dollars par semestre dans la phrase1."
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "TechCabal",
+        "date": "05/12",
+        "url": "https://techcabal.com/2026/12/05/jemimah-orevaoghene-morgan-stanley/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Une info oubliée ?",
+      "voix": "On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
