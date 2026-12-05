@@ -31,7 +31,7 @@
       "gabarit": "titreInfo",
       "surtitre": "Ce qui se passe",
       "titre": "Claude : Choix de modèles",
-      "voix": "Ce qui se passe : L'offre de Claude est complexe, avec quatre familles de modèles et cinq niveaux d'effort. Une poignée de réglages permet de couvrir l’essentiel des usages, sans nécessiter de connaissances techniques poussées.",
+      "voix": "L'offre de Claude  avec quatre familles de modèles (haïku, sonnet, opus, fable) et cinq niveaux d'effort. Une poignée de réglages permet de couvrir l’essentiel des usages, sans nécessiter de connaissances techniques poussées.",
       "etapes": [
         {
           "icone": "robot",
@@ -70,7 +70,7 @@
         "Niveaux d'effort variés",
         "Choix adapté à l'usage"
       ],
-      "voix": "Pourquoi c’est important ? Selon Clubic, l'article montre une offre de modèles et de niveaux d'effort variée, rendant le choix plus facile pour l'utilisateur. Et pour toi ? Tu pourrais avoir du mal à choisir le modèle adapté à tes besoins, il faut donc bien comprendre les options disponibles.",
+      "voix": "Pourquoi c’est important ? une offre de modèles et de niveaux d'effort variée, rend le choix plus facile pour l'utilisateur. Et pour toi ? Tu pourrais avoir du mal à choisir le modèle adapté à tes besoins, il faut donc bien comprendre les options disponibles.",
       "info": 1,
       "source": {
         "nom": "Clubic",
@@ -81,7 +81,7 @@
     {
       "gabarit": "fin",
       "titre": "Ça te concerne ?",
-      "voix": "Est-ce que ça te concerne directement ? Raconte-le en commentaire, et abonne-toi."
+      "voix": " Dis-nous le modèle de Claude que tu préfères en commentaire."
     }
   ]
 }
