@@ -36,8 +36,12 @@ const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) + ({
 
 // « L'info choc » : pas de voix, une musique rythmée créée par le code (aucun droit d'auteur)
 const CHOC = script.edition === 'choc';
+// Un jour sur deux, l'info choc est une IMAGE fixe (Facebook, Instagram, TikTok) au lieu d'une vidéo animée
+// (« format » dans le script, ou --format image|video, pour forcer)
+const formatImpose = args.includes('--format') ? args[args.indexOf('--format') + 1] : script.format;
+const IMAGE = CHOC && (formatImpose ? formatImpose === 'image' : Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) % 2 === 1);
 let musiqueChoc = null;
-if (CHOC) {
+if (CHOC && !IMAGE) {
   genererMusique('pulse', 8.6, `${script.date}-choc`, path.join(racine, 'public', 'musique', `${cle}.wav`));
   musiqueChoc = `musique/${cle}.wav`;
 }
@@ -63,10 +67,24 @@ const inputProps = {
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const navigateur = process.env.CHROME_PATH || null;
-const composition = await selectComposition({serveUrl, id: CHOC ? 'Choc' : 'Actu', inputProps, browserExecutable: navigateur});
+const composition = await selectComposition({serveUrl, id: IMAGE ? 'ChocImage' : CHOC ? 'Choc' : 'Actu', inputProps, browserExecutable: navigateur});
 fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
 
-if (args.includes('--apercu')) {
+const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
+const listeSources = sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}${s.via ? `\n  (relayé par ${s.via}${s.viaUrl ? ` : ${s.viaUrl}` : ''})` : ''}`).join('\n');
+if (IMAGE) {
+  // image fixe 1080×1350 (le format portrait accepté par Instagram), prise quand tout est affiché
+  const sortie = path.join(racine, 'out', `${cle}.jpg`);
+  await renderStill({composition, serveUrl, output: sortie, frame: 230, inputProps, browserExecutable: navigateur, imageFormat: 'jpeg', jpegQuality: 92});
+  fs.writeFileSync(sortie.replace('.jpg', '.json'), JSON.stringify({
+    titre: script.titreYoutube ?? 'L’info choc',
+    edition: script.edition, format: 'image',
+    description: `${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${config.hashtags}`,
+    statut: script.statut ?? 'brouillon',
+    fichier: path.basename(sortie),
+  }, null, 2));
+  console.log(`✔ ${sortie} (image)`);
+} else if (args.includes('--apercu')) {
   const dossier = path.join(racine, 'out', 'apercu');
   fs.mkdirSync(dossier, {recursive: true});
   const n = Number(args[args.indexOf('--apercu') + 1]) || 12;
@@ -90,12 +108,10 @@ if (args.includes('--apercu')) {
     console.log(`🖼  Couverture : ${path.basename(sortie.replace('.mp4', '.jpg'))}`);
   } catch (e) { console.warn(`⚠ Couverture non créée : ${e.message}`); }
   // Métadonnées pour la publication : les sources sont toujours listées dans la description
-  const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
-    description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${
-      sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}${s.via ? `\n  (relayé par ${s.via}${s.viaUrl ? ` : ${s.viaUrl}` : ''})` : ''}`).join('\n')}\n\n${config.hashtags}`,
+    description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
   }, null, 2));

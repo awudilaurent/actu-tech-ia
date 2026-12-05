@@ -87,10 +87,10 @@ jobs:
           if [ -f "$dossier/$DATE.json" ]; then
             node -e "const fs=require('fs');const [a,n]=process.argv.slice(1);const old=JSON.parse(fs.readFileSync(a));const neu=JSON.parse(fs.readFileSync(n));for(const k of ['youtube','publication','enLigneA'])if(old[k]&&!neu[k])neu[k]=old[k];fs.writeFileSync(n,JSON.stringify(neu,null,2))" "$dossier/$DATE.json" "out/$DATE.json"
           fi
-          cp "out/$DATE.mp4" "out/$DATE.json" "$dossier/"
-          [ -f "out/$DATE.jpg" ] && cp "out/$DATE.jpg" "$dossier/"
+          # vidéo (.mp4) ou image du jour (.jpg), avec sa fiche (.json)
+          for ext in mp4 jpg json; do [ -f "out/$DATE.$ext" ] && cp "out/$DATE.$ext" "$dossier/"; done
           cd "$dossier"
-          ls *.mp4 | sort -r | tail -n +29 | while read f; do rm -f "$f" "${f%.mp4}.json" "${f%.mp4}.jpg"; done
+          ls *.json | sort -r | tail -n +29 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
           rm -rf .git && git init -q -b videos
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -20,6 +20,18 @@ const enregistrer = () => fs.writeFileSync(fichierMeta, JSON.stringify(meta, nul
 // --remplacer : la vidéo publiée contenait une erreur ; on publie la version corrigée (l'ancienne est supprimée à la main dans YouTube Studio)
 if (meta.youtube && process.argv.includes('--remplacer')) { meta.ancienYoutube = meta.youtube; delete meta.youtube; console.log(`Remplacement de ${meta.ancienYoutube}`); }
 if (meta.youtube) { console.log(`Déjà publié : ${meta.youtube}`); enregistrer(); process.exit(0); }
+// Jour « image » : YouTube ne publie pas d'image par ce moyen. On note seulement l'heure de sortie prévue,
+// pour que Facebook programme la photo à la bonne heure.
+if (meta.format === 'image') {
+  const h = {choc: 10, midi: 12, soir: 17}[script.edition];
+  const m = new Date();
+  const a = h ? new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth(), m.getUTCDate(), h, 0, 0)) : null;
+  if (a && script.date === m.toISOString().slice(0, 10) && a - m > 10 * 60 * 1000) meta.enLigneA = a.toISOString();
+  meta.publication = 'image';
+  enregistrer();
+  console.log('Image du jour : pas de YouTube (Facebook et Instagram uniquement).');
+  process.exit(0);
+}
 const {YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN} = process.env;
 if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {
   meta.publication = 'youtube-non-connecte';
