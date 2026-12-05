@@ -20,6 +20,20 @@ on:
         description: "Réécrire le script (sauf s'il est déjà validé)"
         type: boolean
         default: false
+      retouche:
+        description: "Retoucher seulement l'info n° (vide = vidéo complète)"
+        default: ''
+      mode:
+        description: "Retouche : clarifier (réécrire plus clairement) ou remplacer (une autre info)"
+        type: choice
+        options: [clarifier, remplacer]
+        default: clarifier
+      note:
+        description: "Ta remarque pour la retouche (facultatif)"
+        default: ''
+      date:
+        description: "Jour de la vidéo à retoucher (AAAA-MM-JJ, vide = aujourd'hui)"
+        default: ''
       auto:
         description: "Lancement automatique (réveil externe) : ne refait pas une édition déjà prête"
         type: boolean
@@ -49,6 +63,7 @@ jobs:
       fait: ${{ steps.deja.outputs.fait }}
       edition: ${{ steps.deja.outputs.edition }}
       cle: ${{ steps.deja.outputs.cle }}
+      jour: ${{ steps.deja.outputs.jour }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,7 +77,8 @@ jobs:
           if [ "$ED" = "auto" ]; then
             if [ $H -lt 9 ]; then ED=matin; elif [ $H -lt 11 ]; then ED=choc; elif [ $H -lt 16 ]; then ED=midi; elif [ $H -lt 21 ]; then ED=soir; else ED=aucune; fi
           fi
-          JOUR=$(date -u +%F)
+          JOUR="${{ inputs.date }}"; [[ "$JOUR" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || JOUR=$(date -u +%F)
+          echo "jour=$JOUR" >> "$GITHUB_OUTPUT"
           if [ "$ED" = "matin" ]; then CLE="$JOUR"; else CLE="$JOUR-$ED"; fi
           echo "edition=$ED" >> "$GITHUB_OUTPUT"
           echo "cle=$CLE" >> "$GITHUB_OUTPUT"
@@ -83,6 +99,7 @@ jobs:
       OLLAMA_MODELS: /home/runner/.ollama/models
       EDITION: ${{ needs.verif.outputs.edition }}
       CLE: ${{ needs.verif.outputs.cle }}
+      JOUR: ${{ needs.verif.outputs.jour }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -92,6 +109,7 @@ jobs:
       - run: npm ci --ignore-scripts
 
       - name: 1. Titres des flux RSS et choix des sujets
+        if: ${{ !inputs.retouche }}
         run: node scripts/brouillon.mjs --edition "$EDITION"
 
       # IA locale et gratuite (aucune clé, aucune API payante) : elle tourne dans la machine GitHub le temps de rédiger
@@ -112,7 +130,16 @@ jobs:
           ollama pull "$(node -p "require('./config.json').redaction.verificateur")"
 
       - name: 3. Rédaction du script
-        run: node scripts/redaction.mjs --edition "$EDITION" ${{ inputs.refaire && '--force' || '' }}
+        env:
+          RETOUCHE_NOTE: ${{ inputs.note }}
+          RETOUCHE: ${{ inputs.retouche }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [[ "$RETOUCHE" =~ ^[0-9]+$ ]]; then
+            node scripts/redaction.mjs --edition "$EDITION" --date "$JOUR" --retouche "$RETOUCHE" --mode "$MODE"
+          else
+            node scripts/redaction.mjs --edition "$EDITION" --date "$JOUR" ${{ inputs.refaire && '--force' || '' }}
+          fi
 
       - name: Enregistrement
         run: |

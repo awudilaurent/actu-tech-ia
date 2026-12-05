@@ -18,6 +18,10 @@ const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
 const ZOOM = EDITION === 'midi';
 const FLASH = EDITION === 'soir';
 const CHOC = EDITION === 'choc'; // « L'info choc » de 10 h : une image forte, en musique, sans voix
+// Retouche d'une seule info depuis l'app : --retouche N --mode remplacer|clarifier ; ta remarque arrive par RETOUCHE_NOTE
+const RETOUCHE = args.includes('--retouche') ? Number(args[args.indexOf('--retouche') + 1]) || 0 : 0;
+const MODE = args.includes('--mode') && args[args.indexOf('--mode') + 1] === 'remplacer' ? 'remplacer' : 'clarifier';
+const NOTE = String(process.env.RETOUCHE_NOTE ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
 const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 const MODELE = process.env.OLLAMA_MODEL ?? config.redaction?.modele ?? 'gemma3:4b';
@@ -29,11 +33,15 @@ const sortie = path.join(racine, 'data', `${cleEdition}.json`);
 const ICONES = JSON.parse(fs.readFileSync(path.join(racine, 'src/icones.json'), 'utf8'));
 const NOMS_ICONES = Object.keys(ICONES);
 const LISTE_ICONES = Object.entries(ICONES).map(([n, d]) => `${n} (${d.desc})`).join(', ');
-if (fs.existsSync(sortie) && args.includes('--force') && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide') {
+if (RETOUCHE && (!fs.existsSync(sortie) || JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide')) {
+  console.log('Pas de script à retoucher, ou script déjà validé (publié) : on n’y touche pas.');
+  process.exit(0);
+}
+if (!RETOUCHE && fs.existsSync(sortie) && args.includes('--force') && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide') {
   console.log('Le script du jour est déjà validé : on ne le remplace pas.');
   process.exit(0);
 }
-if (fs.existsSync(sortie) && !args.includes('--force')) {
+if (!RETOUCHE && fs.existsSync(sortie) && !args.includes('--force')) {
   console.log(`Le script ${path.relative(racine, sortie)} existe déjà : on n'y touche pas (--force pour le remplacer).`);
   process.exit(0);
 }
@@ -108,7 +116,10 @@ const nomsSources = (it) => [it.primaire?.nom, it.source].filter(Boolean).map((n
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
 Si tu cites la source, écris exactement ${nomsSources(it)}.
 Titre : ${it.titre}
-Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}
+Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}${it.consigneRetouche ? `
+
+ATTENTION : une première version de cette info a été refusée par le rédacteur en chef. Sa remarque : « ${it.consigneRetouche} ».
+Réécris en corrigeant ce point : plus clair, plus complet, exact, compréhensible sans lire l'article.` : ''}
 
 Réponds en JSON avec :
 - "titre_ecran" : le titre de l'info en français, 4 à 10 mots, sans point final ;
@@ -359,9 +370,37 @@ const sansEdition = (raison) => {
   process.exit(0);
 };
 
+// ---------- Retouche d'une seule info (boutons de l'app) ----------
+// « remplacer » : l'info est retirée, une autre du même genre prend sa place ; « clarifier » : la même info, réécrite
+// plus clairement en tenant compte de ta remarque. Les autres infos de la vidéo ne bougent pas.
+let ancien = null;
+let retouche = null;
+if (RETOUCHE) {
+  ancien = JSON.parse(fs.readFileSync(sortie, 'utf8'));
+  const ids = ancien.auto?.sujets ?? [];
+  const cible = parId.get(ids[RETOUCHE - 1]);
+  if (!cible) { console.error(`✖ Info n°${RETOUCHE} introuvable dans les titres du jour : retouche impossible.`); process.exit(1); }
+  ids.forEach((id, k) => { const x = parId.get(id); if (x && k !== RETOUCHE - 1) groupesPris.add(x.groupe ?? x.id); });
+  console.log(`✏️  Retouche de l'info n°${RETOUCHE} (${MODE}) : ${cible.titre}${NOTE ? `\n   Remarque : ${NOTE}` : ''}`);
+  if (MODE === 'remplacer') {
+    groupesPris.add(cible.groupe ?? cible.id);
+    echecs.add(cible.id);
+    const multi = !ZOOM && !CHOC;
+    const memeGenre = (c) => !multi || Boolean(c.afrique && c.afriqueTexte !== false) === Boolean(cible.afrique && cible.afriqueTexte !== false);
+    const suivant = tries.find((c) => memeGenre(c) && c.note > -50 && !groupesPris.has(c.groupe ?? c.id) && !echecs.has(c.id));
+    retouche = suivant ? await rediger(suivant, memeGenre) : null;
+  } else {
+    cible.consigneRetouche = NOTE || 'le texte n’était pas assez clair, ni assez complet pour comprendre sans lire l’article';
+    retouche = await rediger(cible, () => false);
+  }
+  if (!retouche) { console.error('✖ Aucune version correcte trouvée : la vidéo reste telle quelle.'); process.exit(1); }
+}
+
 const selection = (brouillon.selection ?? []).map((id) => parId.get(id)).filter(Boolean);
 const infos = [];
-if (ZOOM || CHOC) {
+if (RETOUCHE) {
+  if (ZOOM || CHOC) infos.push(retouche); // une seule info : on refait toute la vidéo avec la nouvelle version
+} else if (ZOOM || CHOC) {
   if (!avecIA) sansEdition('l’IA de rédaction n’a pas démarré');
   const x = await rediger(selection[0] ?? tries[0], () => true);
   if (x) infos.push(x);
@@ -376,13 +415,12 @@ if (ZOOM || CHOC) {
 }
 
 // ---------- Script ----------
-const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième'];
+const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième'];
 const jjmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : `${date.slice(8, 10)}/${date.slice(5, 7)}`);
 const lignes = (t) => { const m = t.split(/\s+/); const l = []; for (let i = 0; i < m.length && l.length < 4; i += 2) l.push(m.slice(i, i + 2).join(' ')); return l; };
-const n = infos.length;
+const multiRetouche = RETOUCHE && !ZOOM && !CHOC;
+const n = multiRetouche ? Math.max(...ancien.scenes.map((s) => s.info ?? 0)) : infos.length;
 const nLettres = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq'][n] ?? String(n);
-const premier = infos[0].r;
-const titreChoc = premier.accroche && mots(premier.accroche) <= 9 ? premier.accroche : premier.titre_ecran;
 const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
 const tourne = (liste) => liste[numJour % liste.length];
 // « chez nous » seulement si l'info parle vraiment de l'Afrique (un média africain peut parler de l'Europe)
@@ -399,99 +437,122 @@ const titreYt = (titre, suffixe, suffixeCourt = suffixe) => {
   const place = 100 - suffixeCourt.length;
   return (titre.length <= place ? titre : `${titre.slice(0, place - 1).replace(/\s+\S*$/, '')}…`) + suffixeCourt;
 };
-const scenes = [];
-let FINS;
-let titreYoutube;
-if (CHOC) {
-  // ---- L'INFO CHOC (10 h) : une seule image animée, en musique, sans voix
-  const {it, r} = infos[0];
-  scenes.push({gabarit: 'choc', titre: r.phrase_choc, motCle: r.mot_cle, contexte: r.contexte,
-    ...(r.chiffre != null ? {valeur: r.chiffre, suffixe: r.chiffre_unite || ''} : {}), ...extras(r), ...commun(it, 0)});
-  titreYoutube = titreYt(r.phrase_choc, ' | L’info choc');
-} else if (ZOOM) {
-  // ---- LE ZOOM (midi) : une seule info, en 3 temps : ce qui se passe, pourquoi c'est important, ce que ça change pour toi
-  const {it, r} = infos[0];
-  scenes.push({gabarit: 'titreChoc', surtitre: 'Le Zoom', lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
-    voix: `${point(titreChoc)} ${tourne(['On prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom.',
-      'On zoome sur l’info qui compte.', 'Ton Zoom commence : une info, bien expliquée.'])}`});
-  const c = commun(it, 0);
-  const quoi = `Ce qui se passe${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
-  if (r.chiffre != null && r.phrase2) {
-    scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: quoi, ...extras(r), ...c});
-    scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c});
-  } else {
-    scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: [quoi, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
-  }
-  scenes.push({gabarit: 'pointsCles', titre: 'Pourquoi c’est important', points: r.points,
-    voix: [`Pourquoi c’est important ? ${point(r.pourquoi)}`, r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : ''].filter(Boolean).join(' '), ...c});
-  FINS = [
-    ['Tu en penses quoi ?', 'Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom.'],
-    ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et abonne-toi.'],
-    ['Ça te concerne ?', 'Est-ce que ça te concerne directement ? Raconte-le en commentaire, et abonne-toi.'],
-    ['Le prochain Zoom ?', 'Sur quelle info tu veux qu’on zoome la prochaine fois ? Propose-la en commentaire.'],
-    ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom.'],
-  ];
-  titreYoutube = titreYt(r.titre_ecran, ' | Le Zoom');
-} else {
-  // ---- MATIN (3 infos détaillées) ou FLASH du soir (jusqu'à 5 infos, une phrase chacune)
+const accrocheDe = (r) => (r.accroche && mots(r.accroche) <= 9 ? r.accroche : r.titre_ecran);
+// Ouverture de la vidéo : l'accroche de la 1re info, puis une phrase d'annonce qui change selon le jour
+const sceneIntro = (r0) => {
+  const tc = accrocheDe(r0);
   const N = nLettres[0].toUpperCase() + nLettres.slice(1);
-  scenes.push({
-    gabarit: 'titreChoc', surtitre: FLASH ? `Le Flash · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
-    voix: `${point(titreChoc)} ${FLASH
-      ? tourne([`C’est le Flash : ${nLettres} infos, une phrase chacune.`, `Ton Flash : ${nLettres} infos express.`,
-        'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
-      : tourne([`Voici tes ${nLettres} infos tech du jour.`, `C’est parti pour tes ${nLettres} infos tech du jour.`,
-        'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${N} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'])}`,
+  return {
+    gabarit: 'titreChoc', surtitre: ZOOM ? 'Le Zoom' : FLASH ? `Le Flash · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(tc), surligne: Math.min(2, lignes(tc).length - 1),
+    voix: `${point(tc)} ${ZOOM
+      ? tourne(['On prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom.', 'On zoome sur l’info qui compte.', 'Ton Zoom commence : une info, bien expliquée.'])
+      : FLASH
+        ? tourne([`C’est le Flash : ${nLettres} infos, une phrase chacune.`, `Ton Flash : ${nLettres} infos express.`, 'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
+        : tourne([`Voici tes ${nLettres} infos tech du jour.`, `C’est parti pour tes ${nLettres} infos tech du jour.`, 'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${N} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'])}`,
+  };
+};
+// Scènes d'une info (matin et Flash)
+const LIENS_FLASH = ['D’abord', 'Ensuite', 'Autre info', 'Pendant ce temps', 'Et pour finir'];
+const scenesInfo = ({it, r}, k) => {
+  const c = commun(it, k);
+  if (FLASH) {
+    const lien = chezNous(it) ? 'Chez nous' : k === n - 1 ? 'Et pour finir' : LIENS_FLASH[k];
+    return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: `${lien} : ${point(r.phrase1)}`, ...extras(r), ...c}];
+  }
+  const intro = `${ORDINAUX[k]} info${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+  if (r.chiffre != null && r.phrase2) {
+    return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...extras(r), ...c},
+      {gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c}];
+  }
+  return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c}];
+};
+const titreMulti = (r0) => (FLASH ? titreYt(r0.titre_ecran, ` et ${n - 1} autres infos | Le Flash`, ' | Le Flash') : titreYt(r0.titre_ecran, ` | ${n} infos tech du jour`));
+
+let script;
+if (multiRetouche) {
+  // on remplace seulement les scènes de l'info retouchée (et l'ouverture si c'est la 1re info)
+  const nouvelles = scenesInfo(retouche, RETOUCHE - 1);
+  let posee = false;
+  const scenes = ancien.scenes.flatMap((sc) => {
+    if (sc.info === RETOUCHE) { if (posee) return []; posee = true; return nouvelles; }
+    if (sc.gabarit === 'titreChoc' && RETOUCHE === 1) return [sceneIntro(retouche.r)];
+    return [sc];
   });
-  const LIENS_FLASH = ['D’abord', 'Ensuite', 'Autre info', 'Pendant ce temps', 'Et pour finir'];
-  infos.forEach(({it, r}, k) => {
-    const c = commun(it, k);
-    if (FLASH) {
-      const lien = chezNous(it) ? 'Chez nous' : k === n - 1 ? 'Et pour finir' : LIENS_FLASH[k];
-      scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: `${lien} : ${point(r.phrase1)}`, ...extras(r), ...c});
-      return;
-    }
-    const intro = `${ORDINAUX[k]} info${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+  const sujets = [...(ancien.auto?.sujets ?? [])]; sujets[RETOUCHE - 1] = retouche.it.id;
+  const titres = [...(ancien.auto?.titres ?? [])]; titres[RETOUCHE - 1] = retouche.it.titre;
+  script = {...ancien, statut: 'a_valider', titreYoutube: RETOUCHE === 1 ? titreMulti(retouche.r) : ancien.titreYoutube, scenes,
+    auto: {...ancien.auto, sujets, titres, retouches: [...(ancien.auto?.retouches ?? []), {info: RETOUCHE, mode: MODE, note: NOTE, quand: new Date().toISOString()}]}};
+} else {
+  const premier = infos[0].r;
+  const scenes = [];
+  let FINS = null;
+  let titreYoutube;
+  if (CHOC) {
+    // ---- L'INFO CHOC (10 h) : une seule image animée, en musique, sans voix
+    const {it, r} = infos[0];
+    scenes.push({gabarit: 'choc', titre: r.phrase_choc, motCle: r.mot_cle, contexte: r.contexte,
+      ...(r.chiffre != null ? {valeur: r.chiffre, suffixe: r.chiffre_unite || ''} : {}), ...extras(r), ...commun(it, 0)});
+    titreYoutube = titreYt(r.phrase_choc, ' | L’info choc');
+  } else if (ZOOM) {
+    // ---- LE ZOOM (midi) : une seule info, en 3 temps : ce qui se passe, pourquoi c'est important, ce que ça change pour toi
+    const {it, r} = infos[0];
+    scenes.push(sceneIntro(r));
+    const c = commun(it, 0);
+    const quoi = `Ce qui se passe${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
     if (r.chiffre != null && r.phrase2) {
-      scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...extras(r), ...c});
+      scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: quoi, ...extras(r), ...c});
       scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c});
     } else {
-      scenes.push({gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
+      scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: [quoi, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
     }
-  });
-  // Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
-  FINS = FLASH ? [
-    ['Laquelle retiens-tu ?', 'Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi.'],
-    ['La plus importante ?', 'Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi.'],
-    ['Une info oubliée ?', 'On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash.'],
-    ['Ta préférée ?', 'Ta préférée parmi ces infos ? Écris-la en commentaire, et rendez-vous au prochain Flash.'],
-    ['Laquelle t’a surpris ?', 'C’était le Flash. Dis-moi en commentaire laquelle t’a surpris, et abonne-toi.'],
-  ] : [
-    ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour ne rien rater.'],
-    ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater.'],
-    ['Ton avis compte !', 'Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite.'],
-    ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et abonne-toi.'],
-    ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi.'],
-    ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens pour les trois prochaines.'],
-    ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour la suite.'],
-    ['Une info à ajouter ?', 'Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi.'],
-    ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et abonne-toi.'],
-    ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
-  ];
-  titreYoutube = FLASH ? titreYt(premier.titre_ecran, ` et ${n - 1} autres infos | Le Flash`, ' | Le Flash') : titreYt(premier.titre_ecran, ` | ${n} infos tech du jour`);
+    scenes.push({gabarit: 'pointsCles', titre: 'Pourquoi c’est important', points: r.points,
+      voix: [`Pourquoi c’est important ? ${point(r.pourquoi)}`, r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : ''].filter(Boolean).join(' '), ...c});
+    FINS = [
+      ['Tu en penses quoi ?', 'Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom.'],
+      ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est une bonne ou une mauvaise nouvelle ? Réponds en commentaire, et abonne-toi.'],
+      ['Ça te concerne ?', 'Est-ce que ça te concerne directement ? Raconte-le en commentaire, et abonne-toi.'],
+      ['Le prochain Zoom ?', 'Sur quelle info tu veux qu’on zoome la prochaine fois ? Propose-la en commentaire.'],
+      ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom.'],
+    ];
+    titreYoutube = titreYt(r.titre_ecran, ' | Le Zoom');
+  } else {
+    // ---- MATIN (3 infos détaillées) ou FLASH du soir (jusqu'à 5 infos, une phrase chacune)
+    scenes.push(sceneIntro(premier));
+    infos.forEach((x, k) => scenes.push(...scenesInfo(x, k)));
+    // Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
+    FINS = FLASH ? [
+      ['Laquelle retiens-tu ?', 'Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi.'],
+      ['La plus importante ?', 'Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi.'],
+      ['Une info oubliée ?', 'On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash.'],
+      ['Ta préférée ?', 'Ta préférée parmi ces infos ? Écris-la en commentaire, et rendez-vous au prochain Flash.'],
+      ['Laquelle t’a surpris ?', 'C’était le Flash. Dis-moi en commentaire laquelle t’a surpris, et abonne-toi.'],
+    ] : [
+      ['Laquelle te surprend le plus ?', 'Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour ne rien rater.'],
+      ['Laquelle t’a le plus marqué ?', 'Laquelle de ces infos t’a le plus marqué ? Réponds en commentaire, et abonne-toi pour ne rien rater.'],
+      ['Ton avis compte !', 'Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite.'],
+      ['Laquelle partager en premier ?', 'Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et abonne-toi.'],
+      ['Bonne ou mauvaise nouvelle ?', 'Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi.'],
+      ['Tu le savais déjà ?', 'Tu connaissais déjà l’une de ces infos ? Dis-le en commentaire, et reviens pour les trois prochaines.'],
+      ['Laquelle te concerne ?', 'Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour la suite.'],
+      ['Une info à ajouter ?', 'Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi.'],
+      ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et abonne-toi.'],
+      ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
+    ];
+    titreYoutube = titreMulti(premier);
+  }
+  if (FINS) {
+    const [titreFin, voixFin] = tourne(FINS);
+    scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
+  }
+  script = {
+    date, edition: EDITION, statut: 'a_valider',
+    auto: {modele: avecIA ? MODELE : null, verificateur: avecIA ? VERIFICATEUR : null, genere: new Date().toISOString(),
+      sujets: infos.map(({it}) => it.id), titres: infos.map(({it}) => it.titre),
+      ...(RETOUCHE ? {retouches: [...(ancien?.auto?.retouches ?? []), {info: RETOUCHE, mode: MODE, note: NOTE, quand: new Date().toISOString()}]} : {})},
+    titreYoutube,
+    scenes,
+  };
 }
-if (!CHOC) {
-  const [titreFin, voixFin] = tourne(FINS);
-  scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
-}
-
-const script = {
-  date, edition: EDITION, statut: 'a_valider',
-  auto: {modele: avecIA ? MODELE : null, verificateur: avecIA ? VERIFICATEUR : null, genere: new Date().toISOString(),
-    sujets: infos.map(({it}) => it.id), titres: infos.map(({it}) => it.titre)},
-  titreYoutube,
-  scenes,
-};
 fs.mkdirSync(path.dirname(sortie), {recursive: true});
 fs.writeFileSync(sortie, `${JSON.stringify(script, null, 2)}\n`);
-console.log(`\n✔ ${path.relative(racine, sortie)} : ${infos.map(({r}) => r.titre_ecran).join(' / ')}`);
+console.log(`\n✔ ${path.relative(racine, sortie)} : ${RETOUCHE ? `info n°${RETOUCHE} ${MODE === 'remplacer' ? 'remplacée par' : 'réécrite'} « ${retouche.r.titre_ecran ?? retouche.r.phrase_choc} »` : infos.map(({r}) => r.titre_ecran).join(' / ')}`);
