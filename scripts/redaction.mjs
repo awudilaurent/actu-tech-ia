@@ -173,7 +173,9 @@ const verifier = (it, r) => {
   if (r.chiffre != null && !connus.has(String(r.chiffre).replace(/[\s.,]/g, ''))) { r.chiffre = null; r.chiffre_unite = ''; }
   if (mots(r.titre_ecran) < 3 || mots(r.titre_ecran) > 12) problemes.push('titre trop court ou trop long');
   // (l'info choc n'affiche pas phrase1 : elle ne sert que de secours pour l'explication)
-  if (!CHOC && (mots(r.phrase1) < 10 || mots(r.phrase1) > 42)) problemes.push('phrase principale trop courte ou trop longue');
+  // retouche « réexpliquer » : on accepte un peu plus long, le but est justement d'expliquer davantage
+  const marge = RETOUCHE ? 12 : 0;
+  if (!CHOC && (mots(r.phrase1) < 10 || mots(r.phrase1) > 42 + marge)) problemes.push(`phrase principale trop courte ou trop longue (${mots(r.phrase1)} mots)`);
   if (mots(r.phrase2) > 42) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
   if (/\b(vous|votre|vos)\b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
@@ -198,7 +200,7 @@ const verifier = (it, r) => {
       .filter((x) => mots(x) >= 1 && mots(x) <= 6 && nombres(x).every((n) => connus.has(n))).slice(0, 3);
     if (r.points.length < 2) problemes.push('points à retenir manquants');
   }
-  if (FLASH && mots(r.phrase1) > 38) problemes.push('phrase trop longue pour un flash');
+  if (FLASH && mots(r.phrase1) > 38 + marge) problemes.push(`phrase trop longue pour un flash (${mots(r.phrase1)} mots)`);
   if (CHOC) {
     r.phrase_choc = nettoyer(r.phrase_choc); r.contexte = nettoyer(r.contexte); r.mot_cle = nettoyer(r.mot_cle);
     if (mots(r.phrase_choc) < 4 || mots(r.phrase_choc) > 16) problemes.push('phrase choc trop courte ou trop longue');
@@ -397,8 +399,16 @@ if (RETOUCHE) {
     const suivant = tries.find((c) => memeGenre(c) && c.note > -50 && !groupesPris.has(c.groupe ?? c.id) && !echecs.has(c.id));
     retouche = suivant ? await rediger(suivant, memeGenre) : null;
   } else {
-    cible.consigneRetouche = NOTE || 'le texte n’était pas assez clair, ni assez complet pour comprendre sans lire l’article';
-    retouche = await rediger(cible, () => false);
+    const base = NOTE || 'le texte n’était pas assez clair, ni assez complet pour comprendre sans lire l’article';
+    cible.consigneRetouche = base;
+    // jusqu'à 3 essais sur la même info, en disant à l'IA pourquoi l'essai précédent a été refusé
+    for (let essai = 1; essai <= 3 && !retouche; essai++) {
+      echecs.delete(cible.id);
+      groupesPris.delete(cible.groupe ?? cible.id);
+      if (essai > 1) console.log(`  ↻ nouvel essai (${essai}/3)`);
+      retouche = await rediger(cible, () => false);
+      cible.consigneRetouche = `${base}. ATTENTION : ton essai précédent a été refusé (phrase trop longue ou mal formée) : écris des phrases simples et complètes, ${FLASH ? '25 à 40' : '20 à 40'} mots au plus pour la phrase principale`;
+    }
   }
   if (!retouche) { console.error('✖ Aucune version correcte trouvée : la vidéo reste telle quelle.'); process.exit(1); }
 }
