@@ -348,7 +348,8 @@ const rediger = async (premier, filtre) => {
         r.verification = v;
         if (v.statut === 'signale') {
           console.log(`  ⚠ signalé par le vérificateur : ${v.problemes.join(' ; ')} → on essaie un autre sujet`);
-          if (!ZOOM && !secours) secours = {it, r};
+          // jamais de « dernier recours » pour le Zoom ni pour une retouche : un texte signalé n'est pas gardé
+          if (!ZOOM && !RETOUCHE && !secours) secours = {it, r};
           r = null;
           continue;
         }

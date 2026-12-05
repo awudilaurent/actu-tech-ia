@@ -74,27 +74,13 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Objets connectés : IA sans remplacement",
-      "voix": "Ensuite : Ton thermostat Nest peut toujours fonctionner comme avant. Tu peux monter le chauffage ou modifier les horaires grâce à l'application. Selon Clubic, l'appareil suit désormais ta programmation sans que tu n'aies besoin de ton téléphone.",
-      "etapes": [
-        {
-          "icone": "device-mobile",
-          "texte": "Téléphone et Thermostat"
-        },
-        {
-          "icone": "cpu",
-          "texte": "Fonctionnement Automatique"
-        },
-        {
-          "icone": "brain",
-          "texte": "IA Simplifie l'Usage"
-        }
-      ],
+      "titre": "Vieux thermostats Nest : plus d’appli",
+      "voix": "Ensuite : les premiers thermostats Nest ont disparu de leur application. Ils marchent encore avec la molette de l’appareil : tu peux toujours régler le chauffage et les horaires, mais plus depuis ton téléphone, selon Clubic.",
       "verification": {
-        "par": "qwen2.5:3b",
-        "statut": "signale",
+        "par": "relecture humaine (Claude)",
+        "statut": "corrige",
         "problemes": [
-          "Phrase1 : le thermostat a disparu de l'application. Cela n'est pas exactement dans l'article, qui parle plutôt de la disparition de la molette du thermostat dans l'application."
+          "texte recalé sur l’article : le thermostat n’est plus pilotable depuis l’application, seulement avec sa molette"
         ]
       },
       "info": 2,
