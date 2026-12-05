@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-05",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-05T11:28:08.212Z",
+    "sujets": [
+      "2026-12-05-midi-017"
+    ],
+    "titres": [
+      "Claude : quel modèle et quel taux d'effort, pour quel usage concret ?"
+    ]
+  },
+  "titreYoutube": "Claude : Choix de modèles | Le Zoom",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom",
+      "lignes": [
+        "Claude :",
+        "plus de",
+        "choix, mais",
+        "plus simple"
+      ],
+      "surligne": 2,
+      "voix": "Claude : plus de choix, mais plus simple ! On prend le temps de zoomer sur une seule info."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Claude : Choix de modèles",
+      "voix": "Ce qui se passe : L'offre de Claude est complexe, avec quatre familles de modèles et cinq niveaux d'effort. Une poignée de réglages permet de couvrir l’essentiel des usages, sans nécessiter de connaissances techniques poussées.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA : Choix complexe"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Tableau de bord d'avion"
+        },
+        {
+          "icone": "user",
+          "texte": "Usage simplifié pour tous"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Phrase 1 : L'article parle de quatre familles de modèles, pas de dizaine.",
+          "Pourquoi : Selon Clubic, l'article ne montre pas une offre complexe, mais plutôt une variété de choix.",
+          "Pour_toi : Le texte indique que l'offre est complexe, ce qui n'est pas confirmé par l'article."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Clubic",
+        "date": "05/12",
+        "url": "https://www.clubic.com/dossier-642739-claude-quel-modele-et-quel-taux-d-effort-pour-quel-usage-concret.html"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "Plusieurs modèles disponibles",
+        "Niveaux d'effort variés",
+        "Choix adapté à l'usage"
+      ],
+      "voix": "Pourquoi c’est important ? Selon Clubic, l'article montre une offre de modèles et de niveaux d'effort variée, rendant le choix plus facile pour l'utilisateur. Et pour toi ? Tu pourrais avoir du mal à choisir le modèle adapté à tes besoins, il faut donc bien comprendre les options disponibles.",
+      "info": 1,
+      "source": {
+        "nom": "Clubic",
+        "date": "05/12",
+        "url": "https://www.clubic.com/dossier-642739-claude-quel-modele-et-quel-taux-d-effort-pour-quel-usage-concret.html"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ça te concerne ?",
+      "voix": "Est-ce que ça te concerne directement ? Raconte-le en commentaire, et abonne-toi."
+    }
+  ]
+}
