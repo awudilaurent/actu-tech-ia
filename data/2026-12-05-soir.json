@@ -27,14 +27,14 @@
       "lignes": [
         "Logiciel espion",
         ": ton",
-        "iPhone surveillé"
+        "iPhone pourrait être surveillé"
       ],
       "surligne": 2,
-      "voix": "Logiciel espion : ton iPhone surveillé. C’est le Flash : quatre infos, une phrase chacune."
+      "voix": "Logiciel espion : ton iPhone  pourrait être surveillé. C’est le Flash : quatre infos, une phrase chacune."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Logiciel espion : ton iPhone surveillé",
+      "titre": "Logiciel espion : ton iPhone pourrait être surveillé",
       "voix": "D’abord : Une application espion, MySupport, a été découverte sur l’App Store après six mois d’utilisation, suivant tes déplacements et copiant tes photos.",
       "etapes": [
         {
@@ -99,7 +99,7 @@
     {
       "gabarit": "titreInfo",
       "titre": "L'IA gère ton argent : qui est responsable ?",
-      "voix": "Autre info : Les assistants d'IA commencent à lire tes comptes bancaires, selon Numerama. La question de la responsabilité en cas d'erreur se pose.",
+      "voix": "Autre info : Avec ton accord, les assistants d'IA pourraient commencer à lire tes comptes bancaires, selon Numerama. La question de la responsabilité en cas d'erreur se pose.",
       "etapes": [
         {
           "icone": "robot",
