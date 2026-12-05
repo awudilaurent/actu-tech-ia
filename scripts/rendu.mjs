@@ -42,7 +42,7 @@ const formatImpose = args.includes('--format') ? args[args.indexOf('--format') +
 const IMAGE = CHOC && (formatImpose ? formatImpose === 'image' : Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) % 2 === 1);
 let musiqueChoc = null;
 if (CHOC && !IMAGE) {
-  genererMusique('pulse', 8.6, `${script.date}-choc`, path.join(racine, 'public', 'musique', `${cle}.wav`));
+  genererMusique('pulse', 12.2, `${script.date}-choc`, path.join(racine, 'public', 'musique', `${cle}.wav`));
   musiqueChoc = `musique/${cle}.wav`;
 }
 
@@ -75,7 +75,7 @@ const listeSources = sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` :
 if (IMAGE) {
   // image fixe 1080×1350 (le format portrait accepté par Instagram), prise quand tout est affiché
   const sortie = path.join(racine, 'out', `${cle}.jpg`);
-  await renderStill({composition, serveUrl, output: sortie, frame: 230, inputProps, browserExecutable: navigateur, imageFormat: 'jpeg', jpegQuality: 92});
+  await renderStill({composition, serveUrl, output: sortie, frame: 300, inputProps, browserExecutable: navigateur, imageFormat: 'jpeg', jpegQuality: 92});
   fs.writeFileSync(sortie.replace('.jpg', '.json'), JSON.stringify({
     titre: script.titreYoutube ?? 'L’info choc',
     edition: script.edition, format: 'image',

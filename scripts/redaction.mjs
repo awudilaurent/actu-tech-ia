@@ -131,7 +131,11 @@ Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info c
 - "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, qui dit QUI fait ou découvre QUOI (nomme l'entreprise, la personne ou l'organisme),
   exacte et fidèle à l'article : pas d'exagération, pas de point d'exclamation, conditionnel si ce n'est pas démontré ;
 - "mot_cle" : UN mot de phrase_choc à surligner (recopié à l'identique) ;
-- "contexte" : la phrase sous l'image qui explique simplement l'info pour qu'on la comprenne sans rien lire d'autre (qui, quoi, pourquoi c'est important), 12 à 28 mots, tirée de l'article.
+- "contexte" : OBLIGATOIRE, l'explication « terre à terre » affichée sous la phrase choc : 2 phrases courtes, 18 à 40 mots en tout,
+  avec des mots de tous les jours, tirées de l'article. 1re phrase : ce qui s'est passé, en présentant les noms peu connus.
+  2e phrase : ce que ça veut dire concrètement pour les gens (au conditionnel si l'article ne l'affirme pas).
+  Exemple : « OpenAI et Anthropic, deux entreprises d'IA, ont trouvé des failles dans les codes qui protègent nos données sur internet.
+  Pas de panique immédiate, mais ces protections devront être renforcées. »
 Si l'article a un chiffre marquant, mets-le dans "chiffre" : il sera affiché en très grand.` : ''}`;
 
 const demander = async (it, precedent = null) => {
@@ -186,7 +190,8 @@ const verifier = (it, r) => {
   if (CHOC) {
     r.phrase_choc = nettoyer(r.phrase_choc); r.contexte = nettoyer(r.contexte); r.mot_cle = nettoyer(r.mot_cle);
     if (mots(r.phrase_choc) < 4 || mots(r.phrase_choc) > 16) problemes.push('phrase choc trop courte ou trop longue');
-    if (mots(r.contexte) > 32) r.contexte = '';
+    // l'explication est obligatoire : sans elle, l'info choc ne vaut rien
+    if (mots(r.contexte) < 14 || mots(r.contexte) > 48) problemes.push('explication manquante, trop courte ou trop longue');
     for (const n of nombres(`${r.phrase_choc} ${r.contexte}`)) if (!connus.has(n) && !(n.length === 4 && n.startsWith('20'))) problemes.push(`nombre inventé « ${n} » dans la phrase choc`);
     if (/\b(vous|votre|vos)\b/i.test(`${r.phrase_choc} ${r.contexte}`)) problemes.push('vouvoiement');
     if (!r.mot_cle || !r.phrase_choc.toLowerCase().includes(r.mot_cle.toLowerCase())) r.mot_cle = r.phrase_choc.split(/\s+/).sort((a, b) => b.length - a.length)[0] ?? '';

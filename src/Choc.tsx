@@ -10,7 +10,7 @@ import {BandeauSource} from './Habillage';
 import {C, CORPS, progres, ressort, TITRE} from './theme';
 import type {Source} from './types';
 
-export const DUREE_CHOC = 255; // 8,5 s
+export const DUREE_CHOC = 360; // 12 s : le temps de lire l'explication
 export const IMAGE_CHOC = 230; // image fixe (format 4:5, 1080×1350) : l'image prise quand tout est affiché
 const ROUGE = '#FF4D6D';
 
@@ -70,8 +70,11 @@ export const ChocVideo: React.FC<ChocProps> = ({date, nom, compte, musique, scen
             })}
           </div>
           {s.contexte ? (
-            <div style={{fontFamily: CORPS, fontWeight: 600, fontSize: 42, lineHeight: 1.3, color: C.doux, marginTop: 44,
-              opacity: progres(frame, depart + mots.length * 3 + 12, depart + mots.length * 3 + 26)}}>{s.contexte}</div>
+            <div style={{marginTop: image ? 34 : 44, opacity: progres(frame, depart + mots.length * 3 + 12, depart + mots.length * 3 + 26)}}>
+              <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 28, letterSpacing: 4, color: ROUGE, marginBottom: 10}}>EN CLAIR</div>
+              <div style={{fontFamily: CORPS, fontWeight: 600, fontSize: (s.contexte.split(/\s+/).length > 30 ? 36 : 40) * (image ? 0.92 : 1), lineHeight: 1.32,
+                color: C.texte, opacity: 0.92, borderLeft: `5px solid ${ROUGE}`, paddingLeft: 22}}>{s.contexte}</div>
+            </div>
           ) : null}
         </div>
         {s.source && !image ? <BandeauSource source={s.source} couleur={ROUGE} /> : null}
