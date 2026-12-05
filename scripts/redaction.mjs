@@ -128,7 +128,8 @@ Cette info sera expliquée EN PROFONDEUR (format « Le Zoom »). Ajoute aussi :
 - "points" : 3 points à retenir, 2 à 5 mots chacun (ex. ["Nouvelle loi votée","Applis concernées","Dès janvier"]).` : ''}${FLASH ? `
 Format « Flash » : phrase1 doit se suffire à elle-même et se comprendre sans rien d'autre (15 à 32 mots), tout l'essentiel en une phrase claire.` : ''}${CHOC ? `
 Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info choc »). Ajoute aussi :
-- "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, exacte et fidèle à l'article (pas d'exagération, conditionnel si ce n'est pas démontré) ;
+- "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, qui dit QUI fait ou découvre QUOI (nomme l'entreprise, la personne ou l'organisme),
+  exacte et fidèle à l'article : pas d'exagération, pas de point d'exclamation, conditionnel si ce n'est pas démontré ;
 - "mot_cle" : UN mot de phrase_choc à surligner (recopié à l'identique) ;
 - "contexte" : la phrase sous l'image qui explique simplement l'info pour qu'on la comprenne sans rien lire d'autre (qui, quoi, pourquoi c'est important), 12 à 28 mots, tirée de l'article.
 Si l'article a un chiffre marquant, mets-le dans "chiffre" : il sera affiché en très grand.` : ''}`;
@@ -249,7 +250,8 @@ Garde le tutoiement et un français simple. Tu peux allonger un peu une phrase s
         {role: 'user', content: consigneV}]});
     const problemes = (Array.isArray(v.problemes) ? v.problemes : []).map((x) => nettoyer(x)).filter(Boolean).slice(0, 4);
     const corrige = {...r, titre_ecran: nettoyer(v.titre_ecran) || r.titre_ecran, phrase1: nettoyer(v.phrase1) || r.phrase1};
-    for (const c of CHAMPS_V.slice(2)) corrige[c] = nettoyer(v[c]);
+    // une correction peut modifier un texte, mais jamais l'effacer (sauf phrase2, qui peut être vide)
+    for (const c of CHAMPS_V.slice(2)) corrige[c] = nettoyer(v[c]) || (c === 'phrase2' ? '' : r[c]);
     if (ZOOM) corrige.pourquoi = corrige.pourquoi || r.pourquoi;
     const change = CHAMPS_V.some((c) => (corrige[c] || '') !== (r[c] || ''));
     if (v.ok && !change) return {par, statut: 'ok', problemes: []};
