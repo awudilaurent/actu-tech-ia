@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-05",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-05T01:07:44.140Z",
+    "sujets": [
+      "2026-12-05-001",
+      "2026-12-05-075",
+      "2026-12-05-186"
+    ],
+    "titres": [
+      "Affaire Nvidia : le groupe reconnaît des « faiblesses importantes » dans ses contrôles internes ; Donald Trump continue de soutenir Jensen Huang",
+      "Élection Présidentielle de 2027 : on a suivi le grand débat IA sur BFM TV et c’est impossible de débattre efficacement de l’IA pour le moment",
+      "Regulators want answers on use of AI in financial sector"
+    ]
+  },
+  "titreYoutube": "Nvidia : faiblesses internes avouées | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Nvidia admet",
+        "des erreurs,",
+        "Trump soutient",
+        "toujours le"
+      ],
+      "surligne": 2,
+      "voix": "Nvidia admet des erreurs, Trump soutient toujours le PDG. Voici ce qu’il fallait retenir aujourd’hui en tech."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Nvidia : faiblesses internes avouées",
+      "voix": "Première info : Le groupe Nvidia reconnaît des faiblesses importantes dans ses contrôles internes, ce qui pourrait avoir des conséquences sur ses activités.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Nvidia reconnaît des erreurs"
+        },
+        {
+          "icone": "user",
+          "texte": "Audition devant le Congrès"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Soutien de Trump persiste"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase2"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "05/12",
+        "url": "https://www.lemonde.fr/international/article/2026/12/05/affaire-nvidia-le-groupe-reconnait-des-faiblesses-importantes-dans-ses-controles-internes-donald-trump-continue-de-soutenir-jensen-huang_6818332_3210.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Débat IA : Polémiques à BFMTV",
+      "voix": "Deuxième info : Ce vendredi 4 décembre, Gabriel Attalal, Raphaël Glucksmann, Marine Le Pen, Édouard Philippe et Bruno Retailleau ont débattu d'intelligence artificielle sur BFMTV, depuis le sommet Adopt AI.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "Débat IA"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Participants présents"
+        },
+        {
+          "icone": "building",
+          "texte": "Sommet Adopt AI"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase2 : Le texte écrit pour la vidéo attribue la source à Frandroid alors que l'article ne fait pas de cette façon. Il est préférable d'utiliser selon Frandroid pour éviter toute confusion avec l'article lui-même."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Frandroid",
+        "date": "04/12",
+        "url": "https://www.frandroid.com/culture-tech/3353645_presidentielle-2027-on-a-suivi-le-grand-debat-ia-sur-bfm-tv-et-les-candidats-nont-rien-compris-aux-enjeux"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Régulateurs enquêtent sur l'IA financière",
+      "voix": "Troisième info, chez nous : Les régulateurs veulent savoir si les entreprises financières sud-africaines dépendent trop d'un petit nombre de fournisseurs d'IA.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA dans la finance"
+        },
+        {
+          "icone": "building-bank",
+          "texte": "Dépendance aux fournisseurs"
+        },
+        {
+          "icone": "scale",
+          "texte": "Régulateurs enquêtent"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase2 est une interprétation supposée des régulateurs, non démontrée dans l'article. L'article ne mentionne pas de risque spécifique pour la sécurité des données ou la stabilité financière. Il ne parle que d'une dépendance excessive à un petit nombre de fournisseurs d'IA."
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechCentral",
+        "date": "04/12",
+        "url": "https://techcentral.co.za/regulators-ai-south-africa-financial-sector/289119/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ton avis compte !",
+      "voix": "Et toi, tu en penses quoi ? Donne ton avis en commentaire, et abonne-toi pour la suite."
+    }
+  ]
+}
