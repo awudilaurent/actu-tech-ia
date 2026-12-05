@@ -17,6 +17,14 @@
       "Vos objets connectés peuvent profiter de l'IA sans être remplacés, à une condition",
       "Avec l’IA, votre argent va se mettre à parler : qui garantira la justesse de ses données ?",
       "The Yale library worker who saved her wages to back African founders"
+    ],
+    "retouches": [
+      {
+        "info": 2,
+        "mode": "clarifier",
+        "note": "La phrase dit seulement « selon l'article original » : ce n'est pas exhaustif. Explique clairement ce qui change pour les objets connectés comme le thermostat Nest et ce qu'il faut savoir.",
+        "quand": "2026-12-05T23:48:29.956Z"
+      }
     ]
   },
   "titreYoutube": "Logiciel espion : ton iPhone surveillé et 3 autres infos | Le Flash",
@@ -66,27 +74,27 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Vos objets connectés s'améliorent",
-      "voix": "Ensuite : Le thermostat Nest peut toujours être utilisé comme avant, selon l'article original.",
+      "titre": "Objets connectés : IA sans remplacement",
+      "voix": "Ensuite : Ton thermostat Nest peut toujours fonctionner comme avant. Tu peux monter le chauffage ou modifier les horaires grâce à l'application. Selon Clubic, l'appareil suit désormais ta programmation sans que tu n'aies besoin de ton téléphone.",
       "etapes": [
         {
           "icone": "device-mobile",
-          "texte": "Utilise ton téléphone"
+          "texte": "Téléphone et Thermostat"
         },
         {
           "icone": "cpu",
-          "texte": "Thermostat : toujours fonctionnel"
+          "texte": "Fonctionnement Automatique"
         },
         {
-          "icone": "code",
-          "texte": "Application : simplifiée"
+          "icone": "brain",
+          "texte": "IA Simplifie l'Usage"
         }
       ],
       "verification": {
         "par": "qwen2.5:3b",
-        "statut": "corrige",
+        "statut": "signale",
         "problemes": [
-          "La phrase1 du texte écrit pour la vidéo contient une information qui n'est pas exactement dans l'article. L'article parle de la disparition de la molette du thermostat dans l'application, tandis que la phrase1 du texte écrit pour la vidéo affirme que le thermostat Nest peut toujours être utilisé comme avant, même si l'application a été simplifiée. Cela peut causer une confusion sur la nature de la modification de l'application."
+          "Phrase1 : le thermostat a disparu de l'application. Cela n'est pas exactement dans l'article, qui parle plutôt de la disparition de la molette du thermostat dans l'application."
         ]
       },
       "info": 2,
