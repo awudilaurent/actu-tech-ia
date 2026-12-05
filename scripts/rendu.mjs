@@ -9,6 +9,7 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 import {creerMoteur, genererScenes} from './voix.mjs';
+import {genererMusique} from './musique.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
@@ -20,7 +21,7 @@ const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
 const cle = path.basename(fichier, '.json');
 
 // Vérifications simples avant de lancer un long rendu
-const GABARITS = ['titreChoc', 'titreInfo', 'entreprise', 'chiffre', 'comparaison', 'chronologie', 'citation', 'pointsCles', 'fin'];
+const GABARITS = ['choc', 'titreChoc', 'titreInfo', 'entreprise', 'chiffre', 'comparaison', 'chronologie', 'citation', 'pointsCles', 'fin'];
 script.scenes.forEach((s, i) => {
   if (!GABARITS.includes(s.gabarit)) throw new Error(`Scène ${i + 1} : gabarit inconnu « ${s.gabarit} » (possibles : ${GABARITS.join(', ')})`);
   if (s.info && !s.source) console.warn(`⚠ Scène ${i + 1} : pas de source. Une info doit toujours citer sa source.`);
@@ -33,9 +34,17 @@ const musiques = fs.existsSync(dossierMusique) ? fs.readdirSync(dossierMusique).
 // décalé selon l'édition : la voix et la musique changent entre le matin, midi et le soir
 const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) + ({midi: 1, soir: 2}[script.edition] ?? 0);
 
+// « L'info choc » : pas de voix, une musique rythmée créée par le code (aucun droit d'auteur)
+const CHOC = script.edition === 'choc';
+let musiqueChoc = null;
+if (CHOC) {
+  genererMusique('pulse', 8.6, `${script.date}-choc`, path.join(racine, 'public', 'musique', `${cle}.wav`));
+  musiqueChoc = `musique/${cle}.wav`;
+}
+
 // Voix off : Denise et Henri en alternance selon la date (ou "voix" imposée dans le script)
 let voix = null;
-if (config.voix?.active !== false && !args.includes('--sans-voix')) {
+if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   const liste = [config.voix?.edge?.voix ?? 'fr-FR-DeniseNeural'].flat();
   const nomVoix = script.voix ?? liste[numJour % liste.length];
   if (/Multilingual/i.test(nomVoix)) throw new Error(`${nomVoix} est une voix multilingue : elle lit certains mots à l'anglaise. Choisis une voix française.`);
@@ -49,12 +58,12 @@ if (config.voix?.active !== false && !args.includes('--sans-voix')) {
 
 const inputProps = {
   ...script, nom: config.nom, compte: config.compte, voix,
-  musique: musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
+  musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
 };
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const navigateur = process.env.CHROME_PATH || null;
-const composition = await selectComposition({serveUrl, id: 'Actu', inputProps, browserExecutable: navigateur});
+const composition = await selectComposition({serveUrl, id: CHOC ? 'Choc' : 'Actu', inputProps, browserExecutable: navigateur});
 fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
 
 if (args.includes('--apercu')) {
@@ -76,7 +85,7 @@ if (args.includes('--apercu')) {
   });
   // Couverture : l'image du titre-choc (le début), pour que YouTube ne prenne pas la fin comme miniature
   try {
-    await renderStill({composition, serveUrl, output: sortie.replace('.mp4', '.jpg'), frame: Math.min(45, composition.durationInFrames - 1), inputProps,
+    await renderStill({composition, serveUrl, output: sortie.replace('.mp4', '.jpg'), frame: Math.min(CHOC ? 150 : 45, composition.durationInFrames - 1), inputProps,
       browserExecutable: navigateur, imageFormat: 'jpeg', jpegQuality: 90});
     console.log(`🖼  Couverture : ${path.basename(sortie.replace('.mp4', '.jpg'))}`);
   } catch (e) { console.warn(`⚠ Couverture non créée : ${e.message}`); }
@@ -85,7 +94,7 @@ if (args.includes('--apercu')) {
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
-    description: `${script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${
+    description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${
       sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}${s.via ? `\n  (relayé par ${s.via}${s.viaUrl ? ` : ${s.viaUrl}` : ''})` : ''}`).join('\n')}\n\n${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),

@@ -49,7 +49,7 @@ const similarite = (a, b) => {
 // dans une édition précédente du jour : leurs sujets sont écartés), frais (poids de la fraîcheur, plus fort pour midi et soir).
 // Entreprise principale d'un titre (pour ne pas en parler deux fois dans la même vidéo, ni tous les jours)
 const entreprise = (t) => (t.match(GRANDS_NOMS)?.[0] ?? '').toLowerCase().replace(/chatgpt/, 'openai').replace(/gemini/, 'google').replace(/whatsapp|instagram|facebook/, 'meta').replace(/copilot/, 'microsoft').replace(/iphone/, 'apple').replace(/claude/, 'anthropic').replace(/spacex|starlink|elon musk/, 'musk');
-export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, exclure = [], recents = [], frais: poidsFrais = 1} = {}) => {
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], frais: poidsFrais = 1} = {}) => {
   // sujets des 2 jours d'avant : écartés ; entreprises dont on a déjà parlé récemment : moins prioritaires
   const motsRecents = recents.map(motsCles);
   const entreprisesRecentes = new Set([...recents, ...exclure].map(entreprise).filter(Boolean));
@@ -99,6 +99,8 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     if (PENALITE.test(c.titre)) { note -= 3; raisons.push('test / guide : moins prioritaire'); }
     if (c.titre.length < 25) note -= 1; // titre trop vague
     // Zoom : il faut assez de matière dans l'article pour expliquer en profondeur
+    // L'info choc : un chiffre marquant ou un fait qui frappe, de préférence
+    if (choc && /\d/.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('chiffre marquant'); }
     if (zoom) { if ((c.resume ?? '').length >= 180) { note += 1.5; raisons.push('assez de matière pour un zoom'); } else note -= 2; }
     return {...c, note: Math.round(note * 10) / 10, raisons};
   });

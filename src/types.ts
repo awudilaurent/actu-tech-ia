@@ -20,6 +20,7 @@ export type Scene = Base & (
   | {gabarit: 'citation'; texte: string; auteur: string; role?: string}
   | {gabarit: 'pointsCles'; titre: string; points: string[]}
   | {gabarit: 'fin'; titre: string}
+  | {gabarit: 'choc'; titre: string; motCle?: string; contexte?: string; valeur?: number; suffixe?: string} // « L'info choc » (image seule)
 );
 
 export type Colonne = {label: string; valeur: number; affiche: string};

@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Vérification de la date
         run: |
-          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir)?$ || "$DATE" == "exemple" ]] || { echo "Date invalide : $DATE"; exit 1; }
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-choc)?$ || "$DATE" == "exemple" ]] || { echo "Date invalide : $DATE"; exit 1; }
           test -f "data/$DATE.json" || { echo "Script introuvable : data/$DATE.json"; exit 1; }
       - uses: actions/setup-node@v4
         with:
@@ -90,7 +90,7 @@ jobs:
           cp "out/$DATE.mp4" "out/$DATE.json" "$dossier/"
           [ -f "out/$DATE.jpg" ] && cp "out/$DATE.jpg" "$dossier/"
           cd "$dossier"
-          ls *.mp4 | sort -r | tail -n +22 | while read f; do rm -f "$f" "${f%.mp4}.json" "${f%.mp4}.jpg"; done
+          ls *.mp4 | sort -r | tail -n +29 | while read f; do rm -f "$f" "${f%.mp4}.json" "${f%.mp4}.jpg"; done
           rm -rf .git && git init -q -b videos
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -113,6 +113,7 @@ jobs:
           case "$(node -p "require('./data/$DATE.json').edition || 'matin'")" in
             midi) NOM="Le Zoom" ;;
             soir) NOM="Le Flash" ;;
+            choc) NOM="L'info choc" ;;
             *) NOM="Tech en 60" ;;
           esac
           STATUT=$(node -p "require('./data/$DATE.json').statut")
@@ -131,6 +132,7 @@ jobs:
           case "$(node -p "require('./data/$DATE.json').edition || 'matin'")" in
             midi) NOM="Le Zoom" ;;
             soir) NOM="Le Flash" ;;
+            choc) NOM="L'info choc" ;;
             *) NOM="Tech en 60" ;;
           esac
           if [ "$(node -p "require('./out/$DATE.json').publication")" = "programme" ]; then

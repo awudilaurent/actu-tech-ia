@@ -17,6 +17,7 @@ const EDITION = args.includes('--edition') ? args[args.indexOf('--edition') + 1]
 const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
 const ZOOM = EDITION === 'midi';
 const FLASH = EDITION === 'soir';
+const CHOC = EDITION === 'choc'; // « L'info choc » de 10 h : une image forte, en musique, sans voix
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
 const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 const MODELE = process.env.OLLAMA_MODEL ?? config.redaction?.modele ?? 'gemma3:4b';
@@ -75,10 +76,18 @@ if (ZOOM) {
   Object.assign(SCHEMA.properties, {pourquoi: {type: 'string'}, pour_toi: {type: 'string'}, points: {type: 'array', items: {type: 'string'}}});
   SCHEMA.required.push('pourquoi', 'pour_toi', 'points');
 }
+if (CHOC) {
+  Object.assign(SCHEMA.properties, {phrase_choc: {type: 'string'}, mot_cle: {type: 'string'}, contexte: {type: 'string'}});
+  SCHEMA.required.push('phrase_choc', 'mot_cle', 'contexte');
+}
 const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'actualité tech pour un public d'Afrique francophone.
 Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
 Ton public n'est pas technicien : pas de jargon. Si un mot technique est indispensable, explique-le en quelques mots simples.
 Mets en avant les personnes (qui décide, qui rencontre qui) et ce que l'info change concrètement pour les gens.
+TRÈS IMPORTANT : le spectateur doit tout comprendre en t'écoutant, SANS avoir lu l'article. Une seule phrase vague ne suffit pas :
+explique qui, quoi, et pourquoi c'est important, avec des mots de tous les jours, comme à un ami qui ne connaît rien à la tech.
+Présente en quelques mots tout nom peu connu : une entreprise, un organisme, un produit (ex. « l'Arcom, le gendarme français de l'audiovisuel »,
+« Nvidia, le fabricant américain des puces qui font tourner l'IA », « un modèle d'IA, c'est le "cerveau" d'un assistant comme ChatGPT »).
 RÈGLE ABSOLUE : tu n'inventes rien. Tu utilises uniquement les faits présents dans l'article fourni.
 Aucun chiffre, nom, date ou citation qui n'est pas écrit dans l'article. Tu traduis les articles en anglais.
 Tu ne recopies pas les phrases de l'article : tu reformules avec tes mots.
@@ -103,8 +112,8 @@ Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}
 
 Réponds en JSON avec :
 - "titre_ecran" : le titre de l'info en français, 4 à 10 mots, sans point final ;
-- "phrase1" : la phrase principale (qui fait quoi), 12 à 25 mots ;
-- "phrase2" : une phrase de contexte ou de conséquence tirée de l'article, 8 à 22 mots, ou "" si l'article n'en dit pas plus ;
+- "phrase1" : la phrase principale, claire et complète : qui fait quoi, en présentant les noms peu connus, 15 à 35 mots ;
+- "phrase2" : ce qu'il faut savoir en plus pour bien comprendre sans lire l'article (le contexte, pourquoi c'est important, la conséquence pour les gens), 12 à 35 mots, uniquement d'après l'article ; "" seulement si l'article ne dit vraiment rien de plus ;
 - "accroche" : une phrase d'accroche de 4 à 9 mots qui donne envie, fidèle aux faits ;
 - "chiffre" : le chiffre le plus marquant de l'article (nombre seul, sans unité), ou null s'il n'y en a pas ;
 - "chiffre_unite" : l'unité courte de ce chiffre en français (ex. « millions de dollars », « pays »), ou "" ;
@@ -117,7 +126,12 @@ Cette info sera expliquée EN PROFONDEUR (format « Le Zoom »). Ajoute aussi :
   si l'article ne dit pas pourquoi, explique ce que l'article montre (ce qui change, pour qui, ce qui s'est passé avant) ;
 - "pour_toi" : ce que ça peut changer concrètement pour le spectateur, 8 à 22 mots, au conditionnel si l'article ne l'affirme pas, ou "" si l'article ne permet pas de le dire ;
 - "points" : 3 points à retenir, 2 à 5 mots chacun (ex. ["Nouvelle loi votée","Applis concernées","Dès janvier"]).` : ''}${FLASH ? `
-Format « Flash » : phrase1 doit se suffire à elle-même (12 à 22 mots), tout l'essentiel en une phrase.` : ''}`;
+Format « Flash » : phrase1 doit se suffire à elle-même et se comprendre sans rien d'autre (15 à 32 mots), tout l'essentiel en une phrase claire.` : ''}${CHOC ? `
+Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info choc »). Ajoute aussi :
+- "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, exacte et fidèle à l'article (pas d'exagération, conditionnel si ce n'est pas démontré) ;
+- "mot_cle" : UN mot de phrase_choc à surligner (recopié à l'identique) ;
+- "contexte" : la phrase sous l'image qui explique simplement l'info pour qu'on la comprenne sans rien lire d'autre (qui, quoi, pourquoi c'est important), 12 à 28 mots, tirée de l'article.
+Si l'article a un chiffre marquant, mets-le dans "chiffre" : il sera affiché en très grand.` : ''}`;
 
 const demander = async (it, precedent = null) => {
   // precedent : une réponse vouvoyée, qu'on renvoie avec la consigne de tutoyer
@@ -142,8 +156,8 @@ const verifier = (it, r) => {
   }
   if (r.chiffre != null && !connus.has(String(r.chiffre).replace(/[\s.,]/g, ''))) { r.chiffre = null; r.chiffre_unite = ''; }
   if (mots(r.titre_ecran) < 3 || mots(r.titre_ecran) > 12) problemes.push('titre trop court ou trop long');
-  if (mots(r.phrase1) < 8 || mots(r.phrase1) > 32) problemes.push('phrase principale trop courte ou trop longue');
-  if (mots(r.phrase2) > 28) r.phrase2 = '';
+  if (mots(r.phrase1) < 10 || mots(r.phrase1) > 42) problemes.push('phrase principale trop courte ou trop longue');
+  if (mots(r.phrase2) > 42) r.phrase2 = '';
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
   if (/\b(vous|votre|vos)\b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
   // « selon Le Monde » alors que l'article vient de Frandroid : source inventée
@@ -167,7 +181,15 @@ const verifier = (it, r) => {
       .filter((x) => mots(x) >= 1 && mots(x) <= 6 && nombres(x).every((n) => connus.has(n))).slice(0, 3);
     if (r.points.length < 2) problemes.push('points à retenir manquants');
   }
-  if (FLASH && mots(r.phrase1) > 30) problemes.push('phrase trop longue pour un flash');
+  if (FLASH && mots(r.phrase1) > 38) problemes.push('phrase trop longue pour un flash');
+  if (CHOC) {
+    r.phrase_choc = nettoyer(r.phrase_choc); r.contexte = nettoyer(r.contexte); r.mot_cle = nettoyer(r.mot_cle);
+    if (mots(r.phrase_choc) < 4 || mots(r.phrase_choc) > 16) problemes.push('phrase choc trop courte ou trop longue');
+    if (mots(r.contexte) > 32) r.contexte = '';
+    for (const n of nombres(`${r.phrase_choc} ${r.contexte}`)) if (!connus.has(n) && !(n.length === 4 && n.startsWith('20'))) problemes.push(`nombre inventé « ${n} » dans la phrase choc`);
+    if (/\b(vous|votre|vos)\b/i.test(`${r.phrase_choc} ${r.contexte}`)) problemes.push('vouvoiement');
+    if (!r.mot_cle || !r.phrase_choc.toLowerCase().includes(r.mot_cle.toLowerCase())) r.mot_cle = r.phrase_choc.split(/\s+/).sort((a, b) => b.length - a.length)[0] ?? '';
+  }
   return problemes;
 };
 // Noms propres souvent traduits (absents tels quels de la source anglaise)
@@ -195,7 +217,7 @@ const casseFrancaise = (titre, titreSource, resume = '') => {
 };
 // ---------- Relecture par une 2e IA (vérificatrice) ----------
 // Textes relus : ceux qui sont dits ou écrits dans la vidéo
-const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : FLASH ? ['titre_ecran', 'phrase1'] : ['titre_ecran', 'phrase1', 'phrase2'];
+const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : FLASH ? ['titre_ecran', 'phrase1'] : CHOC ? ['titre_ecran', 'phrase1', 'phrase_choc', 'contexte'] : ['titre_ecran', 'phrase1', 'phrase2'];
 const NOMS_V = {titre_ecran: 'titre', phrase1: 'phrase 1', phrase2: 'phrase 2', pourquoi: 'pourquoi c’est important', pour_toi: 'ce que ça change pour toi'};
 const SCHEMA_V = {
   type: 'object',
@@ -215,10 +237,12 @@ Compare le texte à l'article et vérifie :
 1. chaque fait du texte est bien dans l'article (rien d'inventé) ;
 2. le sens est exact : qui fait quoi à qui, rien n'est inversé ;
 3. ce qui n'est pas démontré (accusation, soupçon, rôle supposé, intention) est au conditionnel ou attribué à la source (« selon … ») ;
-4. personne n'est présenté comme coupable d'un délit.
+4. personne n'est présenté comme coupable d'un délit ;
+5. le texte se comprend tout seul, en mots simples, sans avoir lu l'article : sinon, complète-le avec les faits de l'article
+   (présente les noms peu connus, dis pourquoi c'est important) et remplace le jargon par des mots de tous les jours.
 Réponds en JSON : "ok" (true seulement si tout est juste), "problemes" (liste courte en français, vide si ok),
 et ${CHAMPS_V.map((c) => `"${c}"`).join(', ')} : le texte corrigé, ou recopié à l'identique si tout est juste (une partie vide reste vide).
-Garde le tutoiement, un français simple et des longueurs proches.`;
+Garde le tutoiement et un français simple. Tu peux allonger un peu une phrase si c'est nécessaire pour être compris (35 mots au plus).`;
   try {
     const v = await ollamaChat({model: par, stream: false, format: SCHEMA_V, options: {temperature: 0, num_ctx: 3072},
       messages: [{role: 'system', content: 'Tu es un vérificateur de faits rigoureux pour un média d’actualité. Tu compares un texte à sa source et tu corriges ses erreurs, sans rien ajouter.'},
@@ -317,7 +341,7 @@ const rediger = async (premier, filtre) => {
 };
 
 // Aucun repère d'heure ni de jour dans les textes (ni « ce midi », ni « à demain ») : la vidéo reste juste même publiée en retard
-const NOMS_EDITION = {matin: 'Tes 3 infos tech du jour', midi: 'Le Zoom', soir: 'Le Flash'};
+const NOMS_EDITION = {matin: 'Tes 3 infos tech du jour', midi: 'Le Zoom', soir: 'Le Flash', choc: 'L’info choc'};
 // Pas assez d'infos nouvelles (midi, soir) : pas de vidéo, mais une fiche « sans édition » pour que l'app et la
 // notification te le disent (et que les créneaux suivants ne recommencent pas pour rien)
 const sansEdition = (raison) => {
@@ -330,11 +354,11 @@ const sansEdition = (raison) => {
 
 const selection = (brouillon.selection ?? []).map((id) => parId.get(id)).filter(Boolean);
 const infos = [];
-if (ZOOM) {
+if (ZOOM || CHOC) {
   if (!avecIA) sansEdition('l’IA de rédaction n’a pas démarré');
   const x = await rediger(selection[0] ?? tries[0], () => true);
   if (x) infos.push(x);
-  if (!infos.length) sansEdition('aucune info nouvelle assez riche pour un zoom');
+  if (!infos.length) sansEdition(CHOC ? 'aucune info nouvelle assez forte' : 'aucune info nouvelle assez riche pour un zoom');
 } else {
   const tech = selection.filter((s) => !s.afrique);
   const afr = selection.find((s) => s.afrique);
@@ -371,7 +395,13 @@ const titreYt = (titre, suffixe, suffixeCourt = suffixe) => {
 const scenes = [];
 let FINS;
 let titreYoutube;
-if (ZOOM) {
+if (CHOC) {
+  // ---- L'INFO CHOC (10 h) : une seule image animée, en musique, sans voix
+  const {it, r} = infos[0];
+  scenes.push({gabarit: 'choc', titre: r.phrase_choc, motCle: r.mot_cle, contexte: r.contexte,
+    ...(r.chiffre != null ? {valeur: r.chiffre, suffixe: r.chiffre_unite || ''} : {}), ...extras(r), ...commun(it, 0)});
+  titreYoutube = titreYt(r.phrase_choc, ' | L’info choc');
+} else if (ZOOM) {
   // ---- LE ZOOM (midi) : une seule info, en 3 temps : ce qui se passe, pourquoi c'est important, ce que ça change pour toi
   const {it, r} = infos[0];
   scenes.push({gabarit: 'titreChoc', surtitre: 'Le Zoom', lignes: lignes(titreChoc), surligne: Math.min(2, lignes(titreChoc).length - 1),
@@ -443,8 +473,10 @@ if (ZOOM) {
   ];
   titreYoutube = FLASH ? titreYt(premier.titre_ecran, ` et ${n - 1} autres infos | Le Flash`, ' | Le Flash') : titreYt(premier.titre_ecran, ` | ${n} infos tech du jour`);
 }
-const [titreFin, voixFin] = tourne(FINS);
-scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
+if (!CHOC) {
+  const [titreFin, voixFin] = tourne(FINS);
+  scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
+}
 
 const script = {
   date, edition: EDITION, statut: 'a_valider',

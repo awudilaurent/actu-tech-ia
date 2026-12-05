@@ -13,9 +13,9 @@ const args = process.argv.slice(2);
 const opt = (nom, defaut) => (args.includes(nom) ? args[args.indexOf(nom) + 1] : defaut);
 const date = opt('--date', new Date().toISOString().slice(0, 10));
 const EDITION = opt('--edition', 'matin');
-if (!['matin', 'midi', 'soir'].includes(EDITION)) throw new Error(`Édition inconnue : ${EDITION}`);
+if (!['matin', 'midi', 'soir', 'choc'].includes(EDITION)) throw new Error(`Édition inconnue : ${EDITION}`);
 const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
-const HEURES = Number(opt('--heures', {matin: 36, midi: 20, soir: 16}[EDITION]));
+const HEURES = Number(opt('--heures', {matin: 36, midi: 20, soir: 16, choc: 24}[EDITION]));
 // Titres déjà traités aujourd'hui (éditions précédentes) : à écarter
 // Titres traités récemment : les éditions précédentes du jour, et toutes celles des 2 jours d'avant
 // (pour ne pas parler de Nvidia ou d'Amazon tous les jours)
@@ -109,10 +109,11 @@ items.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 items = items.map((it, i) => ({id: `${cleEdition}-${String(i + 1).padStart(3, '0')}`, ...it}));
 
 // Sélection automatique des 3 sujets du jour (note + raisons pour chaque titre)
-const exclure = titresTraites({matin: [], midi: [date], soir: [date, `${date}-midi`]}[EDITION]);
+const exclure = titresTraites({matin: [], choc: [date], midi: [date, `${date}-choc`], soir: [date, `${date}-choc`, `${date}-midi`]}[EDITION]);
 const recents = titresTraites([...editionsDe(jourAvant(1)), ...editionsDe(jourAvant(2))]);
 const {selection, infos} = choisirSujets(items, {
   matin: {recents},
+  choc: {zoom: true, choc: true, exclure, recents, frais: 1.5},
   midi: {zoom: true, exclure, recents, frais: 2},
   soir: {nbTech: 3, nbAfrique: 1, exclure, recents, frais: 2},
 }[EDITION]);

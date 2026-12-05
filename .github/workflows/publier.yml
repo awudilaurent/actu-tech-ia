@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Vérifications
         run: |
-          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir)?$ ]] || { echo "Date invalide"; exit 1; }
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-choc)?$ ]] || { echo "Date invalide"; exit 1; }
           test -f "data/$DATE.json" || { echo "Script introuvable"; exit 1; }
       - name: Récupération de la vidéo déjà fabriquée
         run: |
@@ -86,6 +86,7 @@ jobs:
           case "$(node -p "require('./data/$DATE.json').edition || 'matin'")" in
             midi) NOM="Le Zoom" ;;
             soir) NOM="Le Flash" ;;
+            choc) NOM="L'info choc" ;;
             *) NOM="Tech en 60" ;;
           esac
           if [ "$(node -p "require('./out/$DATE.json').publication")" = "programme" ]; then

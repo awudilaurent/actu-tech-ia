@@ -32,7 +32,7 @@ const auth = new google.auth.OAuth2(YT_CLIENT_ID, YT_CLIENT_SECRET);
 auth.setCredentials({refresh_token: YT_REFRESH_TOKEN});
 const youtube = google.youtube({version: 'v3', auth});
 // Midi et soir : si tu valides en avance, la vidéo est programmée pour sortir à son heure (heure de Lomé = UTC)
-const HEURE = {midi: 12, soir: 17}[script.edition];
+const HEURE = {choc: 10, midi: 12, soir: 17}[script.edition];
 const maintenant = new Date();
 const sortieA = HEURE ? new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth(), maintenant.getUTCDate(), HEURE, 0, 0)) : null;
 const programmer = Boolean(sortieA) && script.date === maintenant.toISOString().slice(0, 10) && sortieA - maintenant > 10 * 60 * 1000;
