@@ -74,8 +74,8 @@ const ollamaChat = (corps) => new Promise((resoudre, rejeter) => {
 const GEMINI_CLE = process.env.GEMINI_API_KEY ?? '';
 // modèles par ordre de préférence : si Google en retire un (réponse 404), on passe au suivant ; les « -latest » suivent toujours la dernière version
 const GEMINI_LISTES = {
-  redacteur: [...(config.redaction?.gemini?.modeles ?? []), 'gemini-3.5-flash', 'gemini-flash-latest'],
-  verificateur: [...(config.redaction?.gemini?.verificateurs ?? []), 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
+  redacteur: [...(config.redaction?.gemini?.modeles ?? []), 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'],
+  verificateur: [...(config.redaction?.gemini?.verificateurs ?? []), 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-flash-latest'],
 };
 const GEMINI = {redacteur: GEMINI_LISTES.redacteur[0], verificateur: GEMINI_LISTES.verificateur[0]};
 let geminiHS = !GEMINI_CLE;
@@ -106,6 +106,7 @@ const geminiChat = async (modele, corps, avecSchema = true) => {
     if (r.status === 429 || r.status >= 500) {
       // trop de demandes d'un coup : on attend le délai demandé par Google (au plus 65 s), puis on réessaie
       const delai = Number(String(j.error?.details?.find((d) => d.retryDelay)?.retryDelay ?? '').replace('s', '')) || 20 * essai;
+      if (r.status >= 500 && essai >= 2) throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
       if (essai < 4 && delai <= 65) { console.log(`  (Gemini occupé, nouvel essai dans ${Math.round(delai)} s)`); await attendre(delai * 1000 + 500); continue; }
       throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
     }
@@ -137,7 +138,8 @@ const iaChat = async (role, corps) => {
     try { return await geminiChat(GEMINI[role], corps); } catch (e) {
       // modèle retiré par Google : on essaie le suivant de la liste
       const suivant = GEMINI_LISTES[role][GEMINI_LISTES[role].indexOf(GEMINI[role]) + 1];
-      if (/Gemini 404/.test(e.message) && suivant) { console.warn(`  (${GEMINI[role]} n'existe plus, essai avec ${suivant})`); GEMINI[role] = suivant; return iaChat(role, corps); }
+      // modèle retiré (404), saturé (503) ou quota épuisé (429) : on essaie le modèle Gemini suivant avant l'IA locale
+      if (/Gemini (404|429|5\d\d)/.test(e.message) && suivant) { console.warn(`  (${GEMINI[role]} indisponible : ${e.message.slice(0, 60)}… → essai avec ${suivant})`); GEMINI[role] = suivant; return iaChat(role, corps); }
       // une réponse illisible : on réessaie avec l'IA locale pour cette fois seulement ; un refus du service : on bascule pour de bon
       if (!(e instanceof SyntaxError)) { geminiHS = true; console.warn(`  ⚠ ${e.message} → bascule sur l’IA locale`); } else console.warn('  (réponse Gemini illisible, essai avec l’IA locale)');
     }
