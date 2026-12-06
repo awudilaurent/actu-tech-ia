@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-06",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-06T03:35:47.266Z",
+    "sujets": [
+      "2026-12-06-007",
+      "2026-12-06-161"
+    ],
+    "titres": [
+      "Top produit : Le smartphone Samsung Galaxy S25 Ultra 256 Go à 859,99 €",
+      "Au-delà des ambitions politiques : la feuille de route IA que les DSI congolais doivent écrire eux-mêmes"
+    ]
+  },
+  "titreYoutube": "Samsung Galaxy S25 Ultra : prix baissé ! | 2 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 2 infos tech du jour",
+      "lignes": [
+        "Samsung Galaxy",
+        "S25 Ultra",
+        ": prix",
+        "baissé !"
+      ],
+      "surligne": 2,
+      "voix": "Samsung Galaxy S25 Ultra : prix baissé ! Deux infos tech, en une minute."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Samsung Galaxy S25 Ultra : prix baissé !",
+      "voix": "Première info : Chez Boulanger.com, le Samsung Galaxy S25 Ultra coûte maintenant 859,99 euros. C'est un modèle très performant, avec un écran lumineux et une bonne autonomie. Il a une note de 4,5/5 dans les tests de Boulanger.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Smartphone Samsung"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Puissance et performance"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Prix réduit chez Boulanger"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Note positive des tests"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Titre : Le texte ne mentionne pas la baisse de prix d'environ 2,67 €. Phrase 1 : Le texte ne mentionne pas que le smartphone est doté d'un écran lumineux et d'une grande autonomie. Phrase 2 : Le texte ne mentionne pas que le smartphone est un modèle très populaire. Phrase 1 : Le texte ne mentionne pas que le smartphone a une note de 4,5/5 dans les tests de Boulanger. Phrase 2 : Le texte ne mentionne pas que le smartphone est fabriqué par Samsung.",
+          "phrase1"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "06/12",
+        "url": "https://www.lesnumeriques.com/telephone-portable/top-produit-le-smartphone-samsung-galaxy-s25-ultra-256-go-a-859-99-n269272.html"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 859.99,
+      "suffixe": "€",
+      "voix": "Ce modèle, fabriqué par Samsung, est un smartphone très populaire. La baisse de prix, même minime, signifie que tu peux l'acheter un peu moins cher. C'est une bonne nouvelle pour ceux qui veulent un téléphone de qualité.",
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "06/12",
+        "url": "https://www.lesnumeriques.com/telephone-portable/top-produit-le-smartphone-samsung-galaxy-s25-ultra-256-go-a-859-99-n269272.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "IA au Congo : nouvelle route",
+      "voix": "Deuxième info, chez nous : Le gouvernement congolais a validé une stratégie pour l'intelligence artificielle. Les DSI doivent maintenant définir une trajectoire pour l'utilisation de l'IA dans le pays. Cela donne un cadre pour les entreprises et les services numériques.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA en marche"
+        },
+        {
+          "icone": "brain",
+          "texte": "Nouvelle stratégie définie"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "DSI à l'œuvre"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte écrit pour la vidéo ne précise pas que la stratégie nationale de l'intelligence artificielle a été validée au niveau gouvernemental. Il ne mentionne pas non plus que les DSI doivent définir une trajectoire pour l'utilisation de l'IA dans le pays. Le texte est donc incomplet et ne reflète pas complètement l'article. Le titre"
+        ]
+      },
+      "info": 2,
+      "afrique": true,
+      "source": {
+        "nom": "CIO Mag",
+        "date": "04/12",
+        "url": "https://cio-mag.com/au-dela-des-ambitions-politiques-la-feuille-de-route-ia-que-les-dsi-congolais-doivent-ecrire-eux-memes/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle partager en premier ?",
+      "voix": "Laquelle tu partagerais en premier ? Dis-le-moi en commentaire, et abonne-toi."
+    }
+  ]
+}
