@@ -92,15 +92,17 @@ const schemaGemini = (x) => {
   }
   return y;
 };
+let reflexionCourte = true; // « réflexion » courte des modèles Gemini 3 : bien plus rapide, suffisant pour ces textes courts
 const geminiChat = async (modele, corps, avecSchema = true) => {
   const systeme = corps.messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
   const contents = corps.messages.filter((m) => m.role !== 'system').map((m) => ({role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}]}));
   for (let essai = 1; essai <= 4; essai++) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
-      method: 'POST', signal: AbortSignal.timeout(120_000),
+      method: 'POST', signal: AbortSignal.timeout(180_000),
       headers: {'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_CLE},
       body: JSON.stringify({systemInstruction: systeme ? {parts: [{text: systeme}]} : undefined, contents,
-        generationConfig: {temperature: corps.options?.temperature ?? 0.2, responseMimeType: 'application/json', ...(avecSchema ? {responseJsonSchema: schemaGemini(corps.format)} : {})}}),
+        generationConfig: {temperature: corps.options?.temperature ?? 0.2, responseMimeType: 'application/json', ...(avecSchema ? {responseJsonSchema: schemaGemini(corps.format)} : {}),
+          ...(reflexionCourte && /gemini-(3|flash|pro)/.test(modele) ? {thinkingConfig: {thinkingLevel: 'low'}} : {})}}),
     });
     const j = await r.json().catch(() => ({}));
     if (r.status === 429 || r.status >= 500) {
@@ -110,6 +112,7 @@ const geminiChat = async (modele, corps, avecSchema = true) => {
       if (essai < 4 && delai <= 65) { console.log(`  (Gemini occupé, nouvel essai dans ${Math.round(delai)} s)`); await attendre(delai * 1000 + 500); continue; }
       throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
     }
+    if (r.status === 400 && reflexionCourte && /thinking/i.test(j.error?.message ?? '')) { reflexionCourte = false; return geminiChat(modele, corps, avecSchema); }
     // schéma encore refusé : on redemande sans schéma imposé, en décrivant les champs attendus dans la consigne
     if (r.status === 400 && avecSchema && /schema/i.test(j.error?.message ?? '')) {
       const champs = `
@@ -139,7 +142,7 @@ const iaChat = async (role, corps) => {
       // modèle retiré par Google : on essaie le suivant de la liste
       const suivant = GEMINI_LISTES[role][GEMINI_LISTES[role].indexOf(GEMINI[role]) + 1];
       // modèle retiré (404), saturé (503) ou quota épuisé (429) : on essaie le modèle Gemini suivant avant l'IA locale
-      if (/Gemini (404|429|5\d\d)/.test(e.message) && suivant) { console.warn(`  (${GEMINI[role]} indisponible : ${e.message.slice(0, 60)}… → essai avec ${suivant})`); GEMINI[role] = suivant; return iaChat(role, corps); }
+      if ((/Gemini (404|429|5\d\d)/.test(e.message) || e.name === 'TimeoutError' || /timeout/i.test(e.message)) && suivant) { console.warn(`  (${GEMINI[role]} indisponible : ${e.message.slice(0, 60)}… → essai avec ${suivant})`); GEMINI[role] = suivant; return iaChat(role, corps); }
       // une réponse illisible : on réessaie avec l'IA locale pour cette fois seulement ; un refus du service : on bascule pour de bon
       if (!(e instanceof SyntaxError)) { geminiHS = true; console.warn(`  ⚠ ${e.message} → bascule sur l’IA locale`); } else console.warn('  (réponse Gemini illisible, essai avec l’IA locale)');
     }
