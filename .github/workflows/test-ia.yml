@@ -1,0 +1,32 @@
+name: Essai de l'IA (rien n'est enregistré)
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Édition à essayer"
+        default: soir
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OLLAMA_MODELS: /home/runner/.ollama/models
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Modèles Gemini disponibles
+        run: |
+          curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" \
+            | node -e "let t='';process.stdin.on('data',d=>t+=d).on('end',()=>{const j=JSON.parse(t);if(j.error){console.log('ERREUR',j.error.message);process.exit(1)}console.log(j.models.filter(m=>/flash|pro/.test(m.name)&&m.supportedGenerationMethods.includes('generateContent')).map(m=>m.name).join('\n'))})"
+      - name: Essai de rédaction (date fictive de demain, rien n'est poussé)
+        run: |
+          J=$(date -u -d tomorrow +%F)
+          node scripts/brouillon.mjs --edition "${{ inputs.edition }}" --date "$J"
+          time node scripts/redaction.mjs --edition "${{ inputs.edition }}" --date "$J"
+          F="data/$J-${{ inputs.edition }}.json"; [ "${{ inputs.edition }}" = matin ] && F="data/$J.json"
+          node -e "const s=require('./$F');console.log('\n===== RÉSULTAT =====');console.log(s.statut, JSON.stringify(s.auto?.modele), JSON.stringify(s.auto?.verificateur));(s.scenes||[]).forEach(x=>console.log('-',x.titre||'', '|', x.voix||'', x.verification?'['+x.verification.statut+': '+(x.verification.problemes||[]).join('; ')+']':''))"
