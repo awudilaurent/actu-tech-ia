@@ -74,7 +74,7 @@ const ollamaChat = (corps) => new Promise((resoudre, rejeter) => {
 const GEMINI_CLE = process.env.GEMINI_API_KEY ?? '';
 // modèles par ordre de préférence : si Google en retire un (réponse 404), on passe au suivant ; les « -latest » suivent toujours la dernière version
 const GEMINI_LISTES = {
-  redacteur: [...(config.redaction?.gemini?.modeles ?? []), 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'],
+  redacteur: [...(config.redaction?.gemini?.modeles ?? []), 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest'],
   verificateur: [...(config.redaction?.gemini?.verificateurs ?? []), 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-flash-latest'],
 };
 const GEMINI = {redacteur: GEMINI_LISTES.redacteur[0], verificateur: GEMINI_LISTES.verificateur[0]};
