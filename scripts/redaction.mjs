@@ -72,7 +72,12 @@ const ollamaChat = (corps) => new Promise((resoudre, rejeter) => {
 // Bien plus rapide et plus fiable que l'IA locale : la rédaction prend ~2 min au lieu de 30 (donc presque pas de minutes GitHub).
 // Si Gemini ne répond pas (quota gratuit épuisé, panne), on démarre l'IA locale et on continue avec elle.
 const GEMINI_CLE = process.env.GEMINI_API_KEY ?? '';
-const GEMINI = {redacteur: config.redaction?.gemini?.modele ?? 'gemini-2.5-flash', verificateur: config.redaction?.gemini?.verificateur ?? 'gemini-2.5-flash-lite'};
+// modèles par ordre de préférence : si Google en retire un (réponse 404), on passe au suivant ; les « -latest » suivent toujours la dernière version
+const GEMINI_LISTES = {
+  redacteur: [...(config.redaction?.gemini?.modeles ?? []), 'gemini-3.5-flash', 'gemini-flash-latest'],
+  verificateur: [...(config.redaction?.gemini?.verificateurs ?? []), 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
+};
+const GEMINI = {redacteur: GEMINI_LISTES.redacteur[0], verificateur: GEMINI_LISTES.verificateur[0]};
 let geminiHS = !GEMINI_CLE;
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 const geminiChat = async (modele, corps) => {
@@ -110,6 +115,9 @@ const demarrerOllama = () => {
 const iaChat = async (role, corps) => {
   if (!geminiHS) {
     try { return await geminiChat(GEMINI[role], corps); } catch (e) {
+      // modèle retiré par Google : on essaie le suivant de la liste
+      const suivant = GEMINI_LISTES[role][GEMINI_LISTES[role].indexOf(GEMINI[role]) + 1];
+      if (/Gemini 404/.test(e.message) && suivant) { console.warn(`  (${GEMINI[role]} n'existe plus, essai avec ${suivant})`); GEMINI[role] = suivant; return iaChat(role, corps); }
       // une réponse illisible : on réessaie avec l'IA locale pour cette fois seulement ; un refus du service : on bascule pour de bon
       if (!(e instanceof SyntaxError)) { geminiHS = true; console.warn(`  ⚠ ${e.message} → bascule sur l’IA locale`); } else console.warn('  (réponse Gemini illisible, essai avec l’IA locale)');
     }
