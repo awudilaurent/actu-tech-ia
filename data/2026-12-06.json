@@ -23,7 +23,7 @@
       "lignes": [
         "Samsung Galaxy",
         "S25 Ultra",
-        ": prix",
+        "prix",
         "baissé !"
       ],
       "surligne": 2,
@@ -32,7 +32,7 @@
     {
       "gabarit": "titreInfo",
       "titre": "Samsung Galaxy S25 Ultra : prix baissé !",
-      "voix": "Première info : Chez Boulanger.com, le Samsung Galaxy S25 Ultra coûte maintenant 859,99 euros. C'est un modèle très performant, avec un écran lumineux et une bonne autonomie. Il a une note de 4,5/5 dans les tests de Boulanger.",
+      "voix": "Première info : Chez Boulanger.com, le Samsung Galaxy S25 Ultra coûte maintenant 859,99 euros. C'est un modèle très performant, avec un écran lumineux et une bonne autonomie. Il a une note de 4,5/5 dans les tests.",
       "etapes": [
         {
           "icone": "device-mobile",
