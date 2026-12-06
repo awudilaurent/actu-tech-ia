@@ -80,7 +80,19 @@ const GEMINI_LISTES = {
 const GEMINI = {redacteur: GEMINI_LISTES.redacteur[0], verificateur: GEMINI_LISTES.verificateur[0]};
 let geminiHS = !GEMINI_CLE;
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
-const geminiChat = async (modele, corps) => {
+// Gemini refuse les schémas trop « ramifiés » (ex. une longue liste de dessins autorisés) : la liste devient une simple consigne,
+// et le choix est contrôlé ensuite par les garde-fous (un dessin inconnu est écarté)
+const schemaGemini = (x) => {
+  if (Array.isArray(x)) return x.map(schemaGemini);
+  if (!x || typeof x !== 'object') return x;
+  const y = {};
+  for (const [k, v] of Object.entries(x)) {
+    if (k === 'enum' && Array.isArray(v) && v.length > 12) y.description = `Un seul de ces mots : ${v.join(', ')}`;
+    else y[k] = schemaGemini(v);
+  }
+  return y;
+};
+const geminiChat = async (modele, corps, avecSchema = true) => {
   const systeme = corps.messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
   const contents = corps.messages.filter((m) => m.role !== 'system').map((m) => ({role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}]}));
   for (let essai = 1; essai <= 4; essai++) {
@@ -88,7 +100,7 @@ const geminiChat = async (modele, corps) => {
       method: 'POST', signal: AbortSignal.timeout(120_000),
       headers: {'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_CLE},
       body: JSON.stringify({systemInstruction: systeme ? {parts: [{text: systeme}]} : undefined, contents,
-        generationConfig: {temperature: corps.options?.temperature ?? 0.2, responseMimeType: 'application/json', responseJsonSchema: corps.format}}),
+        generationConfig: {temperature: corps.options?.temperature ?? 0.2, responseMimeType: 'application/json', ...(avecSchema ? {responseJsonSchema: schemaGemini(corps.format)} : {})}}),
     });
     const j = await r.json().catch(() => ({}));
     if (r.status === 429 || r.status >= 500) {
@@ -96,6 +108,14 @@ const geminiChat = async (modele, corps) => {
       const delai = Number(String(j.error?.details?.find((d) => d.retryDelay)?.retryDelay ?? '').replace('s', '')) || 20 * essai;
       if (essai < 4 && delai <= 65) { console.log(`  (Gemini occupé, nouvel essai dans ${Math.round(delai)} s)`); await attendre(delai * 1000 + 500); continue; }
       throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
+    }
+    // schéma encore refusé : on redemande sans schéma imposé, en décrivant les champs attendus dans la consigne
+    if (r.status === 400 && avecSchema && /schema/i.test(j.error?.message ?? '')) {
+      const champs = `
+
+Réponds uniquement par un objet JSON qui respecte ce schéma : ${JSON.stringify(schemaGemini(corps.format))}`;
+      const msgs = corps.messages.map((m, i) => (i === corps.messages.length - 1 ? {...m, content: m.content + champs} : m));
+      return geminiChat(modele, {...corps, messages: msgs}, false);
     }
     if (!r.ok) throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
     const texte = (j.candidates?.[0]?.content?.parts ?? []).map((x) => x.text ?? '').join('').trim();
