@@ -7,6 +7,7 @@
 // matin → data/AAAA-MM-JJ.json (3 infos) ; midi → data/AAAA-MM-JJ-midi.json (« Le Zoom ») ; soir → data/AAAA-MM-JJ-soir.json (« Le Flash »)
 import fs from 'node:fs';
 import http from 'node:http';
+import {execSync} from 'node:child_process';
 import path from 'node:path';
 import {chercherSourcePrimaire} from './source-primaire.mjs';
 
@@ -67,6 +68,55 @@ const ollamaChat = (corps) => new Promise((resoudre, rejeter) => {
   req.on('error', rejeter);
   req.end(donnees);
 });
+// ---------- IA en ligne (Google Gemini, offre gratuite) ----------
+// Bien plus rapide et plus fiable que l'IA locale : la rédaction prend ~2 min au lieu de 30 (donc presque pas de minutes GitHub).
+// Si Gemini ne répond pas (quota gratuit épuisé, panne), on démarre l'IA locale et on continue avec elle.
+const GEMINI_CLE = process.env.GEMINI_API_KEY ?? '';
+const GEMINI = {redacteur: config.redaction?.gemini?.modele ?? 'gemini-2.5-flash', verificateur: config.redaction?.gemini?.verificateur ?? 'gemini-2.5-flash-lite'};
+let geminiHS = !GEMINI_CLE;
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+const geminiChat = async (modele, corps) => {
+  const systeme = corps.messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
+  const contents = corps.messages.filter((m) => m.role !== 'system').map((m) => ({role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}]}));
+  for (let essai = 1; essai <= 4; essai++) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+      method: 'POST', signal: AbortSignal.timeout(120_000),
+      headers: {'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_CLE},
+      body: JSON.stringify({systemInstruction: systeme ? {parts: [{text: systeme}]} : undefined, contents,
+        generationConfig: {temperature: corps.options?.temperature ?? 0.2, responseMimeType: 'application/json', responseJsonSchema: corps.format}}),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429 || r.status >= 500) {
+      // trop de demandes d'un coup : on attend le délai demandé par Google (au plus 65 s), puis on réessaie
+      const delai = Number(String(j.error?.details?.find((d) => d.retryDelay)?.retryDelay ?? '').replace('s', '')) || 20 * essai;
+      if (essai < 4 && delai <= 65) { console.log(`  (Gemini occupé, nouvel essai dans ${Math.round(delai)} s)`); await attendre(delai * 1000 + 500); continue; }
+      throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
+    }
+    if (!r.ok) throw new Error(`Gemini ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
+    const texte = (j.candidates?.[0]?.content?.parts ?? []).map((x) => x.text ?? '').join('').trim();
+    if (!texte) throw new Error(`Gemini : réponse vide (${j.candidates?.[0]?.finishReason ?? j.promptFeedback?.blockReason ?? '?'})`);
+    return JSON.parse(texte.replace(/^```(?:json)?\s*|\s*```$/g, ''));
+  }
+};
+let ollamaPret = null;
+const demarrerOllama = () => {
+  if (ollamaPret === null) {
+    console.log('  ⏳ Démarrage de l’IA locale de secours (2 à 4 min)…');
+    try { execSync('bash scripts/ollama.sh', {cwd: racine, stdio: ['ignore', 'ignore', 'inherit'], timeout: 900_000}); ollamaPret = true; } catch (e) { console.warn(`  ✖ IA locale indisponible : ${e.message.slice(0, 120)}`); ollamaPret = false; }
+  }
+  return ollamaPret;
+};
+// Un appel d'IA : Gemini d'abord, sinon l'IA locale (role : 'redacteur' ou 'verificateur')
+const iaChat = async (role, corps) => {
+  if (!geminiHS) {
+    try { return await geminiChat(GEMINI[role], corps); } catch (e) {
+      // une réponse illisible : on réessaie avec l'IA locale pour cette fois seulement ; un refus du service : on bascule pour de bon
+      if (!(e instanceof SyntaxError)) { geminiHS = true; console.warn(`  ⚠ ${e.message} → bascule sur l’IA locale`); } else console.warn('  (réponse Gemini illisible, essai avec l’IA locale)');
+    }
+  }
+  if (!(await ollamaDispo()) && !demarrerOllama()) throw new Error('aucune IA disponible');
+  return ollamaChat(corps);
+};
 const ollamaDispo = async () => {
   try { return (await fetch(`${OLLAMA}/api/tags`, {signal: AbortSignal.timeout(3000)})).ok; } catch { return false; }
 };
@@ -155,7 +205,7 @@ const demander = async (it, precedent = null) => {
     {role: 'assistant', content: JSON.stringify(precedent)},
     {role: 'user', content: 'Tu as vouvoyé (vous, votre, vos). Réécris exactement le même JSON en tutoyant le spectateur : tu, ton, ta, tes, toi. Ne change pas les faits.'},
   ] : [];
-  return ollamaChat({model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 4096},
+  return iaChat('redacteur', {model: MODELE, stream: false, format: SCHEMA, options: {temperature: 0.2, num_ctx: 4096},
     messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: consigne(it)}, ...relance]});
 };
 
@@ -270,7 +320,7 @@ Réponds en JSON : "ok" (true seulement si tout est juste), "problemes" (liste c
 et ${CHAMPS_V.map((c) => `"${c}"`).join(', ')} : le texte corrigé, ou recopié à l'identique si tout est juste (une partie vide reste vide).
 Garde le tutoiement et un français simple. Tu peux allonger un peu une phrase si c'est nécessaire pour être compris (35 mots au plus).`;
   try {
-    const v = await ollamaChat({model: par, stream: false, format: SCHEMA_V, options: {temperature: 0, num_ctx: 3072},
+    const v = await iaChat('verificateur', {model: par, stream: false, format: SCHEMA_V, options: {temperature: 0, num_ctx: 3072},
       messages: [{role: 'system', content: 'Tu es un vérificateur de faits rigoureux pour un média d’actualité. Tu compares un texte à sa source et tu corriges ses erreurs, sans rien ajouter.'},
         {role: 'user', content: consigneV}]});
     const problemes = (Array.isArray(v.problemes) ? v.problemes : []).map((x) => nettoyer(x)).filter(Boolean).slice(0, 4);
@@ -305,8 +355,8 @@ const sansIA = (it) => {
 };
 
 // ---------- Choix final : sujet proposé, sinon le suivant de la même catégorie ----------
-const avecIA = await ollamaDispo();
-console.log(avecIA ? `✍️  Rédaction avec l'IA locale (${MODELE})` : '⚠ Ollama indisponible : rédaction simple, articles en français seulement.');
+const avecIA = !geminiHS || (await ollamaDispo()) || demarrerOllama();
+console.log(!geminiHS ? `✍️  Rédaction avec Gemini (${GEMINI.redacteur}), vérification par ${GEMINI.verificateur}` : avecIA ? `✍️  Rédaction avec l'IA locale (${MODELE})` : '⚠ Aucune IA : rédaction simple, articles en français seulement.');
 
 const tries = [...items].sort((a, b) => b.note - a.note);
 const groupesPris = new Set();
@@ -564,7 +614,7 @@ if (multiRetouche) {
   }
   script = {
     date, edition: EDITION, statut: 'a_valider',
-    auto: {modele: avecIA ? MODELE : null, verificateur: avecIA ? VERIFICATEUR : null, genere: new Date().toISOString(),
+    auto: {modele: avecIA ? (geminiHS ? MODELE : GEMINI.redacteur) : null, verificateur: avecIA ? (geminiHS ? VERIFICATEUR : GEMINI.verificateur) : null, genere: new Date().toISOString(),
       sujets: infos.map(({it}) => it.id), titres: infos.map(({it}) => it.titre),
       ...(RETOUCHE ? {retouches: [...(ancien?.auto?.retouches ?? []), {info: RETOUCHE, mode: MODE, note: NOTE, quand: new Date().toISOString()}]} : {})},
     titreYoutube,
