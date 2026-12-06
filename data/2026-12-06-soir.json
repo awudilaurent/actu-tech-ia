@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-06",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-06T16:49:39.209Z",
+    "sujets": [
+      "2026-12-06-soir-014",
+      "2026-12-06-soir-003",
+      "2026-12-06-soir-072"
+    ],
+    "titres": [
+      "Bill Gates asks Congress to favour human jobs and vet AI before release",
+      "Fini les turbulences en avion ? L’IA s’invite dans le cockpit pour rendre les vols plus agréables",
+      "Why Spar scrapped its Spar2U app and started over"
+    ]
+  },
+  "titreYoutube": "Bill Gates alerte le Congrès américain et 2 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "L'IA au",
+        "cœur des",
+        "préoccupations de",
+        "Bill Gates"
+      ],
+      "surligne": 2,
+      "voix": "L'IA au cœur des préoccupations de Bill Gates ! Ton Flash : trois infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Bill Gates alerte le Congrès américain",
+      "voix": "D’abord : Bill Gates a demandé au prochain Congrès américain de donner la priorité à l'intelligence artificielle. Selon lui, les législateurs devraient prendre des mesures pour favoriser les emplois humains et vérifier la sécurité des modèles d'IA avant leur lancement.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "IA au centre de l'attention"
+        },
+        {
+          "icone": "code",
+          "texte": "Contrôle des modèles IA"
+        },
+        {
+          "icone": "coins",
+          "texte": "Favoriser l'emploi humain"
+        },
+        {
+          "icone": "building",
+          "texte": "Nouvelles règles fiscales"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Audiovisual Service",
+        "date": "06/12",
+        "url": "https://audiovisual.ec.europa.eu/en/media/photo/P-067383/00-01",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/bill-gates-congress-ai-open-letter-100-days"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "IA dans les avions : prédiction des turbulences",
+      "voix": "Ensuite : L’intelligence artificielle pourrait aider les pilotes à anticiper les turbulences. Nvidia, fabricant de puces, travaille sur des modèles d’IA pour analyser les données des vols et améliorer la sécurité des passagers.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA analyse les données"
+        },
+        {
+          "icone": "brain",
+          "texte": "Modèle d'IA en apprentissage"
+        },
+        {
+          "icone": "plane",
+          "texte": "Prédiction des turbulences"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : L'intelligence artificielle pourrait aider les pilotes de l’avion à anticiper les turbulences. Nvidia, le fabricant de puces, travaille sur des modèles d’IA pour analyser les données des vols et améliorer la sécurité des passagers."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "01net",
+        "date": "06/12",
+        "url": "https://www.01net.com/actualites/fini-les-turbulences-en-avion-lia-sinvite-dans-le-cockpit-pour-rendre-les-vols-plus-agreables.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Spar abandonne son application Spar2U et repart de zéro",
+      "voix": "Et pour finir : Selon TechCentral, l'entreprise Spar a arrêté son application Spar2U et a commencé à la refaire de zéro. Le PDG, Reeza Isaacs, explique que l'entreprise a été ralentie par ses propres 'problèmes', sans plus de détails.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Application en panne"
+        },
+        {
+          "icone": "building",
+          "texte": "Problèmes internes"
+        },
+        {
+          "icone": "refresh",
+          "texte": "Repart de zéro"
+        },
+        {
+          "icone": "shopping-cart",
+          "texte": "Nouvelles fonctionnalités"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "problèmes"
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechCentral",
+        "date": "06/12",
+        "url": "https://techcentral.co.za/why-spar-scrapped-spar2u-app-started-over/289133/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ta préférée ?",
+      "voix": "Ta préférée parmi ces infos ? Écris-la en commentaire, et rendez-vous au prochain Flash."
+    }
+  ]
+}
