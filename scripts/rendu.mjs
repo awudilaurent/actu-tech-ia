@@ -53,6 +53,8 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   const nomVoix = script.voix ?? liste[numJour % liste.length];
   if (/Multilingual/i.test(nomVoix)) throw new Error(`${nomVoix} est une voix multilingue : elle lit certains mots à l'anglaise. Choisis une voix française.`);
   const conf = {...config, voix: {...config.voix, edge: {...config.voix?.edge, voix: nomVoix}}};
+  // voix Gemini : seulement avec --voix-gemini (essai) ; femme si la voix du jour est Denise, homme si c'est Henri
+  if (args.includes('--voix-gemini')) conf.voix.gemini = {voix: /Henri/.test(nomVoix) ? 'Charon' : 'Kore', style: 'Lis ce texte en français, sur le ton d’une actualité tech, dynamique, clair et naturel', ...config.voix?.gemini};
   const dossierPublic = path.join(racine, 'public');
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
   const moteur = await creerMoteur(conf);
