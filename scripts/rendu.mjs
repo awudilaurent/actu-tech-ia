@@ -8,7 +8,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {creerMoteur, genererScenes} from './voix.mjs';
+import {creerMoteur, genererScenes, voixPerso} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -56,7 +56,10 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   const dossierPublic = path.join(racine, 'public');
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
   const moteur = await creerMoteur(conf);
-  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf);
+  // ta voix (enregistrée dans le Studio) : seulement avec --ma-voix (essai) ou une fois activée dans config.json
+  const perso = args.includes('--ma-voix') || config.voix?.perso === true ? voixPerso(numJour) : null;
+  if (perso) console.log(`🎙  Ta voix : ${[perso.debut && 'début', perso.fin && 'fin'].filter(Boolean).join(' et ')}`);
+  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf, perso);
   console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : 'Piper, secours'})`);
 }
 
