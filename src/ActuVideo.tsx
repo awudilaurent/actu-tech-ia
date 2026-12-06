@@ -6,12 +6,15 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/inter/700-italic.css';
 import '@fontsource/space-grotesk/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/sora/700.css';
 import {Fond, FONDS_TECH} from './Fond';
 import {STYLES_NARRATION, StyleNarration} from './Narrations';
 import {profilDuJour, ProfilPersonnage} from './Illustrations';
 import {Chiffre, Chronologie, Citation, Comparaison, Entreprise, Fin, PointsCles, TitreChoc, TitreInfo} from './Gabarits';
 import {BandeauSource, BarreHaut, SousTitres, Tampon} from './Habillage';
-import {accentEdition, C} from './theme';
+import {accentEdition, AMBIANCES, appliquerAmbiance, C} from './theme';
 import {calculer, MARGE_VOIX, Piste, TRANSITION} from './timing';
 import type {Scene, Script, Source} from './types';
 
@@ -23,6 +26,7 @@ export type ActuProps = Script & {
   personnage?: string; // graine du présentateur (par défaut : la date)
   decor?: string; // décor du fond (par défaut : rotation quotidienne)
   narration?: string; // style de narration (par défaut : rotation quotidienne)
+  ambiance?: string; // couleurs et police (par défaut : rotation quotidienne)
 };
 
 export const couleurScene = (s: Scene, edition?: string) => (s.afrique ? C.afrique : accentEdition(edition, s.info));
@@ -63,6 +67,9 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   React.useEffect(() => {
     Promise.all([
       document.fonts.load('700 80px "Space Grotesk"'),
+      document.fonts.load('800 80px "Montserrat"'),
+      document.fonts.load('700 80px "Poppins"'),
+      document.fonts.load('700 80px "Sora"'),
       document.fonts.load('800 80px "Inter"'),
       document.fonts.load('italic 700 80px "Inter"'),
       document.fonts.load('700 60px "Caveat"'),
@@ -74,6 +81,9 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   const profil = profilDuJour(props.personnage ?? props.date);
   const numJour = (Math.floor(new Date(`${props.date}T12:00:00Z`).getTime() / 86400000) || 0) + (DECALAGE[props.edition ?? 'matin'] ?? 0);
   const decor = props.decor ?? FONDS_TECH[numJour % FONDS_TECH.length];
+  // ambiance du jour (couleurs + police des titres) : décalée d'un cran tous les 5 jours pour ne pas toujours tomber avec le même décor
+  const iAmbiance = props.ambiance ? Math.max(0, AMBIANCES.findIndex((a) => a.nom === props.ambiance)) : numJour + Math.floor(numJour / 5);
+  appliquerAmbiance(iAmbiance);
   // style de narration du jour (fil, carte mentale, frise, tableau blanc) : jamais le même deux jours de suite
   const narration: StyleNarration = (props.narration as StyleNarration | undefined) ?? STYLES_NARRATION[numJour % STYLES_NARRATION.length];
   const t = calculer(scenes, props.voix);

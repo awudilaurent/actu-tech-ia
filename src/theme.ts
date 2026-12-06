@@ -22,8 +22,35 @@ export const accentEdition = (edition: string | undefined, info?: number) => {
   return liste[info ?? 0] ?? liste[liste.length - 1];
 };
 
-export const TITRE = '"Space Grotesk", "Inter", sans-serif';
+export let TITRE = '"Space Grotesk", "Inter", sans-serif';
 export const CORPS = '"Inter", sans-serif';
+
+// ---------- Ambiances : couleurs et police des titres changent selon le jour ----------
+// (pour que deux vidéos de suite ne se ressemblent pas ; « nuit » est le style d'origine)
+type Ambiance = {nom: string; nuit: string; nuit2: string; doux: string; afrique: string; titre: string; matin: string[]; midi: string; soir: string[]};
+export const AMBIANCES: Ambiance[] = [
+  {nom: 'nuit', nuit: '#070B1A', nuit2: '#101a3a', doux: '#9AA6C8', afrique: '#FFB020', titre: '"Space Grotesk", "Inter", sans-serif',
+    matin: ['#22D3EE', '#22D3EE', '#A78BFA', '#FFB020', '#4ADE80'], midi: '#FF8A3D', soir: ['#A78BFA', '#22D3EE', '#F472B6', '#4ADE80', '#60A5FA', '#FACC15']},
+  {nom: 'ocean', nuit: '#031A20', nuit2: '#073542', doux: '#8FB8C2', afrique: '#FFB020', titre: '"Montserrat", "Inter", sans-serif',
+    matin: ['#2DD4BF', '#2DD4BF', '#FB7185', '#FDE047', '#38BDF8'], midi: '#FB923C', soir: ['#2DD4BF', '#FB7185', '#FDE047', '#38BDF8', '#A3E635', '#F0ABFC']},
+  {nom: 'braise', nuit: '#170A06', nuit2: '#33160D', doux: '#C9A898', afrique: '#FDE047', titre: '"Poppins", "Inter", sans-serif',
+    matin: ['#FB923C', '#FB923C', '#F472B6', '#FDE047', '#34D399'], midi: '#F97316', soir: ['#FB923C', '#F472B6', '#FDE047', '#34D399', '#60A5FA', '#C084FC']},
+  {nom: 'foret', nuit: '#04140C', nuit2: '#0B2E1C', doux: '#94B8A3', afrique: '#FFB020', titre: '"Sora", "Inter", sans-serif',
+    matin: ['#4ADE80', '#4ADE80', '#22D3EE', '#FFB020', '#F472B6'], midi: '#FACC15', soir: ['#4ADE80', '#22D3EE', '#FACC15', '#F472B6', '#A78BFA', '#FB923C']},
+  {nom: 'encre', nuit: '#0D061F', nuit2: '#211044', doux: '#A99BC8', afrique: '#FFB020', titre: '"Montserrat", "Inter", sans-serif',
+    matin: ['#C084FC', '#C084FC', '#22D3EE', '#FFB020', '#F472B6'], midi: '#F472B6', soir: ['#C084FC', '#22D3EE', '#F472B6', '#FDE047', '#4ADE80', '#60A5FA']},
+];
+// Applique l'ambiance n (modifie les couleurs partagées ; appelé en tête de la vidéo, avant de dessiner les scènes)
+export const appliquerAmbiance = (n: number) => {
+  const a = AMBIANCES[((n % AMBIANCES.length) + AMBIANCES.length) % AMBIANCES.length];
+  Object.assign(C, {nuit: a.nuit, nuit2: a.nuit2, doux: a.doux, afrique: a.afrique});
+  ACCENTS.splice(0, ACCENTS.length, ...a.matin);
+  ACCENTS_EDITION.matin = ACCENTS;
+  ACCENTS_EDITION.midi = [a.midi, a.midi];
+  ACCENTS_EDITION.soir = a.soir;
+  TITRE = a.titre;
+  return a;
+};
 
 // Petit ressort réutilisable : 0 → 1 à partir de l'image `depart`
 export const ressort = (frame: number, depart = 0, raideur = 120) =>
