@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-06",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-06T09:40:13.642Z",
+    "sujets": [
+      "2026-12-06-choc-032"
+    ],
+    "titres": [
+      "RDC : le régulateur des télécoms « quitte la présidence » et s’offre une nouvelle gouvernance"
+    ]
+  },
+  "titreYoutube": "L’ARPTIC, nouvel organisme de régulation | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "L’ARPTIC, nouvel organisme de régulation",
+      "motCle": "ARPTIC",
+      "contexte": "Le régulateur des télécoms du Congo, l’ARPTIC, quitte sa place. C’est l’ARPTIC qui a décidé de quitter sa place.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Nouvelle Autorité"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Régulation des réseaux"
+        },
+        {
+          "icone": "wifi",
+          "texte": "Accès à internet amélioré"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Titre : Le texte ne correspond pas exactement au titre de l'article. L'article parle de la mise en place d'un nouveau régulateur, tandis que le texte parle de la démission d'un régulateur.",
+          "Phrase 1 : Le texte indique que le président a donné l'ordre, ce qui n'est pas exact. L'article parle plutôt d'une ordonnance présidentielle signée par le président et lue par la presse.",
+          "Phrase Choc : Le texte attribue cette décision à la volonté du président, ce qui n'est pas démontré dans l'article. L'article parle plutôt de la mise en place d'un nouveau régulateur pour moderniser le secteur.",
+          "Contexte : Le texte attribue cette décision à la volonté de moderniser le secteur des télécommunications, ce qui n'est pas démontré dans l'article. L'article parle plutôt de la mise en place d'un nouveau régulateur pour encadrer les opérateurs de téléphonie et internet."
+        ]
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Financial Afrik",
+        "date": "06/12",
+        "url": "https://www.financialafrik.com/2026/12/06/rdc-le-regulateur-des-telecoms-quitte-la-presidence-et-soffre-une-nouvelle-gouvernance/"
+      }
+    }
+  ]
+}
