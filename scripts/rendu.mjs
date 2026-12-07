@@ -8,7 +8,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {creerMoteur, genererScenes} from './voix.mjs';
+import {creerMoteur, genererScenes, lecturePerso, voixPerso} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -53,17 +53,37 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   const nomVoix = script.voix ?? liste[numJour % liste.length];
   if (/Multilingual/i.test(nomVoix)) throw new Error(`${nomVoix} est une voix multilingue : elle lit certains mots à l'anglaise. Choisis une voix française.`);
   const conf = {...config, voix: {...config.voix, edge: {...config.voix?.edge, voix: nomVoix}}};
+  // voix Gemini : seulement avec --voix-gemini (essai) ; femme si la voix du jour est Denise, homme si c'est Henri
+  // voix Gemini : avec --voix-gemini, ou une vidéo sur deux si config.voix.gemini.melange (variété : voix habituelle / Gemini)
+  const avecGemini = args.includes('--voix-gemini') || (config.voix?.gemini?.melange === true && numJour % 2 === 1);
+  if (avecGemini) conf.voix.gemini = {voix: /Henri/.test(nomVoix) ? 'Charon' : 'Kore', ...config.voix?.gemini};
   const dossierPublic = path.join(racine, 'public');
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
   const moteur = await creerMoteur(conf);
-  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf);
-  console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : 'Piper, secours'})`);
+  // ta voix (enregistrée dans le Studio) : seulement avec --ma-voix (essai) ou une fois activée dans config.json
+  let perso = args.includes('--ma-voix') || config.voix?.perso === true ? voixPerso(numJour) : null;
+  if (perso) console.log(`🎙  Ta voix : ${[perso.debut && 'début', perso.fin && 'fin'].filter(Boolean).join(' et ')}`);
+  // tes lectures de cette vidéo (bouton « Refaire avec ma voix ») : seulement avec --lecture (essai)
+  const lecture = args.includes('--lecture') ? lecturePerso(cle) : null;
+  if (lecture) { perso = {...(perso ?? {}), lecture}; console.log(`🎙  Tes lectures : parties ${Object.keys(lecture).join(', ')}`); }
+  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf, perso);
+  console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : moteur.nom().startsWith('Gemini') ? moteur.nom() : 'Piper, secours'})`);
 }
 
 const inputProps = {
   ...script, nom: config.nom, compte: config.compte, voix,
   musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
 };
+// vraies photos en fond : seulement avec --photos (essai)
+// photos : avec --photos, ou une vidéo sur deux si config.photos.melange (décalé par rapport à la voix : 4 combinaisons)
+if (args.includes('--photos') || (!CHOC && config.photos?.melange === true && Math.floor(numJour / 2) % 2 === 0)) {
+  const {chercherPhotos} = await import('./photos.mjs');
+  inputProps.photos = await chercherPhotos({
+    textes: script.scenes.map((s) => [s.titre, s.voix].filter(Boolean).join(' — ').slice(0, 300) || JSON.stringify(s).slice(0, 200)),
+    dossierPublic: path.join(racine, 'public'), cle, graine: numJour, defaut: 'technology abstract',
+    consigne: 'Vidéo d’actualité tech pour un public africain francophone : photos de technologie, d’objets, de lieux ou de personnes au travail (en Afrique quand c’est le sujet).',
+  });
+}
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const navigateur = process.env.CHROME_PATH || null;
