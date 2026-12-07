@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-07",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-07T11:23:06.872Z",
+    "sujets": [
+      "2026-12-07-midi-020"
+    ],
+    "titres": [
+      "Sur iPhone, installer une app pourrait bientôt installer un agent IA qui va avec"
+    ]
+  },
+  "titreYoutube": "Des agents IA bientôt intégrés aux applications iPhone | Le Zoom",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom",
+      "lignes": [
+        "Ton iPhone",
+        "bientôt plus",
+        "intelligent que",
+        "jamais ?"
+      ],
+      "surligne": 2,
+      "voix": "Ton iPhone bientôt plus intelligent que jamais ? On zoome sur l’info qui compte."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Des agents IA bientôt intégrés aux applications iPhone",
+      "voix": "Ce qui se passe : Apple, le géant américain derrière l'iPhone, réfléchirait à créer un magasin d'applications dédié aux agents d'intelligence artificielle, selon des informations de Mark Gurman. Dans ce projet, télécharger une application sur ton téléphone installerait automatiquement son assistant intelligent, capable d'effectuer des tâches pour toi.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Apple étudie le projet"
+        },
+        {
+          "icone": "robot",
+          "texte": "Agents IA intégrés"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Installation automatique"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La source originale est Mark Gurman et non Frandroid qui ne fait que relayer."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "07/12",
+        "url": "https://www.frandroid.com/marques/apple/3354827_sur-iphone-installer-une-app-pourrait-bientot-installer-un-agent-ia-qui-va-avec"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "Projet d'Apple",
+        "Agents IA automatiques",
+        "Nouveau magasin d'applications"
+      ],
+      "voix": "Pourquoi c’est important ? Ce changement marquerait une nouvelle étape dans l'utilisation des assistants intelligents, qui deviendraient des outils directement liés à tes applications habituelles. Et pour toi ? Tu pourrais bientôt profiter d'assistants automatiques qui s'installent en même temps que tes applications préférées.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "07/12",
+        "url": "https://www.frandroid.com/marques/apple/3354827_sur-iphone-installer-une-app-pourrait-bientot-installer-un-agent-ia-qui-va-avec"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu étais au courant ?",
+      "voix": "Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom."
+    }
+  ]
+}
