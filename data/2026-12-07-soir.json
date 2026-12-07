@@ -7,48 +7,56 @@
     "verificateur": "gemini-3.5-flash-lite",
     "genere": "2026-12-07T16:14:07.856Z",
     "sujets": [
-      "2026-12-07-soir-012",
+      "2026-12-07-soir-095",
       "2026-12-07-soir-026",
       "2026-12-07-soir-081",
       "2026-12-07-soir-031"
     ],
     "titres": [
-      "YouTube coupe les revenus d’abonnement des morceaux 100 % IA et s’attaque aux voix clonées",
+      "Tesla et SpaceX abandonnent leur projet de fusion faute d'accord financier",
       "The New York Times Company is buying Letterboxd for $330 million",
       "Tesla, SpaceX call off merger over disagreements on valuation",
       "Nigeria’s Shekel Mobility Secures $20 Million Facility From SixPoint Capital"
+    ],
+    "retouches": [
+      {
+        "info": 1,
+        "mode": "remplacer",
+        "note": "",
+        "quand": "2026-12-07T16:33:10.880Z"
+      }
     ]
   },
-  "titreYoutube": "YouTube s'attaque aux musiques et voix clonées par l'intelligence artificielle | Le Flash",
+  "titreYoutube": "Pas de fusion entre Tesla et SpaceX et 3 autres infos | Le Flash",
   "scenes": [
     {
       "gabarit": "titreChoc",
       "surtitre": "Le Flash · 4 infos",
       "lignes": [
-        "YouTube sévit",
-        "contre la",
-        "musique par",
-        "IA"
+        "Pas de",
+        "fusion géante",
+        "pour Elon",
+        "Musk"
       ],
       "surligne": 2,
-      "voix": "YouTube sévit contre la musique par IA. L’essentiel de la tech, en accéléré."
+      "voix": "Pas de fusion géante pour Elon Musk. L’essentiel de la tech, en accéléré."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "YouTube s'attaque aux musiques et voix clonées par l'intelligence artificielle",
-      "voix": "D’abord : YouTube, la grande plateforme de vidéos en ligne, décide de couper les revenus d'abonnement des morceaux 100 % intelligence artificielle et s'attaque aux voix clonées.",
+      "titre": "Pas de fusion entre Tesla et SpaceX",
+      "voix": "D’abord : Tesla, le constructeur de voitures électriques, et SpaceX, le spécialiste des fusées d'Elon Musk, ont annulé leur projet de fusion en raison de désaccords financiers.",
       "etapes": [
         {
-          "icone": "video",
-          "texte": "YouTube agit face aux IA"
+          "icone": "ban",
+          "texte": "Projet de fusion annulé"
         },
         {
-          "icone": "music",
-          "texte": "Fin des revenus musicaux"
+          "icone": "coins",
+          "texte": "Désaccord sur l'argent"
         },
         {
-          "icone": "shield-check",
-          "texte": "Protection contre voix clonées"
+          "icone": "cpu",
+          "texte": "Coopération dans les puces"
         }
       ],
       "verification": {
@@ -58,9 +66,9 @@
       },
       "info": 1,
       "source": {
-        "nom": "Siècle Digital",
+        "nom": "Le Monde Informatique",
         "date": "07/12",
-        "url": "https://siecledigital.fr/2026/12/07/youtube-coupe-les-revenus-dabonnement-des-morceaux-100-ia-et-sattaque-aux-voix-clonees/"
+        "url": "https://www.lemondeinformatique.fr/it-direction/tesla-et-spacex-abandonnent-leur-projet-de-fusion-faute-d-accord-financier"
       }
     },
     {
