@@ -56,6 +56,12 @@
       "NovaLab": "Nova Labe",
       "SavanePay": "Savane Pé",
       "Quad9": "Quad neuf"
+    },
+    "gemini": {
+      "melange": true
     }
+  },
+  "photos": {
+    "melange": true
   }
 }

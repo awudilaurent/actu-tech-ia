@@ -51,6 +51,10 @@ jobs:
 
       - name: Fabrication de la vidéo (voix + animation)
         run: node scripts/rendu.mjs "data/$DATE.json"
+        env:
+          # voix Gemini et vraies photos (une vidéo sur deux, voir config.json) ; sans clé : voix et fond habituels
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
 
       - name: Publication YouTube Shorts
         if: ${{ inputs.publier }}
