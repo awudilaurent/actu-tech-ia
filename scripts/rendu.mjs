@@ -70,9 +70,16 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : moteur.nom().startsWith('Gemini') ? moteur.nom() : 'Piper, secours'})`);
 }
 
+// Pas de fichier dans public/music : une musique de fond discrète créée par le code (aucun droit d'auteur),
+// différente chaque jour (« musiqueFond »: false dans config.json pour l'enlever)
+let musiqueFond = null;
+if (!CHOC && !musiques.length && config.musiqueFond !== false) {
+  genererMusique('fond', 120, cle, path.join(racine, 'public', 'musique', `fond-${cle}.wav`));
+  musiqueFond = `musique/fond-${cle}.wav`;
+}
 const inputProps = {
   ...script, nom: config.nom, compte: config.compte, voix,
-  musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
+  musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : musiqueFond,
 };
 // vraies photos en fond : seulement avec --photos (essai)
 // photos : avec --photos, ou une vidéo sur deux si config.photos.melange (décalé par rapport à la voix : 4 combinaisons)
