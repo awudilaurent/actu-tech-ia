@@ -5,14 +5,14 @@ on:
   # On tente donc toutes les 2 h, jour et nuit, plus des renforts avant chaque édition. Chaque créneau prépare
   # l'édition de son heure (heure de Lomé = UTC) si elle n'est pas encore faite, sinon il s'arrête tout de suite :
   #   0 h – 10 h → matin (3 infos) · 11 h – 15 h → midi (« Le Zoom ») · 16 h – 20 h → soir (« Le Flash »)
+  # Décembre 2026 : pour rester dans les 2 000 minutes gratuites de GitHub, plus de tentative toutes les 2 h,
+  # et seulement les créneaux des éditions actives (les éditions en pause sont listées dans config.json → « pause »).
+  # Pour reprendre une édition : la retirer de « pause » et remettre ses créneaux :
+  #   choc : '31 9 * * *' · midi : '13 11 * * *' et '41 11 * * *' · toutes les 2 h : '7 */2 * * *'
   schedule:
-    - cron: '7 */2 * * *'  # toutes les 2 h
-    - cron: '37 4 * * *'   # renfort matin
+    - cron: '37 4 * * *'   # matin
     - cron: '13 5 * * *'   # renfort matin
-    - cron: '31 9 * * *'   # renfort info choc
-    - cron: '13 11 * * *'  # renfort midi
-    - cron: '41 11 * * *'  # renfort midi
-    - cron: '13 16 * * *'  # renfort soir
+    - cron: '13 16 * * *'  # soir
     - cron: '41 16 * * *'  # renfort soir
   workflow_dispatch: # bouton « Préparer la vidéo maintenant » dans l'app
     inputs:
@@ -82,8 +82,11 @@ jobs:
           if [ "$ED" = "matin" ]; then CLE="$JOUR"; else CLE="$JOUR-$ED"; fi
           echo "edition=$ED" >> "$GITHUB_OUTPUT"
           echo "cle=$CLE" >> "$GITHUB_OUTPUT"
+          PAUSE=" $(node -p "(require('./config.json').pause || []).join(' ')" 2>/dev/null) "
           if [ "$ED" = "aucune" ]; then
             echo "Trop tard pour une édition aujourd'hui : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
+          elif [[ "$PAUSE" == *" $ED "* ]] && { [ "${{ github.event_name }}" = "schedule" ] || [ "$CHOIX" = "auto" ]; }; then
+            echo "Édition $ED en pause (config.json) : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
           elif { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto }}" = "true" ]; } && [ -f "data/$CLE.json" ]; then
             echo "L'édition $ED est déjà préparée : rien à faire."; echo "fait=oui" >> "$GITHUB_OUTPUT"
           else

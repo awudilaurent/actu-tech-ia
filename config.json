@@ -63,5 +63,9 @@
   },
   "photos": {
     "melange": true
-  }
+  },
+  "pause": [
+    "choc",
+    "midi"
+  ]
 }
