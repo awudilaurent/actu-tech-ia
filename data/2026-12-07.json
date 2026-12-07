@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-07",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-07T05:21:18.718Z",
+    "sujets": [
+      "2026-12-07-042",
+      "2026-12-07-001",
+      "2026-12-07-094"
+    ],
+    "titres": [
+      "YouTube stops paying subscription royalties for fully AI-made music",
+      "One-year update on Meta’s compliance with Australia’s social media ban",
+      "Batera Raises $1.1M Seed to Scale AI-Run Battery Storage in Chile"
+    ]
+  },
+  "titreYoutube": "YouTube change les règles pour la musique IA | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Fin des",
+        "revenus d'abonnement",
+        "pour la",
+        "musique IA"
+      ],
+      "surligne": 2,
+      "voix": "Fin des revenus d'abonnement pour la musique IA. Ton point tech du jour commence maintenant."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "YouTube change les règles pour la musique IA",
+      "voix": "Première info : YouTube, la plateforme de vidéos en ligne, a décidé de ne plus verser de revenus issus des abonnements pour les chansons créées entièrement par une intelligence artificielle. Selon The Next Web, ces morceaux générés par des machines pourront toujours gagner de l'argent grâce à la publicité, mais ils ne recevront plus de part des abonnements payés par les utilisateurs.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Musique créée par IA"
+        },
+        {
+          "icone": "credit-card",
+          "texte": "Fin des revenus abonnements"
+        },
+        {
+          "icone": "ad",
+          "texte": "Publicité toujours autorisée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "The Next Web",
+        "date": "06/12",
+        "url": "https://thenextweb.com/news/youtube-ai-music-subscription-royalties-voice-detection"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Meta bloque les mineurs en Australie",
+      "voix": "Deuxième info : Meta, la maison mère de Facebook et Instagram, a supprimé l'accès à plus d'un million et demi de comptes en Australie, car ils appartiendraient à des personnes de moins de 16 ans.",
+      "etapes": [
+        {
+          "icone": "ban",
+          "texte": "Comptes mineurs supprimés"
+        },
+        {
+          "icone": "robot",
+          "texte": "IA renforce la détection"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Nouvelle loi respectée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Meta",
+        "date": "07/12",
+        "url": "https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 1.5,
+      "suffixe": "millions de comptes",
+      "voix": "Selon Meta, l'entreprise a renforcé ses outils d'intelligence artificielle pour mieux repérer les mineurs et empêcher les nouvelles inscriptions, dans le cadre de la nouvelle loi australienne sur les réseaux sociaux.",
+      "info": 2,
+      "source": {
+        "nom": "Meta",
+        "date": "07/12",
+        "url": "https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Batera lève des fonds pour ses batteries intelligentes",
+      "voix": "Troisième info : Batera, une jeune entreprise chilienne, vient de récolter 1,1 million de dollars pour développer sa plateforme de gestion d'énergie utilisant l'intelligence artificielle.",
+      "etapes": [
+        {
+          "icone": "coins",
+          "texte": "Batera lève des fonds"
+        },
+        {
+          "icone": "brain",
+          "texte": "Gestion par intelligence artificielle"
+        },
+        {
+          "icone": "battery-charging",
+          "texte": "Stockage d'énergie optimisé"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Ventureburn",
+        "date": "06/12",
+        "url": "https://ventureburn.com/batera-raises-1-1m-seed/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 1.1,
+      "suffixe": "millions de dollars",
+      "voix": "Selon Ventureburn, cet argent servira à agrandir son service de stockage d'électricité par batterie pour mieux gérer l'énergie et optimiser son utilisation.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Ventureburn",
+        "date": "06/12",
+        "url": "https://ventureburn.com/batera-raises-1-1m-seed/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Bonne ou mauvaise nouvelle ?",
+      "voix": "Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi."
+    }
+  ]
+}
