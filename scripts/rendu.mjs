@@ -8,7 +8,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {creerMoteur, genererScenes, voixPerso} from './voix.mjs';
+import {creerMoteur, genererScenes, lecturePerso, voixPerso} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -59,8 +59,11 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
   const moteur = await creerMoteur(conf);
   // ta voix (enregistrée dans le Studio) : seulement avec --ma-voix (essai) ou une fois activée dans config.json
-  const perso = args.includes('--ma-voix') || config.voix?.perso === true ? voixPerso(numJour) : null;
+  let perso = args.includes('--ma-voix') || config.voix?.perso === true ? voixPerso(numJour) : null;
   if (perso) console.log(`🎙  Ta voix : ${[perso.debut && 'début', perso.fin && 'fin'].filter(Boolean).join(' et ')}`);
+  // tes lectures de cette vidéo (bouton « Refaire avec ma voix ») : seulement avec --lecture (essai)
+  const lecture = args.includes('--lecture') ? lecturePerso(cle) : null;
+  if (lecture) { perso = {...(perso ?? {}), lecture}; console.log(`🎙  Tes lectures : parties ${Object.keys(lecture).join(', ')}`); }
   voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf, perso);
   console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : 'Piper, secours'})`);
 }

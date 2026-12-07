@@ -20,12 +20,16 @@ on:
         description: 'Avec de vraies photos en fond (Pexels)'
         type: boolean
         default: false
+      lecture:
+        description: 'Vidéo relue par toi (clé du script, ex. 2026-12-07-soir) : tes lectures remplacent la voix'
+        required: false
+        default: ''
       date:
         description: 'Script à utiliser (AAAA-MM-JJ, -midi, -soir) ; vide = le plus récent'
         required: false
         default: ''
 
-run-name: Essai de voix ${{ inputs.photos && 'photos' || '' }} ${{ inputs.gemini && 'Gemini' || '' }} ${{ inputs.ma_voix && '+ ma voix' || '' }} ${{ inputs.date }}
+run-name: Essai de voix ${{ inputs.lecture && 'lue par toi' || '' }} ${{ inputs.photos && 'photos' || '' }} ${{ inputs.gemini && 'Gemini' || '' }} ${{ inputs.ma_voix && '+ ma voix' || '' }} ${{ inputs.date }}
 
 permissions:
   contents: write
@@ -46,10 +50,10 @@ jobs:
         run: |
           git fetch origin main --depth=1
           git checkout origin/main -- data
-          if [ "${{ inputs.ma_voix }}" = "true" ]; then
+          if [ "${{ inputs.ma_voix }}" = "true" ] || [ -n "${{ inputs.lecture }}" ]; then
             git fetch origin ma-voix --depth=1 && git checkout origin/ma-voix -- perso || { echo "Aucun enregistrement : enregistre d'abord un début ou une fin dans l'app."; exit 1; }
           fi
-          DATE="${{ inputs.date }}"
+          DATE="${{ inputs.lecture || inputs.date }}"
           [ -n "$DATE" ] || DATE=$(ls data/20*.json | xargs -n1 basename | sed 's/\.json$//' | sort | tail -1)
           [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-choc)?$ ]] && test -f "data/$DATE.json" || { echo "Script introuvable : $DATE"; exit 1; }
           echo "DATE=$DATE" >> "$GITHUB_ENV"
@@ -71,7 +75,7 @@ jobs:
           key: voix-${{ hashFiles('config.json') }}
 
       - name: Fabrication de la vidéo d'essai (avec ta voix)
-        run: node scripts/rendu.mjs "data/$DATE.json" ${{ inputs.ma_voix && '--ma-voix' || '' }} ${{ inputs.gemini && '--voix-gemini' || '' }} ${{ inputs.photos && '--photos' || '' }}
+        run: node scripts/rendu.mjs "data/$DATE.json" ${{ inputs.ma_voix && '--ma-voix' || '' }} ${{ inputs.gemini && '--voix-gemini' || '' }} ${{ inputs.photos && '--photos' || '' }} ${{ inputs.lecture && '--lecture' || '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -84,6 +88,7 @@ jobs:
           SORTE=$(echo "${{ inputs.ma_voix && 'ma-voix' || '' }} ${{ inputs.gemini && 'gemini' || '' }} ${{ inputs.photos && 'photos' || '' }}" | xargs | tr ' ' '-')
           [ "$SORTE" = "ma-voix-gemini" ] && SORTE=les-deux
           [ -n "$SORTE" ] || SORTE=habituelle
+          [ -n "${{ inputs.lecture }}" ] && SORTE="lecture-$DATE"
           dossier=$(mktemp -d)
           # on garde les autres essais (une vidéo par sorte : ma-voix, gemini, les-deux)
           git fetch origin essai --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/essai -- . 2>/dev/null || true
