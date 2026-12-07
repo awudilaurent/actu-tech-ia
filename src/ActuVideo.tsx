@@ -103,7 +103,8 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
       <Fond couleurs={couleurs} bornes={bornes} graine={props.date} variante={decor} />
       {props.photos?.length ? <FondPhotos photos={props.photos} plans={t.debuts} voile={C.nuit} teinte={couleurs[sceneCourante]} /> : null}
 
-      {props.musique ? <Audio src={staticFile(props.musique)} volume={0.12} loop /> : null}
+      {props.musique ? <Audio src={staticFile(props.musique)} volume={(f) =>
+        interpolate(f, [0, 20, t.total - 40, t.total], [0, 0.1, 0.1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} loop /> : null}
 
       {scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.gabarit}`}>
