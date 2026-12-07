@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-07",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-07T09:20:55.031Z",
+    "sujets": [
+      "2026-12-07-choc-072"
+    ],
+    "titres": [
+      "\"Une estimation très prudente\" : l'IA menace plus de 40 % des emplois, selon l'ex-patron de Google en Chine"
+    ]
+  },
+  "titreYoutube": "L'ancien patron de Google en Chine craint pour 40 % des emplois | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "L'ancien patron de Google en Chine craint pour 40 % des emplois",
+      "motCle": "emplois",
+      "contexte": "L'ancien patron de Google en Chine alerte sur les risques de l'intelligence artificielle pour les métiers de bureau. Selon Les Numériques, cette technologie pourrait entraîner une baisse des recrutements pour de nombreux salariés.",
+      "valeur": 40,
+      "suffixe": "pour cent des emplois",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA progresse vite"
+        },
+        {
+          "icone": "briefcase",
+          "texte": "Emplois de bureau menacés"
+        },
+        {
+          "icone": "trending-down",
+          "texte": "Recrutements en baisse"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "07/12",
+        "url": "https://www.lesnumeriques.com/intelligence-artificielle/une-estimation-tres-prudente-l-ia-menace-plus-de-40-des-emplois-selon-l-ex-patron-de-google-en-chine-n269297.html"
+      }
+    }
+  ]
+}
