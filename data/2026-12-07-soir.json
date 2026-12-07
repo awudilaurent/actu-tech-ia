@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-07",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-flash-lite-latest",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-07T16:14:07.856Z",
+    "sujets": [
+      "2026-12-07-soir-012",
+      "2026-12-07-soir-026",
+      "2026-12-07-soir-081",
+      "2026-12-07-soir-031"
+    ],
+    "titres": [
+      "YouTube coupe les revenus d’abonnement des morceaux 100 % IA et s’attaque aux voix clonées",
+      "The New York Times Company is buying Letterboxd for $330 million",
+      "Tesla, SpaceX call off merger over disagreements on valuation",
+      "Nigeria’s Shekel Mobility Secures $20 Million Facility From SixPoint Capital"
+    ]
+  },
+  "titreYoutube": "YouTube s'attaque aux musiques et voix clonées par l'intelligence artificielle | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "YouTube sévit",
+        "contre la",
+        "musique par",
+        "IA"
+      ],
+      "surligne": 2,
+      "voix": "YouTube sévit contre la musique par IA. L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "YouTube s'attaque aux musiques et voix clonées par l'intelligence artificielle",
+      "voix": "D’abord : YouTube, la grande plateforme de vidéos en ligne, décide de couper les revenus d'abonnement des morceaux 100 % intelligence artificielle et s'attaque aux voix clonées.",
+      "etapes": [
+        {
+          "icone": "video",
+          "texte": "YouTube agit face aux IA"
+        },
+        {
+          "icone": "music",
+          "texte": "Fin des revenus musicaux"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Protection contre voix clonées"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Siècle Digital",
+        "date": "07/12",
+        "url": "https://siecledigital.fr/2026/12/07/youtube-coupe-les-revenus-dabonnement-des-morceaux-100-ia-et-sattaque-aux-voix-clonees/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Le New York Times achète Letterboxd",
+      "voix": "Ensuite : Selon Engadget, la société The New York Times Company achète Letterboxd, un réseau social pour les fans de cinéma, pour la somme de 330 millions de dollars.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "The New York Times Company"
+        },
+        {
+          "icone": "messages",
+          "texte": "Achat de Letterboxd"
+        },
+        {
+          "icone": "coins",
+          "texte": "330 millions de dollars"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Engadget",
+        "date": "07/12",
+        "url": "https://www.engadget.com/2337865/the-new-york-times-company-is-buying-letterboxd-for-dollar330-million/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tesla et SpaceX annulent leur fusion",
+      "voix": "Autre info : Selon TechCrunch, Tesla, le fabricant américain de voitures électriques, et SpaceX, l'entreprise américaine spécialisée dans le transport spatial, annulent leur projet de fusion en raison de désaccords sur leur valeur.",
+      "etapes": [
+        {
+          "icone": "car",
+          "texte": "Tesla et SpaceX"
+        },
+        {
+          "icone": "arrows-exchange",
+          "texte": "Projet de fusion annulé"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Comité spécial supprimé"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "07/12",
+        "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Shekel Mobility décroche vingt millions de dollars",
+      "voix": "Chez nous : Shekel Mobility, une entreprise technologique qui développe des outils financiers pour le secteur automobile africain, obtient vingt millions de dollars de la part de SixPoint Capital selon TechAfrica News.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Shekel Mobility"
+        },
+        {
+          "icone": "coins",
+          "texte": "Vingt millions obtenus"
+        },
+        {
+          "icone": "car",
+          "texte": "Secteur automobile"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "TechAfrica News",
+        "date": "07/12",
+        "url": "https://techafricanews.com/2026/12/07/nigeria-shekel-mobility-secures-20-million-sixpoint-capital-facility/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle t’a surpris ?",
+      "voix": "C’était le Flash. Dis-moi en commentaire laquelle t’a surpris, et abonne-toi."
+    }
+  ]
+}
