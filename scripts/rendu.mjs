@@ -54,7 +54,9 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   if (/Multilingual/i.test(nomVoix)) throw new Error(`${nomVoix} est une voix multilingue : elle lit certains mots à l'anglaise. Choisis une voix française.`);
   const conf = {...config, voix: {...config.voix, edge: {...config.voix?.edge, voix: nomVoix}}};
   // voix Gemini : seulement avec --voix-gemini (essai) ; femme si la voix du jour est Denise, homme si c'est Henri
-  if (args.includes('--voix-gemini')) conf.voix.gemini = {voix: /Henri/.test(nomVoix) ? 'Charon' : 'Kore', ...config.voix?.gemini};
+  // voix Gemini : avec --voix-gemini, ou une vidéo sur deux si config.voix.gemini.melange (variété : voix habituelle / Gemini)
+  const avecGemini = args.includes('--voix-gemini') || (config.voix?.gemini?.melange === true && numJour % 2 === 1);
+  if (avecGemini) conf.voix.gemini = {voix: /Henri/.test(nomVoix) ? 'Charon' : 'Kore', ...config.voix?.gemini};
   const dossierPublic = path.join(racine, 'public');
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
   const moteur = await creerMoteur(conf);
@@ -65,7 +67,7 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   const lecture = args.includes('--lecture') ? lecturePerso(cle) : null;
   if (lecture) { perso = {...(perso ?? {}), lecture}; console.log(`🎙  Tes lectures : parties ${Object.keys(lecture).join(', ')}`); }
   voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, conf, perso);
-  console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : 'Piper, secours'})`);
+  console.log(`🎙  Voix prête (${moteur.nom() === 'edge' ? nomVoix : moteur.nom().startsWith('Gemini') ? moteur.nom() : 'Piper, secours'})`);
 }
 
 const inputProps = {
@@ -73,7 +75,8 @@ const inputProps = {
   musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
 };
 // vraies photos en fond : seulement avec --photos (essai)
-if (args.includes('--photos')) {
+// photos : avec --photos, ou une vidéo sur deux si config.photos.melange (décalé par rapport à la voix : 4 combinaisons)
+if (args.includes('--photos') || (!CHOC && config.photos?.melange === true && Math.floor(numJour / 2) % 2 === 0)) {
   const {chercherPhotos} = await import('./photos.mjs');
   inputProps.photos = await chercherPhotos({
     textes: script.scenes.map((s) => [s.titre, s.voix].filter(Boolean).join(' — ').slice(0, 300) || JSON.stringify(s).slice(0, 200)),
