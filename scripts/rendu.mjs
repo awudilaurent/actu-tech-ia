@@ -69,6 +69,15 @@ const inputProps = {
   ...script, nom: config.nom, compte: config.compte, voix,
   musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : null,
 };
+// vraies photos en fond : seulement avec --photos (essai)
+if (args.includes('--photos')) {
+  const {chercherPhotos} = await import('./photos.mjs');
+  inputProps.photos = await chercherPhotos({
+    textes: script.scenes.map((s) => [s.titre, s.voix].filter(Boolean).join(' — ').slice(0, 300) || JSON.stringify(s).slice(0, 200)),
+    dossierPublic: path.join(racine, 'public'), cle, graine: numJour, defaut: 'technology abstract',
+    consigne: 'Vidéo d’actualité tech pour un public africain francophone : photos de technologie, d’objets, de lieux ou de personnes au travail (en Afrique quand c’est le sujet).',
+  });
+}
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const navigateur = process.env.CHROME_PATH || null;

@@ -10,6 +10,7 @@ import '@fontsource/montserrat/800.css';
 import '@fontsource/poppins/700.css';
 import '@fontsource/sora/700.css';
 import {Fond, FONDS_TECH} from './Fond';
+import {FondPhotos} from './FondPhotos';
 import {STYLES_NARRATION, StyleNarration} from './Narrations';
 import {profilDuJour, ProfilPersonnage} from './Illustrations';
 import {Chiffre, Chronologie, Citation, Comparaison, Entreprise, Fin, PointsCles, TitreChoc, TitreInfo} from './Gabarits';
@@ -27,6 +28,7 @@ export type ActuProps = Script & {
   decor?: string; // décor du fond (par défaut : rotation quotidienne)
   narration?: string; // style de narration (par défaut : rotation quotidienne)
   ambiance?: string; // couleurs et police (par défaut : rotation quotidienne)
+  photos?: (string | null)[] | null; // vraies photos en fond, une par scène (essai)
 };
 
 export const couleurScene = (s: Scene, edition?: string) => (s.afrique ? C.afrique : accentEdition(edition, s.info));
@@ -99,6 +101,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   return (
     <AbsoluteFill style={{backgroundColor: C.nuit}}>
       <Fond couleurs={couleurs} bornes={bornes} graine={props.date} variante={decor} />
+      {props.photos?.length ? <FondPhotos photos={props.photos} plans={t.debuts} voile={C.nuit} teinte={couleurs[sceneCourante]} /> : null}
 
       {props.musique ? <Audio src={staticFile(props.musique)} volume={0.12} loop /> : null}
 
