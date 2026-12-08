@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-08T09:20:50.436Z",
+    "sujets": [
+      "2026-12-08-choc-088"
+    ],
+    "titres": [
+      "Les 7 images panoramiques époustouflantes du nouveau télescope de la NASA, le Nancy Grace Roman"
+    ]
+  },
+  "titreYoutube": "La NASA d&eacute;voile les premi&egrave;res images de son t&eacute;lescope Nancy… | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "La NASA d&eacute;voile les premi&egrave;res images de son t&eacute;lescope Nancy Grace Roman",
+      "motCle": "NASA",
+      "contexte": "L'agence spatiale am&eacute;ricaine a publi&eacute; sept clich&eacute;s pris par son nouvel instrument de pointe. Ces images prouvent la capacit&eacute; du t&eacute;lescope &agrave; observer de vastes zones de l'espace avec une grande pr&eacute;cision.",
+      "valeur": 7,
+      "suffixe": "images",
+      "etapes": [
+        {
+          "icone": "rocket",
+          "texte": "Lancement du télescope"
+        },
+        {
+          "icone": "camera",
+          "texte": "Premières images capturées"
+        },
+        {
+          "icone": "star",
+          "texte": "Exploration de l'univers"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "NASA",
+        "date": "08/12",
+        "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+        "via": "Les Numériques",
+        "viaUrl": "https://www.lesnumeriques.com/astronomie-conquete-spatiale/les-7-images-panoramiques-epoustouflantes-du-nouveau-telescope-de-la-nasa-le-nancy-grace-roman-n269360.html"
+      }
+    }
+  ]
+}
