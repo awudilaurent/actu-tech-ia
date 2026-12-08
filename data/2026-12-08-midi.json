@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-08",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.5-flash",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-08T11:22:02.739Z",
+    "sujets": [
+      "2026-12-08-midi-056"
+    ],
+    "titres": [
+      "ZDNET Morning 08/12/2026 : Gemini double ses tarifs, Malaise pour les datacenters IA en Europe, Meta Muse débarque en France,..."
+    ]
+  },
+  "titreYoutube": "Les actualités tech du jour | Le Zoom",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Zoom",
+      "lignes": [
+        "Voici les",
+        "infos tech",
+        "du matin"
+      ],
+      "surligne": 2,
+      "voix": "Voici les infos tech du matin. Ton Zoom commence : une info, bien expliquée."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Les actualités tech du jour",
+      "voix": "Ce qui se passe : Selon ZDNet France, le service Gemini hausse ses tarifs tandis que les centres de données dédiés à l'IA font face à des difficultés en Europe. Dans le même temps, l'outil Meta Muse arrive désormais sur le marché français pour les professionnels de la technologie.",
+      "etapes": [
+        {
+          "icone": "trending-up",
+          "texte": "Gemini augmente ses tarifs"
+        },
+        {
+          "icone": "server",
+          "texte": "Datacenters IA en difficulté"
+        },
+        {
+          "icone": "sparkles",
+          "texte": "Meta Muse arrive en France"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "08/12",
+        "url": "https://www.zdnet.fr/actualites/zdnet-morning-08-12-2026-gemini-double-ses-tarifs-malaise-pour-les-datacenters-ia-en-europe-meta-muse-debarque-en-france-509475.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Pourquoi c’est important",
+      "points": [
+        "Gemini plus cher",
+        "Datacenters sous tension",
+        "Meta Muse disponible"
+      ],
+      "voix": "Pourquoi c’est important ? Ce condensé d'actualités résume les transformations numériques majeures et les évolutions des outils d'intelligence artificielle pour les professionnels. Et pour toi ? Ces évolutions pourraient modifier le coût et la disponibilité des services d'IA que tu utilises au quotidien.",
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "08/12",
+        "url": "https://www.zdnet.fr/actualites/zdnet-morning-08-12-2026-gemini-double-ses-tarifs-malaise-pour-les-datacenters-ia-en-europe-meta-muse-debarque-en-france-509475.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu en penses quoi ?",
+      "voix": "Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom."
+    }
+  ]
+}
