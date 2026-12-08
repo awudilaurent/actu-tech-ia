@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-08",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-flash-lite-latest",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-08T16:22:12.945Z",
+    "sujets": [
+      "2026-12-08-soir-016",
+      "2026-12-08-soir-144",
+      "2026-12-08-soir-044",
+      "2026-12-08-soir-140"
+    ],
+    "titres": [
+      "Microsoft craint que l’IA échappe au contrôle humain et appelle Washington à agir rapidement",
+      "C’est une première pour l’Europe : Bruxelles va réguler Amazon Web Services et Microsoft Azure, les deux géants du cloud, en utilisant le Digital Markets Act",
+      "« Je ne sais pas à quoi pensait Jensen » : le conseiller juridique de Nvidia contredit la version de son patron devant le Congrès",
+      "Airtel Tanzania Launches Financing Scheme for Airtel Money Agents"
+    ]
+  },
+  "titreYoutube": "Microsoft appelle Washington à agir face aux risques de l'intelligence artificielle | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "L'IA pourrait",
+        "échapper au",
+        "contrôle humain",
+        "selon Microsoft"
+      ],
+      "surligne": 2,
+      "voix": "L'IA pourrait échapper au contrôle humain selon Microsoft. Quatre infos en quarante secondes : c’est le Flash."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Microsoft appelle Washington à agir face aux risques de l'intelligence artificielle",
+      "voix": "D’abord : Selon Siècle Digital, le président de Microsoft, l'entreprise américaine géante de l'informatique, demande aux autorités de Washington d'agir rapidement car il craint que l'intelligence artificielle n'échappe au contrôle humain.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Microsoft tire la sonnette"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Peur des cyberattaques"
+        },
+        {
+          "icone": "scale",
+          "texte": "Appel à Washington"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Siècle Digital",
+        "date": "08/12",
+        "url": "https://siecledigital.fr/2026/12/08/microsoft-craint-que-lia-echappe-au-controle-humain-et-appelle-washington-a-agir-rapidement/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'Europe régule Amazon et Microsoft dans le cloud",
+      "voix": "Ensuite : La Commission européenne, l'organe de surveillance de l'Union européenne, désigne pour la première fois des services de cloud d'Amazon et de Microsoft, connus sous les noms d'AWS et Azure, sous le Digital Markets Act.",
+      "etapes": [
+        {
+          "icone": "building-bank",
+          "texte": "L'Union européenne agit"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Amazon et Microsoft ciblés"
+        },
+        {
+          "icone": "clock",
+          "texte": "Six mois pour appliquer"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Commission européenne (numérique)",
+        "date": "08/12",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+        "via": "Presse-citron",
+        "viaUrl": "https://www.presse-citron.net/europe-bruxelles-amazon-web-services-microsoft-azure-cloud-digital-markets-act/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Nvidia : le conseiller contredit son patron",
+      "voix": "Autre info : Tim Teter, le conseiller juridique de Nvidia, la grande entreprise américaine qui fabrique des puces pour l'intelligence artificielle, a contredit son patron Jensen Huang devant le Congrès américain selon Presse-citron.",
+      "etapes": [
+        {
+          "icone": "user",
+          "texte": "Le conseiller de Nvidia"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Auditionné par le Congrès"
+        },
+        {
+          "icone": "microphone",
+          "texte": "Il contredit son patron"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "Presse-citron",
+        "date": "08/12",
+        "url": "https://www.presse-citron.net/je-ne-sais-pas-a-quoi-pensait-jensen-le-conseiller-juridique-de-nvidia-contredit-la-version-de-son-patron-devant-le-congres/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Airtel Tanzania lance un service de financement",
+      "voix": "Chez nous : Airtel Tanzania, un operateur de telecommunications, a lance un programme de financement pour aider les agents de son service de paiement mobile a eviter les penuries de liquidites et a developper leur activite.",
+      "etapes": [
+        {
+          "icone": "antenna-bars-5",
+          "texte": "Airtel Tanzania lance un service"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Financer les agents mobiles"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Développer leur commerce"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "TechAfrica News",
+        "date": "08/12",
+        "url": "https://techafricanews.com/2026/12/08/airtel-tanzania-launches-financing-scheme-airtel-money-agents/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle retiens-tu ?",
+      "voix": "Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi."
+    }
+  ]
+}
