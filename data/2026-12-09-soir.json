@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-09",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-flash-lite-latest",
+    "genere": "2026-12-09T16:25:05.904Z",
+    "sujets": [
+      "2026-12-09-soir-044",
+      "2026-12-09-soir-073",
+      "2026-12-09-soir-213",
+      "2026-12-09-soir-001"
+    ],
+    "titres": [
+      "Nano Banana 3 : Google veut vous faire oublier Photoshop avec cette nouveauté gratuite sur smartphone",
+      "Australie : TikTok condamné à une amende pour non-respect de la loi interdisant les réseaux sociaux aux moins de 16 ans",
+      "How people searched in new ways in 2026",
+      "We’re co-designing an AI research assistant for policymakers."
+    ]
+  },
+  "titreYoutube": "Google veut remplacer Photoshop sur ton smartphone et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Retouche tes",
+        "photos gratuitement",
+        "avec Google"
+      ],
+      "surligne": 2,
+      "voix": "Retouche tes photos gratuitement avec Google. C’est le Flash : quatre infos, une phrase chacune."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Google veut remplacer Photoshop sur ton smartphone",
+      "voix": "D’abord : Google propose une mise à jour de Gemini, son intelligence artificielle, qui permet désormais de retoucher des images gratuitement, selon Les Numériques, pour concurrencer des logiciels complexes comme Photoshop.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Mise à jour Gemini"
+        },
+        {
+          "icone": "photo",
+          "texte": "Retouche photo simplifiée"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Disponible sur smartphone"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "09/12",
+        "url": "https://www.lesnumeriques.com/telephone-portable/nano-banana-3-google-veut-vous-faire-oublier-photoshop-avec-cette-nouveaute-gratuite-sur-smartphone-n269437.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "TikTok sanctionné en Australie pour les mineurs",
+      "voix": "Ensuite : En Australie, TikTok, la célèbre application de vidéos courtes, a reçu une amende pour ne pas avoir respecté la loi qui interdit l'accès aux réseaux sociaux aux moins de 16 ans.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "TikTok visé en Australie"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Amende pour l'application"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Protection des mineurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "09/12",
+        "url": "https://www.lemonde.fr/pixels/article/2026/12/09/australie-tiktok-condamne-a-une-amende-pour-non-respect-de-la-loi-interdisant-les-reseaux-sociaux-aux-moins-de-16-ans_6819802_4408996.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Comment les gens utilisent Google en 2026",
+      "voix": "Autre info : Selon Google, les utilisateurs ont modifié leurs habitudes en 2026 en posant des questions plus longues, en utilisant des images pour chercher et en demandant de l'aide pour accomplir des tâches.",
+      "etapes": [
+        {
+          "icone": "search",
+          "texte": "Questions plus longues"
+        },
+        {
+          "icone": "eye",
+          "texte": "Recherches visuelles"
+        },
+        {
+          "icone": "sparkles",
+          "texte": "Aide aux tâches"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "Google",
+        "date": "09/12",
+        "url": "https://blog.google/products-and-platforms/products/search/search-ai-transformation-2026/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Google aide les décideurs sud-africains avec l'IA",
+      "voix": "Chez nous : Google, le géant américain de l'internet, développe avec des partenaires locaux un outil d'intelligence artificielle nommé Policy Compass pour aider les décideurs politiques en Afrique du Sud à tester leurs projets de lois.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Google crée une IA"
+        },
+        {
+          "icone": "map-pin",
+          "texte": "Test en Afrique du Sud"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Aide aux projets politiques"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "Google AI",
+        "date": "09/12",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "La plus importante ?",
+      "voix": "Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi."
+    }
+  ]
+}
