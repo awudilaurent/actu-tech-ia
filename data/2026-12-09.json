@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-09",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-09T01:50:58.855Z",
+    "sujets": [
+      "2026-12-09-020",
+      "2026-12-09-039",
+      "2026-12-09-152"
+    ],
+    "titres": [
+      "Anthropic bans using Claude to break widely used cryptography",
+      "GTA 6 est jouable sans console sur certaines télés Samsung",
+      "Télécoms : Sonatel acquiert 35 % de Comium Gambia et vise une prise de contrôle intégrale"
+    ]
+  },
+  "titreYoutube": "Anthropic renforce la sécurité de son IA | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Claude interdit",
+        "le piratage",
+        "informatique"
+      ],
+      "surligne": 2,
+      "voix": "Claude interdit le piratage informatique. C’est parti pour tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Anthropic renforce la sécurité de son IA",
+      "voix": "Première info : Anthropic, l'entreprise qui a créé l'assistant intelligent Claude, interdit désormais d'utiliser son outil pour trouver des failles dans les systèmes de sécurité informatique qui protègent nos données personnelles. Cette décision vise à empêcher que l'intelligence artificielle ne soit utilisée pour pirater des codes secrets, garantissant ainsi que les outils numériques restent sûrs pour tout le monde au quotidien.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Anthropic bloque son IA"
+        },
+        {
+          "icone": "lock",
+          "texte": "Sécurité informatique protégée"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Données mieux gardées"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Claude",
+        "date": "08/12",
+        "url": "https://claude.com/fr/changelog/cyber-safeguards-cryptanalysis",
+        "via": "Engadget",
+        "viaUrl": "https://www.engadget.com/2340314/anthropic-bans-using-claude-to-break-widely-used-cryptography/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Jouer à GTA 6 sans console, c'est possible",
+      "voix": "Deuxième info : Dès le 19 novembre, tu pourras jouer à GTA 6 sur tes consoles Xbox One ou Series X|S grâce au Xbox Cloud Gaming, le service de Microsoft qui permet de jouer en streaming.",
+      "etapes": [
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Lancement de GTA 6"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Jouer en streaming"
+        },
+        {
+          "icone": "device-desktop",
+          "texte": "Sur console ou TV"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "L'article mentionne que GTA 6 arrive sur Xbox Cloud Gaming le 19 novembre pour Xbox One et Series X|S, mais la mention des télés Samsung vient d'une confusion du résumé de Clubic non confirmée par la source officielle Xbox Wire."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "XBOX Wire",
+        "date": "08/12",
+        "url": "https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/",
+        "via": "Clubic",
+        "viaUrl": "https://www.clubic.com/actualite-643432-gta-6-jouable-sans-console-televiseurs-samsung-xbox-cloud-gaming.html"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 19,
+      "suffixe": "novembre",
+      "voix": "Selon Clubic, cette option est aussi annoncée sur certains téléviseurs Samsung récents, te permettant de profiter de ce jeu très attendu sans console.",
+      "info": 2,
+      "source": {
+        "nom": "XBOX Wire",
+        "date": "08/12",
+        "url": "https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/",
+        "via": "Clubic",
+        "viaUrl": "https://www.clubic.com/actualite-643432-gta-6-jouable-sans-console-televiseurs-samsung-xbox-cloud-gaming.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Sonatel s'implante davantage en Gambie",
+      "voix": "Troisième info, chez nous : Sonatel, l'opérateur de télécommunications sénégalais dirigé par Brelotte Ba, vient d'acheter 35 % des parts de Comium Gambia, une société qui fournit des services de téléphonie et d'internet en Gambie.",
+      "etapes": [
+        {
+          "icone": "antenna-bars-5",
+          "texte": "Sonatel achète des parts"
+        },
+        {
+          "icone": "map-pin",
+          "texte": "Expansion en Gambie"
+        },
+        {
+          "icone": "target",
+          "texte": "Vers un contrôle total"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Financial Afrik",
+        "date": "08/12",
+        "url": "https://www.financialafrik.com/2026/12/08/telecoms-sonatel-acquiert-35-de-comium-gambia-et-vise-une-prise-de-controle-integrale/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 35,
+      "suffixe": "pour cent",
+      "voix": "Cette opération, réalisée avec le gestionnaire Monty Mobile, marque une nouvelle étape dans l'expansion du groupe sénégalais en Afrique de l'Ouest, avec l'objectif affiché de prendre le contrôle total de l'entreprise gambienne.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Financial Afrik",
+        "date": "08/12",
+        "url": "https://www.financialafrik.com/2026/12/08/telecoms-sonatel-acquiert-35-de-comium-gambia-et-vise-une-prise-de-controle-integrale/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle te concerne ?",
+      "voix": "Laquelle de ces infos te concerne le plus ? Réponds en commentaire, et abonne-toi pour la suite."
+    }
+  ]
+}
