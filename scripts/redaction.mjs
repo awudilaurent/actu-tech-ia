@@ -199,7 +199,9 @@ const nomsSources = (it) => [it.primaire?.nom, it.source].filter(Boolean).map((n
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
 Si tu cites la source, écris exactement ${nomsSources(it)}.
 Titre : ${it.titre}
-Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}${it.consigneRetouche ? `
+Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}${it.divertissant ? `
+
+Cette info est là pour divertir : ton léger, amusé et complice, comme si tu la racontais à un ami ; l'accroche doit faire sourire ou surprendre. Reste exact : pas d'invention ni d'exagération.` : ''}${it.consigneRetouche ? `
 
 ATTENTION : une première version de cette info a été refusée par le rédacteur en chef. Sa remarque : « ${it.consigneRetouche} ».
 Réécris en corrigeant ce point : plus clair, plus complet, exact, compréhensible sans lire l'article.` : ''}

@@ -56,5 +56,12 @@
   {"nom": "Numérique (gouvernement français)", "url": "https://www.numerique.gouv.fr/actualites/rss/", "langue": "fr", "officiel": true},
   {"nom": "CNIL", "url": "https://www.cnil.fr/fr/rss.xml", "langue": "fr", "officiel": true},
   {"nom": "Arcom", "url": "https://www.arcom.fr/rss.xml", "langue": "fr", "officiel": true},
-  {"nom": "Commission européenne (numérique)", "url": "https://digital-strategy.ec.europa.eu/en/rss.xml", "langue": "en", "officiel": true}
+  {"nom": "Commission européenne (numérique)", "url": "https://digital-strategy.ec.europa.eu/en/rss.xml", "langue": "en", "officiel": true},
+  {"nom": "Gizmodo FR", "url": "https://www.gizmodo.fr/feed", "langue": "fr", "fun": true},
+  {"nom": "Begeek", "url": "https://www.begeek.fr/feed", "langue": "fr", "fun": true},
+  {"nom": "Les Numériques Insolite", "url": "https://www.lesnumeriques.com/insolite/rss.xml", "langue": "fr", "fun": true},
+  {"nom": "Jeuxvideo.com", "url": "https://www.jeuxvideo.com/rss/rss-news.xml", "langue": "fr", "fun": true},
+  {"nom": "Futura Tech", "url": "https://www.futura-sciences.com/rss/high-tech/actualites.xml", "langue": "fr", "fun": true},
+  {"nom": "Numerama Sciences", "url": "https://www.numerama.com/sciences/feed/", "langue": "fr", "fun": true},
+  {"nom": "Space.com", "url": "https://www.space.com/feeds/all", "langue": "en", "fun": true}
 ]

@@ -74,7 +74,7 @@ const lireFlux = async (f) => {
       const quand = new Date(texte(it.pubDate ?? it.published ?? it.updated ?? it['dc:date']));
       const tout = `${titre} ${resume}`;
       return {
-        titre, resume, lien, source: f.nom, langue: f.langue, ...(f.officiel ? {officiel: true} : {}),
+        titre, resume, lien, source: f.nom, langue: f.langue, ...(f.officiel ? {officiel: true} : {}), ...(f.fun ? {fun: true} : {}),
         date: Number.isNaN(quand.getTime()) ? null : quand.toISOString(),
         afrique: !!f.afrique || MOTS_AFRIQUE.test(tout),
         afriqueTexte: MOTS_AFRIQUE.test(tout), // l'info parle de l'Afrique (et pas seulement : publiée par un média africain)
@@ -115,7 +115,7 @@ const {selection, infos} = choisirSujets(items, {...{
   matin: {recents},
   choc: {zoom: true, choc: true, exclure, recents, frais: 1.5},
   midi: {zoom: true, exclure, recents, frais: 2},
-  soir: {nbTech: 3, nbAfrique: 1, exclure, recents, frais: 2},
+  soir: {nbTech: 3, nbAfrique: 1, nbFun: 2, exclure, recents, frais: 2},
 }[EDITION], divertissant: process.argv.includes('--divertissant') || config.divertissant === true});
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 // Rattachement prudent : même groupe ET au moins 2 mots-clés communs dont un « rare » (pas un nom à la mode ce jour-là,
