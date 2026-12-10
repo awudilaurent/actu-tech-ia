@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-10",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-10T05:21:25.964Z",
+    "sujets": [
+      "2026-12-10-201",
+      "2026-12-10-123",
+      "2026-12-10-148"
+    ],
+    "titres": [
+      "L'agent de Meta arrive sur les sites marchands français sans toujours se signaler",
+      "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
+      "Afrique de l’ Est : La CAE lance 2 stratégies consacrées à la transformation numérique et à l’IA"
+    ]
+  },
+  "titreYoutube": "Meta lance son IA sur les sites marchands | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "L'IA de",
+        "Meta s'invite",
+        "dans tes",
+        "achats"
+      ],
+      "surligne": 2,
+      "voix": "L'IA de Meta s'invite dans tes achats. Voici ce qu’il fallait retenir aujourd’hui en tech."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Meta lance son IA sur les sites marchands",
+      "voix": "Première info : Meta, le géant américain derrière Facebook, a lancé Muse, son assistant intelligent, sur plusieurs sites de vente en France comme Carrefour ou la Fnac, selon ActuIA.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Lancement de l'IA Muse"
+        },
+        {
+          "icone": "shopping-cart",
+          "texte": "Présence sur sites marchands"
+        },
+        {
+          "icone": "eye",
+          "texte": "Arrivée parfois invisible"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "ActuIA",
+        "date": "09/12",
+        "url": "https://www.actuia.com/actualite/lagent-de-meta-arrive-sur-les-sites-marchands-francais-sans-toujours-se-signaler/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 4.6,
+      "suffixe": "fois plus de trafic",
+      "voix": "Cette intelligence artificielle, capable d'aider aux achats, serait arrivée sur ces plateformes sans toujours prévenir clairement les utilisateurs, selon ActuIA.",
+      "info": 1,
+      "source": {
+        "nom": "ActuIA",
+        "date": "09/12",
+        "url": "https://www.actuia.com/actualite/lagent-de-meta-arrive-sur-les-sites-marchands-francais-sans-toujours-se-signaler/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Google et Cancer Research UK s'allient pour la science",
+      "voix": "Deuxième info : Selon Google, Google DeepMind, sa branche spécialisée dans l'intelligence artificielle, s'associe à Cancer Research UK, une organisation britannique de lutte contre le cancer, pour créer une bourse de recherche en science des données. Ce programme vise à développer des outils d'intelligence artificielle capables d'agir de manière autonome pour aider les chercheurs à mieux comprendre et traiter les cancers, accélérant ainsi les découvertes médicales.",
+      "etapes": [
+        {
+          "icone": "heart-handshake",
+          "texte": "Partenariat Google et recherche"
+        },
+        {
+          "icone": "microscope",
+          "texte": "Étude contre le cancer"
+        },
+        {
+          "icone": "robot",
+          "texte": "Création d'outils intelligents"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Google",
+        "date": "09/12",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "La CAE booste le numérique et l'IA",
+      "voix": "Troisième info, chez nous : La Communauté de l'Afrique de l'Est, qui regroupe huit pays de la région, a lancé deux nouvelles stratégies pour accélérer la transformation numérique et l'usage de l'intelligence artificielle. Selon Digital Business Africa, ce plan vise à faciliter le commerce en ligne, les paiements électroniques et l'accès aux services publics pour simplifier le quotidien des citoyens.",
+      "etapes": [
+        {
+          "icone": "users",
+          "texte": "Huit pays réunis"
+        },
+        {
+          "icone": "robot",
+          "texte": "Stratégie IA lancée"
+        },
+        {
+          "icone": "shopping-cart",
+          "texte": "Services en ligne facilités"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "09/12",
+        "url": "https://www.digitalbusiness.africa/afrique-de-l-est-la-cae-lance-2-strategies-consacrees-a-la-transformation-numerique-et-a-lia/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Une info à ajouter ?",
+      "voix": "Tu as vu passer une autre info tech aujourd’hui ? Partage-la en commentaire, et abonne-toi."
+    }
+  ]
+}
