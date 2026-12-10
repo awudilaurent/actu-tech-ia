@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-10",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemma3:4b",
+    "verificateur": "qwen2.5:3b",
+    "genere": "2026-12-10T16:39:22.246Z",
+    "sujets": [
+      "2026-12-10-soir-052",
+      "2026-12-10-soir-156",
+      "2026-12-10-soir-104",
+      "2026-12-10-soir-146"
+    ],
+    "titres": [
+      "DeepSeek vise une IPO à 250 milliards de dollars pour la mi-2027",
+      "Cybersécurité : la CNIL met en demeure la direction générale des finances publiques (DGFIP)",
+      "Tesla Supercharging veterans raise $20M to power EVs, robotaxis and AI data centers",
+      "Afrique du Sud : Vodacom mobilise 844,3 millions de rands pour renforcer son réseau 4G et 5G"
+    ]
+  },
+  "titreYoutube": "DeepSeek vise une introduction en Bourse géante et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Une entrée",
+        "en Bourse",
+        "record pour",
+        "DeepSeek"
+      ],
+      "surligne": 2,
+      "voix": "Une entrée en Bourse record pour DeepSeek. Ton Flash : quatre infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "DeepSeek vise une introduction en Bourse géante",
+      "voix": "D’abord : Selon Clubic, la start-up chinoise DeepSeek, spécialiste de l'intelligence artificielle, viserait une entrée en Bourse estimée à 250 milliards de dollars pour l'année prochaine.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "DeepSeek vise la Bourse"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Prévu pour mi-2027"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Montant record annoncé"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La source indique une IPO l'annee prochaine (2026), pas en mi-2027."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Clubic",
+        "date": "10/12",
+        "url": "https://www.clubic.com/actualite-643831-deepseek-vise-une-ipo-a-250-milliards-de-dollars-mi-2027.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "La CNIL met en demeure le service des impôts",
+      "voix": "Ensuite : La CNIL, le gendarme français de la protection des données, met publiquement en demeure le ministère de l’action et des comptes publics après des violations de données.",
+      "etapes": [
+        {
+          "icone": "database",
+          "texte": "Violations de données"
+        },
+        {
+          "icone": "search",
+          "texte": "Enquête de la CNIL"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Mise en demeure"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La formulation 'Selon CNIL, la CNIL' est maladroite et comporte une répétition."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "CNIL",
+        "date": "10/12",
+        "url": "https://www.cnil.fr/fr/mise-en-demeure-dgfip"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des anciens de Tesla lèvent 20 millions de dollars",
+      "voix": "Autre info : Selon TechCrunch, des anciens de Tesla, le fabricant américain de voitures électriques, ont levé 20 millions de dollars pour créer Hubber, une jeune entreprise basée à Londres.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Une jeune entreprise londonienne"
+        },
+        {
+          "icone": "coins",
+          "texte": "Vingt millions levés"
+        },
+        {
+          "icone": "battery-charging",
+          "texte": "Recharge ultra-rapide"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "10/12",
+        "url": "https://techcrunch.com/2026/12/10/tesla-supercharging-veterans-raise-20m-to-power-evs-robotaxis-and-ai/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Vodacom investit massivement en 5G et 4G",
+      "voix": "Chez nous : Vodacom, l'opérateur télécoms sud-africain, va investir 844,3 millions de rands pour renforcer son réseau 4G et 5G. L'entreprise prévoit de construire 82 nouvelles antennes dans 31 villes du Gauteng méridional, en Afrique du Sud.",
+      "etapes": [
+        {
+          "icone": "antenna-bars-5",
+          "texte": "Antennes nouvelles"
+        },
+        {
+          "icone": "building",
+          "texte": "Déploiement en Gauteng"
+        },
+        {
+          "icone": "robot",
+          "texte": "Modernisation du réseau"
+        },
+        {
+          "icone": "world",
+          "texte": "Amélioration de la connexion"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "phrase1 : Vodacom, l'opérateur télécoms sud-africain, va dépenser 844,3 millions de rands pour améliorer son réseau. L'entreprise va construire 82 nouvelles antennes dans 31 villes du Gauteng méridional, en Afrique du Sud."
+        ]
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "10/12",
+        "url": "https://www.digitalbusiness.africa/afrique-du-sud-vodacom-mobilise-8443-millions-de-rands-pour-renforcer-son-reseau-4g-et-5g/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Une info oubliée ?",
+      "voix": "On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
