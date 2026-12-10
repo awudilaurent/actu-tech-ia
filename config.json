@@ -67,5 +67,6 @@
   "pause": [
     "choc",
     "midi"
-  ]
+  ],
+  "divertissant": true
 }

@@ -17,6 +17,9 @@ const PENALITE = /\b(test|tests|avis|comparatif|meilleur|meilleurs|meilleure|mei
 const GRAND_PUBLIC = /\b(PDG|CEO|patron|patronne|dirigeant\w*|fondat\w*|founder|président\w*|ministre|minister|gouvernement|rencontre\w*|sommet|summit|visite|meets?|accord|deal|partenariat|rach[eè]t\w*|acquisition|acquires?|lève|levée|raises?|milliards?|billion|investi\w*|interdi\w*|bans?|loi|law|régul\w*|procès|lawsuit|amende|fine[ds]?|condamn\w*|enquête|investigation|emplois?|jobs?|licenci\w*|layoffs?|arnaque\w*|fraude|scam|panne|outage|piratage|hack\w*|cyberattaque|prix|price|gratuit|free|abonnement|smartphone|WhatsApp|TikTok|Instagram|Facebook|YouTube|Starlink|mobile money|élève\w*|école|santé|agricult\w*)\b/i;
 // Ce qui amuse ou étonne le grand public : robots, insolite, records, jeux vidéo, films, espace, sport, animaux…
 export const DIVERTISSANT = /(?<![\p{L}\d])(insolite|étonnant\p{L}*|incroyable\p{L}*|bizarre\p{L}*|étrange\p{L}*|drôle\p{L}*|amusant\p{L}*|surprenant\p{L}*|viral\p{L}*|buzz|mèmes?|memes?|records?|robot\p{L}*|humanoïde\p{L}*|humanoid\p{L}*|weird|funny|strange|jeux? vidéo|video games?|gaming|gamers?|joueurs?|consoles?|PlayStation|PS5|Xbox|Nintendo|Switch 2|GTA|Fortnite|Minecraft|Pok[ée]mon|films?|movies?|Netflix|Disney|Marvel|Star Wars|musique|music|chansons?|concerts?|Spotify|fusées?|rockets?|Lune|Moon|astronautes?|astronauts?|NASA|drones?|voitures? volantes?|flying cars?|taxis? volants?|robotaxis?|animaux|animals?|chiens?|dogs?|football|Coupe du monde|World Cup|olympi\p{L}*|sports?|emojis?|selfies?|influenceu\p{L}*|youtubeu\p{L}*|streamers?|lunettes connectées|smart glasses|exosquelettes?|hologrammes?)(?![\p{L}\d])/iu;
+// Argent, procès, politique : même avec un robot ou un film dedans, ce n'est pas une info qui amuse
+// (et les bandes-annonces de séries : ce n'est plus de la tech)
+const SERIEUX = /(?<![\p{L}\d])(raises?|lève|levée|funding|financement|fonds|investi\p{L}*|milliards?|millions?|billion|procès|lawsuit|condamn\p{L}*|amende|licenci\p{L}*|layoffs?|morts?|décès|guerre|war|attentat|teaser|trailer|bande-annonce|saison|season|épisode|episode|séries?|salariés|jobs?|cuts?|emplois?)(?![\p{L}\d])/iu;
 const TECHNIQUE = /\b(API|SDK|developers?|d[ée]veloppeurs?|benchmarks?|framework|open[- ]weights?|fine-tun\w*|inference|VLM|LLMs?|embeddings?|tokens?)\b/i;
 const GRANDS_NOMS = /\b(openai|chatgpt|google|gemini|apple|iphone|meta|whatsapp|instagram|facebook|microsoft|copilot|nvidia|samsung|tesla|amazon|anthropic|claude|mistral|deepseek|tiktok|x\.com|elon musk|starlink|spacex|mtn|orange|safaricom|m-pesa|wave|jumia|airtel|huawei|xiaomi|intel|amd|qualcomm|arm|tsmc|youtube|netflix|spotify|uber|bolt)\b/i;
 
@@ -51,7 +54,7 @@ const similarite = (a, b) => {
 // dans une édition précédente du jour : leurs sujets sont écartés), frais (poids de la fraîcheur, plus fort pour midi et soir).
 // Entreprise principale d'un titre (pour ne pas en parler deux fois dans la même vidéo, ni tous les jours)
 const entreprise = (t) => (t.match(GRANDS_NOMS)?.[0] ?? '').toLowerCase().replace(/chatgpt/, 'openai').replace(/gemini/, 'google').replace(/whatsapp|instagram|facebook/, 'meta').replace(/copilot/, 'microsoft').replace(/iphone/, 'apple').replace(/claude/, 'anthropic').replace(/spacex|starlink|elon musk/, 'musk');
-export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], frais: poidsFrais = 1, divertissant = false} = {}) => {
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], frais: poidsFrais = 1, divertissant = false, nbFun = 1} = {}) => {
   // sujets des 2 jours d'avant : écartés ; entreprises dont on a déjà parlé récemment : moins prioritaires
   const motsRecents = recents.map(motsCles);
   const entreprisesRecentes = new Set([...recents, ...exclure].map(entreprise).filter(Boolean));
@@ -88,7 +91,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     if (TECHNIQUE.test(c.titre)) { note -= 2; raisons.push('trop technique pour le grand public'); }
     // ce qui parle à tout le monde : les dirigeants, les rencontres, l'argent, les lois, la vie quotidienne
     if (GRAND_PUBLIC.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('grand public'); }
-    if (divertissant && DIVERTISSANT.test(c.titre)) { note += 1.5; raisons.push('divertissant'); c.divertissant = true; }
+    if (divertissant && (c.fun || DIVERTISSANT.test(c.titre)) && !SERIEUX.test(c.titre)) { note += 2; raisons.push('divertissant'); c.divertissant = true; }
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
@@ -133,7 +136,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
   else {
     const tech = prendre((c) => !c.afrique && c.ia, 1);
     // une info divertissante (robot, jeu vidéo, espace, insolite…) à la place de la dernière info tech, si on en trouve une correcte
-    const fun = divertissant ? prendre((c) => !c.afrique && c.divertissant && c.note >= 1, 1) : [];
+    const fun = divertissant ? prendre((c) => !c.afrique && c.divertissant && c.note >= 1, Math.min(nbFun, nbTech - tech.length)) : [];
     tech.push(...prendre((c) => !c.afrique, nbTech - tech.length - fun.length), ...fun);
     const afrique = prendre((c) => c.afrique && c.afriqueTexte !== false, nbAfrique); // l'info doit parler de l'Afrique, pas seulement venir d'un média africain
     selection = [...tech, ...afrique];
