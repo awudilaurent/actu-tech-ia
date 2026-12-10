@@ -109,6 +109,7 @@ if (IMAGE) {
     description: `${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
+    apercuSec: Math.round((Math.min(CHOC ? 150 : 45, composition.durationInFrames - 1) / 30) * 10) / 10, // aperçu (changeable dans le Studio)
   }, null, 2));
   console.log(`✔ ${sortie} (image)`);
 } else if (args.includes('--apercu')) {
