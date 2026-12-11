@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "edition": "soir",
-  "statut": "a_valider",
+  "statut": "valide",
   "auto": {
     "modele": "gemini-3.1-flash-lite",
     "verificateur": "gemini-flash-latest",
