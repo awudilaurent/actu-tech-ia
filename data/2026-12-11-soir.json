@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-11",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-flash-latest",
+    "genere": "2026-12-11T16:23:22.956Z",
+    "sujets": [
+      "2026-12-11-soir-184",
+      "2026-12-11-soir-009",
+      "2026-12-11-soir-061",
+      "2026-12-11-soir-027"
+    ],
+    "titres": [
+      "2026 was a year for the film nerds",
+      "Il joue à GTA Vice City dans GTA 6 grâce à un iPhone virtualisé",
+      "Un cadeau de coureur à 99€ : ce casque de sport Shokz OpenRun, -29 % sur son prix conseillé chez Amazon",
+      "East Africa’s single digital market ambitions get €28 million European backing"
+    ]
+  },
+  "titreYoutube": "L'avenir du cinéma en question et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Le cinéma",
+        "est-il en",
+        "plein changement",
+        "?"
+      ],
+      "surligne": 2,
+      "voix": "Le cinéma est-il en plein changement ? L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'avenir du cinéma en question",
+      "voix": "D’abord : Selon The Verge, Hollywood traverse une période étrange où le regroupement des entreprises, les nouvelles habitudes de visionnage et l'intelligence artificielle menacent de transformer totalement notre façon de regarder des films.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Hollywood en pleine mutation"
+        },
+        {
+          "icone": "robot",
+          "texte": "L'IA s'invite partout"
+        },
+        {
+          "icone": "video",
+          "texte": "Le cinéma va changer"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "The Verge",
+        "date": "11/12",
+        "url": "https://www.theverge.com/entertainment/1048359/film-2026"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Jouer à un vieux jeu dans GTA 6",
+      "voix": "Ensuite : Un moddeur a réussi à faire tourner le vieux jeu GTA Vice City sur un faux iPhone virtuel dans le futur GTA 6, selon Frandroid.",
+      "etapes": [
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Moddeur modifie GTA 6"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "iPhone virtuel intégré"
+        },
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Vice City jouable"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La source indique iOS 27 (ce qui est fictif/futuriste) et non un iPhone virtuel standard, et le moddeur a fait tourner GTA Vice City dedans, ce qui n'est pas dit clairement dans la phrase 1."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Frandroid",
+        "date": "11/12",
+        "url": "https://www.frandroid.com/produits-android/3362357_il-joue-a-gta-vice-city-dans-gta-6-grace-a-un-iphone-virtualise"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Un casque de sport en promotion pour Noël",
+      "voix": "Autre info : Amazon propose le casque Shokz OpenRun, un appareil qui utilise la conduction osseuse pour diffuser le son, à 99 euros, soit une réduction de 29 % selon Clubic.",
+      "etapes": [
+        {
+          "icone": "shopping-cart",
+          "texte": "Amazon baisse ses prix"
+        },
+        {
+          "icone": "headset",
+          "texte": "Casque à conduction osseuse"
+        },
+        {
+          "icone": "bolt",
+          "texte": "Idéal pour courir"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "Clubic",
+        "date": "11/12",
+        "url": "https://www.clubic.com/bons-plans-643972-un-cadeau-de-coureur-a-99-ce-casque-de-sport-shokz-openrun--29-sur-son-prix-conseille-chez-amazon.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Un marché numérique unique pour l'Afrique de l'Est",
+      "voix": "Chez nous : La Communauté d'Afrique de l'Est, un groupe qui réunit plusieurs pays de la région, lance de nouveaux projets pour le numérique et l'intelligence artificielle avec l'aide de partenaires européens.",
+      "etapes": [
+        {
+          "icone": "map",
+          "texte": "Afrique de l'Est unie"
+        },
+        {
+          "icone": "coins",
+          "texte": "Soutien financier européen"
+        },
+        {
+          "icone": "robot",
+          "texte": "Projets IA et numérique"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "Africa Tech Summit",
+        "date": "11/12",
+        "url": "https://www.africatechsummit.com/nairobi/",
+        "via": "TechTrends Kenya",
+        "viaUrl": "https://techtrendske.co.ke/2026/12/11/eac-digital-transformation-ai-strategies-european-funding/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ta préférée ?",
+      "voix": "Ta préférée parmi ces infos ? Écris-la en commentaire, et rendez-vous au prochain Flash."
+    }
+  ]
+}
