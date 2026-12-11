@@ -16,10 +16,21 @@ const PENALITE = /\b(test|tests|avis|comparatif|meilleur|meilleurs|meilleure|mei
 // Sujets pour développeurs : intéressants, mais pas pour le grand public
 const GRAND_PUBLIC = /\b(PDG|CEO|patron|patronne|dirigeant\w*|fondat\w*|founder|président\w*|ministre|minister|gouvernement|rencontre\w*|sommet|summit|visite|meets?|accord|deal|partenariat|rach[eè]t\w*|acquisition|acquires?|lève|levée|raises?|milliards?|billion|investi\w*|interdi\w*|bans?|loi|law|régul\w*|procès|lawsuit|amende|fine[ds]?|condamn\w*|enquête|investigation|emplois?|jobs?|licenci\w*|layoffs?|arnaque\w*|fraude|scam|panne|outage|piratage|hack\w*|cyberattaque|prix|price|gratuit|free|abonnement|smartphone|WhatsApp|TikTok|Instagram|Facebook|YouTube|Starlink|mobile money|élève\w*|école|santé|agricult\w*)\b/i;
 // Ce qui amuse ou étonne le grand public : robots, insolite, records, jeux vidéo, films, espace, sport, animaux…
-export const DIVERTISSANT = /(?<![\p{L}\d])(insolite|étonnant\p{L}*|incroyable\p{L}*|bizarre\p{L}*|étrange\p{L}*|drôle\p{L}*|amusant\p{L}*|surprenant\p{L}*|viral\p{L}*|buzz|mèmes?|memes?|records?|robot\p{L}*|humanoïde\p{L}*|humanoid\p{L}*|weird|funny|strange|jeux? vidéo|video games?|gaming|gamers?|joueurs?|consoles?|PlayStation|PS5|Xbox|Nintendo|Switch 2|GTA|Fortnite|Minecraft|Pok[ée]mon|films?|movies?|Netflix|Disney|Marvel|Star Wars|musique|music|chansons?|concerts?|Spotify|fusées?|rockets?|Lune|Moon|astronautes?|astronauts?|NASA|drones?|voitures? volantes?|flying cars?|taxis? volants?|robotaxis?|animaux|animals?|chiens?|dogs?|football|Coupe du monde|World Cup|olympi\p{L}*|sports?|emojis?|selfies?|influenceu\p{L}*|youtubeu\p{L}*|streamers?|lunettes connectées|smart glasses|exosquelettes?|hologrammes?)(?![\p{L}\d])/iu;
+export const DIVERTISSANT = /(?<![\p{L}\d])(insolite|étonnant\p{L}*|incroyable\p{L}*|bizarre\p{L}*|étrange\p{L}*|drôle\p{L}*|amusant\p{L}*|surprenant\p{L}*|viral\p{L}*|buzz|mèmes?|memes?|records?|robot\p{L}*|humanoïde\p{L}*|humanoid\p{L}*|weird|funny|strange|jeux? vidéo|video games?|gaming|gamers?|joueurs?|consoles?|PlayStation|PS5|Xbox|Nintendo|Switch 2|GTA|Fortnite|Minecraft|Pok[ée]mon|films?|movies?|Netflix|Disney|Marvel|Star Wars|musique|music|chansons?|concerts?|Spotify|fusées?|rockets?|Lune|Moon|astronautes?|astronauts?|NASA|drones?|voitures? volantes?|flying cars?|taxis? volants?|robotaxis?|animaux|animals?|chiens?|dogs?|football|Coupe du monde|World Cup|olympi\p{L}*|sports?|emojis?|selfies?|influenceu\p{L}*|youtubeu\p{L}*|streamers?|lunettes connectées|smart glasses|exosquelettes?|hologrammes?|découverte|découvrent|découvert|planètes?|planets?|galaxies?|astéroïdes?|asteroids?|comètes?|comets?|exoplanètes?|trou noir|black holes?|éclipses?|aurores?|dinosaures?|dinosaurs?|fossiles?|fossils?|préhistori\p{L}*|cerveau|brain|sommeil|sleep|insectes?|océans?|requins?|sharks?|baleines?|whales?|volcans?|Lego|Barbie|Noël|Christmas|Père Noël|Santa|pizza|chocolat|café|coffee|gadgets?|inventions?|inventeurs?|inventors?|prototypes?|vélos?|trottinettes?|avions?|planes?|sous-marins?|montres? connectées?|smartwatch\p{L}*|chatons?|kittens?|perroquets?|singes?|ovnis?|UFOs?|extraterrestres?|aliens?|mystère\p{L}*|mysterious|hilarant\p{L}*|hilarious|génial\p{L}*|insolites?|fou rire)(?![\p{L}\d])/iu;
 // Argent, procès, politique : même avec un robot ou un film dedans, ce n'est pas une info qui amuse
 // (et les bandes-annonces de séries : ce n'est plus de la tech)
-const SERIEUX = /(?<![\p{L}\d])(raises?|lève|levée|funding|financement|fonds|investi\p{L}*|milliards?|millions?|billion|procès|lawsuit|condamn\p{L}*|amende|licenci\p{L}*|layoffs?|morts?|décès|guerre|war|attentat|teaser|trailer|bande-annonce|saison|season|épisode|episode|séries?|salariés|jobs?|cuts?|emplois?)(?![\p{L}\d])/iu;
+const SERIEUX = /(?<![\p{L}\d])(raises?|lève|levée|funding|financement|fonds|investi\p{L}*|milliards?|millions?|billion|procès|lawsuit|condamn\p{L}*|amende|licenci\p{L}*|layoffs?|morts?|décès|guerre|war|attentat|teaser|trailer|bande-annonce|saison|season|épisode|episode|séries?|salariés|jobs?|cuts?|emplois?|interdi\p{L}*|bans?|maladies?|cancers?|leucémie|vaccin\p{L}*|polio|virus|épidémie|patients?|malades?|fuites?|breach\p{L}*|exposed|piratage|hack\p{L}*|god mode|enquêtes?|investigations?|probes?|immigration|police|arrest\p{L}*|prison|victimes?|victims?|accidents?|crash\p{L}*|incendies?|séismes?)(?![\p{L}\d])/iu;
+// Politique, élections, conflits : pas le sujet d'une chaîne tech
+const POLITIQUE = /(?<![\p{L}\d])(élections?|électora\p{L}*|législatives|présidentielles?|opposition|coup d'État|putsch|junte|armée|militaires?|rebelles?|Haftar|alliance russe|guerre|war|conflit|sanctions)(?![\p{L}\d])/iu;
+// Les nouveautés qu'un utilisateur ordinaire peut essayer : nouvelle appli, nouvelle fonction, nouveau service, mise à jour
+export const NOUVEAUTE = /(?<![\p{L}\d])(lance|lancent|lancement|dévoile|dévoilent|présente|débarque|débarquent|arrive|arrivent|disponibles?|nouvelles? fonctions?|nouvelles? fonctionnalités?|nouveautés?|mise à jour|nouvelle version|nouvel? outil|nouvelle appli\p{L}*|sort|sortie|launch\p{L}*|unveil\p{L}*|introduc\p{L}*|rolls? out|rolling out|now available|new features?|new app|update[sd]?|releases?|released|debuts?|gets?|adds?)(?![\p{L}\d])/iu;
+// Les outils d'IA que le grand public utilise vraiment
+export const OUTILS_GRAND_PUBLIC = /(?<![\p{L}\d])(ChatGPT|Claude|Gemini|Copilot|Meta AI|Grok|Perplexity|Le Chat|Sora|Veo|NotebookLM|Midjourney|DALL-E|Siri|Alexa|Apple Intelligence|Galaxy AI|WhatsApp|Instagram|TikTok|YouTube|Google Photos|Gmail|Google Maps|Android|iPhone|Chrome|Canva|CapCut|Spotify|Duolingo|Snapchat|Telegram)(?![\p{L}\d])/iu;
+// Afrique « vivante » : innovation, jeunes, applis, école, santé… plutôt que des rachats et des financements
+export const AFRIQUE_VIVANTE = /(?<![\p{L}\d])(innov\p{L}*|invent\p{L}*|jeunes?|étudiant\p{L}*|students?|startups?|start-ups?|applis?|applications?|apps?|robot\p{L}*|drones?|satellites?|IA|AI|école\p{L}*|schools?|santé|health|hôpita\p{L}*|agricult\p{L}*|farmers?|solaire|solar|énergie|energy|records?|premi[eè]re?s?|first|lance\p{L}*|launch\p{L}*|gratuit\p{L}*|free|femmes?|women|hackathon|concours|prix|award\p{L}*|smartphones?|internet|connexion|Starlink|mobile money|cinéma|musique|music|gaming|jeux? vidéo|créat\p{L}*|creators?|influenceu\p{L}*|monétis\p{L}*|réseaux sociaux|TikTok|YouTube|WhatsApp|Facebook|Instagram)(?![\p{L}\d])/iu;
+// Les grands assistants d'IA : leurs nouveautés touchent le plus de monde
+const GRANDS_ASSISTANTS = /(?<![\p{L}\d])(ChatGPT|Claude|Gemini|Copilot|Meta AI|Grok|Le Chat|Mistral|Perplexity|Siri|Alexa|Apple Intelligence|Galaxy AI|Sora|Veo|NotebookLM)(?![\p{L}\d])/iu;
+const AFFAIRES = /(?<![\p{L}\d])(facility|financement|levée|lève|raises?|secures?|acquiert|acquisition|rachat|rach[eè]te|résultats|chiffre d'affaires|bénéfices?|dividendes?|obligat\p{L}*|bonds?|fusion|merger|actionna\p{L}*|shareholders?|capital|IPO|Bourse|licence|appel d'offres)(?![\p{L}\d])/iu;
 const TECHNIQUE = /\b(API|SDK|developers?|d[ée]veloppeurs?|benchmarks?|framework|open[- ]weights?|fine-tun\w*|inference|VLM|LLMs?|embeddings?|tokens?)\b/i;
 const GRANDS_NOMS = /\b(openai|chatgpt|google|gemini|apple|iphone|meta|whatsapp|instagram|facebook|microsoft|copilot|nvidia|samsung|tesla|amazon|anthropic|claude|mistral|deepseek|tiktok|x\.com|elon musk|starlink|spacex|mtn|orange|safaricom|m-pesa|wave|jumia|airtel|huawei|xiaomi|intel|amd|qualcomm|arm|tsmc|youtube|netflix|spotify|uber|bolt)\b/i;
 
@@ -91,7 +102,13 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     if (TECHNIQUE.test(c.titre)) { note -= 2; raisons.push('trop technique pour le grand public'); }
     // ce qui parle à tout le monde : les dirigeants, les rencontres, l'argent, les lois, la vie quotidienne
     if (GRAND_PUBLIC.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('grand public'); }
-    if (divertissant && (c.fun || DIVERTISSANT.test(c.titre)) && !SERIEUX.test(c.titre)) { note += 2; raisons.push('divertissant'); c.divertissant = true; }
+    // le titre doit vraiment amuser ou étonner ; venir d'un média « insolite / sciences » donne un petit plus
+    if (divertissant && DIVERTISSANT.test(c.titre) && !SERIEUX.test(`${c.titre} ${c.resume ?? ''}`.slice(0, 300))) { note += c.fun ? 3 : 2; raisons.push('divertissant'); c.divertissant = true; }
+    if (POLITIQUE.test(c.titre)) { note -= 4; raisons.push('politique'); }
+    // IA : une nouveauté que chacun peut essayer passe avant les affaires d'entreprises
+    if (c.ia && NOUVEAUTE.test(c.titre)) { note += 2.5; raisons.push('nouveauté'); c.nouveaute = true; if (OUTILS_GRAND_PUBLIC.test(c.titre)) { note += 2; raisons.push('outil grand public'); } if (GRANDS_ASSISTANTS.test(c.titre)) { note += 1.5; raisons.push('grand assistant d’IA'); } }
+    if (c.afrique && AFRIQUE_VIVANTE.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('Afrique : innovation, vie quotidienne'); }
+    if (AFFAIRES.test(c.titre)) { note -= 1.5; raisons.push('affaires (financement, rachat)'); }
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
@@ -108,7 +125,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     // L'info choc : un chiffre marquant ou un fait qui frappe, de préférence
     if (choc && /\d/.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('chiffre marquant'); }
     if (zoom) { if ((c.resume ?? '').length >= 180) { note += 1.5; raisons.push('assez de matière pour un zoom'); } else note -= 2; }
-    return {...c, note: Math.round(note * 10) / 10, raisons, divertissant: c.divertissant === true};
+    return {...c, note: Math.round(note * 10) / 10, raisons, divertissant: c.divertissant === true, nouveaute: c.nouveaute === true};
   });
 
   // Dans chaque groupe, on garde le meilleur représentant (de préférence en français)
@@ -142,6 +159,6 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     selection = [...tech, ...afrique];
   }
 
-  const infos = new Map(notes.map((n) => [n.id, {note: n.note, raisons: n.raisons, nbSources: n.nbSources, groupe: n.groupe, ...(n.divertissant ? {divertissant: true} : {})}]));
+  const infos = new Map(notes.map((n) => [n.id, {note: n.note, raisons: n.raisons, nbSources: n.nbSources, groupe: n.groupe, ...(n.divertissant ? {divertissant: true} : {}), ...(n.nouveaute ? {nouveaute: true} : {})}]));
   return {selection: selection.map((s) => s.id), infos};
 };
