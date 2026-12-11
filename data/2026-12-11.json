@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-11",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-11T08:00:05.503Z",
+    "sujets": [
+      "2026-12-11-137",
+      "2026-12-11-068",
+      "2026-12-11-008"
+    ],
+    "titres": [
+      "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+      "The Game Awards 2026 : GTA 6 sacré Jeu de l’Année, le savoir-faire de Rockstar Games salué",
+      "Rachat d’IHS Towers : MTN obtient le feu vert du Tribunal de la concurrence sud-africain"
+    ]
+  },
+  "titreYoutube": "Nvidia veut mieux contrôler ses puces IA | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Nvidia renforce",
+        "le contrôle",
+        "de ses",
+        "puces"
+      ],
+      "surligne": 2,
+      "voix": "Nvidia renforce le contrôle de ses puces. Trois infos tech, en une minute."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Nvidia veut mieux contrôler ses puces IA",
+      "voix": "Première info : Jensen Huang, le patron de Nvidia, le fabricant américain des puces qui font tourner l'intelligence artificielle, annonce que son entreprise va garder la propriété des systèmes informatiques fournis aux fournisseurs de cloud régionaux. Selon The Verge, cette décision vise à empêcher la contrebande de ces composants très puissants, en réponse aux inquiétudes sur le détournement de cette technologie sensible vers des zones sous restrictions.",
+      "etapes": [
+        {
+          "icone": "cpu",
+          "texte": "Nvidia fabrique des puces"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Contrôle des systèmes cloud"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Lutte contre la contrebande"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "The Verge",
+        "date": "10/12",
+        "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "GTA 6 sacré meilleur jeu de l'année 2026",
+      "voix": "Deuxième info : GTA 6, le célèbre jeu vidéo d'action de Rockstar Games, a tout raflé lors des Game Awards 2026, la grande cérémonie qui récompense chaque année les meilleures créations du secteur. Selon Begeek, le titre a remporté neuf prix au total, confirmant son immense succès auprès du public et des critiques seulement quelques semaines après sa sortie officielle dans le monde.",
+      "etapes": [
+        {
+          "icone": "trophy",
+          "texte": "GTA 6 sacré vainqueur"
+        },
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Succès pour Rockstar Games"
+        },
+        {
+          "icone": "news",
+          "texte": "Grandes annonces du secteur"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Begeek",
+        "date": "11/12",
+        "url": "https://www.begeek.fr/the-game-awards-2026-gta-6-sacre-jeu-de-lannee-le-savoir-faire-de-rockstar-games-salue-444065"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "MTN autorisé à racheter IHS Towers",
+      "voix": "Troisième info, chez nous : MTN, le géant africain des télécoms, a reçu l'autorisation du Tribunal de la concurrence sud-africain pour racheter les parts qu'il ne possède pas encore dans IHS Towers, une entreprise spécialisée dans les tours de télécommunication.",
+      "etapes": [
+        {
+          "icone": "antenna-bars-5",
+          "texte": "MTN veut racheter IHS"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Le tribunal valide l'opération"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Date limite proche"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "11/12",
+        "url": "https://www.socialnetlink.org/2026/12/11/mtn-ihs-towers-feu-vert-tribunal-concurrence/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 17,
+      "suffixe": "décembre",
+      "voix": "Cette décision intervient juste avant la date limite du 17 décembre, permettant ainsi à MTN de finaliser cette opération stratégique pour renforcer son contrôle sur ses infrastructures réseau selon Socialnetlink.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "11/12",
+        "url": "https://www.socialnetlink.org/2026/12/11/mtn-ihs-towers-feu-vert-tribunal-concurrence/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ton coup de cœur du jour ?",
+      "voix": "Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et abonne-toi."
+    }
+  ]
+}
