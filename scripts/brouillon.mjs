@@ -9,6 +9,7 @@ import path from 'node:path';
 import {choisirSujets, motsCles} from './selection.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
+const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
 const args = process.argv.slice(2);
 const opt = (nom, defaut) => (args.includes(nom) ? args[args.indexOf(nom) + 1] : defaut);
 const date = opt('--date', new Date().toISOString().slice(0, 10));
