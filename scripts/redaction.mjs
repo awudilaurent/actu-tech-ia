@@ -167,7 +167,7 @@ const SCHEMA = {
 if (ZOOM) {
   Object.assign(SCHEMA.properties, {pourquoi: {type: 'string'}, pour_toi: {type: 'string'}, points: {type: 'array', items: {type: 'string'}}});
   SCHEMA.required.push('pourquoi', 'pour_toi', 'points');
-  if (POUR_TOI) { SCHEMA.properties.conseil = {type: 'string'}; SCHEMA.required.push('conseil'); }
+  if (POUR_TOI) { Object.assign(SCHEMA.properties, {conseil: {type: 'string'}, question_fin: {type: 'string'}}); SCHEMA.required.push('conseil', 'question_fin'); }
 }
 if (CHOC) {
   Object.assign(SCHEMA.properties, {phrase_choc: {type: 'string'}, mot_cle: {type: 'string'}, contexte: {type: 'string'}});
@@ -229,7 +229,8 @@ Cette info sera expliquée EN PROFONDEUR (format « Le Zoom »). Ajoute aussi :
 Format « Ce que ça change pour toi » : raconte l'info depuis la vie du spectateur (son téléphone, son argent, son travail, sa sécurité, ses études).
 - "titre_ecran" et "accroche" lui parlent directement avec « tu » ou « ton » et disent ce qui le concerne (ex. « Ton WhatsApp peut être espionné », « Cette IA gratuite écrit ton CV ») ; reste exact, sans exagérer ;
 - "pour_toi" est OBLIGATOIRE ici : ce que ça change concrètement pour lui, 10 à 24 mots, au conditionnel si l'article ne l'affirme pas ;
-- "conseil" : UNE chose simple qu'il peut faire dès aujourd'hui (essayer l'outil, vérifier un réglage, se méfier d'un message…), 8 à 22 mots, à l'impératif avec « tu ». Conseil de bon sens uniquement : aucun fait, chiffre ou fonction qui n'est pas dans l'article.` : ''}${FLASH ? `
+- "conseil" : UNE chose simple qu'il peut faire dès aujourd'hui (essayer l'outil, vérifier un réglage, se méfier d'un message…), 8 à 22 mots, à l'impératif avec « tu ». Conseil de bon sens uniquement : aucun fait, chiffre ou fonction qui n'est pas dans l'article.
+- "question_fin" : la question posée au spectateur à la fin, 5 à 12 mots, avec « tu », réaliste et adaptée au sujet, à laquelle il peut répondre facilement en commentaire (ex. pour une arnaque : « Tu as déjà reçu ce genre de message ? » ; pour un outil : « Tu vas l'essayer ? » ; pour l'emploi : « Ton métier est-il concerné ? »).` : ''}${FLASH ? `
 Format « Flash » : phrase1 doit se suffire à elle-même et se comprendre sans rien d'autre (15 à 32 mots), tout l'essentiel en une phrase claire.` : ''}${CHOC ? `
 Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info choc »). Ajoute aussi :
 - "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, qui dit QUI fait ou découvre QUOI (nomme l'entreprise, la personne ou l'organisme),
@@ -619,7 +620,7 @@ if (multiRetouche) {
       scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: [quoi, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
     }
     if (POUR_TOI) scenes.push({gabarit: 'pointsCles', titre: 'Ce que ça change pour toi', points: r.points,
-      voix: [r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : `Pourquoi c’est important ? ${point(r.pourquoi)}`, r.conseil ? `Mon conseil : ${point(r.conseil)}` : ''].filter(Boolean).join(' '), ...c});
+      voix: [r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : `Pourquoi c’est important ? ${point(r.pourquoi)}`, r.conseil ? `Mon conseil : ${point(r.conseil.charAt(0).toLowerCase() + r.conseil.slice(1))}` : ''].filter(Boolean).join(' '), ...c});
     else scenes.push({gabarit: 'pointsCles', titre: 'Pourquoi c’est important', points: r.points,
       voix: [`Pourquoi c’est important ? ${point(r.pourquoi)}`, r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : ''].filter(Boolean).join(' '), ...c});
     FINS = [
@@ -629,9 +630,10 @@ if (multiRetouche) {
       ['Le prochain Zoom ?', 'Sur quelle info tu veux qu’on zoome la prochaine fois ? Propose-la en commentaire.'],
       ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom.'],
     ];
-    if (POUR_TOI) FINS = [
-      ['Tu l’as déjà essayé ?', 'Et toi, tu l’as déjà vécu ou essayé ? Raconte-le en commentaire, et abonne-toi pour la prochaine.'],
-      ['Ça te concerne ?', 'Ça te concerne ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.'],
+    // la question de fin est écrite pour le sujet (une arnaque ne s'« essaie » pas) ; sinon question générale
+    const q = POUR_TOI && nettoyer(r.question_fin ?? '').replace(/\s*\?*$/, ' ?');
+    if (POUR_TOI && q && mots(q) >= 4 && mots(q) <= 14) FINS = [[q, `${q} Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.`]];
+    else if (POUR_TOI) FINS = [      ['Ça te concerne ?', 'Ça te concerne ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.'],
       ['Tu savais ?', 'Tu le savais déjà ? Réponds en commentaire, et abonne-toi : chaque jour, une info qui te concerne.'],
     ];
     titreYoutube = titreYt(r.titre_ecran, POUR_TOI ? ' | Tech en 60' : ' | Le Zoom');
