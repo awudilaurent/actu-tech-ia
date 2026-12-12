@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-12",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-12T05:21:19.909Z",
+    "sujets": [
+      "2026-12-12-042",
+      "2026-12-12-364",
+      "2026-12-12-009"
+    ],
+    "titres": [
+      "OpenAI corrige le tir en urgence avec GPT-6.3 Astra : quotas triplés dans ChatGPT, analyse vidéo native et prix cassé face à Claude",
+      "Notre sélection de 11 livres pour faire plaisir à Noël",
+      "African technology innovation is ahead of global investor expectations, says veteran technology investor"
+    ]
+  },
+  "titreYoutube": "OpenAI lance GPT-6.3 Astra pour ChatGPT | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "ChatGPT boosté",
+        ": plus",
+        "de puissance",
+        "et vidéo"
+      ],
+      "surligne": 2,
+      "voix": "ChatGPT boosté : plus de puissance et vidéo. Ton point tech du jour commence maintenant."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "OpenAI lance GPT-6.3 Astra pour ChatGPT",
+      "voix": "Première info : OpenAI, l'entreprise derrière l'assistant intelligent ChatGPT, lance GPT-6.3 Astra, une nouvelle version de son modèle d'intelligence artificielle. Selon Frandroid, cette mise à jour propose aux abonnés payants trois fois plus d'utilisation pour le même prix, ainsi qu'une meilleure compréhension des sons et des vidéos.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "OpenAI lance GPT-6.3"
+        },
+        {
+          "icone": "video",
+          "texte": "Analyse vidéo intégrée"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Quotas d'utilisation triplés"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "11/12",
+        "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3362965_openai-corrige-le-tir-en-urgence-avec-gpt-6-3-astra-quotas-triples-dans-chatgpt-analyse-video-native-et-prix-casse-face-a-claude"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des idées de lecture pour Noël",
+      "voix": "Deuxième info : Sciences et Avenir, le magazine spécialisé dans l'actualité scientifique, propose une sélection de 11 livres pour offrir des cadeaux originaux à tes proches pour les fêtes de fin d'année.",
+      "etapes": [
+        {
+          "icone": "book",
+          "texte": "Sélection de livres"
+        },
+        {
+          "icone": "star",
+          "texte": "Idées cadeaux originales"
+        },
+        {
+          "icone": "bulb",
+          "texte": "Éveiller la curiosité"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Sciences et Avenir (tout)",
+        "date": "11/12",
+        "url": "https://www.sciencesetavenir.fr/decouvrir/la-selection-de-livres-de-noel_196688?xtor=RSS-27"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 11,
+      "suffixe": "livres",
+      "voix": "Cette liste a été pensée pour satisfaire les curieux et ceux qui souhaitent nourrir leur passion pour la découverte, selon Sciences et Avenir.",
+      "info": 2,
+      "source": {
+        "nom": "Sciences et Avenir (tout)",
+        "date": "11/12",
+        "url": "https://www.sciencesetavenir.fr/decouvrir/la-selection-de-livres-de-noel_196688?xtor=RSS-27"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'innovation technologique africaine surprend les investisseurs",
+      "voix": "Troisième info, chez nous : Selon Tech In Africa, Kevin Dillon, un investisseur expérimenté dans le secteur technologique, estime que la qualité des innovations venant d'Afrique dépasse largement ce que pensent les investisseurs mondiaux.",
+      "etapes": [
+        {
+          "icone": "bulb",
+          "texte": "Innovation africaine sous-estimée"
+        },
+        {
+          "icone": "robot",
+          "texte": "IA devient autonome"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Changement prévu en 2026"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Tech In Africa",
+        "date": "12/12",
+        "url": "https://www.techinafrica.com/african-technology-innovation-is-ahead-of-global-investor-expectations-says-veteran-technology-investor/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 2026,
+      "suffixe": "année",
+      "voix": "Dillon prévoit qu'en 2026, l'intelligence artificielle, le cerveau des logiciels, passera de la simple rédaction de rapports à une véritable autonomie pour accomplir des tâches complexes.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Tech In Africa",
+        "date": "12/12",
+        "url": "https://www.techinafrica.com/african-technology-innovation-is-ahead-of-global-investor-expectations-says-veteran-technology-investor/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ça change quoi pour toi ?",
+      "voix": "Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite."
+    }
+  ]
+}
