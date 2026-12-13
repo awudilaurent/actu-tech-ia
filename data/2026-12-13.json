@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-13",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-flash-lite-latest",
+    "genere": "2026-12-13T05:22:14.015Z",
+    "sujets": [
+      "2026-12-13-170",
+      "2026-12-13-043",
+      "2026-12-13-225"
+    ],
+    "titres": [
+      "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
+      "Done obsessing over Spotify Wrapped? Meet the copycats",
+      "Monétisation/Côte d’Ivoire : Le bout du tunnel pour les créateurs de contenu web"
+    ]
+  },
+  "titreYoutube": "WhatsApp lance une protection contre les arnaques | 3 infos tech du jour",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "WhatsApp renforce",
+        "la sécurité",
+        "de tes",
+        "messages"
+      ],
+      "surligne": 2,
+      "voix": "WhatsApp renforce la sécurité de tes messages. Voici tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "WhatsApp lance une protection contre les arnaques",
+      "voix": "Première info : WhatsApp, la célèbre application de messagerie, déploie un nouvel outil utilisant l'intelligence artificielle pour détecter les tentatives d'escroquerie directement sur ton téléphone et protéger tes échanges. Selon Wired, cette technologie analyse les messages localement sur ton appareil pour repérer les comportements suspects, bloquer temporairement les discussions dangereuses et te proposer des solutions pour sécuriser tes données.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA détecte les arnaques"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Protection des discussions"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Sécurité sur ton téléphone"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "12/12",
+        "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Après Spotify Wrapped, voici les autres résumés personnalisés",
+      "voix": "Deuxième info : Spotify Wrapped, le résumé annuel de tes écoutes musicales, inspire désormais d'autres applications qui proposent, selon TechCrunch, leurs propres bilans personnalisés pour te divertir après la fin de l'année. Ce format de résumé de données devient une tendance forte, permettant aux utilisateurs de découvrir leurs habitudes numériques de manière ludique et de partager leurs résultats sur les réseaux sociaux.",
+      "etapes": [
+        {
+          "icone": "music",
+          "texte": "Le succès Spotify Wrapped"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "D'autres apps copient"
+        },
+        {
+          "icone": "messages",
+          "texte": "Partage tes bilans"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "12/12",
+        "url": "https://techcrunch.com/2026/12/12/done-obsessing-over-spotify-wrapped-meet-the-copycats/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "La monétisation arrive pour les créateurs ivoiriens",
+      "voix": "Troisième info, chez nous : En Côte d’Ivoire, la ministre de la Culture et de la Francophonie a annoncé que la monétisation des contenus web sera bientôt possible, selon Digital Business Africa. Cette décision permettrait aux créateurs de gagner de l'argent grâce à leurs vidéos en ligne. C'est une étape attendue pour valoriser leur travail et développer le secteur numérique ivoirien.",
+      "etapes": [
+        {
+          "icone": "microphone",
+          "texte": "Annonce de la ministre"
+        },
+        {
+          "icone": "video",
+          "texte": "Monétisation des contenus"
+        },
+        {
+          "icone": "coins",
+          "texte": "Gains pour les créateurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "11/12",
+        "url": "https://www.digitalbusiness.africa/monetisation-cote-divoire-le-bout-du-tunnel-pour-les-createurs-de-contenu-web/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle te surprend le plus ?",
+      "voix": "Laquelle te surprend le plus ? Dis-le en commentaire, et abonne-toi pour ne rien rater."
+    }
+  ]
+}
