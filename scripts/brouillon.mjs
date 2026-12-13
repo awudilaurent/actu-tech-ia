@@ -16,7 +16,13 @@ const date = opt('--date', new Date().toISOString().slice(0, 10));
 const EDITION = opt('--edition', 'matin');
 if (!['matin', 'midi', 'soir', 'choc'].includes(EDITION)) throw new Error(`Édition inconnue : ${EDITION}`);
 const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
-const HEURES = Number(opt('--heures', {matin: 36, midi: 20, soir: 16, choc: 24}[EDITION]));
+// Angle de l'édition : le matin, « Ce que ça change pour toi » (un sujet qui te touche) 3 jours sur 4, et les 3 infos
+// habituelles 1 jour sur 4 ; le Zoom de midi explique une fonction d'IA utile (config.json : pourToiMatin, zoomIA)
+const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
+const ANGLE = args.includes('--pour-toi') ? 'pourToi'
+  : EDITION === 'matin' && config.pourToiMatin && numJour % 4 !== 0 ? 'pourToi'
+  : EDITION === 'midi' && config.zoomIA ? 'ia' : null;
+const HEURES = Number(opt('--heures', {matin: 36, midi: ANGLE === 'ia' ? 72 : 20, soir: 16, choc: 24}[EDITION]));
 // Titres déjà traités aujourd'hui (éditions précédentes) : à écarter
 // Titres traités récemment : les éditions précédentes du jour, et toutes celles des 2 jours d'avant
 // (pour ne pas parler de Nvidia ou d'Amazon tous les jours)
@@ -113,11 +119,11 @@ items = items.map((it, i) => ({id: `${cleEdition}-${String(i + 1).padStart(3, '0
 const exclure = titresTraites({matin: [], choc: [date], midi: [date, `${date}-choc`], soir: [date, `${date}-choc`, `${date}-midi`]}[EDITION]);
 const recents = titresTraites([...editionsDe(jourAvant(1)), ...editionsDe(jourAvant(2))]);
 const {selection, infos} = choisirSujets(items, {...{
-  matin: {recents},
+  matin: ANGLE === 'pourToi' ? {zoom: true, recents, frais: 2} : {recents},
   choc: {zoom: true, choc: true, exclure, recents, frais: 1.5},
   midi: {zoom: true, exclure, recents, frais: 2},
   soir: {nbTech: 3, nbAfrique: 1, nbFun: 2, exclure, recents, frais: 2},
-}[EDITION], divertissant: process.argv.includes('--divertissant') || config.divertissant === true});
+}[EDITION], pourToi: ANGLE === 'pourToi', fonctionIA: ANGLE === 'ia', divertissant: process.argv.includes('--divertissant') || config.divertissant === true});
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 // Rattachement prudent : même groupe ET au moins 2 mots-clés communs dont un « rare » (pas un nom à la mode ce jour-là,
 // comme « Jensen Huang » cité dans 7 articles différents) et sans compter le nom de la source officielle elle-même
@@ -142,7 +148,7 @@ items = items.map((it) => {
 
 const sortie = path.join(racine, 'brouillons', `${cleEdition}.json`);
 fs.mkdirSync(path.dirname(sortie), {recursive: true});
-fs.writeFileSync(sortie, JSON.stringify({date, edition: EDITION, exclus: exclure, genere: new Date().toISOString(), heures: HEURES, flux: etat, selection, items}, null, 2));
+fs.writeFileSync(sortie, JSON.stringify({date, edition: EDITION, angle: ANGLE, exclus: exclure, genere: new Date().toISOString(), heures: HEURES, flux: etat, selection, items}, null, 2));
 
 for (const e of etat) console.log(`${e.ok ? '✔' : '✖'} ${e.source.padEnd(24)} ${e.ok ? `${e.nombre} titre(s)` : e.erreur}`);
 console.log(`\n${items.length} titres (${items.filter((i) => i.afrique).length} Afrique, ${items.filter((i) => i.ia).length} IA) → ${sortie}`);

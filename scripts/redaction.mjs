@@ -16,7 +16,14 @@ const args = process.argv.slice(2);
 const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Date().toISOString().slice(0, 10);
 const EDITION = args.includes('--edition') ? args[args.indexOf('--edition') + 1] : 'matin';
 const cleEdition = EDITION === 'matin' ? date : `${date}-${EDITION}`;
-const ZOOM = EDITION === 'midi';
+// Angle choisi par brouillon.mjs : « pourToi » (un sujet qui touche le spectateur, le matin 3 jours sur 4)
+// ou « ia » (le Zoom de midi : une fonction d'IA expliquée terre à terre, son utilité pour toi)
+const ANGLE = args.includes('--pour-toi') ? 'pourToi' : (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(racine, 'brouillons', `${cleEdition}.json`), 'utf8')).angle ?? null; } catch { return null; }
+})();
+const ZOOM = EDITION === 'midi' || ANGLE === 'pourToi';
+const POUR_TOI = ZOOM && (ANGLE === 'pourToi' || ANGLE === 'ia'); // un seul sujet, raconté depuis la vie du spectateur
+const ZOOM_IA = ZOOM && ANGLE === 'ia';
 const FLASH = EDITION === 'soir';
 const CHOC = EDITION === 'choc'; // « L'info choc » de 10 h : une image forte, en musique, sans voix
 // Retouche d'une seule info depuis l'app : --retouche N --mode remplacer|clarifier ; ta remarque arrive par RETOUCHE_NOTE
@@ -166,13 +173,14 @@ const SCHEMA = {
 if (ZOOM) {
   Object.assign(SCHEMA.properties, {pourquoi: {type: 'string'}, pour_toi: {type: 'string'}, points: {type: 'array', items: {type: 'string'}}});
   SCHEMA.required.push('pourquoi', 'pour_toi', 'points');
+  if (POUR_TOI) { Object.assign(SCHEMA.properties, {conseil: {type: 'string'}, question_fin: {type: 'string'}}); SCHEMA.required.push('conseil', 'question_fin'); }
 }
 if (CHOC) {
   Object.assign(SCHEMA.properties, {phrase_choc: {type: 'string'}, mot_cle: {type: 'string'}, contexte: {type: 'string'}});
   SCHEMA.required.push('phrase_choc', 'mot_cle', 'contexte');
 }
 const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'actualité tech pour un public d'Afrique francophone.
-Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
+Tu écris en français simple et correct, sans faute d’orthographe (relis les accords et les participes passés : « un hacker arrêté », pas « arrêter »), avec des phrases courtes, un ton neutre et factuel, sans exagération.
 Ton public n'est pas technicien : pas de jargon. Si un mot technique est indispensable, explique-le en quelques mots simples.
 Mets en avant les personnes (qui décide, qui rencontre qui) et ce que l'info change concrètement pour les gens.
 TRÈS IMPORTANT : le spectateur doit tout comprendre en t'écoutant, SANS avoir lu l'article. Une seule phrase vague ne suffit pas :
@@ -223,7 +231,17 @@ Cette info sera expliquée EN PROFONDEUR (format « Le Zoom »). Ajoute aussi :
 - "pourquoi" : pourquoi c'est important, 10 à 25 mots, uniquement d'après l'article. N'invente AUCUN motif, intention ou but :
   si l'article ne dit pas pourquoi, explique ce que l'article montre (ce qui change, pour qui, ce qui s'est passé avant) ;
 - "pour_toi" : ce que ça peut changer concrètement pour le spectateur, 8 à 22 mots, au conditionnel si l'article ne l'affirme pas, ou "" si l'article ne permet pas de le dire ;
-- "points" : 3 points à retenir, 2 à 5 mots chacun (ex. ["Nouvelle loi votée","Applis concernées","Dès janvier"]).` : ''}${FLASH ? `
+- "points" : 3 points à retenir, 2 à 5 mots chacun (ex. ["Nouvelle loi votée","Applis concernées","Dès janvier"]).` : ''}${POUR_TOI ? `
+Format « Ce que ça change pour toi » : raconte l'info depuis la vie du spectateur (son téléphone, son argent, son travail, sa sécurité, ses études).
+- "titre_ecran" et "accroche" lui parlent directement avec « tu » ou « ton » et disent ce qui le concerne (ex. « Ton WhatsApp peut être espionné », « Cette IA gratuite écrit ton CV ») ; reste exact, sans exagérer ;
+- "pour_toi" est OBLIGATOIRE ici : ce que ça change concrètement pour lui, 10 à 24 mots, au conditionnel si l'article ne l'affirme pas ;
+- "conseil" : UNE chose simple qu'il peut faire dès aujourd'hui (essayer l'outil, vérifier un réglage, se méfier d'un message…), 8 à 22 mots, à l'impératif avec « tu ». Conseil de bon sens uniquement : aucun fait, chiffre ou fonction qui n'est pas dans l'article.
+- "question_fin" : la question posée au spectateur à la fin, 5 à 12 mots, avec « tu », réaliste et adaptée au sujet, à laquelle il peut répondre facilement en commentaire (ex. pour une arnaque : « Tu as déjà reçu ce genre de message ? » ; pour un outil : « Tu vas l'essayer ? » ; pour l'emploi : « Ton métier est-il concerné ? »).` : ''}${ZOOM_IA ? `
+Format « L'IA utile pour toi » : présente cette fonction ou cet outil d'IA de façon terre à terre, comme à quelqu'un qui n'a jamais utilisé l'IA.
+- "phrase1" : ce que c'est et ce que ça fait, avec un exemple concret de la vie de tous les jours (écrire un message, préparer un exposé, comprendre une facture, traduire…) ;
+- "phrase2" : comment on s'en sert ou comment l'essayer, seulement d'après l'article (appli, gratuit ou payant, disponible ou pas encore) ;
+- "pour_toi" : à quoi ça peut te servir toi, concrètement, sans exagérer ;
+- "conseil" : comment l'essayer ou s'en servir prudemment (ne pas y mettre de données privées, vérifier ses réponses…).` : ''}${FLASH ? `
 Format « Flash » : phrase1 doit se suffire à elle-même et se comprendre sans rien d'autre (15 à 32 mots), tout l'essentiel en une phrase claire.` : ''}${CHOC ? `
 Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info choc »). Ajoute aussi :
 - "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, qui dit QUI fait ou découvre QUOI (nomme l'entreprise, la personne ou l'organisme),
@@ -548,8 +566,11 @@ const sceneIntro = (r0) => {
   const tc = accrocheDe(r0);
   const N = nLettres[0].toUpperCase() + nLettres.slice(1);
   return {
-    gabarit: 'titreChoc', surtitre: ZOOM ? 'Le Zoom' : FLASH ? `Le Flash · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(tc), surligne: Math.min(2, lignes(tc).length - 1),
-    voix: `${point(tc)} ${ZOOM
+    gabarit: 'titreChoc', surtitre: ZOOM_IA ? 'L’IA utile pour toi' : POUR_TOI ? 'Ce que ça change pour toi' : ZOOM ? 'Le Zoom' : FLASH ? `Le Flash · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(tc), surligne: Math.min(2, lignes(tc).length - 1),
+    voix: `${point(tc)} ${POUR_TOI
+      ? ZOOM_IA ? tourne(['On t’explique simplement à quoi ça sert.', 'L’IA utile : à quoi ça sert, pour toi.', 'Une nouveauté IA, expliquée sans jargon.'])
+      : tourne(['Voici ce que ça change pour toi.', 'Une info, et ce qu’elle change pour toi.', 'Ça te concerne : on t’explique.'])
+      : ZOOM
       ? tourne(['On prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom.', 'On zoome sur l’info qui compte.', 'Ton Zoom commence : une info, bien expliquée.'])
       : FLASH
         ? tourne([`C’est le Flash : ${nLettres} infos, une phrase chacune.`, `Ton Flash : ${nLettres} infos express.`, 'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
@@ -610,7 +631,9 @@ if (multiRetouche) {
     } else {
       scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: [quoi, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c});
     }
-    scenes.push({gabarit: 'pointsCles', titre: 'Pourquoi c’est important', points: r.points,
+    if (POUR_TOI) scenes.push({gabarit: 'pointsCles', titre: ZOOM_IA ? 'À quoi ça te sert' : 'Ce que ça change pour toi', points: r.points,
+      voix: [r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : `Pourquoi c’est important ? ${point(r.pourquoi)}`, r.conseil ? `Mon conseil : ${point(r.conseil.charAt(0).toLowerCase() + r.conseil.slice(1))}` : ''].filter(Boolean).join(' '), ...c});
+    else scenes.push({gabarit: 'pointsCles', titre: 'Pourquoi c’est important', points: r.points,
       voix: [`Pourquoi c’est important ? ${point(r.pourquoi)}`, r.pour_toi ? `Et pour toi ? ${point(r.pour_toi)}` : ''].filter(Boolean).join(' '), ...c});
     FINS = [
       ['Tu en penses quoi ?', 'Et toi, tu en penses quoi ? Dis-le en commentaire, et abonne-toi pour le prochain Zoom.'],
@@ -619,7 +642,13 @@ if (multiRetouche) {
       ['Le prochain Zoom ?', 'Sur quelle info tu veux qu’on zoome la prochaine fois ? Propose-la en commentaire.'],
       ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom.'],
     ];
-    titreYoutube = titreYt(r.titre_ecran, ' | Le Zoom');
+    // la question de fin est écrite pour le sujet (une arnaque ne s'« essaie » pas) ; sinon question générale
+    const q = POUR_TOI && nettoyer(r.question_fin ?? '').replace(/\s*\?*$/, ' ?');
+    if (POUR_TOI && q && mots(q) >= 4 && mots(q) <= 14) FINS = [[q, `${q} Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.`]];
+    else if (POUR_TOI) FINS = [      ['Ça te concerne ?', 'Ça te concerne ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.'],
+      ['Tu savais ?', 'Tu le savais déjà ? Réponds en commentaire, et abonne-toi : chaque jour, une info qui te concerne.'],
+    ];
+    titreYoutube = titreYt(r.titre_ecran, POUR_TOI ? ' | Tech en 60' : ' | Le Zoom');
   } else {
     // ---- MATIN (3 infos détaillées) ou FLASH du soir (jusqu'à 5 infos, une phrase chacune)
     scenes.push(sceneIntro(premier));

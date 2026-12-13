@@ -32,6 +32,8 @@ export const AFRIQUE_VIVANTE = /(?<![\p{L}\d])(innov\p{L}*|invent\p{L}*|jeunes?|
 const GRANDS_ASSISTANTS = /(?<![\p{L}\d])(ChatGPT|Claude|Gemini|Copilot|Meta AI|Grok|Le Chat|Mistral|Perplexity|Siri|Alexa|Apple Intelligence|Galaxy AI|Sora|Veo|NotebookLM)(?![\p{L}\d])/iu;
 const AFFAIRES = /(?<![\p{L}\d])(facility|financement|levée|lève|raises?|secures?|acquiert|acquisition|rachat|rach[eè]te|résultats|chiffre d'affaires|bénéfices?|dividendes?|obligat\p{L}*|bonds?|fusion|merger|actionna\p{L}*|shareholders?|capital|IPO|Bourse|licence|appel d'offres)(?![\p{L}\d])/iu;
 const TECHNIQUE = /\b(API|SDK|developers?|d[ée]veloppeurs?|benchmarks?|framework|open[- ]weights?|fine-tun\w*|inference|VLM|LLMs?|embeddings?|tokens?)\b/i;
+// « Ce que ça change pour toi » : sujets qui touchent directement le spectateur (son téléphone, son argent, son travail, sa sécurité, un outil à essayer)
+const POUR_TOI = /(?<![\p{L}\d])(arnaques?|escroc\p{L}*|scams?|fraudes?|phishing|hameçonnage|piratage|pirat\p{L}*|hack\p{L}*|espion\p{L}*|spyware|logiciels? espions?|mots? de passe|passwords?|données personnelles|vie privée|privacy|WhatsApp|Android|iPhone|smartphones?|téléphones?|Mobile Money|M-Pesa|Orange Money|paiements?|emplois?|jobs?|métiers?|chômage|gratuit\p{L}*|free|astuces?|tips?|how to|nouvelle fonction\p{L}*|new feature|disponible|available|mise à jour|update|étudiants?|batterie|wi-?fi|forfaits?)(?![\p{L}\d])/iu;
 const GRANDS_NOMS = /\b(openai|chatgpt|google|gemini|apple|iphone|meta|whatsapp|instagram|facebook|microsoft|copilot|nvidia|samsung|tesla|amazon|anthropic|claude|mistral|deepseek|tiktok|x\.com|elon musk|starlink|spacex|mtn|orange|safaricom|m-pesa|wave|jumia|airtel|huawei|xiaomi|intel|amd|qualcomm|arm|tsmc|youtube|netflix|spotify|uber|bolt)\b/i;
 
 const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -65,7 +67,7 @@ const similarite = (a, b) => {
 // dans une édition précédente du jour : leurs sujets sont écartés), frais (poids de la fraîcheur, plus fort pour midi et soir).
 // Entreprise principale d'un titre (pour ne pas en parler deux fois dans la même vidéo, ni tous les jours)
 const entreprise = (t) => (t.match(GRANDS_NOMS)?.[0] ?? '').toLowerCase().replace(/chatgpt/, 'openai').replace(/gemini/, 'google').replace(/whatsapp|instagram|facebook/, 'meta').replace(/copilot/, 'microsoft').replace(/iphone/, 'apple').replace(/claude/, 'anthropic').replace(/spacex|starlink|elon musk/, 'musk');
-export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], frais: poidsFrais = 1, divertissant = false, nbFun = 1} = {}) => {
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], frais: poidsFrais = 1, divertissant = false, nbFun = 1, pourToi = false, fonctionIA = false} = {}) => {
   // sujets des 2 jours d'avant : écartés ; entreprises dont on a déjà parlé récemment : moins prioritaires
   const motsRecents = recents.map(motsCles);
   const entreprisesRecentes = new Set([...recents, ...exclure].map(entreprise).filter(Boolean));
@@ -124,6 +126,14 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     // Zoom : il faut assez de matière dans l'article pour expliquer en profondeur
     // L'info choc : un chiffre marquant ou un fait qui frappe, de préférence
     if (choc && /\d/.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('chiffre marquant'); }
+    if (pourToi && POUR_TOI.test(c.titre)) { note += 3; raisons.push('te concerne directement'); }
+    // Zoom « L'IA utile pour toi » : une fonction ou un outil d'IA qu'on peut utiliser, pas une histoire d'entreprise
+    if (fonctionIA) {
+      const outil = c.nouveaute && (OUTILS_GRAND_PUBLIC.test(c.titre) || GRANDS_ASSISTANTS.test(c.titre));
+      if (outil) { note += 6; raisons.push('fonction IA à expliquer'); } else if (c.nouveaute) note += 1; else if (c.ia) note -= 2; else note -= 6;
+      if (/(?<![\p{L}\d])(risques?|risks?|dangers?|évalu\p{L}*|safety|sécurité|régul\p{L}*|procès|lawsuit|millions?|milliards?|billions?)(?![\p{L}\d])/iu.test(c.titre)) { note -= 4; raisons.push('pas une fonction à essayer'); }
+    }
+    if ((pourToi || fonctionIA) && AFFAIRES.test(c.titre)) { note -= 2; raisons.push('histoire d’entreprise'); }
     if (zoom) { if ((c.resume ?? '').length >= 180) { note += 1.5; raisons.push('assez de matière pour un zoom'); } else note -= 2; }
     return {...c, note: Math.round(note * 10) / 10, raisons, divertissant: c.divertissant === true, nouveaute: c.nouveaute === true};
   });
