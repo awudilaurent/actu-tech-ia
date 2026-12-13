@@ -242,7 +242,10 @@ Format « L'IA utile pour toi » : présente cette fonction ou cet outil d'IA de
 - "phrase2" : comment on s'en sert ou comment l'essayer, seulement d'après l'article (appli, gratuit ou payant, disponible ou pas encore) ;
 - "pour_toi" : à quoi ça peut te servir toi, concrètement, sans exagérer ;
 - "conseil" : comment l'essayer ou s'en servir prudemment (ne pas y mettre de données privées, vérifier ses réponses…).` : ''}${FLASH ? `
-Format « Flash » : phrase1 doit se suffire à elle-même et se comprendre sans rien d'autre (15 à 32 mots), tout l'essentiel en une phrase claire.` : ''}${CHOC ? `
+Format « Flash » (4 infos en 40 secondes, environ 10 secondes par info) : phrase1 doit se comprendre seule, par quelqu'un qui n'a jamais lu l'article ni entendu parler du sujet.
+En 18 à 30 mots (une ou deux phrases courtes) : QUI a fait QUOI, présenté avec des mots de tous les jours, puis pourquoi ça compte ou ce que ça change.
+Jamais à la première personne, même si l'article est un témoignage ou un test (« j'ai conduit… » → « Le média X a testé… et retient que… »).
+Pas de titre recopié, pas de jeu de mots, pas de nom inconnu sans le présenter en 3 ou 4 mots.` : ''}${CHOC ? `
 Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info choc »). Ajoute aussi :
 - "phrase_choc" : la phrase choc affichée en grand, 6 à 14 mots, qui dit QUI fait ou découvre QUOI (nomme l'entreprise, la personne ou l'organisme),
   exacte et fidèle à l'article : pas d'exagération, pas de point d'exclamation, conditionnel si ce n'est pas démontré ;
@@ -305,7 +308,8 @@ const verifier = (it, r) => {
       .filter((x) => mots(x) >= 1 && mots(x) <= 6 && nombres(x).every((n) => connus.has(n))).slice(0, 3);
     if (r.points.length < 2) problemes.push('points à retenir manquants');
   }
-  if (FLASH && mots(r.phrase1) > 38 + marge) problemes.push(`phrase trop longue pour un flash (${mots(r.phrase1)} mots)`);
+  if (FLASH && /(^|[\s«"])(j['’]ai|je|j['’])\s/i.test(r.phrase1)) problemes.push('première personne dans un flash');
+  if (FLASH && mots(r.phrase1) > 34 + marge) problemes.push(`phrase trop longue pour un flash (${mots(r.phrase1)} mots)`);
   if (CHOC) {
     r.phrase_choc = nettoyer(r.phrase_choc); r.contexte = nettoyer(r.contexte); r.mot_cle = nettoyer(r.mot_cle);
     if (mots(r.phrase_choc) < 4 || mots(r.phrase_choc) > 16) problemes.push('phrase choc trop courte ou trop longue');
@@ -573,7 +577,7 @@ const sceneIntro = (r0) => {
       : ZOOM
       ? tourne(['On prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom.', 'On zoome sur l’info qui compte.', 'Ton Zoom commence : une info, bien expliquée.'])
       : FLASH
-        ? tourne([`C’est le Flash : ${nLettres} infos, une phrase chacune.`, `Ton Flash : ${nLettres} infos express.`, 'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
+        ? tourne([`C’est le Flash : ${nLettres} infos expliquées simplement.`, `Ton Flash : ${nLettres} infos express.`, 'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
         : tourne([`Voici tes ${nLettres} infos tech du jour.`, `C’est parti pour tes ${nLettres} infos tech du jour.`, 'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${N} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'])}`,
   };
 };

@@ -122,7 +122,7 @@ const {selection, infos} = choisirSujets(items, {...{
   matin: ANGLE === 'pourToi' ? {zoom: true, recents, frais: 2} : {recents},
   choc: {zoom: true, choc: true, exclure, recents, frais: 1.5},
   midi: {zoom: true, exclure, recents, frais: 2},
-  soir: {nbTech: 3, nbAfrique: 1, nbFun: 2, exclure, recents, frais: 2},
+  soir: {nbTech: 3, nbAfrique: 1, nbFun: 1, exclure, recents, frais: 2},
 }[EDITION], pourToi: ANGLE === 'pourToi', fonctionIA: ANGLE === 'ia', divertissant: process.argv.includes('--divertissant') || config.divertissant === true});
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 // Rattachement prudent : même groupe ET au moins 2 mots-clés communs dont un « rare » (pas un nom à la mode ce jour-là,

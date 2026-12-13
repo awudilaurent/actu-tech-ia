@@ -34,6 +34,8 @@ const AFFAIRES = /(?<![\p{L}\d])(facility|financement|levée|lève|raises?|secur
 const TECHNIQUE = /\b(API|SDK|developers?|d[ée]veloppeurs?|benchmarks?|framework|open[- ]weights?|fine-tun\w*|inference|VLM|LLMs?|embeddings?|tokens?)\b/i;
 // « Ce que ça change pour toi » : sujets qui touchent directement le spectateur (son téléphone, son argent, son travail, sa sécurité, un outil à essayer)
 const POUR_TOI = /(?<![\p{L}\d])(arnaques?|escroc\p{L}*|scams?|fraudes?|phishing|hameçonnage|piratage|pirat\p{L}*|hack\p{L}*|espion\p{L}*|spyware|logiciels? espions?|mots? de passe|passwords?|données personnelles|vie privée|privacy|WhatsApp|Android|iPhone|smartphones?|téléphones?|Mobile Money|M-Pesa|Orange Money|paiements?|emplois?|jobs?|métiers?|chômage|gratuit\p{L}*|free|astuces?|tips?|how to|nouvelle fonction\p{L}*|new feature|disponible|available|mise à jour|update|étudiants?|batterie|wi-?fi|forfaits?)(?![\p{L}\d])/iu;
+// Témoignages et tests à la première personne (« J'ai conduit… », « I tried… ») et pages d'achat : incompréhensibles en une phrase
+const PERSO = /(?<![\p{L}\d])(j['’]ai|je suis|je teste|mon avis|ma vie|I tried|I tested|I used|my (?:week|month|year)|précommander|précommande|pre-?orders?|où acheter|where to buy|à la TV|programme TV|films? à (?:regarder|voir)|séries? à (?:regarder|voir)|que regarder|ce soir à la télé|récap|recap|ce qu'il ne fallait pas manquer|l'essentiel de la semaine)(?![\p{L}\d])/iu;
 const GRANDS_NOMS = /\b(openai|chatgpt|google|gemini|apple|iphone|meta|whatsapp|instagram|facebook|microsoft|copilot|nvidia|samsung|tesla|amazon|anthropic|claude|mistral|deepseek|tiktok|x\.com|elon musk|starlink|spacex|mtn|orange|safaricom|m-pesa|wave|jumia|airtel|huawei|xiaomi|intel|amd|qualcomm|arm|tsmc|youtube|netflix|spotify|uber|bolt)\b/i;
 
 const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -126,6 +128,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     // Zoom : il faut assez de matière dans l'article pour expliquer en profondeur
     // L'info choc : un chiffre marquant ou un fait qui frappe, de préférence
     if (choc && /\d/.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('chiffre marquant'); }
+    if (PERSO.test(c.titre)) { note -= 6; raisons.push('témoignage ou page d’achat'); }
     if (pourToi && POUR_TOI.test(c.titre)) { note += 3; raisons.push('te concerne directement'); }
     // Zoom « L'IA utile pour toi » : une fonction ou un outil d'IA qu'on peut utiliser, pas une histoire d'entreprise
     if (fonctionIA) {
@@ -164,8 +167,8 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     const tech = prendre((c) => !c.afrique && c.ia, 1);
     // une info divertissante (robot, jeu vidéo, espace, insolite…) à la place de la dernière info tech, si on en trouve une correcte
     const fun = divertissant ? prendre((c) => !c.afrique && c.divertissant && c.note >= 1, Math.min(nbFun, nbTech - tech.length)) : [];
-    tech.push(...prendre((c) => !c.afrique, nbTech - tech.length - fun.length), ...fun);
-    const afrique = prendre((c) => c.afrique && c.afriqueTexte !== false, nbAfrique); // l'info doit parler de l'Afrique, pas seulement venir d'un média africain
+    tech.push(...prendre((c) => !c.afrique && !(fun.length && c.divertissant), nbTech - tech.length - fun.length), ...fun); // une seule info amusante, le reste de la vraie tech
+    const afrique = prendre((c) => c.afrique && c.afriqueTexte !== false && !c.fun && c.note >= 5, nbAfrique); // (pas une info des flux « amusants » : sciences, insolite) // l'info doit parler de l'Afrique, pas seulement venir d'un média africain
     selection = [...tech, ...afrique];
   }
 
