@@ -74,7 +74,11 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
 // différente chaque jour (« musiqueFond »: false dans config.json pour l'enlever)
 let musiqueFond = null;
 if (!CHOC && !musiques.length && config.musiqueFond !== false) {
-  genererMusique('fond', 120, cle, path.join(racine, 'public', 'musique', `fond-${cle}.wav`));
+  // fond qui change selon le jour et l'édition : rythmé, lo-fi, électro douce, cosmos
+  const AMBIANCES = config.ambiances ?? ['fond', 'lofi', 'electro', 'cosmos'];
+  const ambiance = AMBIANCES[numJour % AMBIANCES.length];
+  console.log(`🎵 Ambiance : ${ambiance}`);
+  genererMusique(ambiance, 120, cle, path.join(racine, 'public', 'musique', `fond-${cle}.wav`));
   musiqueFond = `musique/fond-${cle}.wav`;
 }
 const inputProps = {
