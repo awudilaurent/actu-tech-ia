@@ -37,7 +37,7 @@ export const choisirDessin = (texte: string, deja: Set<string> = new Set()) => {
 };
 
 // Sans étapes écrites par l'IA : on découpe la voix en idées courtes
-const ORDINAL = /^(première|deuxième|troisième|quatrième|autre)\s+info(\s*,\s*chez nous)?\s*:\s*/i;
+const ORDINAL = /^(première|deuxième|troisième|quatrième|autre)\s+info(\s*,\s*(?:chez nous|en afrique))?\s*:\s*/i;
 const VIDES = /^(la|le|les|l'|un|une|des|et|cela|ce|cette|il|elle|ils|elles|on|qui|que|dont|mais|ou|donc|or|car|à|a|en|de|du|pour|avec|sur|par)$/i;
 const libelle = (phrase: string) => {
   let p = phrase.replace(ORDINAL, '').replace(/[.!?…]+$/, '').trim();

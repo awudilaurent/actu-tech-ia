@@ -552,6 +552,9 @@ const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
 const tourne = (liste) => liste[numJour % liste.length];
 // « chez nous » seulement si l'info parle vraiment de l'Afrique (un média africain peut parler de l'Europe)
 const chezNous = (it) => (it.afriqueTexte ?? it.afrique);
+// Info africaine : on dit « en Afrique », sauf si la phrase nomme déjà le lieu (« En Namibie, … », « Au Kenya, … »)
+const lieuDit = (t) => /^\s*(en|au|aux|à|dans le|dans la)\s+\p{Lu}/u.test(t ?? '');
+const enAfrique = (it, r) => chezNous(it) && !lieuDit(r.phrase1);
 // la source affichée est la source officielle quand on l'a trouvée et vérifiée, le média devient « via »
 const commun = (it, k) => ({info: k + 1, ...(it.afrique ? {afrique: true} : {}),
   source: it.primaire ? {nom: it.primaire.nom, date: jjmm(it.date), url: it.primaire.url, via: it.source, viaUrl: it.lien}
@@ -586,10 +589,10 @@ const LIENS_FLASH = ['D’abord', 'Ensuite', 'Autre info', 'Pendant ce temps', '
 const scenesInfo = ({it, r}, k) => {
   const c = commun(it, k);
   if (FLASH) {
-    const lien = chezNous(it) ? 'Chez nous' : k === n - 1 ? 'Et pour finir' : LIENS_FLASH[k];
+    const lien = enAfrique(it, r) ? 'En Afrique' : k === n - 1 ? 'Et pour finir' : LIENS_FLASH[k];
     return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: `${lien} : ${point(r.phrase1)}`, ...extras(r), ...c}];
   }
-  const intro = `${ORDINAUX[k]} info${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+  const intro = `${ORDINAUX[k]} info${enAfrique(it, r) ? ', en Afrique' : ''} : ${point(r.phrase1)}`;
   if (r.chiffre != null && r.phrase2) {
     return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: intro, ...extras(r), ...c},
       {gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c}];
@@ -628,7 +631,7 @@ if (multiRetouche) {
     const {it, r} = infos[0];
     scenes.push(sceneIntro(r));
     const c = commun(it, 0);
-    const quoi = `Ce qui se passe${chezNous(it) ? ', chez nous' : ''} : ${point(r.phrase1)}`;
+    const quoi = `Ce qui se passe${enAfrique(it, r) ? ', en Afrique' : ''} : ${point(r.phrase1)}`;
     if (r.chiffre != null && r.phrase2) {
       scenes.push({gabarit: 'titreInfo', surtitre: 'Ce qui se passe', titre: r.titre_ecran, voix: quoi, ...extras(r), ...c});
       scenes.push({gabarit: 'chiffre', valeur: r.chiffre, suffixe: r.chiffre_unite || '', voix: point(r.phrase2), ...c});
