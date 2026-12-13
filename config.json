@@ -65,8 +65,7 @@
     "melange": true
   },
   "pause": [
-    "choc",
-    "midi"
+    "choc"
   ],
   "divertissant": true,
   "pourToiMatin": true,
