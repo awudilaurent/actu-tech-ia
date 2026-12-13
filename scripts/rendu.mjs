@@ -10,6 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {creerMoteur, genererScenes, lecturePerso, voixPerso} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
+// Pas de tiret cadratin (« — ») dans les textes ni les descriptions : remplacé par une virgule
+const sansTirets = (x) => (typeof x === 'string' ? x.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ').replace(/^, /gm, '')
+  : Array.isArray(x) ? x.map(sansTirets) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansTirets(v)])) : x);
 
 const racine = path.resolve(import.meta.dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
@@ -98,6 +101,7 @@ if (args.includes('--photos') || (!CHOC && config.photos?.melange === true && Ma
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const navigateur = process.env.CHROME_PATH || null;
+Object.assign(inputProps, sansTirets(inputProps)); // textes affichés sans tiret cadratin
 const composition = await selectComposition({serveUrl, id: IMAGE ? 'ChocImage' : CHOC ? 'Choc' : 'Actu', inputProps, browserExecutable: navigateur});
 fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
 
@@ -107,14 +111,14 @@ if (IMAGE) {
   // image fixe 1080×1350 (le format portrait accepté par Instagram), prise quand tout est affiché
   const sortie = path.join(racine, 'out', `${cle}.jpg`);
   await renderStill({composition, serveUrl, output: sortie, frame: 300, inputProps, browserExecutable: navigateur, imageFormat: 'jpeg', jpegQuality: 92});
-  fs.writeFileSync(sortie.replace('.jpg', '.json'), JSON.stringify({
+  fs.writeFileSync(sortie.replace('.jpg', '.json'), JSON.stringify(sansTirets({
     titre: script.titreYoutube ?? 'L’info choc',
     edition: script.edition, format: 'image',
     description: `${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
     apercuSec: Math.round((Math.min(CHOC ? 150 : 45, composition.durationInFrames - 1) / 30) * 10) / 10, // aperçu (changeable dans le Studio)
-  }, null, 2));
+  }), null, 2));
   console.log(`✔ ${sortie} (image)`);
 } else if (args.includes('--apercu')) {
   const dossier = path.join(racine, 'out', 'apercu');
@@ -140,12 +144,12 @@ if (IMAGE) {
     console.log(`🖼  Couverture : ${path.basename(sortie.replace('.mp4', '.jpg'))}`);
   } catch (e) { console.warn(`⚠ Couverture non créée : ${e.message}`); }
   // Métadonnées pour la publication : les sources sont toujours listées dans la description
-  fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
+  fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify(sansTirets({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
     description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
-  }, null, 2));
+  }), null, 2));
   console.log(`\n✔ ${sortie} (${(composition.durationInFrames / composition.fps).toFixed(1)} s)`);
 }
