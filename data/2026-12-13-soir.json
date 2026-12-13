@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-13",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-13T16:17:03.417Z",
+    "sujets": [
+      "2026-12-13-soir-030",
+      "2026-12-13-soir-018",
+      "2026-12-13-soir-041",
+      "2026-12-13-soir-151"
+    ],
+    "titres": [
+      "J’ai conduit 700 km en Chine : feux connectés, dépassements par la droite et caméras partout, récit d’un voyage surprenant",
+      "À la TV ce soir : 3 films à regarder ce dimanche 13 décembre 2026",
+      "Send Him GTA Missions transforme vos corvées en missions de GTA 6",
+      "« Couper les ponts avec ma famille a été dévastateur, mais j'ai trouvé la paix »"
+    ]
+  },
+  "titreYoutube": "Conduire en Chine : mon expérience surprenante et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "700 kilomètres",
+        "au volant",
+        "en Chine",
+        ": récit."
+      ],
+      "surligne": 2,
+      "voix": "700 kilomètres au volant en Chine : récit. C’est le Flash : quatre infos, une phrase chacune."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Conduire en Chine : mon expérience surprenante",
+      "voix": "D’abord : J'ai parcouru 700 kilomètres en Chine au volant d'une Omoda 4, une voiture hybride, pour découvrir les réalités de la conduite dans ce pays immense.",
+      "etapes": [
+        {
+          "icone": "car",
+          "texte": "Voyage en voiture hybride"
+        },
+        {
+          "icone": "map",
+          "texte": "Trajet de 700 kilomètres"
+        },
+        {
+          "icone": "eye",
+          "texte": "Surveillance et feux connectés"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "L'article est écrit à la première personne (j'ai conduit), mais la phrase 1 utilise la troisième personne (un journaliste a parcouru)."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "13/12",
+        "url": "https://www.frandroid.com/survoltes/voitures-electriques/3359421_jai-conduit-700-km-en-chine-feux-connectes-depassements-par-la-droite-et-cameras-partout-recit-dun-voyage-surprenant"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Soirée cinéma sur TF1 ce dimanche soir",
+      "voix": "Ensuite : Selon Journal du Geek, TF1 sort l'artillerie lourde ce dimanche 13 décembre 2026, trois jours avant la sortie de Dune : Troisième partie.",
+      "etapes": [
+        {
+          "icone": "broadcast",
+          "texte": "TF1 diffuse trois films"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Ce dimanche 13 décembre"
+        },
+        {
+          "icone": "rocket",
+          "texte": "Avant la sortie de Dune"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "L'article source ne mentionne pas que TF1 diffuse trois films, mais seulement un événement lié à Dune."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "13/12",
+        "url": "https://www.journaldugeek.com/2026/12/13/a-la-tv-ce-soir-3-films-a-regarder-ce-dimanche-13-decembre-2026/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tes corvées deviennent des missions de GTA 6",
+      "voix": "Autre info : Jess Yin, une développeuse, a créé un site gratuit appelé Send Him GTA Missions pour transformer tes tâches quotidiennes en missions dignes du célèbre jeu vidéo GTA 6, selon Clubic.",
+      "etapes": [
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Inspiré par GTA 6"
+        },
+        {
+          "icone": "code",
+          "texte": "Site pour tes corvées"
+        },
+        {
+          "icone": "trophy",
+          "texte": "Gagne des cœurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "Clubic",
+        "date": "13/12",
+        "url": "https://www.clubic.com/actualite-644158-gta-6-send-him-gta-missions-corvees-partenaire.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "La nouvelle tendance de l'individualisme en Afrique",
+      "voix": "Chez nous : Selon BBC Afrique, de plus en plus de jeunes africains choisissent de s'éloigner des modèles familiaux traditionnels pour privilégier leur propre vision de la vie et leur indépendance personnelle.",
+      "etapes": [
+        {
+          "icone": "users",
+          "texte": "Modèles familiaux traditionnels"
+        },
+        {
+          "icone": "user",
+          "texte": "Choix de l'individualisme"
+        },
+        {
+          "icone": "star",
+          "texte": "Quête de paix personnelle"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "BBC Afrique",
+        "date": "13/12",
+        "url": "https://www.bbc.com/afrique/articles/cmn0lp1e5v7do?at_medium=RSS&at_campaign=rss"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle retiens-tu ?",
+      "voix": "Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi."
+    }
+  ]
+}

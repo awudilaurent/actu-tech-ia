@@ -1,0 +1,3919 @@
+{
+  "date": "2026-12-13",
+  "edition": "soir",
+  "angle": null,
+  "exclus": [
+    "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
+    "Done obsessing over Spotify Wrapped? Meet the copycats",
+    "Monétisation/Côte d’Ivoire : Le bout du tunnel pour les créateurs de contenu web"
+  ],
+  "genere": "2026-12-13T16:16:27.749Z",
+  "heures": 16,
+  "flux": [
+    {
+      "source": "Numerama",
+      "ok": true,
+      "nombre": 9
+    },
+    {
+      "source": "Frandroid",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "01net",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Le Monde Pixels",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "Siècle Digital",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "ActuIA",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "Journal du Geek",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Socialnetlink",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "Digital Business Africa",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "TechCabal",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "WeeTracker",
+      "ok": false,
+      "erreur": "This operation was aborted"
+    },
+    {
+      "source": "Tech In Africa",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "TechAfrica News",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Ventureburn",
+      "ok": true,
+      "nombre": 5
+    },
+    {
+      "source": "Rest of World",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "The Verge",
+      "ok": true,
+      "nombre": 6
+    },
+    {
+      "source": "TechCrunch",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "Ars Technica",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "MIT Technology Review",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Hugging Face",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Google AI",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "OpenAI",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Presse-citron",
+      "ok": true,
+      "nombre": 9
+    },
+    {
+      "source": "Clubic",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "ZDNet France",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Les Numériques",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Le Monde Informatique",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Journal du Net",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "Sciences et Avenir",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "CIO Mag",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Financial Afrik",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Jeune Afrique Économie",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Disrupt Africa",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "TechCentral",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Wired",
+      "ok": true,
+      "nombre": 5
+    },
+    {
+      "source": "Engadget",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "The Next Web",
+      "ok": true,
+      "nombre": 4
+    },
+    {
+      "source": "Google",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Google DeepMind",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "YouTube",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Meta",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Microsoft",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Nvidia",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Apple",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Samsung",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Amazon",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Cisco",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Google Afrique",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Google France",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "MTN",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Smart Africa",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Union africaine",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "CEDEAO",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "GSMA",
+      "ok": false,
+      "erreur": "HTTP 403"
+    },
+    {
+      "source": "Numérique (gouvernement français)",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "CNIL",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Arcom",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Commission européenne (numérique)",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Gizmodo FR",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Begeek",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Les Numériques Insolite",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Jeuxvideo.com",
+      "ok": true,
+      "nombre": 8
+    },
+    {
+      "source": "Futura Tech",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "Numerama Sciences",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "Space.com",
+      "ok": true,
+      "nombre": 4
+    },
+    {
+      "source": "The Verge IA",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Blog du Modérateur",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Tom's Guide France",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Google Gemini",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Frandroid IA",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "Les Numériques IA",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "01net IA",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Presse-citron IA",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "9to5Google",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "Mistral AI",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Africanews",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "BBC Afrique",
+      "ok": true,
+      "nombre": 1
+    },
+    {
+      "source": "Jeune Afrique Tech",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "TechTrends Kenya",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Benjamin Dada",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Business Insider Africa",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Futura Sciences",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Sciences et Avenir (tout)",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "20 Minutes Insolite",
+      "ok": true,
+      "nombre": 0
+    },
+    {
+      "source": "Konbini",
+      "ok": true,
+      "nombre": 2
+    },
+    {
+      "source": "New Atlas",
+      "ok": true,
+      "nombre": 5
+    },
+    {
+      "source": "SlashGear",
+      "ok": true,
+      "nombre": 10
+    },
+    {
+      "source": "Interesting Engineering",
+      "ok": true,
+      "nombre": 10
+    }
+  ],
+  "selection": [
+    "2026-12-13-soir-030",
+    "2026-12-13-soir-018",
+    "2026-12-13-soir-041",
+    "2026-12-13-soir-151"
+  ],
+  "items": [
+    {
+      "id": "2026-12-13-soir-001",
+      "titre": "Turkey’s TOLUN guided munition maneuvers behind F-16 fighter jet, hits target 50 miles away",
+      "resume": "Turkish defense company ASELSAN said its TOLUN F guided munition has demonstrated a capability that...",
+      "lien": "https://interestingengineering.com/military/turkeys-tolun-guided-munition-maneuvers",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T16:15:38.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 0
+    },
+    {
+      "id": "2026-12-13-soir-002",
+      "titre": "Test du Plaud One : j’ai comparé sa transcription à celle d’un iPhone en conférence, l’écart est énorme",
+      "resume": "Plaud glisse son enregistreur IA dans une paire d'écouteurs et un étui connecté en 4G. Je l'ai utilisé en visio, en interview et lors d'une table ronde de presse, avec un iPhone posé juste à côté pour comparer les deux transcriptions. Sur la qualité du texte, l'écart avec le smartphone est énorme. Sur l'audio, l'encombrement et l'abonnement... on fait le bilan justement.",
+      "lien": "https://www.frandroid.com/marques/plaud/3363129_test-du-plaud-one-jai-compare-sa-transcription-a-celle-dun-iphone-en-conference-lecart-est-enorme",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T16:11:38.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 4.5,
+      "raisons": [
+        "apple : déjà vu récemment",
+        "IA",
+        "grand public",
+        "grand nom de la tech",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 1
+    },
+    {
+      "id": "2026-12-13-soir-003",
+      "titre": "10 Best Crypto ETFs to Buy in 2026: Bitcoin, Ether & More",
+      "resume": "Finding the best crypto ETFs in 2026 is harder than it sounds. There are now dozens of funds, and many of them hold the exact same coin. What sets them The post 10 Best Crypto ETFs to Buy in 2026: Bitcoin, Ether &#038; More appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/best-crypto-etfs/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-12-13T16:06:30.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.5,
+      "raisons": [
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 2
+    },
+    {
+      "id": "2026-12-13-soir-004",
+      "titre": "Du blanc au vert, puis au noir des terres brûlées : le bilan 2026 révèle à quel point l’Arctique est en train de changer de nature",
+      "resume": "Depuis l’espace, les satellites observent une transformation spectaculaire des paysages polaires. Mais derrière cette métamorphose se cache un phénomène encore plus inquiétant : l'explosion du risque d'incendies.",
+      "lien": "https://www.futura-sciences.com/planete/actualites/arctique-blanc-vert-puis-noir-terres-brulees-bilan-2026-revele-point-arctique-train-changer-nature-140081/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T16:03:47.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 3
+    },
+    {
+      "id": "2026-12-13-soir-005",
+      "titre": "Harry Potter : poche, ebook, audio ou illustré, comment choisir l’édition idéale pour vous",
+      "resume": "Le mois de décembre est souvent le moment où l'on a envie de se replonger dans des romans cosy qui sentent bon les fêtes de fin d'année, que ce soit par habitude ou parce que l'œuvre s'y prête particulièrement bien. Et s'il y a bien une série qui donne envie d'être relue pendant cette période, c'est Harry Potter. D'autant plus que la série qui débarquera le 25 décembre sur HBO Max risque bien de relancer…",
+      "lien": "https://www.numerama.com/pop-culture/2397249-harry-potter-poche-ebook-audio-ou-illustre-comment-choisir-ledition-ideale-pour-vous.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T16:02:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 4
+    },
+    {
+      "id": "2026-12-13-soir-006",
+      "titre": "Conduite autonome : Rivian veut faire de l’ombre à Tesla",
+      "resume": "Tesla n'aura bientôt plus le monopole de la conduite semi-autonome chez les constructeurs américains. Rivian va commencer à déployer une fonction similaire au FSD, avec des premiers résultats plutôt encourageants. Le constructeur a aussi présenté son futur robotaxi développé avec Uber.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/conduite-autonome-rivian-veut-faire-de-lombre-a-tesla/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T16:00:16.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.5,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 5
+    },
+    {
+      "id": "2026-12-13-soir-007",
+      "titre": "Le retour de Le Diable s’habille en Prada relance 12 films à voir après",
+      "resume": "Vingt ans après, la suite de The Devil Wears Prada remet en lumière douze films cousins, entre mode, bureaux toxiques et quête de soi.",
+      "lien": "https://www.begeek.fr/le-retour-de-le-diable-shabille-en-prada-relance-12-films-a-voir-apres-444131",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T16:00:16.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 8,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 6,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-008",
+      "titre": "There’s more to the AI viking slop that’s circulating the internet",
+      "resume": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
+      "lien": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-12-13T16:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 6,
+      "raisons": [
+        "IA",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 7
+    },
+    {
+      "id": "2026-12-13-soir-009",
+      "titre": "Couper son chauffe-eau pendant les vacances : à partir de combien de jours est-ce vraiment rentable ?",
+      "resume": "Couper votre chauffe-eau avant de partir en voyage semble logique pour économiser sur votre facture d’électricité. Pourtant, ce geste n’est rentable qu’au-delà d’une durée précise et exige quelques précautions.",
+      "lien": "https://www.lesnumeriques.com/divers-electromenager/couper-son-chauffe-eau-pendant-les-vacances-a-partir-de-combien-de-jours-est-ce-vraiment-rentable-n269531.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T16:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 8
+    },
+    {
+      "id": "2026-12-13-soir-010",
+      "titre": "Here's how many security cameras you'll typically need for your home",
+      "resume": "There's no one-size-fits-all answer, but here's what to consider.",
+      "lien": "https://www.engadget.com/2338796/amount-of-security-cameras-needed-for-home/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T16:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 9
+    },
+    {
+      "id": "2026-12-13-soir-011",
+      "titre": "Un cadeau à moins de 60€ pour les oreilles : les écouteurs Redmi Buds 8 Pro, 55,56 € avec code promo sur AliExpress",
+      "resume": "Des écouteurs sous le sapin, ça se glisse dans n’importe quelle poche. Les Redmi Buds 8 Pro passent à 55,56 € chez AliExpress avec un code promo, avec une réduction de bruit annoncée jusqu’à 55 dB que nous n’avons pas mesurée.",
+      "lien": "https://www.clubic.com/bons-plans-644011-un-cadeau-a-moins-de-60-pour-les-oreilles-les-ecouteurs-redmi-buds-8-pro-55-56-avec-code-promo-sur-aliexpress.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T15:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 10
+    },
+    {
+      "id": "2026-12-13-soir-012",
+      "titre": "6 unexpected ways companies and organizations are collecting your data",
+      "resume": "Think clearing browser cookies keeps you private? Your smart TV, car and grocery card are quietly logging your habits - here's how to limit it.",
+      "lien": "https://www.engadget.com/2338795/unexpected-ways-companies-and-organizations-collect-data/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T15:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.9,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 11
+    },
+    {
+      "id": "2026-12-13-soir-013",
+      "titre": "One Of America's Biggest RV Makers Is Permanently Shutting Down Plants",
+      "resume": "After a big post-pandemic boom, sales for RVs are dwindling. As a result, this RV maker is shutting down three of its Oregon plants and laying off employees.",
+      "lien": "https://www.slashgear.com/2342276/keystone-rv-pendleton-plant-closures/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.9,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 12
+    },
+    {
+      "id": "2026-12-13-soir-014",
+      "titre": "Banlieue Smart Days 2026: in Thiaroye, a military camp becomes “a place of the future” for young people",
+      "resume": "The second Banlieue Smart Days opened on 12 December at the Thiaroye Gare military camp, with more than ten digital training courses, says Demba Ndiath.",
+      "lien": "https://www.socialnetlink.org/2026/12/13/banlieue-smart-days-2026-thiaroye-military-camp-place-of-the-future/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-12-13T15:42:01.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.9,
+      "raisons": [
+        "Afrique",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 13
+    },
+    {
+      "id": "2026-12-13-soir-015",
+      "titre": "Banlieue Smart Days 2026 : à Thiaroye, le camp militaire devient « un lieu d’avenir » pour les jeunes",
+      "resume": "La 2e édition des Banlieue Smart Days s’est ouverte le 12 décembre au camp militaire de Thiaroye Gare, avec plus de dix formations au numérique, selon Demba Ndiath.",
+      "lien": "https://www.socialnetlink.org/2026/12/13/banlieue-smart-days-2026-thiaroye-camp-militaire-lieu-avenir/",
+      "source": "Socialnetlink",
+      "langue": "fr",
+      "date": "2026-12-13T15:41:53.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.4,
+      "raisons": [
+        "politique",
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 13
+    },
+    {
+      "id": "2026-12-13-soir-016",
+      "titre": "Nintendo’s Switch 2 Sports Resort bundle is $30 off for the holidays",
+      "resume": "If you’re looking for last-minute deals on Nintendo games and consoles ahead of the holidays, you’re in luck. Now through December 19th, the Nintendo Switch 2 and Switch Sports Resort Bundle, which includes a three-month individual subscription to Nintendo Switch Online and a digital copy of Switch Sports Resort, is available for $499 ($30 off) [&#8230;]",
+      "lien": "https://www.theverge.com/gadgets/1051710/nintendo-switch-2-sports-resort-bundle-holiday-game-sale-2026",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-13T15:34:23.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 14
+    },
+    {
+      "id": "2026-12-13-soir-017",
+      "titre": "On this day in space! Dec. 13, 2012: China's Chang'e-2 spacecraft flies by asteroid Toutatis",
+      "resume": "On Dec. 13, 2012, a Chinese spacecraft flew by the asteroid Toutatis. Here's why it mattered.",
+      "lien": "https://www.space.com/space-exploration/on-this-day-in-space-december-13-2026",
+      "source": "Space.com",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:32:31.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.9,
+      "raisons": [
+        "divertissant",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 15,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-018",
+      "titre": "À la TV ce soir : 3 films à regarder ce dimanche 13 décembre 2026",
+      "resume": "Trois jours avant la sortie de Dune : Troisième partie, TF1 sort l'artillerie lourde.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/a-la-tv-ce-soir-3-films-a-regarder-ce-dimanche-13-decembre-2026/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T15:30:39.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 9.4,
+      "raisons": [
+        "repris par 2 médias",
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 2,
+      "groupe": 16,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-019",
+      "titre": "My favorite albums of 2026",
+      "resume": "Every year I sit down and put together a list of my personal favorite albums. It's a thing I've done pretty regularly since high school (I can't help that I love a list). So, please indulge me for my final weekend media recommendation as I present my favorite albums of 2026. The year was definitely [&#8230;]",
+      "lien": "https://www.theverge.com/entertainment/1055235/best-albums-of-2026",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-13T15:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.9,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 17
+    },
+    {
+      "id": "2026-12-13-soir-020",
+      "titre": "How much faster is an Apple TV over your smart TV's built-in hardware?",
+      "resume": "Now retailing for $299, the Apple TV is very often faster and nicer to use than the software that came with your smart TV - but how much faster is it exactly?",
+      "lien": "https://www.engadget.com/2338792/how-much-faster-apple-tv-vs-smart-tv-built-in-hardware/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T15:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2.9,
+      "raisons": [
+        "apple : déjà vu récemment",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 18
+    },
+    {
+      "id": "2026-12-13-soir-021",
+      "titre": "7 Types Of Advice You Should Never Take From AI",
+      "resume": "AI can offer useful insights, but its advice isn't always reliable. Here are the types of advice you should avoid, from medical to financial matters.",
+      "lien": "https://www.slashgear.com/2339848/ai-advice-you-should-never-take/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.9,
+      "raisons": [
+        "IA",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 19
+    },
+    {
+      "id": "2026-12-13-soir-022",
+      "titre": "Sega wants players to vote on what franchise to bring back in 2027",
+      "resume": "Alex Kidd? Space Harrier? D? Ecco? Sega is asking the public which classic franchise it should bring back. The company is running a poll on the Sega Universe site giving people the opportunity to vote on their favorites. The page reads: SEGA has created countless titles in its storied history. SEGA Universe brings these games [&#8230;]",
+      "lien": "https://www.theverge.com/games/1055481/sega-wants-players-to-vote-on-what-franchise-to-bring-back-in-2027",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-13T15:28:44.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.9,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 20
+    },
+    {
+      "id": "2026-12-13-soir-023",
+      "titre": "Un Ukrainien a codé avec Claude Code un jeu où vous défendez Kiev contre les drones russes",
+      "resume": "Le développeur ukrainien Oleksandr Berdyshev sortira le 31 décembre sur Steam un jeu de stratégie où vous protégez les trois millions d'habitants de Kiev contre les drones et les missiles russes. Il affirme avoir codé Kyiv 2027 en moins de 25 jours avec Claude Code, l'agent de programmation d'Anthropic.",
+      "lien": "https://www.clubic.com/actualite-644161-kyiv-2027-jeu-defense-kiev-claude-code-steam.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T15:28:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 8.4,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 21
+    },
+    {
+      "id": "2026-12-13-soir-024",
+      "titre": "Climate shock that toppled ancient civilizations may have sparked China’s first dynasty",
+      "resume": "A climate crisis that devastated ancient civilizations some 4,200 years ago may have helped China&#8217;s...",
+      "lien": "https://interestingengineering.com/culture/climate-shock-sparked-chinas-first-dynasty",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:25:27.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.9,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 22
+    },
+    {
+      "id": "2026-12-13-soir-025",
+      "titre": "Il y a 20 ans, Nintendo surprenait l’industrie du jeu vidéo avec la Wii",
+      "resume": "Dans la longue histoire du jeu vidéo, peu de tours de force ont été opérés avec autant de maestria que l'arrivée de la Wii au sein de sa propre époque. Lancée le 8 décembre 2006 en Europe, un an après la Xbox 360 et quelques mois avant une PlayStation 3 dont elle côtoya la sortie japonaise, celle qui succéda à la Game Cube chez Nintendo fut une anomalie au sein d'un paysage vidéoludique porté vers la haute…",
+      "lien": "https://www.numerama.com/tech/2397989-il-y-a-20-ans-nintendo-surprenait-lindustrie-du-jeu-video-avec-la-wii.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T15:25:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.9,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 23,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-026",
+      "titre": "The common mistake that's filling your iPhone's storage (and how to fix it)",
+      "resume": "There are some obvious storage hogs on any iPhone, like photos and apps, but you might be forgetting one major source of storage-related headaches.",
+      "lien": "https://www.engadget.com/2338787/common-mistake-filling-iphone-storage/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T15:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -0.2,
+      "raisons": [
+        "apple : déjà vu récemment",
+        "grand nom de la tech",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 24
+    },
+    {
+      "id": "2026-12-13-soir-027",
+      "titre": "Do You Need To Replace Your Air Conditioner And Furnace At The Same Time?",
+      "resume": "If your air conditioner is on its last legs, you may wonder if it makes sense to replace your furnace at the same time. Here's what you need to know.",
+      "lien": "https://www.slashgear.com/2339938/should-you-replace-air-conditioner-furnace-same-time/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.8,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 25
+    },
+    {
+      "id": "2026-12-13-soir-028",
+      "titre": "Aux deux extrémités du monde habitable : un scorpion fluorescent découvert dans un désert et un « diable noir » qui aspire ses proies dans les abysses",
+      "resume": "Que peuvent bien avoir en commun un scorpion et un poisson ? L’obscurité. Celle de la nuit désertique pour le premier. Celle des abysses pour le second. Deux observations récentes lèvent le voile sur des espèces méconnues et des milieux sous pression.",
+      "lien": "https://www.futura-sciences.com/planete/actualites/biodiversite-deux-extremites-monde-habitable-scorpion-fluorescent-decouvert-desert-diable-noir-aspire-proies-abysses-140043/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T15:07:16.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.8,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 26,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-029",
+      "titre": "Standalone system gives an instant, objective assessment of Parkinson's",
+      "resume": "The sooner that a patient can be diagnosed with Parkinson’s disease, the sooner they can begin treatment that helps control the condition. Such diagnoses are relatively subjective, however, plus there's a long waiting list to get them done. That's where PRIMS is designed to come in. Continue Reading Category: Medical Innovations , Body and Mind Tags: Parkinson&apos;s Disease , Artificial Intelligence , Diagnostic…",
+      "lien": "https://newatlas.com/medical-tech/prims-parkinsons-assessment-system/",
+      "source": "New Atlas",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:03:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.8,
+      "raisons": [
+        "IA",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 27
+    },
+    {
+      "id": "2026-12-13-soir-030",
+      "titre": "J’ai conduit 700 km en Chine : feux connectés, dépassements par la droite et caméras partout, récit d’un voyage surprenant",
+      "resume": "J'ai pu conduire 700 km en Chine au volant de l'Omoda 4 hybride entre Wuhu et Hangzhou. Entre le passage du permis de conduire et les habitudes de conduite locales, récit d'une découverte... pas si déboussolante qu'attendue pour un Européen.",
+      "lien": "https://www.frandroid.com/survoltes/voitures-electriques/3359421_jai-conduit-700-km-en-chine-feux-connectes-depassements-par-la-droite-et-cameras-partout-recit-dun-voyage-surprenant",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T15:01:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 8.8,
+      "raisons": [
+        "IA",
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 28,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-031",
+      "titre": "Clubic Awards 2026 : le DJI Romo P2 s'occupe de la maison, le Tineco Floor One S9 Master de la bolognaise",
+      "resume": "Le DJI Romo P2 et le Tineco Floor One S9 Master remportent les Clubic Awards 2026 du meilleur aspirateur robot et du meilleur aspirateur laveur. En les essayant chez moi, j’ai surtout vu à quel moment chacun me faisait gagner du temps.",
+      "lien": "https://www.clubic.com/actualite-643846-clubic-awards-2026-le-dji-romo-p2-s-occupe-de-la-maison-le-tineco-floor-one-s9-master-de-la-bolognaise.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T15:01:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 29
+    },
+    {
+      "id": "2026-12-13-soir-032",
+      "titre": "Nouveau record pour les voitures fabriquées en Chine : voici les chiffres de leurs exportations en 2026",
+      "resume": "Les exportations de véhicules de la Chine enregistrent un nouveau record en 2026. Cette forte hausse serait attribuée à la demande mondiale en voitures 100 % électriques et hybrides.",
+      "lien": "https://www.presse-citron.net/record-voitures-chine-chiffres/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T15:00:55.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.8,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 30,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-033",
+      "titre": "Ces animaux légendaires de GTA 6 peuvent vous rapporter très gros",
+      "resume": "Dans GTA 6, dix animaux légendaires sont cachés sur la carte. Ils rapportent gros, mais encore faut-il débloquer la chasse et savoir où fouiller.",
+      "lien": "https://www.begeek.fr/ces-animaux-legendaires-de-gta-6-peuvent-vous-rapporter-tres-gros-444116",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T15:00:32.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.8,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 31,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-034",
+      "titre": "En jouant à GTA 6, il découvre que sa femme a participé au jeu : elle lui a caché pendant 2 ans",
+      "resume": "Vice City n'a jamais semblé aussi vivante. Avec GTA 6, Rockstar Games signe l'un des mondes ouverts urbains les plus réalistes jamais conçus (si ce n'est le plus réaliste), et ce tour de force doit beaucoup à ceux qui peuplent ses rues. Des comédiennes et comédiens de doublage ont prêté leur voix à des...",
+      "lien": "https://www.jeuxvideo.com/news/2119932/en-jouant-a-gta-6-il-decouvre-que-sa-femme-a-participe-au-jeu-elle-lui-a-cache-pendant-2-ans.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T15:00:08.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.8,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 32,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-035",
+      "titre": "Boox’s Picco takes the tiny e-reader crown",
+      "resume": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper. The Picco is Boox’s attempt to compete with Xteink’s e-readers by trading Android for simplified software that focuses on reading instead of trying to replicate everything a phone [&#8230;]",
+      "lien": "https://www.theverge.com/tech/1051683/boox-picco-e-ink-reader-crosspoint-reader-epub-ebook-hands-on",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-13T15:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.8,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 33
+    },
+    {
+      "id": "2026-12-13-soir-036",
+      "titre": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "resume": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
+      "lien": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "source": "TechCrunch",
+      "langue": "en",
+      "date": "2026-12-13T15:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.8,
+      "raisons": [
+        "IA",
+        "divertissant",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 34,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-037",
+      "titre": "What the small water drop icon means on your Samsung Galaxy phone",
+      "resume": "Here's how to fix the problem.",
+      "lien": "https://www.engadget.com/2338784/samsung-galaxy-phone-water-drop-icon-meaning/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T15:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.3,
+      "raisons": [
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 35
+    },
+    {
+      "id": "2026-12-13-soir-038",
+      "titre": "As AI advances, can we still rely on encryption to secure satellite communications? (op-ed)",
+      "resume": "In designing the infrastructure over which our satellites will communicate, we have to consider what means of decryption might be available to foreign intelligence services in 20 or 30 years.",
+      "lien": "https://www.space.com/space-exploration/satellites/as-ai-advances-can-we-still-rely-on-encryption-to-secure-satellite-communications-op-ed",
+      "source": "Space.com",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T15:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 4.3,
+      "raisons": [
+        "IA",
+        "affaires (financement, rachat)",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 36
+    },
+    {
+      "id": "2026-12-13-soir-039",
+      "titre": "Nvidia veut savoir où sont passées ses puces d’IA",
+      "resume": "Où vont les GPU de Nvidia une fois livrés ? Le groupe veut pouvoir répondre plus précisément à cette question. Il va imposer un outil de suivi à certains fournisseurs de cloud étrangers, alors que le Congrès américain interroge Jensen Huang sur de possibles détournements de puces vers la Chine.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/nvidia-veut-savoir-ou-sont-passees-ses-puces-dia/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T14:58:18.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.8,
+      "raisons": [
+        "nvidia : déjà vu récemment",
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 37
+    },
+    {
+      "id": "2026-12-13-soir-040",
+      "titre": "Microsoft’s Suleyman answers Amodei’s Huang jab with a call for humility",
+      "resume": "Microsoft AI chief Mustafa Suleyman has answered Dario Amodei. The Anthropic boss says leaders from the chip and software worlds do not understand AI. Suleyman agreed AI is a different kind of technology, but said the people Amodei had in mind deserve more credit. Suleyman spoke to Ed Ludlow on Bloomberg Tech on Friday. Ludlow [&hellip;] This story continues at The Next Web",
+      "lien": "https://thenextweb.com/news/suleyman-amodei-humility-huang-zuckerberg-60-minutes",
+      "source": "The Next Web",
+      "langue": "en",
+      "date": "2026-12-13T14:49:08.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.3,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 38
+    },
+    {
+      "id": "2026-12-13-soir-041",
+      "titre": "Send Him GTA Missions transforme vos corvées en missions de GTA 6",
+      "resume": "Sur le site gratuit Send Him GTA Missions, chaque corvée a l'apparence d'une mission de GTA 6, avec un repère sur la carte et jusqu'à trois cœurs à gagner. La développeuse Jess Yin l'a créé pour son petit ami, passionné par le jeu de Rockstar.",
+      "lien": "https://www.clubic.com/actualite-644158-gta-6-send-him-gta-missions-corvees-partenaire.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T14:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 8.2,
+      "raisons": [
+        "grand public",
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 39,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-042",
+      "titre": "4 limited-time perks you can get when you purchase a new Googlebook",
+      "resume": "Googlebook OS still has a long way to go to become a good laptop OS, but the devices come with perks that may remove some of the sting for early adopters.",
+      "lien": "https://www.engadget.com/2338783/googlebook-limited-time-perks-buying-new/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T14:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 40
+    },
+    {
+      "id": "2026-12-13-soir-043",
+      "titre": "Why iPhones sold in the US don't have a SIM card slot anymore (but European ones do)",
+      "resume": "Although Apple removed the SIM tray in the iPhone Duo globally, it's been gone from US models since the iPhone 14.",
+      "lien": "https://www.engadget.com/2339154/iphones-sold-in-us-no-sim-card-reasons-why/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T14:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 41
+    },
+    {
+      "id": "2026-12-13-soir-044",
+      "titre": "What Is The Cheapest Cat Mini Excavator And How Much Does It Cost?",
+      "resume": "While you might be more familiar with larger excavators typically used in construction projects, you can also get mini versions for smaller jobs.",
+      "lien": "https://www.slashgear.com/2339930/cheapest-cat-mini-excavator-cost-features/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T14:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -60,
+      "raisons": [
+        "déjà traité dans une édition précédente"
+      ],
+      "nbSources": 1,
+      "groupe": 42
+    },
+    {
+      "id": "2026-12-13-soir-045",
+      "titre": "7 organisms that refuse to die in boiling water, toxic gas or lethal radiation",
+      "resume": "Life on Earth regularly thrives in physical regimes that rapidly destroy conventional cellular machinery. Specialized...",
+      "lien": "https://interestingengineering.com/science/organisms-that-survive-extreme-environments",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T14:39:04.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 43
+    },
+    {
+      "id": "2026-12-13-soir-046",
+      "titre": "300-nanometer film connects wearable electronics at 500% strain without heat or pressure",
+      "resume": "Researchers at RIKEN have built a stretchable conductive film about 300 nanometers thick (about 0.000012...",
+      "lien": "https://interestingengineering.com/science/stretchable-conductive-film-riken-wearable-electronics",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T14:33:54.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.7,
+      "raisons": [
+        "divertissant",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 44,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-047",
+      "titre": "Ils piègent les agents IA en quête de nouvelles compétences : c’est quoi l’AgentBaiting ?",
+      "resume": "Plus de 800 faux dépôts GitHub se font passer pour des outils d'agents IA, pour que ces assistants, qui cherchent à la place des développeurs, leur recommandent eux-mêmes un logiciel malveillant. Une technique baptisée l'AgentBaiting.",
+      "lien": "https://www.numerama.com/cyberguerre/2399049-ils-piegent-les-agents-ia-en-quete-de-nouvelles-competences-cest-quoi-lagentbaiting.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T14:31:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 6.7,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 45
+    },
+    {
+      "id": "2026-12-13-soir-048",
+      "titre": "How cold is too cold for your iPhone?",
+      "resume": "Using your iPhone in the freezing cold once or twice probably won't break it, but repeated exposure could mean premature battery replacement.",
+      "lien": "https://www.engadget.com/2338777/iphone-too-cold-more-fragile-than-you-think/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T14:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2.7,
+      "raisons": [
+        "apple : déjà vu récemment",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 46
+    },
+    {
+      "id": "2026-12-13-soir-049",
+      "titre": "Drone use drives up civilian casualities as Sudan war rages on",
+      "resume": "As the Sudanese Armed Forces and paramilitary Rapid Support Forces continue to fight for control of Sudan, civilians are bearing the brunt of the conflict. Fighting in the Kordofan region has brought humanitarian catastrophe in its wake.",
+      "lien": "http://www.africanews.com/2026/12/13/drone-use-drives-up-civilian-casualities-as-sudan-war-rages-on/",
+      "source": "Africanews",
+      "langue": "en",
+      "date": "2026-12-13T14:26:39.000Z",
+      "afrique": true,
+      "afriqueTexte": true,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "politique",
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "parle vraiment de l’Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 47
+    },
+    {
+      "id": "2026-12-13-soir-050",
+      "titre": "Voici la meilleure liseuse à prix abordable de notre comparatif",
+      "resume": "La liseuse Kobo Clara Colour s'affiche aujourd'hui à 169,95 € chez Amazon, Materiel.net et Boulanger.com. Celle-ci est actuellement la meilleure liseuse à prix abordable de notre comparatif, selon les 13 modèles testés dans notre laboratoire.",
+      "lien": "https://www.lesnumeriques.com/liseuse/voici-la-meilleure-liseuse-a-prix-abordable-de-notre-comparatif-n269586.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T14:16:34.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.2,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 48
+    },
+    {
+      "id": "2026-12-13-soir-051",
+      "titre": "Un moddeur détourne le smartphone de GTA 6 pour y faire tourner GTA Vice City et ne s'arrête pas là puisqu'il parvient même à lancer iOS 27",
+      "resume": "Un développeur a réussi à faire tourner GTA Vice City sur le smartphone que Jason et Lucia utilisent dans GTA 6. Le moddeur a aussi intégré iOS 27 au jeu de Rockstar Games avec son projet Pocket-iOS-GTA6. Il ne s'agit pas d'une reproduction de l'interface d'un iPhone mais bien du système d'exploitation d'Apple, directement dans le titre du studio récompensé aux Game Awards 2026.",
+      "lien": "https://www.lesnumeriques.com/jeux-video/un-moddeur-detourne-le-smartphone-de-gta-6-pour-y-faire-tourner-gta-vice-city-et-ne-s-arrete-pas-la-puisqu-il-parvient-meme-a-lancer-ios-27-n269583.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T14:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 49
+    },
+    {
+      "id": "2026-12-13-soir-052",
+      "titre": "Don't throw away your old Fire TV stick — use it for travel instead",
+      "resume": "Don't sit around watching basic cable on your next trip.",
+      "lien": "https://www.engadget.com/2338773/dont-throw-away-old-fire-tv-stick-use-for-travel/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T14:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 50
+    },
+    {
+      "id": "2026-12-13-soir-053",
+      "titre": "How Much Could It Cost To Replace A Kia EV9 Battery?",
+      "resume": "The Kia EV9 is a relatively affordable, no-nonsense EV. Though its battery should last up to 20 years, some issues can warrant replacing it for a pretty penny.",
+      "lien": "https://www.slashgear.com/2339620/kia-ev9-battery-cost-to-replace/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T14:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 51
+    },
+    {
+      "id": "2026-12-13-soir-054",
+      "titre": "From five-eyed swimmers to buzzsaw sharks: 7 prehistoric animals stranger than dinosaurs",
+      "resume": "Long before, and sometimes alongside, the familiar tyrannosaurs and sauropods of the Mesozoic Era, evolution...",
+      "lien": "https://interestingengineering.com/culture/prehistoric-animals-stranger-than-dinosaurs",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T14:09:06.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.6,
+      "raisons": [
+        "divertissant",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 52,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-055",
+      "titre": "Ce Googlebook d’Acer devient bien plus intéressant avec 20 % de remise chez Boulanger",
+      "resume": "Porté par l'Intel Core Ultra 5 325 et l'Intel Graphics, l'Acer Googlebook CP714-2HN-54Z3 est un laptop 2-en-1 polyvalent qui fera le bonheur des professionnels en quête d'une machine qui mêle bureautique et création. À l'approche de Noël, l'appareil perd 20 % de son prix.",
+      "lien": "https://www.frandroid.com/bons-plans/3361165_ce-googlebook-dacer-devient-bien-plus-interessant-avec-20-de-remise-chez-boulanger",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T14:09:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 53
+    },
+    {
+      "id": "2026-12-13-soir-056",
+      "titre": "Allergies : depuis 60 ans, les médecins pensaient savoir où tout commençait, mais une vaste étude suggère un scénario inverse",
+      "resume": "Des scientifiques remettent en question l’idée selon laquelle les allergies ont pour origine le système immunitaire. Le déclenchement des symptômes allergiques pourrait se produire ailleurs. Le mécanisme identifié expliquerait d'ailleurs qu’une même personne souffre de plusieurs allergies et...",
+      "lien": "https://www.futura-sciences.com/sante/actualites/allergies-allergies-systeme-immunitaire-il-vrai-responsable-etude-bouscule-certitudes-140097/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T14:08:58.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.6,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 54
+    },
+    {
+      "id": "2026-12-13-soir-057",
+      "titre": "Fuite chez Ryanair : les données de 500 000 voyageurs ont été volées après une cyberattaque",
+      "resume": "Ryanair a été la victime collatérale d’une cyberattaque. La compagnie aérienne révèle qu’un piratage chez APEXX, son prestataire de paiement, a exposé les données d’environ 500 000 voyageurs. Des noms, des coordonnées et des références de réservation ont été compromis, ouvrant la voie à des arnaques sophistiquées.",
+      "lien": "https://www.01net.com/actualites/fuite-chez-ryanair-les-donnees-de-500-000-voyageurs-ont-ete-volees-apres-une-cyberattaque.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T14:08:46.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.1,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 55
+    },
+    {
+      "id": "2026-12-13-soir-058",
+      "titre": "Chinese EV-maker ‘copies’ Defender design, hybrid SUV hits 0-62 mph in 4.8 seconds",
+      "resume": "Chinese EV maker BYD has introduced its Ti 7 plug-in hybrid SUV in the United...",
+      "lien": "https://interestingengineering.com/transportation/byds-suv-combines-402-hp-74-miles-range",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T14:05:49.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.6,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 56
+    },
+    {
+      "id": "2026-12-13-soir-059",
+      "titre": "Tesla veut installer Starlink dans toutes ses voitures",
+      "resume": "Quitte à laisser sa voiture conduire toute seule, autant en profiter pour regarder une série ou jouer en ligne. Elon Musk espère proposer une connexion à internet par satellite de Starlink dans tous les modèles de Tesla d'ici la fin 2027. Les robotaxis du constructeur sont déjà équipés, mais les passagers n'en profitent pas encore.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/tesla-veut-installer-starlink-dans-toutes-ses-voitures/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T14:01:58.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.6,
+      "raisons": [
+        "grand public",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 57
+    },
+    {
+      "id": "2026-12-13-soir-060",
+      "titre": "Avengers: Doomsday relance sérieusement la piste Young Avengers",
+      "resume": "La confirmation de Ms. Marvel dans Avengers: Doomsday alimente une théorie tenace : le film pourrait enfin lancer les Young Avengers.",
+      "lien": "https://www.begeek.fr/avengers-doomsday-relance-serieusement-la-piste-young-avengers-444126",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T14:00:12.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.6,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 58
+    },
+    {
+      "id": "2026-12-13-soir-061",
+      "titre": "Why I’m returning the hottest cameras of the year",
+      "resume": "Last weekend, I put 2026's hottest new cameras to the ultimate test - a kids' ballet recital. Can you really call yourself a techy parent until you've fought for grainy footage of tutu-wearing 6-year-olds in a poorly lit auditorium? I'd never gotten any decent video in this room with my DJI Osmo Pocket 3, since [&#8230;]",
+      "lien": "https://www.theverge.com/tech/1055366/dji-osmo-pocket-4p-vs-insta360-luna-ultra-neither-wins",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-13T14:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.6,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 59
+    },
+    {
+      "id": "2026-12-13-soir-062",
+      "titre": "Test TP-Link Tapo C665G Kit : une caméra taillée pour surveiller les extérieurs avec ou sans connexion wifi",
+      "resume": "Armée d'un panneau solaire, d'une batterie et de connexions wifi et 4G, la Tapo C665G Kit, signée TP-Link, peut se vanter d’une autonomie complète pour veiller sur l'extérieur. En plus, cette caméra de surveillance n’a pas l’œil dans sa poche.",
+      "lien": "https://www.lesnumeriques.com/camera-surveillance/tp-link-tapo-c665g-kit-p78007/test.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T14:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 1.6,
+      "raisons": [
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 60
+    },
+    {
+      "id": "2026-12-13-soir-063",
+      "titre": "How to clear your browser cache and cookies for just one website",
+      "resume": "You can clear the cache and cookies for a single site without wiping out your entire browser.",
+      "lien": "https://www.engadget.com/2338769/how-to-clear-browser-cache-cookie-for-one-website/",
+      "source": "Engadget",
+      "langue": "en",
+      "date": "2026-12-13T14:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 0.6,
+      "raisons": [
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 61
+    },
+    {
+      "id": "2026-12-13-soir-064",
+      "titre": "How I’m setting up my Google Pixel to unplug for a week",
+      "resume": "By the time you’re reading this, I’m off to disconnect from the web for a week. Here’s how I’m setting up my Google Pixel 10 to help out with that. 9to5Google Weekender by Ben Schoon is a part of our free newsletter that also includes ‘Inbox,’ a twice-weekly roundup of key stories from around the web by Daniel Bader. Sign up here to get Weekender delivered to your inbox every Sunday along with ‘Inbox’ on Tuesday and…",
+      "lien": "https://9to5google.com/2026/12/13/google-pixel-vacation-mode/",
+      "source": "9to5Google",
+      "langue": "en",
+      "date": "2026-12-13T14:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.6,
+      "raisons": [
+        "grand public",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 62
+    },
+    {
+      "id": "2026-12-13-soir-065",
+      "titre": "Arrêt de la carte d’invalidité : elle ne sera plus valable en 2027, voici la date limite officielle pour la remplacer",
+      "resume": "Des millions de Français sont concernés par ce changement, on vous explique ce qu'il entraine vraiment.",
+      "lien": "https://www.presse-citron.net/arret-de-la-carte-dinvalidite-elle-ne-sera-plus-valable-en-2027-voici-la-date-limite-officielle-pour-la-remplacer/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T13:53:19.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.6,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 63
+    },
+    {
+      "id": "2026-12-13-soir-066",
+      "titre": "5 Of The Most Expensive Cities To Get A Parking Ticket",
+      "resume": "If you're in any of these five U.S. cities, you're going to want to pay close attention to parking regulations as these locations have very hefty fines.",
+      "lien": "https://www.slashgear.com/2339928/us-cities-most-expensive-parking-tickets/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T13:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.1,
+      "raisons": [
+        "grand public",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 64
+    },
+    {
+      "id": "2026-12-13-soir-067",
+      "titre": "La Chine laisse tout le monde sur le carreau : son avion 100 % électrique a réalisé un vol historique",
+      "resume": "L’avion électrique de Comac opère son premier vol habité, ouvrant la voie à une certification.",
+      "lien": "https://www.presse-citron.net/la-chine-laisse-tout-le-monde-sur-le-carreau-son-avion-100-electrique-a-realise-un-vol-historique/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T13:32:40.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.5,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 65,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-068",
+      "titre": "Bitcoin’s large transfers more than tripled to $13.6bn a day as the price crashed",
+      "resume": "Bitcoin transfers of $50m or more averaged $13.57bn a day from 3 to 9 December 2026, up from $4.07bn, as the price fell to $40,811. Blockchain data. The post Bitcoin&#8217;s large transfers more than tripled to $13.6bn a day as the price crashed appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/bitcoin-large-transfers-crash/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-12-13T13:21:45.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.5,
+      "raisons": [
+        "grand public",
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 66
+    },
+    {
+      "id": "2026-12-13-soir-069",
+      "titre": "Limaca Medical Raises $400K SAFE Investment from Librae Holdings",
+      "resume": "Limaca Medical secures a $400,000 convertible SAFE investment from Trendlines controlling shareholder Librae Holdings. The post Limaca Medical Raises $400K SAFE Investment from Librae Holdings appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/limaca-medical-raises-400k/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-12-13T13:16:17.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6,
+      "raisons": [
+        "grand public",
+        "Afrique : innovation, vie quotidienne",
+        "affaires (financement, rachat)",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 67
+    },
+    {
+      "id": "2026-12-13-soir-070",
+      "titre": "20,200 bitcoin mined in 2009 and 2010 moved in a week as the price crashed",
+      "resume": "404 bitcoin block rewards mined in 2009 and 2010, 20,200 BTC worth about $961m, were spent between 3 and 9 December 2026. Blockchain data. The post 20,200 bitcoin mined in 2009 and 2010 moved in a week as the price crashed appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/early-bitcoin-2009-coins-moved/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-12-13T13:15:01.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.5,
+      "raisons": [
+        "grand public",
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 68
+    },
+    {
+      "id": "2026-12-13-soir-071",
+      "titre": "Des chercheurs français proposent des jeux vidéo à des babouins et découvrent qu'ils choisissent volontairement les niveaux les plus difficiles",
+      "resume": "Une équipe de chercheurs en France et en Allemagne a proposé des jeux vidéo à des babouins du CNRS avec plusieurs niveaux de difficulté. Deux singes ont préféré s'attaquer à des exercices plus difficiles quitte à recevoir moins de nourriture, alors qu'un autre niveau leur garantissait une récompense à 100 %.",
+      "lien": "https://www.lesnumeriques.com/science-espace/des-chercheurs-francais-proposent-des-jeux-video-a-des-babouins-et-decouvrent-qu-ils-choisissent-volontairement-les-niveaux-les-plus-difficiles-n269584.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T13:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.5,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 69,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-072",
+      "titre": "America's Oldest Continuously Operating Gas Station Has Been Around Since 1909",
+      "resume": "In the burgeoning days of the automobile, people had to go to great lengths to source fuel for their new machine, but then gas stations became a regular thing.",
+      "lien": "https://www.slashgear.com/2339927/americas-oldest-continuously-operating-gas-station/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T13:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.5,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 70
+    },
+    {
+      "id": "2026-12-13-soir-073",
+      "titre": "Youxin Raises $2M in Equity Placement as Cashless Warrants Threaten Dilution",
+      "resume": "Youxin Technology secured $2 million in gross proceeds through an equity placement, but warrant structures threaten up to 22.5 million new shares. The post Youxin Raises $2M in Equity Placement as Cashless Warrants Threaten Dilution appeared first on Ventureburn .",
+      "lien": "https://ventureburn.com/youxin-raises-2m-equity-placement/",
+      "source": "Ventureburn",
+      "langue": "en",
+      "date": "2026-12-13T13:14:51.000Z",
+      "afrique": true,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6,
+      "raisons": [
+        "grand public",
+        "Afrique : innovation, vie quotidienne",
+        "affaires (financement, rachat)",
+        "Afrique",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 71
+    },
+    {
+      "id": "2026-12-13-soir-074",
+      "titre": "65 km gratuits par jour : cette nouvelle voiture solaire fait déjà un carton",
+      "resume": "La start-up américaine Aptera Motors relance la voiture solaire avec un petit modèle à deux places pouvant récupérer jusqu’à 65 km d’autonomie par jour. L’entreprise espère produire 20 000 exemplaires par an à 37 000 € pièce.",
+      "lien": "https://www.01net.com/actualites/65-km-gratuits-par-jour-nouvelle-voiture-solaire-cumule-deja-50-000-reservations.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T13:14:17.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 72
+    },
+    {
+      "id": "2026-12-13-soir-075",
+      "titre": "On a testé Mallow : la meilleure enceinte de jeu pour enfant cache une IA",
+      "resume": "À quelques encablures de Noël, nous avons eu l'occasion de tester l'enceinte de jeu Mallow. Une machine qui donne aux enfants la possibilité d'être le héros d'une aventure pilotée à la voix, avec une IA interne capable de s'adapter aux propositions. Qu'est-ce que ça donne en conditions réelles ? Réponse dans notre test.",
+      "lien": "https://www.frandroid.com/test/3349117_on-a-teste-mallow-la-meilleure-enceinte-de-jeu-pour-enfant-cache-une-ia",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T13:05:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 3.5,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 73
+    },
+    {
+      "id": "2026-12-13-soir-076",
+      "titre": "Ces cités que l’on croyait perdues : à 3 800 mètres sous l’Atlantique, le Titanic disparaît lentement",
+      "resume": "Plus d’un siècle après son naufrage, le Titanic repose toujours dans l’obscurité de l’Atlantique Nord, à quelque 3 800 mètres de profondeur. Retrouvée en 1985 après des décennies de recherches, son épave continue de livrer ses secrets, mais elle se dégrade inexorablement. Les dernières...",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/archeologie-ces-cites-on-croyait-perdues-3-800-metres-sous-atlantique-titanic-disparait-lentement-137658/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T13:03:48.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 74
+    },
+    {
+      "id": "2026-12-13-soir-077",
+      "titre": "Quantum weirdness could generate a kind of antigravity",
+      "resume": "As an asteroid sails past Earth, our planet’s gravity bends its path. The asteroid tugs back, too, though Earth barely notices. Continue Reading Category: Physics , Science Tags: Gravity , Quantum Physics , Quantum Gravity , relativity",
+      "lien": "https://newatlas.com/physics/quantum-weirdness-antigravity/",
+      "source": "New Atlas",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T13:03:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.5,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 75
+    },
+    {
+      "id": "2026-12-13-soir-078",
+      "titre": "App Store Awards 2026 : Things 3, PowerWash Simulator… voici les meilleurs apps et jeux de l’année, selon Apple",
+      "resume": "C'est le rendez-vous de fin d'année des utilisateurs d'iPhone, d'iPad et de Mac : Apple a dévoilé le palmarès de ses App Store Awards 2026. Dix-sept applications et jeux sont récompensés, choisis parmi 45 finalistes. Au programme, un vétéran de la productivité, beaucoup de jeux indépendants et une catégorie Impact culturel particulièrement riche.",
+      "lien": "https://www.presse-citron.net/app-store-awards-2026/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T13:02:24.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 2,
+      "groupe": 76
+    },
+    {
+      "id": "2026-12-13-soir-079",
+      "titre": "Lenova va faire tourner les têtes avec ce futur portable dont l’écran pivote à 90 degrés",
+      "resume": "Pourquoi se contenter d’un écran horizontal sur son ordinateur portable alors que nous passons une bonne partie de notre temps à consulter des contenus à la verticale ? Lenovo pourrait bien avoir trouvé la solution avec le ThinkBook 14 VertiFlex, un PC dont l’écran OLED pivote à 90 degrés.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/lenova-va-faire-tourner-les-tetes-avec-ce-futur-portable-dont-lecran-pivote-a-90-degres/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T13:01:52.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 77
+    },
+    {
+      "id": "2026-12-13-soir-080",
+      "titre": "Le jour où des employés de la Nasa ont dérobé pour 21 millions de dollars de roches lunaires",
+      "resume": "Il y a plus de 20 ans, la Nasa a connu son vol le plus spectaculaire. Celui de près de 8 kilos d’échantillons lunaires et d’un fragment de météorite martienne, estimés à 21 millions de dollars (environ 19 millions d’euros). Une affaire traumatisante pour l’agence spatiale, qui a fini en best-seller.",
+      "lien": "https://www.numerama.com/sciences/2397841-le-jour-ou-des-employes-de-la-nasa-ont-derobe-pour-21-millions-de-dollars-de-roches-lunaires.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T13:01:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 78
+    },
+    {
+      "id": "2026-12-13-soir-081",
+      "titre": "GTA 6 : cette quête secrète se débloque en se faisant arrêter volontairement",
+      "resume": "Dans GTA 6, la mission cachée By Invitation Only ne se lance qu’après une arrestation à Capri. Et ce qu’elle révèle sur la zone est franchement sale.",
+      "lien": "https://www.begeek.fr/gta-6-cette-quete-secrete-se-debloque-en-se-faisant-arreter-volontairement-444114",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T13:00:23.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 79
+    },
+    {
+      "id": "2026-12-13-soir-082",
+      "titre": "Dune vs. Avengers is a fight for the soul of blockbuster movies",
+      "resume": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the constantly changing world of entertainment, follow Andrew Webster. The Stepback arrives in our subscribers' inboxes on Sunday at 8AM ET. Opt in for The Stepback here. How it started Barbenheimer was a special moment for [&#8230;]",
+      "lien": "https://www.theverge.com/column/1054706/dune-iii-avengers-doomsday-blockbuster-opening-weekend",
+      "source": "The Verge",
+      "langue": "en",
+      "date": "2026-12-13T13:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2.5,
+      "raisons": [
+        "divertissant",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 80,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-083",
+      "titre": "'Mars Attacks!' at 30: Why Tim Burton's box-office bomb is actually a blast",
+      "resume": "An A-list cast, cutting-edge effects, and the end of the world as we know it? What could possibly go wrong?",
+      "lien": "https://www.space.com/entertainment/space-movies-shows/mars-attacks-at-30-why-tim-burtons-box-office-bomb-is-actually-a-blast",
+      "source": "Space.com",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T13:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.5,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 81
+    },
+    {
+      "id": "2026-12-13-soir-084",
+      "titre": "Définir la vie : une quête scientifique sans réponse absolue",
+      "resume": "Définir la vie : une évidence en apparence, en fait un véritable casse-tête scientifique et philosophique. De Bichat à la Nasa, Stéphane Tirard explore les grandes tentatives pour percer le mystère du vivant et leurs limites.",
+      "lien": "https://www.sciencesetavenir.fr/fondamental/histoire-des-sciences/comment-les-savants-ont-tente-de-definir-la-vie_196288?xtor=RSS-10",
+      "source": "Sciences et Avenir (tout)",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T13:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 82
+    },
+    {
+      "id": "2026-12-13-soir-085",
+      "titre": "5-minute biosensor could save millions of birds, halt animal-to-human spread of bird flu",
+      "resume": "Poultry farms are loaded with dust, feather fragments, microbes, and biological waste, creating an environment...",
+      "lien": "https://interestingengineering.com/innovation/biosensor-detects-bird-flu-in-5-mins",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T12:54:22.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.4,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 83
+    },
+    {
+      "id": "2026-12-13-soir-086",
+      "titre": "Intel défie les Ryzen X3D : le Core Ultra 9 4970K aperçu avec 144 Mo de cache",
+      "resume": "28 cœurs CPU, 144 Mo de cache de troisième niveau, le Core Ultra 9 4970K BFC signé Intel promet déjà de bien belles choses.",
+      "lien": "https://www.clubic.com/actualite-644152-intel-defie-les-ryzen-x3d-le-core-ultra-9-4970k-apercu-avec-144-mo-de-cache.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T12:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.9,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 84
+    },
+    {
+      "id": "2026-12-13-soir-087",
+      "titre": "Mazda Dropped The Miata's Horsepower, And It Got Even Faster",
+      "resume": "With the increasingly intense competition for the horsepower crown, it can be easy to forget that sometimes dropping a few horses can make a better car.",
+      "lien": "https://www.slashgear.com/2339925/mazda-miata-lower-horsepower-faster-0-60-time/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T12:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.4,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 85
+    },
+    {
+      "id": "2026-12-13-soir-088",
+      "titre": "Trump orders US agencies to use AI to find their own cyber weak spots",
+      "resume": "Donald Trump has ordered US civilian agencies to use AI to find the weak spots in their own networks. His memo, signed on Friday, gives them 30 days to list every system they expose to the internet and 90 days to assess the risk to each one. The White House published the memo as NSPM-19, [&hellip;] This story continues at The Next Web",
+      "lien": "https://thenextweb.com/news/trump-ai-cyber-memo-agencies-internet-systems",
+      "source": "The Next Web",
+      "langue": "en",
+      "date": "2026-12-13T12:40:13.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.4,
+      "raisons": [
+        "IA",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 86
+    },
+    {
+      "id": "2026-12-13-soir-089",
+      "titre": "Chiens & Chats GTA 6 : Comment les caresser, les nourrir et les adopter ?",
+      "resume": "Au-delà des braquages et des courses-poursuites, prendre le temps de s'occuper des animaux de Leonida offre de véritables avantages de gameplay. Dans ce guide, découvrez comment approcher, caresser et nourrir les chiens et les chats dans Grand Theft Auto VI pour booster votre Concentration et améliorer...",
+      "lien": "https://www.jeuxvideo.com/news/2120020/chiens-chats-gta-6-comment-les-caresser-les-nourrir-et-les-adopter.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T12:40:09.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.4,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 87,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-090",
+      "titre": "La Philips Hue Play Gradient, lampe d’ambiance taillée pour le TV, chute à 69 € sur Amazon",
+      "resume": "La Philips Hue Play Gradient est une lampe à poser de 60 cm. Elle diffuse des dégradés de couleurs et peut se synchroniser avec votre téléviseur. Lancée à 79,99 euros, elle est actuellement proposée à 69,99 euros sur Amazon.",
+      "lien": "https://www.frandroid.com/marques/3359539_la-philips-hue-play-gradient-lampe-dambiance-taillee-pour-le-tv-chute-a-69-e-sur-amazon",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T12:29:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.4,
+      "raisons": [
+        "amazon : déjà vu récemment",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 88
+    },
+    {
+      "id": "2026-12-13-soir-091",
+      "titre": "Pour sauver le canapé avant les fêtes : la shampouineuse BISSELL SpotClean Mini à 79,99€ chez Amazon",
+      "resume": "Vin renversé, chocolat sur le canapé : les repas de fêtes testent les tissus. La shampouineuse BISSELL SpotClean Mini, filaire de 3,4 kg, passe à 79,99 € chez Amazon, contre 99,99 € conseillés. Elle traite les taches, pas la poussière.",
+      "lien": "https://www.clubic.com/bons-plans-643996-pour-sauver-le-canape-avant-les-fetes-la-shampouineuse-bissell-spotclean-mini-a-79-99-chez-amazon.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T12:26:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 89
+    },
+    {
+      "id": "2026-12-13-soir-092",
+      "titre": "Pour la sortie de Dune, Lego lance un nouveau set impressionnant avec le ver des sables d’Arrakis, en précommande",
+      "resume": "[Précommande] Le désert d’Arrakis s’invite chez Lego avec un imposant set du Shai-Hulud, le légendaire ver des sables de Dune. Accompagné d’une figurine de Paul Atréides et de plusieurs éléments miniatures, ce set de 1 837 pièces est une pièce de collection destinée aux fans de la saga.",
+      "lien": "https://www.numerama.com/pop-culture/2392659-pour-la-sortie-de-dune-lego-lance-un-nouveau-set-impressionnant-avec-le-ver-des-sables-darrakis-en-precommande.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T12:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.3,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 90,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-093",
+      "titre": "Wikipédia ouvre un calendrier de l'Avent pour nettoyer ses sources générées par IA",
+      "resume": "Jusqu'au 31 décembre, les bénévoles de Wikipédia en français traitent chaque jour un site d'infos généré par IA et cité dans l'encyclopédie. Leur opération « Noël sans IA » porte sur 31 de ces sites, choisis sur les 2 187 relevés dans plus de 30 000 références et notes de bas de page.",
+      "lien": "https://www.clubic.com/actualite-644149-wikipedia-noel-sans-ia-sites-generes-par-ia-sources.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T12:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 6.3,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 91
+    },
+    {
+      "id": "2026-12-13-soir-094",
+      "titre": "Alors que Volkswagen cherche à supprimer des milliers de postes, Renault a presque triplé la production quotidienne de son usine de Douai grâce au succès de ses voitures électriques",
+      "resume": "Renault fabrique 1 130 voitures électriques par jour dans son usine de Douai, contre 400 il y a trois ans. Le constructeur automobile français n'a pas produit autant de véhicules sur ce site depuis 2006, alors que Volkswagen propose jusqu'à 50 000 € de prime à ses salariés allemands pour qu'ils quittent l'entreprise.",
+      "lien": "https://www.lesnumeriques.com/voiture-electrique/alors-que-volkswagen-cherche-a-supprimer-des-milliers-de-postes-renault-a-presque-triple-la-production-quotidienne-de-son-usine-de-douai-grace-au-succes-de-ses-voitures-electriques-n269582.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T12:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 92
+    },
+    {
+      "id": "2026-12-13-soir-095",
+      "titre": "NASA turns to Italy for NASA Moon Base habitat where astronauts can live for up to 30 days",
+      "resume": "NASA and the Italian Space Agency, ASI in short, signed an agreement on Dec. 8...",
+      "lien": "https://interestingengineering.com/space/nasa-moon-base-habitat-asi-agreement",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T12:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.3,
+      "raisons": [
+        "divertissant",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 93,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-096",
+      "titre": "El Niños can trigger disease outbreaks. Can surveillance get ahead of it?",
+      "resume": "As \"Super El Niño” breaks records, an early-warning model can help detect disease.",
+      "lien": "https://arstechnica.com/science/2026/12/el-ninos-can-trigger-disease-outbreaks-can-surveillance-get-ahead-of-it/",
+      "source": "Ars Technica",
+      "langue": "en",
+      "date": "2026-12-13T12:05:14.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 94
+    },
+    {
+      "id": "2026-12-13-soir-097",
+      "titre": "Rocco Essential Fridge Review: Is the New Model Worth It?",
+      "resume": "The brand’s new, less expensive beverage fridge looks great and improves on some basics. I just wish its smart tech could accurately keep track of my drinks.",
+      "lien": "https://www.wired.com/review/rocco-essential-fridge/",
+      "source": "Wired",
+      "langue": "en",
+      "date": "2026-12-13T12:04:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -60,
+      "raisons": [
+        "déjà traité dans une édition précédente"
+      ],
+      "nbSources": 1,
+      "groupe": 95
+    },
+    {
+      "id": "2026-12-13-soir-098",
+      "titre": "Single operator controls a 30+ drone swarm via voice command",
+      "resume": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed Martin , drones , Flight",
+      "lien": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
+      "source": "New Atlas",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T12:03:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.3,
+      "raisons": [
+        "divertissant",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 96,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-099",
+      "titre": "La carte Vitale dématérialisée est disponible pour tous ! Comment l’installer rapidement sur votre smartphone ?",
+      "resume": "La version dématérialisée de la carte Vitale peut désormais être installée sur smartphone par 28 millions d’assurés partout en France, sans application.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/la-carte-vitale-dematerialisee-est-disponible-pour-tous-comment-linstaller-rapidement-sur-votre-smartphone/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T12:02:04.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.8,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 97
+    },
+    {
+      "id": "2026-12-13-soir-100",
+      "titre": "China’s new giant 65,000-ton salvage ship boasts 33,000-ton lift capacity",
+      "resume": "China has laid the keel for a massive semi-submersible salvage and transport ship designed to...",
+      "lien": "https://interestingengineering.com/transportation/china-semi-submersible-salvage-ship",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T12:01:17.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 98
+    },
+    {
+      "id": "2026-12-13-soir-101",
+      "titre": "Xiaomi warns phone prices will keep rising as flagships pass $1,500",
+      "resume": "Google’s Gemini smart glasses went on sale on 10 December, built with Samsung and sold through Warby Parker and Gentle Monster. The same day, Huawei took its wide Pura X Max foldable global and Xiaomi launched the Xiaomi 18 in China, capping two busy months of phone launches. The glasses opened for preorder from $395 [&hellip;] This story continues at The Next Web",
+      "lien": "https://thenextweb.com/news/phone-launches-gemini-glasses-huawei-pura-x-max-xiaomi-18",
+      "source": "The Next Web",
+      "langue": "en",
+      "date": "2026-12-13T12:00:53.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 6.8,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 99
+    },
+    {
+      "id": "2026-12-13-soir-102",
+      "titre": "Superman : des scènes ajoutées, et un signal trouble après James Gunn",
+      "resume": "Frank Grillo retourne tourner à Atlanta pour le prochain Superman. Des scènes s’ajoutent alors que le départ de James Gunn relance les doutes.",
+      "lien": "https://www.begeek.fr/superman-des-scenes-ajoutees-et-un-signal-trouble-apres-james-gunn-444124",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T12:00:11.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 100
+    },
+    {
+      "id": "2026-12-13-soir-103",
+      "titre": "They Started a Threads Community for Black ‘Gilded Age’ Fans. They Want to Keep It That Way",
+      "resume": "Da Gild is one of the most influential social media spaces for The Gilded Age commentary. It was started by Black users—but white people want in.",
+      "lien": "https://www.wired.com/story/threads-community-da-gild-for-black-gilded-age-fans/",
+      "source": "Wired",
+      "langue": "en",
+      "date": "2026-12-13T12:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 101
+    },
+    {
+      "id": "2026-12-13-soir-104",
+      "titre": "Ce qui manque vraiment dans GTA 6 et qui était dans les autres GTA",
+      "resume": "Certes, GTA 6 pulvérise les records avec près de 60 millions de ventes en trois semaines, mais ce succès s’accompagne d’une coupe franche dans l’ADN historique de la saga. Du système boursier à la roue d’armes infinie, tour d’horizon des fonctionnalités emblématiques absentes de Leonida face aux opus...",
+      "lien": "https://www.jeuxvideo.com/news/2118343/ce-qui-manque-vraiment-dans-gta-6-et-qui-etait-dans-les-autres-gta.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T11:50:09.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 102
+    },
+    {
+      "id": "2026-12-13-soir-105",
+      "titre": "4 Things You Should Never Use WD-40 Specialist Silicone Lubricant On",
+      "resume": "WD-40 can be used for a lot of tasks, but there are some things the silicone lubricant shouldn't be used on, and it's better to learn this sooner than later.",
+      "lien": "https://www.slashgear.com/2339921/things-not-to-use-wd40-specialist-silicone-lubricant-on/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T11:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.2,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 103
+    },
+    {
+      "id": "2026-12-13-soir-106",
+      "titre": "GTA VI wins Game of the Year with 8 awards, a Game Awards record of 10",
+      "resume": "Grand Theft Auto VI won Game of the Year at The Game Awards in Los Angeles on Thursday night. Rockstar’s game took eight of the nine awards it was up for, three weeks after it went on sale. It is Rockstar’s first Game of the Year at the show, which started in 2014. Red Dead [&hellip;] This story continues at The Next Web",
+      "lien": "https://thenextweb.com/news/gta-vi-game-of-the-year-game-awards-2026-winners",
+      "source": "The Next Web",
+      "langue": "en",
+      "date": "2026-12-13T11:37:40.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 104
+    },
+    {
+      "id": "2026-12-13-soir-107",
+      "titre": "Guerre froide chez DC : James Gunn voulait absorber le Batman de Robert Pattinson, Matt Reeves a vu rouge",
+      "resume": "Les coulisses de DC Studios n’ont décidément rien à envier à un thriller politique de Gotham. L'ex-tandem à la tête du studio, James Gunn et Peter Safran, est entré en conflit avec Matt Reeves en envisageant de faire jouer son Batman, Robert Pattinson, dans certains projets Superman de l’univers principal de DC.",
+      "lien": "https://www.numerama.com/pop-culture/2399561-guerre-froide-chez-dc-james-gunn-voulait-absorber-le-batman-de-robert-pattinson-matt-reeves-a-vu-rouge.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T11:31:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 0.2,
+      "raisons": [
+        "politique",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 105
+    },
+    {
+      "id": "2026-12-13-soir-108",
+      "titre": "Voici la meilleure voiture électrique de l’année – Frandroid Awards 2026 avec Navimow",
+      "resume": "Parmi les voitures électriques testées par Frandroid cette année, la Volkswagen ID. Polo se distingue en recevant le prix de la meilleure voiture électrique lors des Frandroid Awards avec Navimow. Voici pourquoi.",
+      "lien": "https://www.frandroid.com/survoltes/3360115_voici-la-meilleure-voiture-electrique-de-lannee-frandroid-awards-2026-avec-navimow",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T11:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 2,
+      "groupe": 76
+    },
+    {
+      "id": "2026-12-13-soir-109",
+      "titre": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
+      "resume": "Google’s latest image model lets you adjust lighting, separate layers, and edit text with surgical precision—making it easier than ever to pass off synthetic tweaks as the real thing.",
+      "lien": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+      "source": "Wired",
+      "langue": "en",
+      "date": "2026-12-13T11:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": -60,
+      "raisons": [
+        "déjà traité dans une édition précédente"
+      ],
+      "nbSources": 1,
+      "groupe": 106
+    },
+    {
+      "id": "2026-12-13-soir-110",
+      "titre": "12 Of The Biggest Automotive Flops Of All Time",
+      "resume": "Not every hyped automotive innovation meets the hype. These 12 examples resulted in some of the biggest automotive flops of all time.",
+      "lien": "https://www.slashgear.com/2339846/biggest-automotive-flops-all-time/",
+      "source": "SlashGear",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T11:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.7,
+      "raisons": [
+        "grand public",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 107
+    },
+    {
+      "id": "2026-12-13-soir-111",
+      "titre": "North Korea threatens Japan’s missile sites as Tokyo unveils $411 billion defense plan",
+      "resume": "North Korea has threatened to designate Japanese military sites housing long-range weapons as major targets...",
+      "lien": "https://interestingengineering.com/military/north-korea-japan-missile-threat",
+      "source": "Interesting Engineering",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T11:29:55.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.7,
+      "raisons": [
+        "grand public",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 108
+    },
+    {
+      "id": "2026-12-13-soir-112",
+      "titre": "Nous prétendons mesurer l’intelligence des machines alors que nous ne savons toujours pas définir la nôtre",
+      "resume": "En ces temps mouvementés où l’intelligence artificielle est devenue un enjeu majeur, il est important de comprendre ce qu’est l’intelligence et les différences profondes qui existent entre intelligence naturelle et artificielle. Dans les prochaines chroniques, Jean-Claude Heudin va explorer...",
+      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-nous-pretendons-mesurer-intelligence-machines-alors-nous-ne-savons-toujours-pas-definir-notre-140075/#xtor%3DRSS-8",
+      "source": "Futura Tech",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T11:23:50.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 6.2,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 109
+    },
+    {
+      "id": "2026-12-13-soir-113",
+      "titre": "Un hacker interpellé pour avoir piraté le RN et l'OM en se disant testeur de sécurité auprès d'une IA",
+      "resume": "Les cyberenquêteurs de la police judiciaire de Paris ont interpellé un homme de 27 ans, soupçonné d'avoir piraté dix organisations françaises en 2026, dont le Rassemblement national et l'Olympique de Marseille. Pour obtenir l'aide d'un agent d'intelligence artificielle, il se disait testeur d'intrusion.",
+      "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T11:20:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.7,
+      "raisons": [
+        "IA",
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 110
+    },
+    {
+      "id": "2026-12-13-soir-114",
+      "titre": "Cyberattaques en série en France : trois ministères ont été piratés en une semaine",
+      "resume": "En quelques jours, trois ministères français ont été frappés par les pirates. Tout d’abord, une plateforme utilisée par les ministères de la Santé et du Travail a été compromise. Plus tard, c’est le système informatique de la direction générale du Trésor, à Bercy, qui a été piraté. Aucun vol de données n’a été confirmé à ce stade. Rien ne permet pour l’instant de relier ces attaques entre elles.",
+      "lien": "https://www.01net.com/actualites/cyberattaques-en-serie-en-france-trois-ministeres-ont-ete-pirates-en-une-semaine.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T11:19:58.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.2,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 111
+    },
+    {
+      "id": "2026-12-13-soir-115",
+      "titre": "Des chercheurs trouvent un moyen inattendu de ralentir les cyberattaques menées par l'IA, il suffit de distraire les agents autonomes avec des jeux comme Tetris",
+      "resume": "Des chercheurs ont découvert qu'il est possible de ralentir les cyberattaques menées par l'IA avec des jeux vidéo comme Tetris. Certains agents autonomes consacrent une bonne partie de leur temps à jouer au lieu de pirater les systèmes informatiques.",
+      "lien": "https://www.lesnumeriques.com/intelligence-artificielle/des-chercheurs-trouvent-un-moyen-inattendu-de-ralentir-les-cyberattaques-menees-par-l-ia-il-suffit-de-distraire-les-agents-autonomes-avec-des-jeux-comme-tetris-n269581.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T11:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 6.2,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 112
+    },
+    {
+      "id": "2026-12-13-soir-116",
+      "titre": "Cette table de cuisson à induction présente le meilleur rapport qualité / prix de notre comparatif",
+      "resume": "La table de cuisson à induction Bosch PUJ611BB5E s'affiche aujourd'hui à 264,00 € chez Amazon. C'est actuellement le meilleur rapport qualité / prix de notre comparatif, selon les 16 modèles testés dans notre laboratoire.",
+      "lien": "https://www.lesnumeriques.com/table-de-cuisson-a-induction/cette-table-de-cuisson-a-induction-presente-le-meilleur-rapport-qualite-prix-de-notre-comparatif-n269585.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T11:14:35.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2.7,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 48
+    },
+    {
+      "id": "2026-12-13-soir-117",
+      "titre": "AMD B850I Night Devil : la carte mère AM5 mini-ITX abordable et avec connecteur OCuLink",
+      "resume": "Une carte mère pour des configurations plutôt orientées vers le milieu de gamme, mais avec une option pour le moins originale sur du desktop.",
+      "lien": "https://www.clubic.com/actualite-644143-amd-b850i-night-devil-la-carte-mere-am5-mini-itx-abordable-et-avec-connecteur-oculink.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T11:04:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.6,
+      "raisons": [
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 113
+    },
+    {
+      "id": "2026-12-13-soir-118",
+      "titre": "GPT-6.3 Astra approche Claude Fable 5.2 pour un coût par tâche quatre fois moindre",
+      "resume": "GPT-6.3 Astra, lancé par OpenAI le 11 décembre 2026 au prix de son prédécesseur, arrive deuxième de l'indice d'Artificial Analysis, un point derrière Claude Fable 5.2, pour un coût par tâche quatre fois moindre. Dans les tests d'OpenAI, il passe plus souvent outre un avertissement, et OpenAI durcit par défaut ses restrictions sur l'aide la plus risquée en cybersécurité, domaine où le modèle reste classé « Critical »…",
+      "lien": "https://www.actuia.com/actualite/gpt-63-astra-approche-claude-fable-52-pour-un-cout-par-tache-quatre-fois-moindre/",
+      "source": "ActuIA",
+      "langue": "fr",
+      "date": "2026-12-13T11:02:19.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 114
+    },
+    {
+      "id": "2026-12-13-soir-119",
+      "titre": "OpenAI franchit une étape majeure pour lancer ses appareils dédiés à ChatGPT",
+      "resume": "OpenAI prépare son entrée sur le hardware et le projet avance. Néanmoins, aucune présentation n'est prévue pour cette année.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/openai-franchit-une-etape-majeure-pour-lancer-ses-appareils-dedies-a-chatgpt/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T11:02:14.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 115
+    },
+    {
+      "id": "2026-12-13-soir-120",
+      "titre": "115 millions de visages : un moteur de recherche par reconnaissance faciale expose une base de données géante",
+      "resume": "Des chercheurs ont découvert une base de données contenant environ 115 millions d’empreintes faciales. Le répertoire était accessible à tous, sans la moindre mesure de protection. Les experts ont pu remonter jusqu'à un moteur de recherche par reconnaissance faciale, qui collectait des visages sur des photos publiées sur Instagram, Facebook ou LinkedIn.",
+      "lien": "https://www.01net.com/actualites/115-millions-de-visages-un-moteur-de-recherche-par-reconnaissance-faciale-expose-une-base-de-donnees-geante.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T11:01:09.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.6,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 116
+    },
+    {
+      "id": "2026-12-13-soir-121",
+      "titre": "Rockstar Games prépare-t-il le retour de GTA 4 ?",
+      "resume": "Un bateau aperçu dans GTA 6 relance les rumeurs autour d’un possible retour de GTA 4. Le détail intrigue, même si rien ne confirme encore un remaster.",
+      "lien": "https://www.begeek.fr/rockstar-games-prepare-t-il-le-retour-de-gta-4-444111",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T11:00:17.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 117
+    },
+    {
+      "id": "2026-12-13-soir-122",
+      "titre": "GTA 6 piraté, des IA qui doivent gagner de l’argent et la vidéo la plus épique de Frandroid – Le récap des actus tech",
+      "resume": "Le feuilleton du piratage de GTA 6, des IA qui doivent faire fructifier un business et notre vidéo des Frandroid Awards 2026 : c'était une grosse semaine tech !",
+      "lien": "https://www.frandroid.com/actualites-generales/3362833_gta-6-pirate-des-ia-qui-doivent-gagner-de-largent-et-la-video-la-plus-epique-de-frandroid-le-recap-des-actus-tech",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T11:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.6,
+      "raisons": [
+        "IA",
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 118
+    },
+    {
+      "id": "2026-12-13-soir-123",
+      "titre": "Test Volkswagen ID. Cross Style 52 kWh : que vaut le pendant électrique du T-Cross ?",
+      "resume": "Après la Polo, c'est au tour du T-Cross d'accueillir un frère jumeau électrique. Volkswagen présente ainsi l'ID. Cross, qui reprend les technologies de l'ID. Polo dans un format de SUV citadin.",
+      "lien": "https://www.lesnumeriques.com/voiture/volkswagen-id-cross-style-52-kwh-p79169/test.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T11:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 1.1,
+      "raisons": [
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 119
+    },
+    {
+      "id": "2026-12-13-soir-124",
+      "titre": "A distant star's dusty disk may hold a portrait of our solar system as a baby",
+      "resume": "Simulations suggest that PDS 70, a young star 370 light-years away, may offer a glimpse of what our solar system looked like as its planets formed.",
+      "lien": "https://www.space.com/astronomy/exoplanets/a-distant-stars-dusty-disk-may-hold-a-portrait-of-our-solar-system-as-a-baby",
+      "source": "Space.com",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T11:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.1,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 120
+    },
+    {
+      "id": "2026-12-13-soir-125",
+      "titre": "Taxe foncière : une hausse massive se prépare en 2027, voici ce qui vous attend",
+      "resume": "Une augmentation majeure est à prévoir.",
+      "lien": "https://www.presse-citron.net/taxe-fonciere-une-hausse-massive-se-prepare-en-2027-voici-ce-qui-vous-attend/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T10:45:19.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.1,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 121
+    },
+    {
+      "id": "2026-12-13-soir-126",
+      "titre": "Dyson Gifting Sale (2026): Deals on Cordless Vacuums and Hair Tools",
+      "resume": "This holiday season, get a gift they will actually use (and love). Plus, get an extra 20 percent off for a limited time with this Dyson promo code.",
+      "lien": "https://www.wired.com/story/dyson-holiday-sale-december-2026/",
+      "source": "Wired",
+      "langue": "en",
+      "date": "2026-12-13T10:45:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 122
+    },
+    {
+      "id": "2026-12-13-soir-127",
+      "titre": "-33% sur son prix conseillé : le robot laveur dreame L50s Pro Ultra-A à 499€ chez Amazon",
+      "resume": "Offrir un robot laveur à station, c’est offrir un appareil qui demande une prise et de la place. Le dreame L50s Pro Ultra-A est à 499 € chez Amazon, contre 749 € conseillés, mais sa version « -A » n’est pas documentée chez nous.",
+      "lien": "https://www.clubic.com/bons-plans-644008-sur-son-prix-conseille-le-robot-laveur-dreame-l50s-pro-ultra-a-a-499-chez-amazon.html",
+      "source": "Clubic",
+      "langue": "fr",
+      "date": "2026-12-13T10:43:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 123
+    },
+    {
+      "id": "2026-12-13-soir-128",
+      "titre": "Fallout saison 3 : ce teaser va rendre fous les fans de Fallout 3",
+      "resume": "Prime Video a présenté le premier teaser de la saison 3 de Fallout pendant les Game Awards, à Los Angeles. La série adaptée des jeux de Bethesda reviendra à l'été 2027, et le teaser se termine sur Liberty Prime, le robot géant de Fallout 3 !",
+      "lien": "https://www.journaldugeek.com/2026/12/13/fallout-saison-3-ce-teaser-va-rendre-fous-les-fans-de-fallout-3/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T10:32:44.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 124
+    },
+    {
+      "id": "2026-12-13-soir-129",
+      "titre": "Voici la solution que tous les joueurs attendaient depuis des années",
+      "resume": "Il existe une solution pour pouvoir emmener vos jeux partout avec vous et elle vous est proposée par Valve, le créateur de Steam.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/voici-la-solution-que-tous-les-joueurs-attendaient-depuis-des-annees/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T10:27:03.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 125,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-130",
+      "titre": "Scooter Bros GTA 6 : Comment réparer gratuitement sa voiture ?",
+      "resume": "Fini les longs trajets à pied à travers Leonida pour récupérer votre véhicule garé à l'autre bout de la carte. Découvrez comment débloquer l'application Scooter Bros dans Grand Theft Auto VI rapatrier vos véhicules personnels, gérer la fourrière, les réparer et rentabiliser l'offre Premium.",
+      "lien": "https://www.jeuxvideo.com/news/2119881/scooter-bros-gta-6-comment-reparer-gratuitement-sa-voiture.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T10:20:08.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 126,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-131",
+      "titre": "Volkswagen offre jusqu'à 50 000 € de prime à ses salariés pour qu'ils démissionnent plus rapidement, mais divise la somme par deux s'ils tardent trop à accepter l'offre",
+      "resume": "Volkswagen propose jusqu'à 50 000 € bruts en plus de leur indemnité de départ aux salariés allemands qui acceptent de quitter l'entreprise. Le constructeur automobile compte réduire ses effectifs plus rapidement et divise le montant maximal de la prime promise par deux si les salariés tardent à prendre leur décision.",
+      "lien": "https://www.lesnumeriques.com/voiture/volkswagen-offre-jusqu-a-50-000-de-prime-a-ses-salaries-pour-qu-ils-demissionnent-plus-rapidement-mais-divise-la-somme-par-deux-s-ils-tardent-trop-a-accepter-l-offre-n269579.html",
+      "source": "Les Numériques",
+      "langue": "fr",
+      "date": "2026-12-13T10:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 127
+    },
+    {
+      "id": "2026-12-13-soir-132",
+      "titre": "Face à la DJI Osmo Pocket 4, l’Insta360 Luna Pro dégaine la 8K, un écran détachable et 80 € de remise sur Amazon",
+      "resume": "L'Insta360 Luna Pro est une action cam qui peut filmer en 8K à 30 images par seconde avec un rendu convaincant le jour, mais aussi la nuit grâce au mode dédié. Pour la découvrir à prix réduit, direction Amazon où elle est disponible pour 80 euros de moins.",
+      "lien": "https://www.frandroid.com/bons-plans/3358151_face-a-la-dji-osmo-pocket-4-linsta360-luna-pro-degaine-la-8k-un-ecran-detachable-et-80-e-de-remise-sur-amazon",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T10:13:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 128
+    },
+    {
+      "id": "2026-12-13-soir-133",
+      "titre": "Des archéologues ont retrouvé les traces d’un parfum qui s’élevait il y a 7 000 ans dans un mystérieux monument de pierre",
+      "resume": "Il y a près de 7 000 ans, des populations pastorales d'Arabie faisaient déjà brûler des résines et des plantes aromatiques lors de cérémonies. Une découverte qui repousse de plus d'un millénaire les plus anciennes traces connues d'utilisation de l'encens.",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/archeologie-archeologues-ont-retrouve-traces-parfum-elevait-il-y-7-000-ans-mysterieux-monument-pierre-140021/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T10:07:51.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 129
+    },
+    {
+      "id": "2026-12-13-soir-134",
+      "titre": "Muse en France, Kit 5G pour Freebox et Mozart des maths – le récap tech de la semaine",
+      "resume": "Cette semaine, les agents IA ont pris toute la place. Meta a lancé Muse en France, OpenAI a donné une adresse e-mail à ses dots avec Dotmail, Google a dégainé ses « minis » pour les entreprises et Anthropic a ouvert Claude Duet dans plus de 150 pays… sauf en Europe. En parallèle, Free a lancé un Kit 5G qui remplace la fibre pour ses Freebox et le « Mozart des maths », Terence Tao, a décortiqué en direct une preuve…",
+      "lien": "https://www.numerama.com/tech/2399639-muse-en-france-kit-5g-pour-freebox-et-mozart-des-maths-le-recap-tech-de-la-semaine.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T10:03:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.5,
+      "raisons": [
+        "IA",
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 130
+    },
+    {
+      "id": "2026-12-13-soir-135",
+      "titre": "ChatGPT se dote d’une nouvelle IA ultra-puissante, mais plus économique de Claude Fable 5.2",
+      "resume": "OpenAI vient de présenter le modèle GPT‑6.3 Astra, qui est désormais disponible sur l’abonnement ChatGPT Plus. Cette nouvelle IA est presque aussi puissante que Claude Fable 5.2, mais coûte moins cher.",
+      "lien": "https://www.journaldugeek.com/2026/12/13/chatgpt-nouvelle-ia-ultra-puissante-economique/",
+      "source": "Journal du Geek",
+      "langue": "fr",
+      "date": "2026-12-13T10:02:35.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 131
+    },
+    {
+      "id": "2026-12-13-soir-136",
+      "titre": "Les meilleurs écouteurs de sport sans fil en 2026 (running, salle, natation)",
+      "resume": "Si vous êtes sportif ou sportive, occasionnel ou régulier, peut-être aimez-vous faire vos exercices en musique. Nous avons donc préparé pour vous une sélection des meilleurs écouteurs de sport sans fil pour courir, aller à la salle ou même nager.",
+      "lien": "https://www.frandroid.com/guide-dachat/guide-audio/700862_guide-meilleurs-ecouteurs-sport",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T10:01:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.5,
+      "raisons": [
+        "grand public",
+        "divertissant",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 132,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-137",
+      "titre": "J’ai testé la Renault Mégane électrique : recharge accélérée et Gemini Live pour enterrer la concurrence",
+      "resume": "Renault met à jour sa Mégane électrique. Outre un style révisé, la compacte française profite d’une nouvelle batterie améliorant son autonomie et sa recharge. Encore optimisé, son système multimédia intègre désormais Gemini Live. Notre essai sur la côte portugaise.",
+      "lien": "https://www.presse-citron.net/test-renault-megane-electrique-recharge-acceleree-gemini-live-enterrer-concurrence/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T10:00:19.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 4.5,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 133
+    },
+    {
+      "id": "2026-12-13-soir-138",
+      "titre": "Arnaque à la voiture fantôme : pourquoi cette escroquerie redoutable fait des ravages en France",
+      "resume": "L’arnaque à la voiture fantôme repose sur de fausses annonces, l’usurpation d’identité de garages réputés et des documents falsifiés pour piéger les acheteurs de voitures d’occasion. Certains escrocs vont jusqu’à louer des locaux pour gagner la confiance de leurs victimes.",
+      "lien": "https://www.01net.com/actualites/arnaque-voiture-fantome-pourquoi-escroquerie-redoutable-france.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T10:00:13.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5.5,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 134
+    },
+    {
+      "id": "2026-12-13-soir-139",
+      "titre": "Avatar 4 s’éloigne : James Cameron met Pandora en pause",
+      "resume": "James Cameron confirme qu’il reviendra à Pandora, mais pas tout de suite. Avatar 4 glisse en arrière-plan, au profit de nouveaux projets.",
+      "lien": "https://www.begeek.fr/avatar-4-seloigne-james-cameron-met-pandora-en-pause-444122",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T10:00:09.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 135
+    },
+    {
+      "id": "2026-12-13-soir-140",
+      "titre": "In the Hot Debate on the Origins of Life, Scientists May Have Been Asking the Wrong Question",
+      "resume": "“There’s nothing more exciting for a scientific field than a moment of crisis,” said one origins-of-life expert. “That’s when I think breakthroughs happen.”",
+      "lien": "https://www.wired.com/story/in-the-hot-debate-on-the-origins-of-life-scientists-may-have-been-asking-the-wrong-question/",
+      "source": "Wired",
+      "langue": "en",
+      "date": "2026-12-13T10:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 136
+    },
+    {
+      "id": "2026-12-13-soir-141",
+      "titre": "Les prochains mondes ouverts risquent d'être fades... Face à GTA 6, l'univers du jeu vidéo craint des lendemains difficiles",
+      "resume": "Alors que GTA 6 a tout raflé aux Game Awards, l'industrie du jeu vidéo retient son souffle. Face à cette démesure ultra coûteuse, les studios qui dont des jeux open world devront redoubler d'efforts... dans une période où les coûts doivent être maîtrisés.",
+      "lien": "https://www.jeuxvideo.com/news/2117796/les-prochains-mondes-ouverts-risquent-d-etre-fades-face-a-gta-6-l-univers-du-jeu-video-craint-des-lendemains-difficiles.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T09:30:13.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 137
+    },
+    {
+      "id": "2026-12-13-soir-142",
+      "titre": "Votre eSIM de voyage ne fonctionne pas ? Voici deux tests pour vérifier si votre smartphone est compatible",
+      "resume": "Pour faire fonctionner une eSIM de voyage sur son smartphone, ce dernier doit être au moins compatible eSIM et désimlocké. Qu'un téléphone soit verrouillé ou non ne se voit pas au premier coup d'œil, mais on peut le vérifier en quelques secondes, comme le montre ce tutoriel.",
+      "lien": "https://www.frandroid.com/comment-faire/tutoriaux/tutoriels-smartphones/3355209_votre-esim-de-voyage-ne-fonctionne-pas-voici-deux-tests-pour-verifier-si-votre-smartphone-est-compatible",
+      "source": "Frandroid",
+      "langue": "fr",
+      "date": "2026-12-13T09:30:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2.4,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 138
+    },
+    {
+      "id": "2026-12-13-soir-143",
+      "titre": "400 000 dollars de gains sur Polymarket : un militaire est accusé d’avoir utilisé des secrets d’État pour faire fortune",
+      "resume": "Un militaire américain est accusé d'avoir utilisé des informations militaires classifiées pour parier sur l'enlèvement de Nicolás Maduro, empochant ainsi plus de 400 000 $ sur Polymarket. Si la plateforme s'est réjouie de son arrestation, son PDG avait auparavant expliqué que la divulgation d'informations confidentielles pouvait être bénéfique aux marchés de prédiction.",
+      "lien": "https://www.01net.com/actualites/400-000-dollars-de-gains-sur-polymarket-un-militaire-est-accuse-davoir-utilise-des-secrets-detat-pour-faire-fortune.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T09:16:59.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 1.3,
+      "raisons": [
+        "grand public",
+        "politique",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 139
+    },
+    {
+      "id": "2026-12-13-soir-144",
+      "titre": "GTA 6 : derrière les braquages, une histoire familiale étonnamment réaliste",
+      "resume": "Le lien entre Lucia et sa mère dans GTA 6 dépasse le simple drame familial. Il capte un vécu générationnel rarement aussi juste.",
+      "lien": "https://www.begeek.fr/gta-6-derriere-les-braquages-une-histoire-familiale-etonnamment-realiste-444107",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T09:00:30.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.8,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 140,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-145",
+      "titre": "Affaire Nvidia : « Pour gagner la course à l’IA, les Etats-Unis comptent plus sur leur puissance militaire et économique que sur leur supériorité technologique »",
+      "resume": "Dans une tribune au « Monde », l’économiste Daniel Gros appelle l’Europe à tirer des leçons géopolitiques de l’affaire de détournement vers la Chine des puces du géant américain et à profiter de sa maîtrise des machines nécessaires à la fabrication des microprocesseurs pour intelligence artificielle.",
+      "lien": "https://www.lemonde.fr/idees/article/2026/12/13/affaire-nvidia-pour-gagner-la-course-a-l-ia-les-etats-unis-comptent-plus-sur-leur-puissance-militaire-et-economique-que-sur-leur-superiorite-technologique_6821364_3232.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-13T09:00:06.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 0.8,
+      "raisons": [
+        "nvidia : déjà vu récemment",
+        "IA",
+        "politique",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 141
+    },
+    {
+      "id": "2026-12-13-soir-146",
+      "titre": "Lionel Messi fait une grosse commande dans ce restaurant de churros : l’établissement risque désormais de fermer ses portes",
+      "resume": "Propulsée sur le devant de la scène après une commande de Lionel Messi, cette petite adresse argentine n’arrive plus à joindre les deux bouts, reflétant les difficultés du pays.",
+      "lien": "https://www.presse-citron.net/lionel-messi-fait-une-grosse-commande-dans-ce-restaurant-de-churros-letablissement-risque-desormais-de-fermer-ses-portes/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T09:00:01.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.8,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 142
+    },
+    {
+      "id": "2026-12-13-soir-147",
+      "titre": "On les croyait inconscients : un tiers de ces patients en réanimation ont réussi à répondre par la seule pensée",
+      "resume": "Un patient dans le coma apparent qui modifie la fréquence d'un bip sonore par la seule force de sa pensée. Cette image, digne d'un roman de science-fiction, est pourtant devenue réalité dans une unité de soins intensifs de New York. Que se passe-t-il vraiment dans le cerveau d'un patient...",
+      "lien": "https://www.futura-sciences.com/sante/actualites/cerveau-on-croyait-inconscients-tiers-ces-patients-reanimation-ont-reussi-repondre-seule-pensee-k8p9-140103/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T09:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.8,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 143
+    },
+    {
+      "id": "2026-12-13-soir-148",
+      "titre": "Vivre avec un organe de porc : un pari scientifique encore loin d'être gagné",
+      "resume": "La xénogreffe, une greffe où donneur et receveur n’appartiennent pas à la même espèce biologique, ouvre la voie à des solutions thérapeutiques dans un contexte de pénurie mondiale d’organes.",
+      "lien": "https://www.sciencesetavenir.fr/sante/vivre-avec-un-organe-de-cochon_196552?xtor=RSS-16",
+      "source": "Sciences et Avenir (tout)",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T09:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.8,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 144
+    },
+    {
+      "id": "2026-12-13-soir-149",
+      "titre": "Pourquoi je vais recommencer GTA 6 depuis le début",
+      "resume": "Oui, j'ai déjà passé plus de 70h à arpenter Leonida en compagnie de Lucia et Jason jusqu'au dénouement de leur folle histoire. Mais depuis que le générique de fin a fini de défiler sur ma télévision, une frustration grandit en moi au point que désormais je n'ai plus qu'une hâte : recommencer GTA 6 depuis le début.",
+      "lien": "https://www.numerama.com/pop-culture/2399283-pourquoi-je-vais-recommencer-gta-6-depuis-le-debut.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T08:58:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.8,
+      "raisons": [
+        "IA",
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 145,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-150",
+      "titre": "Ces aspirateurs Roborock sont à prix cassé, jusqu’à 300 euros d’économies à la clé",
+      "resume": "Après le Black Friday, les offres de Noël, tous les moments sont bons pour faire des économies, surtout quand on parle de faire le ménage chez soi. Nous avons sélectionné les meilleures offres Roborock pour vous, avec des réductions allant jusqu’à -300 euros sur certaines références.",
+      "lien": "https://www.01net.com/actualites/ces-aspirateurs-roborock-sont-a-prix-casse-jusqua-300-euros-deconomies-a-la-cle.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T08:57:22.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -99,
+      "raisons": [
+        "bon plan / promo : écarté"
+      ],
+      "nbSources": 1,
+      "groupe": 146
+    },
+    {
+      "id": "2026-12-13-soir-151",
+      "titre": "« Couper les ponts avec ma famille a été dévastateur, mais j'ai trouvé la paix »",
+      "resume": "En Afrique, certains jeunes s'éloignent de la vision traditionnelle de la vie familiale et deviennent plus individualistes.",
+      "lien": "https://www.bbc.com/afrique/articles/cmn0lp1e5v7do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Afrique",
+      "langue": "fr",
+      "date": "2026-12-13T08:53:56.000Z",
+      "afrique": true,
+      "afriqueTexte": true,
+      "ia": true,
+      "note": 9.8,
+      "raisons": [
+        "IA",
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "parle vraiment de l’Afrique",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 147
+    },
+    {
+      "id": "2026-12-13-soir-152",
+      "titre": "Scène rarissime en Namibie : un éléphanteau s’élance pour la première fois quelques heures après sa naissance",
+      "resume": "Assister à la première course d’un éléphanteau est l’un de ces moments rares où la nature semble retenir son souffle. Dans la lumière dorée du désert, le jeune pachyderme s’élance, hésitant puis audacieux, découvrant la vitesse comme un enfant découvre sa propre joie. Greg du Toit, photographe...",
+      "lien": "https://www.futura-sciences.com/planete/actualites/mystere-cette-scene-rarissime-desert-namibie-revele-premieres-heures-vie-elephanteau-128195/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T08:45:47.000Z",
+      "afrique": true,
+      "afriqueTexte": true,
+      "ia": false,
+      "note": 7.7,
+      "raisons": [
+        "Afrique : innovation, vie quotidienne",
+        "Afrique",
+        "parle vraiment de l’Afrique",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 148
+    },
+    {
+      "id": "2026-12-13-soir-153",
+      "titre": "Apr&egrave;s Dune 3, on a fait le point sur tous les projets en cours et &agrave; venir du cast",
+      "resume": "Le 16 décembre prochain, Denis Villeneuve boucle sa trilogie avec Dune : Troisième partie, adaptée du Messie de Dune de Frank Herbert. Timothée Chalamet alias Paul Atréides passe au crâne rasé, Robert Pattinson débarque en...",
+      "lien": "https://www.konbini.com/popculture/apres-dune-3-on-a-fait-le-point-sur-tous-les-projets-en-cours-et-a-venir-du-cast/",
+      "source": "Konbini",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T08:42:33.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 149
+    },
+    {
+      "id": "2026-12-13-soir-154",
+      "titre": "« On n’a jamais vu un truc pareil » : ce phénomène climatique exceptionnel risque de faire exploser les températures en 2027",
+      "resume": "En raison de l'épisode El Niño excessivement puissant qui frappe la planète depuis plusieurs mois, l'année 2027 pourrait être la plus chaude jamais enregistrée depuis le début des relevés. Un violent retour de bâton pour tout le monde, et encore plus pour celles et ceux qui pensent encore que le climat relève de l'opinion et du subjectif.",
+      "lien": "https://www.presse-citron.net/on-na-jamais-vu-un-truc-pareil-ce-phenomene-climatique-exceptionnel-risque-de-faire-exploser-les-temperatures-en-2027/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T08:22:27.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.7,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 150
+    },
+    {
+      "id": "2026-12-13-soir-155",
+      "titre": "Elon Musk prévoit de construire un mur antibruit de près de 20 mètres de haut pour atténuer les nuisances sonores de son gigantesque centre de données IA",
+      "resume": "Elon Musk prévoit de construire un mur antibruit de 19,5 mètres de haut autour de la centrale électrique qui alimente les centres de données Colossus I et II. La raison : les riverains se plaignent du bruit des turbines à gaz utilisées pour produire de l'électricité pour les installations de SpaceXSI.",
+      "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia-n269576.html",
+      "source": "Les Numériques IA",
+      "langue": "fr",
+      "date": "2026-12-13T08:15:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 7.2,
+      "raisons": [
+        "IA",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 151
+    },
+    {
+      "id": "2026-12-13-soir-156",
+      "titre": "L’armée française a fait voler une IA dans un avion de chasse, voici à quoi elle sert vraiment",
+      "resume": "L'armée de l'Air et de l'Espace a testé le 8 décembre un logiciel d'intelligence artificielle conçu par Thales à bord d'un Mirage 2000D. Il ne pilote pas l'avion, mais aide l'équipage à trouver le chemin le plus sûr au-dessus d'un territoire hostile.",
+      "lien": "https://www.01net.com/actualites/larmee-francaise-a-fait-voler-une-ia-dans-un-avion-de-chasse-voici-a-quoi-elle-sert-vraiment.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T08:03:33.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.1,
+      "raisons": [
+        "IA",
+        "divertissant",
+        "politique",
+        "grand nom de la tech",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 152,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-157",
+      "titre": "Ahsoka saison 2 : le retour d’Anakin ne sera pas le même du tout",
+      "resume": "En 2027, Anakin Skywalker reviendra dans Ahsoka saison 2. Mais Hayden Christensen annonce une version bien plus apaisée du personnage.",
+      "lien": "https://www.begeek.fr/ahsoka-saison-2-le-retour-danakin-ne-sera-pas-le-meme-du-tout-444119",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T08:00:08.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.6,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 153
+    },
+    {
+      "id": "2026-12-13-soir-158",
+      "titre": "Ce que ces paléontologues ont trouvé à l’intérieur de dents fossiles n’avait rien à voir avec ce qu’ils cherchaient",
+      "resume": "La nature ne cesse de surprendre, même là où on ne l’attend plus. Dans une grotte des Caraïbes, des scientifiques ont mis au jour une découverte aussi improbable qu’inédite. Une première mondiale, enfouie depuis des dizaines de milliers d’années.",
+      "lien": "https://www.futura-sciences.com/planete/actualites/animaux-ce-ces-paleontologues-ont-trouve-interieur-dents-fossiles-navait-rien-voir-ce-quils-cherchaient-g6r7-140145/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T08:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.6,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 154,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-159",
+      "titre": "Non, la Switch 2 n'est pas la meilleure console de Nintendo. Cette autre machine sortie il y a 15 ans lui est supérieure",
+      "resume": "Elle coûte 469,99 €, pèse plus d'un demi-kilo et affiche de la 4K sur votre téléviseur. Pourtant, la nouvelle reine hybride de Nintendo perd son duel face à une petite machine sortie il y a quinze ans. Plus compacte, plus audacieuse et pleine d'âme, cette console culte garde des atouts que la Switch...",
+      "lien": "https://www.jeuxvideo.com/news/2119910/non-la-switch-2-n-est-pas-la-meilleure-console-de-nintendo-cette-autre-machine-sortie-il-y-a-15-ans-lui-est-superieure.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T07:40:12.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.6,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 155,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-160",
+      "titre": "Heated Rivalry : un film (de No&euml;l) est pr&eacute;vu pour la fin de 2027",
+      "resume": "Décidément, Crave nous régale. Après avoir annoncé hier que le tournage des saisons 2 ET 3 de Heated Rivalry était terminé via une vidéo du cast au grand complet en vacances au soleil, le service...",
+      "lien": "https://www.konbini.com/popculture/heated-rivalry-un-film-de-noel-est-prevu-pour-la-fin-de-2027/",
+      "source": "Konbini",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T07:38:03.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 6.6,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 156,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-161",
+      "titre": "La meilleure voiture électrique n’est pas toujours la dernière sortie",
+      "resume": "Pourquoi essuyer les plâtres avec la dernière nouveauté à la mode quand certains modèles ont déjà eu le temps de se bonifier ? C'est la question qui a animé l'édito de la newsletter Watt else du 10 décembre 2026.",
+      "lien": "https://www.numerama.com/vroom/2398253-la-meilleure-voiture-electrique-nest-pas-toujours-la-derniere-sortie.html",
+      "source": "Numerama",
+      "langue": "fr",
+      "date": "2026-12-13T07:38:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 0.6,
+      "raisons": [
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 157
+    },
+    {
+      "id": "2026-12-13-soir-162",
+      "titre": "Voiture électrique et grand froid : BYD fait taire les sceptiques avec un test bluffant par -22 °C",
+      "resume": "BYD démontre son expertise en matière de recharge rapide en mettant ses Flash Chargers à l’épreuve. En situation réelle, ses bornes sont parvenues à recharger des véhicules en 12 minutes malgré une température de -22°C.",
+      "lien": "https://www.01net.com/actualites/voiture-electrique-grand-froid-byd-fait-taire-sceptiques-avec-test-bluffant-22-c.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T07:05:09.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 0.5,
+      "raisons": [
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 158
+    },
+    {
+      "id": "2026-12-13-soir-163",
+      "titre": "Hot Mercedes electric simulates palpable gear changes & engine growl",
+      "resume": "Mercedes just unveiled its first all-electric C-Class sedan, betting on nostalgia to win over skeptical American buyers. Continue Reading Category: Automotive , Transport Tags: Mercedes , Mercedes-AMG , Electric Vehicles , Sedan",
+      "lien": "https://newatlas.com/automotive/mercedes-amg-c53-electric-sedan/",
+      "source": "New Atlas",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T07:03:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2.5,
+      "raisons": [
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 159
+    },
+    {
+      "id": "2026-12-13-soir-164",
+      "titre": "Test Trust GXT 932 Volyx : une souris gaming légère qui ne veut pas ruiner les joueurs",
+      "resume": "Avec la GXT 932 Volyx, Trust s'attaque au marché des souris gaming sans fil ultralégères avec une proposition accessible. Elle combine un poids de seulement 67 grammes, un capteur PixArt, trois modes de connexion et un tarif inférieur à 40 euros. Une fiche technique séduisante, même si la partie logicielle manque encore de maturité.",
+      "lien": "https://www.begeek.fr/test-trust-gxt-932-volyx-une-souris-gaming-legere-qui-ne-veut-pas-ruiner-les-joueurs-443844",
+      "source": "Begeek",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T07:00:59.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.5,
+      "raisons": [
+        "divertissant",
+        "en français",
+        "récent",
+        "test / guide : moins prioritaire"
+      ],
+      "nbSources": 1,
+      "groupe": 160,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-165",
+      "titre": "Fini la plaque à induction : voici ce que les cuisinistes installent désormais dans les cuisines",
+      "resume": "Elle chauffe et pourtant elle reste invisible. Installée dans les cuisines modernes haut de gamme, l’induction se fait désormais très discrète. Comment elle fonctionne, quel est son coût, que disent les professionnels ou pas…, on lève les secrets de cette nouvelle plaque de cuisson indécelable...",
+      "lien": "https://www.futura-sciences.com/maison/actualites/materiau-fini-plaque-induction-voici-ce-cuisinistes-installent-desormais-cuisines-g6r7-140141/#xtor%3DRSS-8",
+      "source": "Futura Sciences",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T07:00:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 5,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 161
+    },
+    {
+      "id": "2026-12-13-soir-166",
+      "titre": "À la TV ce soir : 3 films à regarder ce dimanche",
+      "resume": "On a sélectionné trois longs-métrages que vous pourrez savourer ce soir à la télévision.",
+      "lien": "https://www.presse-citron.net/a-la-tv-ce-soir-3-films-a-regarder-ce-dimanche-149/",
+      "source": "Presse-citron",
+      "langue": "fr",
+      "date": "2026-12-13T06:45:24.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 7.9,
+      "raisons": [
+        "repris par 2 médias",
+        "divertissant",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 2,
+      "groupe": 16,
+      "divertissant": true
+    },
+    {
+      "id": "2026-12-13-soir-167",
+      "titre": "BYD vise la construction d’une autre usine de batteries en France : un site déjà envisagé",
+      "resume": "Après son projet de rachat de l'usine de Hambach, BYD s'intéresse désormais aux Pyrénées-Orientales. Le patron du constructeur chinois s'est déplacé près de Perpignan pour visiter des terrains susceptibles d'accueillir une gigantesque usine de batteries.",
+      "lien": "https://www.01net.com/actualites/byd-vise-la-construction-dune-autre-usine-de-batteries-en-france-un-site-deja-envisage.html",
+      "source": "01net",
+      "langue": "fr",
+      "date": "2026-12-13T06:25:53.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 4.9,
+      "raisons": [
+        "grand public",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 162
+    },
+    {
+      "id": "2026-12-13-soir-168",
+      "titre": "Les enfants épanouis et qui réussissent leur vie ont besoin que leurs parents leur transmettent ce simple sentiment",
+      "resume": "Après six années de recherches auprès de centaines de jeunes brillants, une spécialiste de la parentalité met en lumière un apprentissage essentiel pour leur avenir.",
+      "lien": "https://www.journaldunet.com/patrimoine/finances-personnelles/1560037-enfants-reussite/",
+      "source": "Journal du Net",
+      "langue": "fr",
+      "date": "2026-12-13T06:05:02.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.3,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 163
+    },
+    {
+      "id": "2026-12-13-soir-169",
+      "titre": "Salade des amoureux DLC The Keepsake Sea : comment préparer cette recettes 2 étoiles ?",
+      "resume": "La Salade des amoureux est l'un des nouveaux hors-d'œuvre disponibles avec l'extension The Keepsake Sea de Disney Dreamlight Valley. Si vous en avez besoin pour faire plaisir à vos villageois ou compléter votre collection culinaire, mais que vous ne savez pas comment la préparer, voici la liste complète...",
+      "lien": "https://www.jeuxvideo.com/news/2120092/salade-des-amoureux-dlc-the-keepsake-sea-comment-preparer-cette-recettes-2-etoiles.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T06:00:08.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 164
+    },
+    {
+      "id": "2026-12-13-soir-170",
+      "titre": "Le film Valorant fait sensation : sa bande-annonce a mis le feu aux Game Awards",
+      "resume": "Riot Games et le studio français Fortiche s'associent de nouveau pour dévoiler VALORANT : Operation Nightfall aux Game Awards 2026. Ce court-métrage d'animation de 24 minutes centré sur Fade lance la saison 2027 et suscite déjà de vives discussions chez les joueurs.",
+      "lien": "https://www.jeuxvideo.com/news/2119980/le-film-valorant-fait-sensation-sa-bande-annonce-a-mis-le-feu-aux-game-awards.htm",
+      "source": "Jeuxvideo.com",
+      "langue": "fr",
+      "fun": true,
+      "date": "2026-12-13T05:55:06.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": -55,
+      "raisons": [
+        "sujet déjà traité ces 2 derniers jours"
+      ],
+      "nbSources": 1,
+      "groupe": 165
+    },
+    {
+      "id": "2026-12-13-soir-171",
+      "titre": "Avant le 31 décembre, pour gagner 80 euros par mois, il faut repérer ces lignes sur ses relevés bancaires",
+      "resume": "Eplucher vos douze derniers mois de relevés bancaires permet de débusquer ces services que vous payez dans le vide, y compris ceux facturés une seule fois par an. Une traque très rentable.",
+      "lien": "https://www.journaldunet.com/patrimoine/finances-personnelles/1559941-abonnements-oublies/",
+      "source": "Journal du Net",
+      "langue": "fr",
+      "date": "2026-12-13T05:55:02.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 3.3,
+      "raisons": [
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 166
+    },
+    {
+      "id": "2026-12-13-soir-172",
+      "titre": "« Les contenus générés par IA ne sont pas des livres » : Muriel Barbery, Philippe Jaenada, Virginie Despentes, Isabelle Sorente et plus de 170 écrivains s’inquiètent des attaques contre la création et le savoir",
+      "resume": "Un collectif de romanciers, de poètes, d’auteurs de romans dessinés et de traducteurs demande, dans une tribune au « Monde », que soit retiré aux contenus produits par une machine le nom de « livres ». Ils estiment qu’à la différence de ces derniers, qui offrent un gage de permanence, les textes écrits par l’IA dévorent la création des autres.",
+      "lien": "https://www.lemonde.fr/idees/article/2026/12/13/les-contenus-generes-par-ia-ne-sont-pas-des-livres-muriel-barbery-philippe-jaenada-virginie-despentes-herve-le-tellier-et-plus-de-170-ecrivains-s-inquietent-des-attaques-contre-la-creation-et-le-savoir_6821350_3232.html",
+      "source": "Le Monde Pixels",
+      "langue": "fr",
+      "date": "2026-12-13T05:00:27.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": true,
+      "note": 5.1,
+      "raisons": [
+        "IA",
+        "en français",
+        "récent"
+      ],
+      "nbSources": 1,
+      "groupe": 167
+    },
+    {
+      "id": "2026-12-13-soir-173",
+      "titre": "The V8 is dead (at least in McLaren’s core supercar)",
+      "resume": "I grew up in an age when most of us had posters of magnificent supercars stuck to our bedroom walls. I had the likes of the McLaren F1, Ferrari F40, Lamborghini Diablo and Porsche Carrera GT staring back at me every morning, their outrageous proportions and even more outrageous engines serving as the stuff of childhood dreams. Continue Reading Category: Automotive , Transport Tags: McLaren , Supercar , Six-cylinder…",
+      "lien": "https://newatlas.com/automotive/mclaren-ditches-v8/",
+      "source": "New Atlas",
+      "langue": "en",
+      "fun": true,
+      "date": "2026-12-13T04:03:00.000Z",
+      "afrique": false,
+      "afriqueTexte": false,
+      "ia": false,
+      "note": 2,
+      "raisons": [],
+      "nbSources": 1,
+      "groupe": 168
+    }
+  ]
+}
