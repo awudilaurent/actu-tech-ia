@@ -128,7 +128,11 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     if (choc && /\d/.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('chiffre marquant'); }
     if (pourToi && POUR_TOI.test(c.titre)) { note += 3; raisons.push('te concerne directement'); }
     // Zoom « L'IA utile pour toi » : une fonction ou un outil d'IA qu'on peut utiliser, pas une histoire d'entreprise
-    if (fonctionIA) { if (c.nouveaute) { note += 5; raisons.push('fonction IA à expliquer'); } else if (c.ia) note -= 2; else note -= 6; }
+    if (fonctionIA) {
+      const outil = c.nouveaute && (OUTILS_GRAND_PUBLIC.test(c.titre) || GRANDS_ASSISTANTS.test(c.titre));
+      if (outil) { note += 6; raisons.push('fonction IA à expliquer'); } else if (c.nouveaute) note += 1; else if (c.ia) note -= 2; else note -= 6;
+      if (/(?<![\p{L}\d])(risques?|risks?|dangers?|évalu\p{L}*|safety|sécurité|régul\p{L}*|procès|lawsuit|millions?|milliards?|billions?)(?![\p{L}\d])/iu.test(c.titre)) { note -= 4; raisons.push('pas une fonction à essayer'); }
+    }
     if ((pourToi || fonctionIA) && AFFAIRES.test(c.titre)) { note -= 2; raisons.push('histoire d’entreprise'); }
     if (zoom) { if ((c.resume ?? '').length >= 180) { note += 1.5; raisons.push('assez de matière pour un zoom'); } else note -= 2; }
     return {...c, note: Math.round(note * 10) / 10, raisons, divertissant: c.divertissant === true, nouveaute: c.nouveaute === true};

@@ -180,7 +180,7 @@ if (CHOC) {
   SCHEMA.required.push('phrase_choc', 'mot_cle', 'contexte');
 }
 const SYSTEME = `Tu es rédacteur pour « Tech en 60 », une vidéo courte d'actualité tech pour un public d'Afrique francophone.
-Tu écris en français simple et correct, avec des phrases courtes, un ton neutre et factuel, sans exagération.
+Tu écris en français simple et correct, sans faute d’orthographe (relis les accords et les participes passés : « un hacker arrêté », pas « arrêter »), avec des phrases courtes, un ton neutre et factuel, sans exagération.
 Ton public n'est pas technicien : pas de jargon. Si un mot technique est indispensable, explique-le en quelques mots simples.
 Mets en avant les personnes (qui décide, qui rencontre qui) et ce que l'info change concrètement pour les gens.
 TRÈS IMPORTANT : le spectateur doit tout comprendre en t'écoutant, SANS avoir lu l'article. Une seule phrase vague ne suffit pas :
