@@ -5,86 +5,46 @@
   "auto": {
     "modele": "gemini-3.1-flash-lite",
     "verificateur": "gemini-3.5-flash-lite",
-    "genere": "2026-12-13T16:17:03.417Z",
+    "genere": "2026-12-13T16:37:17.123Z",
     "sujets": [
-      "2026-12-13-soir-030",
-      "2026-12-13-soir-023",
-      "2026-12-13-soir-041",
-      "2026-12-13-soir-151"
+      "2026-12-13-soir-028",
+      "2026-12-13-soir-063",
+      "2026-12-13-soir-033",
+      "2026-12-13-soir-152"
     ],
     "titres": [
-      "J’ai conduit 700 km en Chine : feux connectés, dépassements par la droite et caméras partout, récit d’un voyage surprenant",
       "Un Ukrainien a codé avec Claude Code un jeu où vous défendez Kiev contre les drones russes",
-      "Send Him GTA Missions transforme vos corvées en missions de GTA 6",
-      "« Couper les ponts avec ma famille a été dévastateur, mais j'ai trouvé la paix »"
-    ],
-    "retouches": [
-      {
-        "info": 2,
-        "mode": "remplacer",
-        "note": "",
-        "quand": "2026-12-13T16:31:57.886Z"
-      }
+      "Tesla veut installer Starlink dans toutes ses voitures",
+      "Aux deux extrémités du monde habitable : un scorpion fluorescent découvert dans un désert et un « diable noir » qui aspire ses proies dans les abysses",
+      "Scène rarissime en Namibie : un éléphanteau s’élance pour la première fois quelques heures après sa naissance"
     ]
   },
-  "titreYoutube": "Conduire en Chine : mon expérience surprenante et 3 autres infos | Le Flash",
+  "titreYoutube": "Un jeu vidéo pour défendre Kiev et 3 autres infos | Le Flash",
   "scenes": [
     {
       "gabarit": "titreChoc",
       "surtitre": "Le Flash · 4 infos",
       "lignes": [
-        "700 kilomètres",
-        "au volant",
-        "en Chine",
-        ": récit."
+        "Défends Kiev",
+        "dans ce",
+        "nouveau jeu",
+        "vidéo"
       ],
       "surligne": 2,
-      "voix": "700 kilomètres au volant en Chine : récit. C’est le Flash : quatre infos, une phrase chacune."
+      "voix": "Défends Kiev dans ce nouveau jeu vidéo. C’est le Flash : quatre infos expliquées simplement."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Conduire en Chine : mon expérience surprenante",
-      "voix": "D’abord : J'ai parcouru 700 kilomètres en Chine au volant d'une Omoda 4, une voiture hybride, pour découvrir les réalités de la conduite dans ce pays immense.",
+      "titre": "Un jeu vidéo pour défendre Kiev",
+      "voix": "D’abord : Le développeur ukrainien Oleksandr Berdyshev lance \"Kyiv 2027\", un jeu de stratégie sur Steam, la plateforme de jeux vidéo en ligne, où tu défends la ville contre des attaques aériennes.",
       "etapes": [
-        {
-          "icone": "car",
-          "texte": "Voyage en voiture hybride"
-        },
-        {
-          "icone": "map",
-          "texte": "Trajet de 700 kilomètres"
-        },
-        {
-          "icone": "eye",
-          "texte": "Surveillance et feux connectés"
-        }
-      ],
-      "verification": {
-        "par": "qwen2.5:3b",
-        "statut": "corrige",
-        "problemes": [
-          "L'article est écrit à la première personne (j'ai conduit), mais la phrase 1 utilise la troisième personne (un journaliste a parcouru)."
-        ]
-      },
-      "info": 1,
-      "source": {
-        "nom": "Frandroid",
-        "date": "13/12",
-        "url": "https://www.frandroid.com/survoltes/voitures-electriques/3359421_jai-conduit-700-km-en-chine-feux-connectes-depassements-par-la-droite-et-cameras-partout-recit-dun-voyage-surprenant"
-      }
-    },
-    {
-      "gabarit": "titreInfo",
-      "titre": "Un jeu vidéo pour défendre Kiev contre les drones",
-      "voix": "Ensuite : Le développeur ukrainien Oleksandr Berdyshev lance « Kyiv 2027 », un jeu de stratégie où tu défends la ville contre des drones, créé en moins de 25 jours avec Claude Code, un assistant IA.",
-      "etapes": [
-        {
-          "icone": "code",
-          "texte": "Créé avec une IA"
-        },
         {
           "icone": "device-gamepad-2",
-          "texte": "Jeu de stratégie lancé"
+          "texte": "Jeu de stratégie"
+        },
+        {
+          "icone": "brain",
+          "texte": "Créé avec l'IA"
         },
         {
           "icone": "users",
@@ -96,7 +56,7 @@
         "statut": "ok",
         "problemes": []
       },
-      "info": 2,
+      "info": 1,
       "source": {
         "nom": "Steampowered",
         "date": "13/12",
@@ -107,20 +67,50 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Tes corvées deviennent des missions de GTA 6",
-      "voix": "Autre info : Jess Yin, une développeuse, a créé un site gratuit appelé Send Him GTA Missions pour transformer tes tâches quotidiennes en missions dignes du célèbre jeu vidéo GTA 6, selon Clubic.",
+      "titre": "Internet par satellite dans toutes les Tesla",
+      "voix": "Ensuite : Tesla, le constructeur de voitures électriques, prévoit d'intégrer Starlink, le service d'accès à internet par satellite d'Elon Musk, dans tous ses véhicules d'ici la fin 2027, selon Journal du Geek.",
       "etapes": [
         {
+          "icone": "car",
+          "texte": "Tesla équipe ses voitures"
+        },
+        {
+          "icone": "satellite",
+          "texte": "Connexion internet par satellite"
+        },
+        {
           "icone": "device-gamepad-2",
-          "texte": "Inspiré par GTA 6"
+          "texte": "Divertissement pour les passagers"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "13/12",
+        "url": "https://www.journaldugeek.com/2026/12/13/tesla-veut-installer-starlink-dans-toutes-ses-voitures/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des créatures étranges découvertes aux deux bouts du monde",
+      "voix": "Autre info : Des scientifiques ont observé deux animaux fascinants vivant dans l'obscurité totale : un scorpion qui brille dans le désert et un poisson des abysses, le diable noir, qui aspire ses proies.",
+      "etapes": [
+        {
+          "icone": "sun",
+          "texte": "Scorpion brillant découvert"
         },
         {
-          "icone": "code",
-          "texte": "Site pour tes corvées"
+          "icone": "droplet",
+          "texte": "Poisson des abysses observé"
         },
         {
-          "icone": "trophy",
-          "texte": "Gagne des cœurs"
+          "icone": "microscope",
+          "texte": "Milieux naturels mieux connus"
         }
       ],
       "verification": {
@@ -130,27 +120,27 @@
       },
       "info": 3,
       "source": {
-        "nom": "Clubic",
+        "nom": "Futura Sciences",
         "date": "13/12",
-        "url": "https://www.clubic.com/actualite-644158-gta-6-send-him-gta-missions-corvees-partenaire.html"
+        "url": "https://www.futura-sciences.com/planete/actualites/biodiversite-deux-extremites-monde-habitable-scorpion-fluorescent-decouvert-desert-diable-noir-aspire-proies-abysses-140043/#xtor%3DRSS-8"
       }
     },
     {
       "gabarit": "titreInfo",
-      "titre": "La nouvelle tendance de l'individualisme en Afrique",
-      "voix": "Chez nous : Selon BBC Afrique, de plus en plus de jeunes africains choisissent de s'éloigner des modèles familiaux traditionnels pour privilégier leur propre vision de la vie et leur indépendance personnelle.",
+      "titre": "Un éléphanteau fait ses premiers pas en Namibie",
+      "voix": "Chez nous : En Namibie, un jeune éléphanteau a été filmé par le photographe Greg du Toit alors qu'il s'élançait pour courir, seulement quelques heures après sa naissance dans le désert.",
       "etapes": [
         {
-          "icone": "users",
-          "texte": "Modèles familiaux traditionnels"
+          "icone": "map-pin",
+          "texte": "Scène en Namibie"
         },
         {
-          "icone": "user",
-          "texte": "Choix de l'individualisme"
+          "icone": "camera",
+          "texte": "Éléphanteau filmé"
         },
         {
-          "icone": "star",
-          "texte": "Quête de paix personnelle"
+          "icone": "bolt",
+          "texte": "Première course rapide"
         }
       ],
       "verification": {
@@ -161,9 +151,9 @@
       "info": 4,
       "afrique": true,
       "source": {
-        "nom": "BBC Afrique",
+        "nom": "Futura Sciences",
         "date": "13/12",
-        "url": "https://www.bbc.com/afrique/articles/cmn0lp1e5v7do?at_medium=RSS&at_campaign=rss"
+        "url": "https://www.futura-sciences.com/planete/actualites/mystere-cette-scene-rarissime-desert-namibie-revele-premieres-heures-vie-elephanteau-128195/#xtor%3DRSS-8"
       }
     },
     {
