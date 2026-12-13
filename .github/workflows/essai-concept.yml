@@ -6,8 +6,14 @@ name: Essai de concept
 
 on:
   workflow_dispatch:
+    inputs:
+      edition:
+        description: 'matin = « Ce que ça change pour toi » ; midi = « L’IA utile pour toi » (Zoom)'
+        type: choice
+        options: [matin, midi]
+        default: matin
 
-run-name: Essai de concept « Ce que ça change pour toi »
+run-name: Essai de concept (${{ inputs.edition }})
 
 permissions:
   contents: write
@@ -46,13 +52,14 @@ jobs:
           key: voix-${{ hashFiles('config.json') }}
 
       - name: 1. Choix du sujet qui te concerne
-        run: node scripts/brouillon.mjs --edition midi --pour-toi
+        run: node scripts/brouillon.mjs --edition "${{ inputs.edition }}" ${{ inputs.edition == 'matin' && '--pour-toi' || '' }}
       - name: 2. Rédaction « Ce que ça change pour toi »
         run: |
           JOUR=$(date -u +%F)
-          rm -f "data/$JOUR-midi.json"
-          node scripts/redaction.mjs --edition midi --date "$JOUR" --pour-toi
-          echo "DATE=$JOUR-midi" >> "$GITHUB_ENV"
+          ED="${{ inputs.edition }}"; CLE="$JOUR"; [ "$ED" = matin ] || CLE="$JOUR-$ED"
+          rm -f "data/$CLE.json"
+          node scripts/redaction.mjs --edition "$ED" --date "$JOUR"
+          echo "DATE=$CLE" >> "$GITHUB_ENV"
       - name: 3. Fabrication de la vidéo
         run: node scripts/rendu.mjs "data/$DATE.json" --voix-gemini
         env:
@@ -66,8 +73,8 @@ jobs:
           dossier=$(mktemp -d)
           git fetch origin essai --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/essai -- . 2>/dev/null || true
           git reset -q
-          cp "out/$DATE.mp4" "$dossier/essai-pour-toi.mp4"
-          cp "data/$DATE.json" "$dossier/essai-pour-toi-script.json"
+          cp "out/$DATE.mp4" "$dossier/essai-$DATE.mp4"
+          cp "data/$DATE.json" "$dossier/essai-$DATE-script.json"
           node -e "require('fs').writeFileSync(process.argv[1], JSON.stringify({sorte: 'pour-toi', script: process.argv[2], quand: new Date().toISOString()}, null, 2))" "$dossier/essai-pour-toi.json" "$DATE"
           cd "$dossier"
           rm -rf .git && git init -q -b essai

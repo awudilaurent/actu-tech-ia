@@ -68,5 +68,7 @@
     "choc",
     "midi"
   ],
-  "divertissant": true
+  "divertissant": true,
+  "pourToiMatin": true,
+  "zoomIA": true
 }
