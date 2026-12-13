@@ -8,15 +8,23 @@
     "genere": "2026-12-13T16:17:03.417Z",
     "sujets": [
       "2026-12-13-soir-030",
-      "2026-12-13-soir-018",
+      "2026-12-13-soir-023",
       "2026-12-13-soir-041",
       "2026-12-13-soir-151"
     ],
     "titres": [
       "J’ai conduit 700 km en Chine : feux connectés, dépassements par la droite et caméras partout, récit d’un voyage surprenant",
-      "À la TV ce soir : 3 films à regarder ce dimanche 13 décembre 2026",
+      "Un Ukrainien a codé avec Claude Code un jeu où vous défendez Kiev contre les drones russes",
       "Send Him GTA Missions transforme vos corvées en missions de GTA 6",
       "« Couper les ponts avec ma famille a été dévastateur, mais j'ai trouvé la paix »"
+    ],
+    "retouches": [
+      {
+        "info": 2,
+        "mode": "remplacer",
+        "note": "",
+        "quand": "2026-12-13T16:31:57.886Z"
+      }
     ]
   },
   "titreYoutube": "Conduire en Chine : mon expérience surprenante et 3 autres infos | Le Flash",
@@ -67,34 +75,34 @@
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Soirée cinéma sur TF1 ce dimanche soir",
-      "voix": "Ensuite : Selon Journal du Geek, TF1 sort l'artillerie lourde ce dimanche 13 décembre 2026, trois jours avant la sortie de Dune : Troisième partie.",
+      "titre": "Un jeu vidéo pour défendre Kiev contre les drones",
+      "voix": "Ensuite : Le développeur ukrainien Oleksandr Berdyshev lance « Kyiv 2027 », un jeu de stratégie où tu défends la ville contre des drones, créé en moins de 25 jours avec Claude Code, un assistant IA.",
       "etapes": [
         {
-          "icone": "broadcast",
-          "texte": "TF1 diffuse trois films"
+          "icone": "code",
+          "texte": "Créé avec une IA"
         },
         {
-          "icone": "calendar",
-          "texte": "Ce dimanche 13 décembre"
+          "icone": "device-gamepad-2",
+          "texte": "Jeu de stratégie lancé"
         },
         {
-          "icone": "rocket",
-          "texte": "Avant la sortie de Dune"
+          "icone": "users",
+          "texte": "Amélioré par les joueurs"
         }
       ],
       "verification": {
         "par": "qwen2.5:3b",
-        "statut": "corrige",
-        "problemes": [
-          "L'article source ne mentionne pas que TF1 diffuse trois films, mais seulement un événement lié à Dune."
-        ]
+        "statut": "ok",
+        "problemes": []
       },
       "info": 2,
       "source": {
-        "nom": "Journal du Geek",
+        "nom": "Steampowered",
         "date": "13/12",
-        "url": "https://www.journaldugeek.com/2026/12/13/a-la-tv-ce-soir-3-films-a-regarder-ce-dimanche-13-decembre-2026/"
+        "url": "https://store.steampowered.com/app/5660000/KYIV_2027/",
+        "via": "Clubic",
+        "viaUrl": "https://www.clubic.com/actualite-644161-kyiv-2027-jeu-defense-kiev-claude-code-steam.html"
       }
     },
     {
