@@ -190,6 +190,7 @@ Présente en quelques mots tout nom peu connu : une entreprise, un organisme, un
 RÈGLE ABSOLUE : tu n'inventes rien. Tu utilises uniquement les faits présents dans l'article fourni.
 Aucun chiffre, nom, date ou citation qui n'est pas écrit dans l'article. Tu traduis les articles en anglais.
 Tu ne recopies pas les phrases de l'article : tu reformules avec tes mots.
+N'utilise jamais de tiret cadratin (« — ») : mets une virgule, deux-points ou un point.
 Si tu t'adresses au spectateur, tu le tutoies (« tu », « ton »), jamais « vous ».
 Les titres s'écrivent à la française : majuscule seulement au premier mot et aux noms propres.
 PRUDENCE (obligatoire) :
@@ -402,7 +403,7 @@ Garde le tutoiement et un français simple. Tu peux allonger un peu une phrase s
   }
 };
 
-const nettoyer = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '');
+const nettoyer = (t) => String(t ?? '').replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '');
 const point = (t) => (t && !/[.!?…]$/.test(t) ? `${t}.` : t);
 
 // Sans IA : seulement des articles en français, titre et première phrase du résumé
