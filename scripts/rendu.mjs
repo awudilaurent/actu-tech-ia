@@ -110,7 +110,7 @@ if (IMAGE) {
   fs.writeFileSync(sortie.replace('.jpg', '.json'), JSON.stringify({
     titre: script.titreYoutube ?? 'L’info choc',
     edition: script.edition, format: 'image',
-    description: `${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${config.hashtags}`,
+    description: `${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
     apercuSec: Math.round((Math.min(CHOC ? 150 : 45, composition.durationInFrames - 1) / 30) * 10) / 10, // aperçu (changeable dans le Studio)
@@ -143,7 +143,7 @@ if (IMAGE) {
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
-    description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${config.hashtags}`,
+    description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${config.hashtags}`,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
   }, null, 2));
