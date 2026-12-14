@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: essai-voix
       - name: Scripts du jour et enregistrements de ta voix
@@ -57,19 +57,19 @@ jobs:
           [ -n "$DATE" ] || DATE=$(ls data/20*.json | xargs -n1 basename | sed 's/\.json$//' | sort | tail -1)
           [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-choc)?$ ]] && test -f "data/$DATE.json" || { echo "Script introuvable : $DATE"; exit 1; }
           echo "DATE=$DATE" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - name: Cache du modèle de voix (secours Piper)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .voix
           key: voix-${{ hashFiles('config.json') }}
