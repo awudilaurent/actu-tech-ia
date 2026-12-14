@@ -27,24 +27,24 @@ jobs:
     env:
       DATE: ${{ inputs.date }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Vérification de la date
         run: |
           [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-choc)?$ || "$DATE" == "exemple" ]] || { echo "Date invalide : $DATE"; exit 1; }
           test -f "data/$DATE.json" || { echo "Script introuvable : data/$DATE.json"; exit 1; }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - name: Cache du modèle de voix (secours Piper)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .voix
           key: voix-${{ hashFiles('config.json') }}
@@ -102,7 +102,7 @@ jobs:
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
 
       - name: Vidéo téléchargeable aussi depuis GitHub
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: video-${{ inputs.date }}
           path: out/
