@@ -61,7 +61,7 @@ jobs:
           node scripts/redaction.mjs --edition "$ED" --date "$JOUR"
           echo "DATE=$CLE" >> "$GITHUB_ENV"
       - name: 3. Fabrication de la vidéo
-        run: node scripts/rendu.mjs "data/$DATE.json" --voix-gemini
+        run: node scripts/rendu.mjs "data/$DATE.json" ${{ inputs.edition != 'soir' && '--voix-gemini' || '' }}
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

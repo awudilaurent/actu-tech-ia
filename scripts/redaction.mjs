@@ -243,8 +243,10 @@ Format « L'IA utile pour toi » : présente cette fonction ou cet outil d'IA de
 - "phrase2" : comment on s'en sert ou comment l'essayer, seulement d'après l'article (appli, gratuit ou payant, disponible ou pas encore) ;
 - "pour_toi" : à quoi ça peut te servir toi, concrètement, sans exagérer ;
 - "conseil" : comment l'essayer ou s'en servir prudemment (ne pas y mettre de données privées, vérifier ses réponses…).` : ''}${FLASH ? `
-Format « Flash » (4 infos en 40 secondes, environ 10 secondes par info) : phrase1 doit se comprendre seule, par quelqu'un qui n'a jamais lu l'article ni entendu parler du sujet.
-En 18 à 30 mots (une ou deux phrases courtes) : QUI a fait QUOI, présenté avec des mots de tous les jours, puis pourquoi ça compte ou ce que ça change.
+Format « Flash » (3 ou 4 infos en 90 secondes au plus, environ 20 secondes par info) : chaque info doit se comprendre seule, par quelqu'un qui n'a jamais lu l'article ni entendu parler du sujet.
+phrase1, 15 à 30 mots : QUI a fait QUOI, présenté avec des mots de tous les jours.
+phrase2, OBLIGATOIRE, 12 à 30 mots : l'explication qui manque pour comprendre (comment, pourquoi ça compte, ce que ça change pour les gens), uniquement d'après l'article.
+Le titre et les étapes n'annoncent RIEN que la voix (phrase1 + phrase2) n'explique pas : si le titre parle d'une erreur, d'un piège ou d'un danger, la voix dit lequel.
 Jamais à la première personne, même si l'article est un témoignage ou un test (« j'ai conduit… » → « Le média X a testé… et retient que… »).
 Pas de titre recopié, pas de jeu de mots, pas de nom inconnu sans le présenter en 3 ou 4 mots.` : ''}${CHOC ? `
 Cette info sera montrée en UNE SEULE IMAGE forte, sans voix (format « L'info choc »). Ajoute aussi :
@@ -286,6 +288,7 @@ const verifier = (it, r) => {
   const marge = RETOUCHE ? 12 : 0;
   if (!CHOC && (mots(r.phrase1) < 10 || mots(r.phrase1) > 42 + marge)) problemes.push(`phrase principale trop courte ou trop longue (${mots(r.phrase1)} mots)`);
   if (mots(r.phrase2) > 42) r.phrase2 = '';
+  if (FLASH && mots(r.phrase2) < 8) problemes.push('explication manquante (phrase 2)');
   if (!FRANCAIS.test(r.phrase1)) problemes.push('pas en français');
   if (/\b(vous|votre|vos)\b/i.test(`${r.phrase1} ${r.phrase2} ${r.accroche}`)) problemes.push('vouvoiement');
   // « selon Le Monde » alors que l'article vient de Frandroid : source inventée
@@ -353,7 +356,7 @@ const casseFrancaise = (titre, titreSource, resume = '') => {
 };
 // ---------- Relecture par une 2e IA (vérificatrice) ----------
 // Textes relus : ceux qui sont dits ou écrits dans la vidéo
-const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : FLASH ? ['titre_ecran', 'phrase1'] : CHOC ? ['titre_ecran', 'phrase1', 'phrase_choc', 'contexte'] : ['titre_ecran', 'phrase1', 'phrase2'];
+const CHAMPS_V = ZOOM ? ['titre_ecran', 'phrase1', 'phrase2', 'pourquoi', 'pour_toi'] : FLASH ? ['titre_ecran', 'phrase1', 'phrase2'] : CHOC ? ['titre_ecran', 'phrase1', 'phrase_choc', 'contexte'] : ['titre_ecran', 'phrase1', 'phrase2'];
 const NOMS_V = {titre_ecran: 'titre', phrase1: 'phrase 1', phrase2: 'phrase 2', pourquoi: 'pourquoi c’est important', pour_toi: 'ce que ça change pour toi'};
 const SCHEMA_V = {
   type: 'object',
@@ -447,7 +450,6 @@ const rediger = async (premier, filtre) => {
           r = await demander(it, r);
         }
         for (const k of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'chiffre_unite']) r[k] = nettoyer(r[k]);
-        if (FLASH) r.phrase2 = ''; // le Flash ne dit qu'une phrase par info
         r.titre_ecran = casseFrancaise(r.titre_ecran, it.titre, it.resume ?? "");
         const pb = verifier(it, r);
         console.log(`  ${pb.length ? '✖' : '✔'} ${it.titre.slice(0, 70)} (${Math.round((Date.now() - t0) / 1000)} s)${pb.length ? ` : ${pb.join(', ')}` : ''}`);
@@ -540,6 +542,13 @@ if (RETOUCHE) {
   const xa = await rediger(afr ?? tries.find((c) => c.afrique), (c) => c.afrique);
   if (xa) infos.push(xa);
   if (infos.length < (FLASH ? 3 : 2)) sansEdition(`seulement ${infos.length} info(s) nouvelle(s) assez solide(s)`);
+  // Flash : 90 secondes au plus (limite des Reels Facebook) ; si c'est trop long, on garde 3 infos bien expliquées
+  const motsFlash = () => infos.reduce((t, {r}) => t + mots(r.phrase1) + mots(r.phrase2), 0);
+  while (FLASH && infos.length > 3 && motsFlash() > 175) {
+    const k = infos.findLastIndex(({it}) => !it.afrique);
+    console.log(`  ✂ Flash trop long (${motsFlash()} mots) : on retire « ${infos[k].r.titre_ecran} »`);
+    infos.splice(k, 1);
+  }
 }
 
 // ---------- Script ----------
@@ -581,7 +590,7 @@ const sceneIntro = (r0) => {
       : ZOOM
       ? tourne(['On prend le temps de zoomer sur une seule info.', 'Une info, expliquée simplement : c’est le Zoom.', 'On zoome sur l’info qui compte.', 'Ton Zoom commence : une info, bien expliquée.'])
       : FLASH
-        ? tourne([`C’est le Flash : ${nLettres} infos expliquées simplement.`, `Ton Flash : ${nLettres} infos express.`, 'L’essentiel de la tech, en accéléré.', `${N} infos en quarante secondes : c’est le Flash.`])
+        ? tourne([`C’est le Flash : ${nLettres} infos expliquées simplement.`, `Ton Flash : ${nLettres} infos express.`, 'L’essentiel de la tech, en accéléré.', `${N} infos, bien expliquées : c’est le Flash.`])
         : tourne([`Voici tes ${nLettres} infos tech du jour.`, `C’est parti pour tes ${nLettres} infos tech du jour.`, 'Voici ce qu’il fallait retenir aujourd’hui en tech.', `${N} infos tech, en une minute.`, 'Ton point tech du jour commence maintenant.'])}`,
   };
 };
@@ -591,7 +600,7 @@ const scenesInfo = ({it, r}, k) => {
   const c = commun(it, k);
   if (FLASH) {
     const lien = enAfrique(it, r) ? 'En Afrique' : k === n - 1 ? 'Et pour finir' : LIENS_FLASH[k];
-    return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: `${lien} : ${point(r.phrase1)}`, ...extras(r), ...c}];
+    return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: [`${lien} : ${point(r.phrase1)}`, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c}];
   }
   const intro = `${ORDINAUX[k]} info${enAfrique(it, r) ? ', en Afrique' : ''} : ${point(r.phrase1)}`;
   if (r.chiffre != null && r.phrase2) {
@@ -658,7 +667,7 @@ if (multiRetouche) {
     ];
     titreYoutube = titreYt(r.titre_ecran, POUR_TOI ? ' | Tech en 60' : ' | Le Zoom');
   } else {
-    // ---- MATIN (3 infos détaillées) ou FLASH du soir (jusqu'à 5 infos, une phrase chacune)
+    // ---- MATIN (3 infos détaillées) ou FLASH du soir (3 ou 4 infos, 2 phrases chacune, 90 s au plus)
     scenes.push(sceneIntro(premier));
     infos.forEach((x, k) => scenes.push(...scenesInfo(x, k)));
     // Fin : une question différente chaque jour (rotation selon la date), pour ne pas répéter la même phrase
