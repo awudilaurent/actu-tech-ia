@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: 'matin = « Ce que ça change pour toi » ; midi = « L’IA utile pour toi » (Zoom)'
+        description: 'matin = « Ce que ça change pour toi » ; midi = « L’IA utile pour toi » (Zoom) ; soir = « Le Flash »'
         type: choice
-        options: [matin, midi]
+        options: [matin, midi, soir]
         default: matin
 
 run-name: Essai de concept (${{ inputs.edition }})
