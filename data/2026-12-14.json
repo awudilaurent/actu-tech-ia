@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-14",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-14T05:20:55.739Z",
+    "sujets": [
+      "2026-12-14-008"
+    ],
+    "titres": [
+      "KRA wants Kenya’s mobile money merchants connected to electronic tax invoicing"
+    ]
+  },
+  "titreYoutube": "Tes paiements mobiles bientôt liés aux impôts | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Tes paiements",
+        "mobiles bientôt",
+        "surveillés par",
+        "le fisc"
+      ],
+      "surligne": 2,
+      "voix": "Tes paiements mobiles bientôt surveillés par le fisc. Ça te concerne : on t’explique."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Tes paiements mobiles bientôt liés aux impôts",
+      "voix": "Ce qui se passe, en Afrique : La KRA, l'autorité fiscale du Kenya, discute d'un projet pour connecter les systèmes de paiement mobile et bancaires à son logiciel de facturation électronique, appelé eTIMS.",
+      "etapes": [
+        {
+          "icone": "wallet",
+          "texte": "Paiements mobiles visés"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Facturation électronique obligatoire"
+        },
+        {
+          "icone": "building-bank",
+          "texte": "Contrôle fiscal renforcé"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "TechTrends Kenya",
+        "date": "14/12",
+        "url": "https://techtrendske.co.ke/2026/12/14/kra-etims-integration-mobile-money-banks/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 1.6,
+      "suffixe": "billions de shillings",
+      "voix": "Cette mesure permettrait de mieux surveiller les transactions commerciales après une vérification de 1,6 billion de shillings de demandes de remboursement de frais professionnels.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "TechTrends Kenya",
+        "date": "14/12",
+        "url": "https://techtrendske.co.ke/2026/12/14/kra-etims-integration-mobile-money-banks/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Projet de connexion fiscale",
+        "Paiements mobiles concernés",
+        "Surveillance des transactions"
+      ],
+      "voix": "Et pour toi ? Si ce projet aboutit, tes transactions via mobile money ou services bancaires pourraient être automatiquement enregistrées dans le système fiscal. Mon conseil : reste attentif aux futures annonces officielles concernant l'utilisation de tes outils de paiement professionnel.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "TechTrends Kenya",
+        "date": "14/12",
+        "url": "https://techtrendske.co.ke/2026/12/14/kra-etims-integration-mobile-money-banks/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Que penses-tu de cette surveillance de tes transactions ?",
+      "voix": "Que penses-tu de cette surveillance de tes transactions ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
