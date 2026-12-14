@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-14",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-14T16:21:24.577Z",
+    "sujets": [
+      "2026-12-14-soir-056",
+      "2026-12-14-soir-220",
+      "2026-12-14-soir-078",
+      "2026-12-14-soir-269"
+    ],
+    "titres": [
+      "Netflix décrypté en 4K par une IA : des clés HDCP oubliées dans 303 moniteurs ont suffi à casser HDCP",
+      "ZD Tech : SpaceX détruit 1 000 satellites Starlink, le revers écologique de l'opération",
+      "Cyberattaque à la Nasa et sur un site nucléaire : l'IA a permis à deux pirates d'infiltrer 80 administrations américaines",
+      "Exclusive: Kenya’s AI policy moves beyond public consultation as Ministry plans new Bill"
+    ]
+  },
+  "titreYoutube": "Netflix 4K piraté par une simple erreur et 3 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 4 infos",
+      "lignes": [
+        "Netflix 4K",
+        "piraté grâce",
+        "à un",
+        "oubli"
+      ],
+      "surligne": 2,
+      "voix": "Netflix 4K piraté grâce à un oubli. Ton Flash : quatre infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Netflix 4K piraté par une simple erreur",
+      "voix": "D’abord : Un chercheur a réussi à casser la protection vidéo HDCP, qui sécurise les contenus comme Netflix en 4K, en utilisant des clés de sécurité oubliées dans les mises à jour de 303 moniteurs.",
+      "etapes": [
+        {
+          "icone": "key",
+          "texte": "Clés de sécurité oubliées"
+        },
+        {
+          "icone": "bug",
+          "texte": "Protection vidéo contournée"
+        },
+        {
+          "icone": "video",
+          "texte": "Netflix 4K vulnérable"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "14/12",
+        "url": "https://www.frandroid.com/marques/3364403_netflix-decrypte-en-4k-par-une-ia-des-cles-hdcp-oubliees-dans-303-moniteurs-ont-suffi-a-casser-hdcp"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "SpaceX détruit ses vieux satellites Starlink",
+      "voix": "Ensuite : SpaceX, l'entreprise spatiale d'Elon Musk, retire près de 1 000 satellites Starlink, son réseau internet depuis l'espace, pour remplacer ses anciens appareils par des modèles plus récents.",
+      "etapes": [
+        {
+          "icone": "satellite",
+          "texte": "SpaceX retire ses satellites"
+        },
+        {
+          "icone": "rocket",
+          "texte": "Remplacement par des nouveaux"
+        },
+        {
+          "icone": "leaf",
+          "texte": "Inquiétude pour l'environnement"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "14/12",
+        "url": "https://www.zdnet.fr/actualites/zd-tech-spacex-detruit-1-000-satellites-starlink-le-revers-ecologique-de-loperation-509915.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des pirates maladroits piégés par leur propre négligence",
+      "voix": "Autre info : Deux pirates informatiques auraient utilisé l'intelligence artificielle pour infiltrer 80 administrations américaines, dont la Nasa, l'agence spatiale américaine, et un laboratoire nucléaire, selon Les Numériques.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA pour pirater"
+        },
+        {
+          "icone": "server",
+          "texte": "80 sites infiltrés"
+        },
+        {
+          "icone": "bug",
+          "texte": "Laissés sur internet"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "14/12",
+        "url": "https://www.lesnumeriques.com/intelligence-artificielle/cyberattaque-a-la-nasa-et-sur-un-site-nucleaire-l-ia-a-permis-a-deux-pirates-d-infiltrer-80-administrations-americaines-n269613.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Le Kenya prépare une loi sur l'intelligence artificielle",
+      "voix": "En Afrique : Le ministère kényan de l'Information, responsable des technologies numériques, avance sur son projet de régulation de l'intelligence artificielle en intégrant les avis du public à ses travaux.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Réguler l'intelligence artificielle"
+        },
+        {
+          "icone": "users",
+          "texte": "Avis du public intégrés"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Projet de loi 2027"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 4,
+      "afrique": true,
+      "source": {
+        "nom": "Africa Tech Summit",
+        "date": "14/12",
+        "url": "https://www.africatechsummit.com/nairobi/",
+        "via": "TechTrends Kenya",
+        "viaUrl": "https://techtrendske.co.ke/2026/12/14/kenya-ai-policy/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "La plus importante ?",
+      "voix": "Pour toi, laquelle est la plus importante ? Réponds en commentaire, et abonne-toi."
+    }
+  ]
+}
