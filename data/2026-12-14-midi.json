@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-14",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-14T11:20:56.199Z",
+    "sujets": [
+      "2026-12-14-midi-010"
+    ],
+    "titres": [
+      "ZDNET Morning 14/12/2026 : Le fléau des « look-up », Ecran anti-espion sur l'iPhone 21 Pro, Bose lance des écouteurs filaires ANC,..."
+    ]
+  },
+  "titreYoutube": "Bose lance des écouteurs filaires avec réduction de bruit | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Bose propose",
+        "enfin des",
+        "écouteurs filaires",
+        "isolants"
+      ],
+      "surligne": 2,
+      "voix": "Bose propose enfin des écouteurs filaires isolants. Une nouveauté IA, expliquée sans jargon."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Bose lance des écouteurs filaires avec réduction de bruit",
+      "voix": "Ce qui se passe : La marque Bose, célèbre pour ses équipements audio, commercialise de nouveaux écouteurs filaires dotés d'une technologie de réduction de bruit active, qui permet d'atténuer les sons extérieurs pour mieux se concentrer sur sa musique. Cette nouveauté marque le retour d'une option filaire pour les utilisateurs qui préfèrent éviter les connexions sans fil, tout en conservant une technologie avancée pour isoler le son.",
+      "etapes": [
+        {
+          "icone": "music",
+          "texte": "Bose lance des écouteurs"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Réduction de bruit active"
+        },
+        {
+          "icone": "tool",
+          "texte": "Retour au filaire"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "14/12",
+        "url": "https://www.zdnet.fr/actualites/zdnet-morning-14-12-2026-le-fleau-des-look-up-ecran-anti-espion-sur-liphone-21-pro-bose-lance-des-ecouteurs-filaires-anc-510076.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Nouveaux écouteurs Bose",
+        "Réduction de bruit active",
+        "Connexion filaire classique"
+      ],
+      "voix": "Et pour toi ? Tu pourrais profiter d'une meilleure isolation sonore sans avoir à te soucier de la batterie de tes écouteurs. Mon conseil : vérifie si ton téléphone possède encore une prise jack pour brancher ces écouteurs avant de les acheter.",
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "14/12",
+        "url": "https://www.zdnet.fr/actualites/zdnet-morning-14-12-2026-le-fleau-des-look-up-ecran-anti-espion-sur-liphone-21-pro-bose-lance-des-ecouteurs-filaires-anc-510076.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu préfères les écouteurs avec ou sans fil ?",
+      "voix": "Tu préfères les écouteurs avec ou sans fil ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
