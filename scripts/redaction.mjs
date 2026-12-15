@@ -10,6 +10,7 @@ import http from 'node:http';
 import {execSync} from 'node:child_process';
 import path from 'node:path';
 import {chercherSourcePrimaire, lireArticle} from './source-primaire.mjs';
+import {accrocherTitres} from './titres.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -567,10 +568,24 @@ if (RETOUCHE) {
   }
 }
 
+// ---------- Titres accrocheurs ----------
+// Étape à part, une fois le texte vérifié. Gemini seulement : sans lui, on garde les titres d'origine (pas d'IA locale pour ça).
+if (!geminiHS) {
+  const chat = async (role, corps) => {
+    let erreur;
+    for (const modele of GEMINI_LISTES[role].slice(GEMINI_LISTES[role].indexOf(GEMINI[role]))) {
+      try { return await geminiChat(modele, corps); } catch (e) { erreur = e; }
+    }
+    throw erreur;
+  };
+  await accrocherTitres(infos.length ? infos : [retouche], chat, {choc: CHOC});
+}
+
 // ---------- Script ----------
 const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième'];
 const jjmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : `${date.slice(8, 10)}/${date.slice(5, 7)}`);
-const lignes = (t) => { const m = t.split(/\s+/); const l = []; for (let i = 0; i < m.length && l.length < 4; i += 2) l.push(m.slice(i, i + 2).join(' ')); return l; };
+// (« ? » et « : » restent collés au mot d'avant)
+const lignes = (t) => { const m = t.replace(/\s+([?:;!»])/g, '\u00a0$1').split(/[^\S\u00a0]+/); const l = []; for (let i = 0; i < m.length && l.length < 4; i += 2) l.push(m.slice(i, i + 2).join(' ')); return l; };
 const multiRetouche = RETOUCHE && !ZOOM && !CHOC;
 const n = multiRetouche ? Math.max(...ancien.scenes.map((s) => s.info ?? 0)) : infos.length;
 const nLettres = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq'][n] ?? String(n);
@@ -625,7 +640,7 @@ const scenesInfo = ({it, r}, k) => {
   }
   return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c}];
 };
-const titreMulti = (r0) => (FLASH ? titreYt(r0.titre_ecran, ` et ${n - 1} autres infos | Le Flash`, ' | Le Flash') : titreYt(r0.titre_ecran, ` | ${n} infos tech du jour`));
+const titreMulti = (r0) => (FLASH ? titreYt(r0.titre_ecran, ' | Le Flash') : titreYt(r0.titre_ecran, ' | Tech en 60'));
 
 let script;
 if (multiRetouche) {

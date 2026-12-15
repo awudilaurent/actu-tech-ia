@@ -10,7 +10,7 @@ on:
       edition:
         description: 'matin = « Ce que ça change pour toi » ; midi = « L’IA utile pour toi » (Zoom) ; soir = « Le Flash »'
         type: choice
-        options: [matin, midi, soir]
+        options: [matin, midi, soir, titres]
         default: matin
 
 run-name: Essai de concept (${{ inputs.edition }})
@@ -34,26 +34,36 @@ jobs:
           ref: essai-voix
       - name: Scripts déjà publiés (pour ne pas reprendre un sujet déjà traité)
         run: git fetch origin main --depth=1 && git checkout origin/main -- data
+      - name: Essai des titres seulement (aucune vidéo)
+        if: inputs.edition == 'titres'
+        run: node scripts/essai-titres.mjs 2026-12-12-soir 2026-12-13 2026-12-14 2026-12-14-midi 2026-12-14-soir 2026-12-15 2026-12-15-choc 2026-12-15-midi 2026-12-15-soir
       - uses: actions/setup-node@v7
+        if: inputs.edition != 'titres'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: inputs.edition != 'titres'
       - uses: actions/setup-python@v7
+        if: inputs.edition != 'titres'
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
+        if: inputs.edition != 'titres'
       - name: Cache du modèle de voix (secours Piper)
+        if: inputs.edition != 'titres'
         uses: actions/cache@v6
         with:
           path: .voix
           key: voix-${{ hashFiles('config.json') }}
 
       - name: 1. Choix du sujet qui te concerne
+        if: inputs.edition != 'titres'
         run: node scripts/brouillon.mjs --edition "${{ inputs.edition }}" ${{ inputs.edition == 'matin' && '--pour-toi' || '' }}
       - name: 2. Rédaction « Ce que ça change pour toi »
+        if: inputs.edition != 'titres'
         run: |
           JOUR=$(date -u +%F)
           ED="${{ inputs.edition }}"; CLE="$JOUR"; [ "$ED" = matin ] || CLE="$JOUR-$ED"
@@ -61,12 +71,14 @@ jobs:
           node scripts/redaction.mjs --edition "$ED" --date "$JOUR"
           echo "DATE=$CLE" >> "$GITHUB_ENV"
       - name: 3. Fabrication de la vidéo
+        if: inputs.edition != 'titres'
         run: node scripts/rendu.mjs "data/$DATE.json" ${{ inputs.edition != 'soir' && '--voix-gemini' || '' }}
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
 
       - name: Rangement dans la branche essai
+        if: inputs.edition != 'titres'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
