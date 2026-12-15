@@ -9,7 +9,7 @@ const propre = (t) => String(t ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/
 // Appel de Gemini propre aux titres : modèles rapides, 35 s au plus chacun, puis le suivant (un modèle saturé ne retarde pas la vidéo)
 const MODELES = {
   redacteur: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
-  verificateur: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
+  verificateur: ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
 };
 const chat = async (role, {messages, format, temperature}) => {
   let erreur;
@@ -30,29 +30,33 @@ const chat = async (role, {messages, format, temperature}) => {
 };
 
 // Formules plates ou racoleuses : refusées d'office
-const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde)(?!\p{L})/iu;
+const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde|secrets?|mortel\p{L}*|illimité\p{L}*|enfin)(?!\p{L})/iu;
 
 const SYSTEME = `Tu écris les titres de « Tech en 60 », des vidéos courtes d'actualité tech pour un public d'Afrique francophone.
 Le spectateur fait défiler son téléphone : ton titre a une seconde pour l'arrêter. Il doit se dire « quoi ? », « et moi ? » ou « comment ça ? ».
 
 CE QUI ACCROCHE (choisis ce qui est le plus fort DANS l'info) :
-- la conséquence directe pour lui : « Décris ton widget, Claude le fabrique » au lieu de « Claude crée tes widgets sur smartphone » ;
-- le détail le plus surprenant ou le chiffre concret : « Réseaux sociaux : bientôt interdits avant 15 ans ? » au lieu de « Vers une interdiction des réseaux sociaux pour les mineurs » ;
-- la tension, ce qui est à gagner, à perdre ou à craindre : « Vendeurs mobile money : le fisc veut voir tes ventes » au lieu de « Tes paiements mobiles bientôt liés aux impôts » ;
-- le contraste : « Il joue à un GTA de 2002… dans GTA 6 » au lieu de « Jouer à un vieux jeu dans GTA 6 ».
+- la conséquence directe pour lui : « Ton forfait baisse dès lundi » au lieu de « Un opérateur annonce de nouveaux tarifs » ;
+- le détail le plus surprenant ou le chiffre concret : « 4 heures de cours, sans un seul professeur » au lieu de « Une école mise sur le numérique » ;
+- la tension, ce qui est à gagner, à perdre ou à craindre : « Ce faux SMS vide les comptes en un clic » au lieu de « Une arnaque par SMS signalée » ;
+- le contraste : « Ce robot à 100 € bat celui à 2 000 € » au lieu de « Un robot abordable arrive ».
+Ces exemples montrent la manière : ne les recopie pas, pars toujours des faits de l'info.
 
 RÈGLES :
 - 4 à 9 mots, 55 caractères au plus, mots simples, phrase parlée et naturelle ; le mot le plus fort au début ;
-- concret : le titre contient LE fait précis, jamais une généralité ; évite le nom d'une entreprise inconnue, dis ce qu'elle fait ;
+- concret : le titre contient LE fait précis, jamais une généralité ; évite le nom d'une entreprise inconnue, dis ce qu'elle fait ; aucun sigle ni nom de version que le grand public ne connaît pas ;
 - le titre reste VRAI : pas d'exagération, aucune promesse que la voix ne tient pas. Ce qui n'est pas décidé ou prouvé est au conditionnel, en question ou avec « veut », « pourrait », « bientôt ? » ;
 - ne vise pas tout le monde si l'info ne concerne qu'un pays, une appli payante ou un modèle précis : dis-le ;
+- une question se termine par « ? » et la vidéo y répond ; français correct, avec tous les accents (« Écouteurs », « kényan ») ;
 - si tu t'adresses au spectateur : « tu », « ton », jamais « vous » ;
 - interdits : « découvre », « voici », « nouveauté », « se met à jour », « plus puissant », « s'invite », « révolution », « incroyable », point d'exclamation, emoji, tiret long ;
 - majuscule au premier mot et aux noms propres seulement.`;
 
+// une question garde son point d'interrogation
+const questionner = (t) => (/^(que|quel|quelle|quels|quelles|est-ce)(?!\p{L})|\p{L}-(t-)?(il|elle|ils|elles|on|tu)(?!\p{L})/iu.test(t) && !/\?$/.test(t) ? `${t} ?` : t);
+
 const voixDe = (r) => [r.phrase1, r.phrase2, r.pourquoi, r.pour_toi, r.contexte].filter(Boolean).join(' ');
-const CONTROLE = (titre, x, choc) => {
-  const t = propre(titre);
+const CONTROLE = (t, x, choc) => {
   const permis = new Set(nombres(`${x.it.titre} ${x.it.resume ?? ''} ${x.it.texte ?? ''} ${voixDe(x.r)} ${x.r.titre_ecran}`));
   if (mots(t) < 3 || mots(t) > (choc ? 13 : 10) || t.length > (choc ? 80 : 60)) return 'longueur';
   if (PLAT.test(t)) return 'formule plate';
@@ -80,7 +84,7 @@ Pour CHAQUE info, écris 6 titres vraiment différents (pas six fois la même ph
 Réponds en JSON : {"infos": [{"numero": 1, "titres": ["…", "…"]}]}`}]});
     const choix = infos.map((x, k) => {
       const proposes = (p.infos ?? []).find((i) => Number(i.numero) === k + 1)?.titres ?? [];
-      return [...new Set(proposes.map(propre))].filter((t) => {
+      return [...new Set(proposes.map((t) => questionner(propre(t))))].filter((t) => {
         const refus = CONTROLE(t, x, choc);
         if (refus) console.log(`    · écarté (${refus}) : ${t}`);
         return !refus;
@@ -88,22 +92,29 @@ Réponds en JSON : {"infos": [{"numero": 1, "titres": ["…", "…"]}]}`}]});
     });
     if (!choix.some((c) => c.length)) return;
     const v = await chat('verificateur', {
-      format: {type: 'object', required: ['notes'], properties: {notes: {type: 'array', items: {type: 'object', required: ['info', 'titre', 'exact', 'envie', 'raison'],
-        properties: {info: {type: 'integer'}, titre: {type: 'integer'}, exact: {type: 'boolean'}, envie: {type: 'integer'}, raison: {type: 'string'}}}}}},
+      format: {type: 'object', required: ['notes'], properties: {notes: {type: 'array', items: {type: 'object', required: ['info', 'titre', 'preuve', 'exact', 'envie'],
+        properties: {info: {type: 'integer'}, titre: {type: 'integer'}, preuve: {type: 'string'}, exact: {type: 'boolean'}, envie: {type: 'integer'}}}}}},
       temperature: 0,
       messages: [{role: 'system', content: 'Tu es le rédacteur en chef d’une chaîne d’actualité tech en vidéos courtes. Tu es exigeant sur deux points : un titre ne trompe jamais le spectateur, et il donne vraiment envie de regarder.'},
         {role: 'user', content: `${infos.map((x, k) => `${fiche(x, k)}\nTitres proposés :\n${choix[k].map((t, i) => `  ${i + 1}. ${t}`).join('\n')}`).join('\n\n')}
 
 Note CHAQUE titre proposé :
-- "exact" : false si le titre affirme quelque chose que la vidéo ne dit pas, présente comme sûr ce qui ne l'est pas, généralise à tous ce qui ne touche qu'un pays, une appli payante ou un appareil, promet une réponse que la vidéo ne donne pas, ou n'est pas du bon français ;
+- "preuve" : d'abord, recopie le passage de « Ce que dit la vidéo » qui démontre le titre EN ENTIER ; "" si aucun passage ne le démontre ;
+- "exact" : true seulement si la preuve couvre chaque mot du titre. Mets false dès que le titre :
+  · déforme ou gonfle le fait (écouteurs à fil « sans recharge » : oui ; « batterie infinie » : non) ;
+  · présente comme fait ou décidé ce qui est un projet, une demande ou une possibilité ;
+  · fait peur ou accuse sans que la vidéo le dise (« espionne », « tes données volées ») ;
+  · donne au spectateur ce qui ne touche qu'un pays, un concours, un abonnement payant, sans le préciser ;
+  · confond qui fait l'action (l'IA aide le pilote : ce n'est pas l'IA qui tire) ;
+  · contient un sigle inconnu, une faute de français ou un accent oublié ;
 - "envie" : de 0 à 10. 9 ou 10 = impossible de ne pas s'arrêter ; 5 = correct mais banal ; 2 = communiqué de presse. Un titre vague, ou qu'on ne comprend pas sans connaître le sujet, n'a jamais plus de 4 ;
-- "raison" : 10 mots au plus.
-Réponds en JSON : {"notes": [{"info": 1, "titre": 1, "exact": true, "envie": 7, "raison": "…"}]}`}]});
+Réponds en JSON : {"notes": [{"info": 1, "titre": 1, "preuve": "…", "exact": true, "envie": 7}]}`}]});
     infos.forEach((x, k) => {
-      const classes = (v.notes ?? []).filter((n) => Number(n.info) === k + 1 && n.exact === true && choix[k][n.titre - 1])
+      const classes = (v.notes ?? []).filter((n) => Number(n.info) === k + 1 && n.exact === true && mots(n.preuve) >= 3 && choix[k][n.titre - 1])
         .sort((a, b) => b.envie - a.envie);
       const avant = choc ? x.r.phrase_choc : x.r.titre_ecran;
-      if (!classes.length || classes[0].envie < 5) { console.log(`  🎣 info ${k + 1} : titre gardé « ${avant} »`); return; }
+      (v.notes ?? []).filter((n) => Number(n.info) === k + 1 && !classes.includes(n) && choix[k][n.titre - 1]).forEach((n) => console.log(`    · refusé par le juge : ${choix[k][n.titre - 1]}`));
+      if (!classes.length || classes[0].envie < 6) { console.log(`  🎣 info ${k + 1} : titre gardé « ${avant} »`); return; }
       const titre = choix[k][classes[0].titre - 1];
       console.log(`  🎣 info ${k + 1} : « ${avant} » → « ${titre} » (${classes[0].envie}/10)`);
       if (choc) {
@@ -112,7 +123,7 @@ Réponds en JSON : {"notes": [{"info": 1, "titre": 1, "exact": true, "envie": 7,
       } else {
         x.r.titre_ecran = titre;
         // l'ouverture dit une autre accroche que le titre qui suit (si une 2e bonne proposition existe), pour ne pas se répéter
-        const second = classes.find((n, i) => i > 0 && n.envie >= 6);
+        const second = classes.find((n, i) => i > 0 && n.envie >= 7);
         x.r.accroche = second ? choix[k][second.titre - 1] : titre;
       }
     });
