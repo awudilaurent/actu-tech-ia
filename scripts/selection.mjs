@@ -43,6 +43,11 @@ export const motsCles = (titre) => {
   const brut = titre.match(/[\p{L}\d][\p{L}\d'’-]*/gu) ?? [];
   const mots = new Set();
   mots.forts = new Set(); // noms propres, sigles, nombres
+  // numéros de version (« 27.3 ») et produits numérotés (« GTA 6 ») : un seul en commun suffit pour dire « même sujet »
+  mots.produits = new Set([...titre.matchAll(/(?<![\d.,])\d{1,2}\.\d{1,2}(?![\d.,]*\d|\s*(?:%|millions?|milliards?|billions?|[MB]\b))/giu)].map((m) => m[0]));
+  for (const m of titre.matchAll(/(?<![\p{L}\d])(\p{Lu}[\p{L}]+)[ -](\d{1,2})(?![\d.,]|\s*(?:%|ans|jours|heures|pays|mois|millions?|milliards?))/gu)) {
+    if (!MOTS_VIDES.has(normaliser(m[1])) && m[1].length >= 3) mots.produits.add(`${normaliser(m[1])} ${m[2]}`);
+  }
   for (const m of brut) {
     const n = normaliser(m).replace(/^(l|d|qu|j|n|s|c|m|t)['’]/, '').replace(/['’]s$/, ''); // « d’Anthropic » → « anthropic »
     // noms propres, sigles et nombres : on les garde même courts (ex. « IA », « 5G », « MTN »)
@@ -54,7 +59,9 @@ export const motsCles = (titre) => {
 };
 // Même sujet, même si les titres sont formulés très différemment : 2 mots-clés en commun dont au moins un nom propre
 // (ex. « l’attaque quantique d’Anthropic » et « Anthropic découvre une faille… ordinateurs quantiques »)
+const memeProduit = (a, b) => [...(a.produits ?? [])].some((p) => b.produits?.has(p));
 const memeSujet = (a, b) => {
+  if (memeProduit(a, b)) return true;
   let commun = 0; let fort = false;
   for (const m of a) if (b.has(m)) { commun++; if (a.forts?.has(m) || b.forts?.has(m)) fort = true; }
   return commun >= 2 && (fort || similarite(a, b) >= 0.5);
@@ -69,12 +76,13 @@ const similarite = (a, b) => {
 // dans une édition précédente du jour : leurs sujets sont écartés), frais (poids de la fraîcheur, plus fort pour midi et soir).
 // Entreprise principale d'un titre (pour ne pas en parler deux fois dans la même vidéo, ni tous les jours)
 const entreprise = (t) => (t.match(GRANDS_NOMS)?.[0] ?? '').toLowerCase().replace(/chatgpt/, 'openai').replace(/gemini/, 'google').replace(/whatsapp|instagram|facebook/, 'meta').replace(/copilot/, 'microsoft').replace(/iphone/, 'apple').replace(/claude/, 'anthropic').replace(/spacex|starlink|elon musk/, 'musk');
-export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], frais: poidsFrais = 1, divertissant = false, nbFun = 1, pourToi = false, fonctionIA = false} = {}) => {
+export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfrique = 1, zoom = false, choc = false, exclure = [], recents = [], semaine = [], repetes = new Map(), frais: poidsFrais = 1, divertissant = false, nbFun = 1, pourToi = false, fonctionIA = false} = {}) => {
   // sujets des 2 jours d'avant : écartés ; entreprises dont on a déjà parlé récemment : moins prioritaires
   const motsRecents = recents.map(motsCles);
   const entreprisesRecentes = new Set([...recents, ...exclure].map(entreprise).filter(Boolean));
   const candidats = items.map((it) => ({...it, mots: motsCles(it.titre)}));
   const motsExclus = exclure.map(motsCles);
+  const motsSemaine = semaine.map(motsCles);
   const dejaTraite = (c) => motsExclus.some((m) => memeSujet(c.mots, m));
 
   // Regroupe les titres qui parlent du même sujet (au moins 2 mots-clés forts en commun et 50 % de recouvrement)
@@ -97,6 +105,8 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     let note = 0;
     if (ECARTER.test(c.titre) || ECARTER.test(c.resume ?? '')) return {...c, note: -99, raisons: ['bon plan / promo : écarté']};
     if (dejaTraite(c)) return {...c, note: -60, raisons: ['déjà traité dans une édition précédente']};
+    if (repetes.has(c.id)) return {...c, note: -60, raisons: [repetes.get(c.id)]};
+    if (motsSemaine.some((m) => memeProduit(c.mots, m))) return {...c, note: -55, raisons: ['même produit déjà traité cette semaine']};
     if (motsRecents.some((m) => memeSujet(c.mots, m))) return {...c, note: -55, raisons: ['sujet déjà traité ces 2 derniers jours']};
     const ent = entreprise(c.titre);
     if (ent && entreprisesRecentes.has(ent)) { note -= 2.5; raisons.push(`${ent} : déjà vu récemment`); }

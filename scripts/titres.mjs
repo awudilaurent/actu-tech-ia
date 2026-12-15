@@ -1,3 +1,5 @@
+import {demanderGemini as chat} from './gemini-rapide.mjs';
+
 // Titres accrocheurs : une étape à part, APRÈS la rédaction et la vérification du texte.
 // 1. une IA propose 6 titres par info, avec des angles différents (conséquence pour toi, chiffre, surprise, question, tension) ;
 // 2. une autre IA les compare à ce que dit la voix : elle écarte ceux qui trompent et note l'envie de regarder ;
@@ -5,29 +7,6 @@
 const mots = (t) => String(t ?? '').trim().split(/\s+/).filter((m) => /[\p{L}\d]/u.test(m)).length;
 const nombres = (t) => (String(t).match(/\d+(?:[\s.,]\d+)*/g) ?? []).map((n) => n.replace(/[\s.,]/g, ''));
 const propre = (t) => String(t ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '').replace(/\.$/, '');
-
-// Appel de Gemini propre aux titres : modèles rapides, 35 s au plus chacun, puis le suivant (un modèle saturé ne retarde pas la vidéo)
-const MODELES = {
-  redacteur: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
-  verificateur: ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
-};
-const chat = async (role, {messages, format, temperature}) => {
-  let erreur;
-  for (const modele of MODELES[role]) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(35_000),
-        headers: {'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY ?? ''},
-        body: JSON.stringify({systemInstruction: {parts: [{text: messages[0].content}]}, contents: [{role: 'user', parts: [{text: messages[1].content}]}],
-          generationConfig: {temperature, responseMimeType: 'application/json', responseJsonSchema: format}}),
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error(`${r.status} ${j.error?.message?.slice(0, 80) ?? ''}`);
-      return JSON.parse((j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join(''));
-    } catch (e) { erreur = new Error(`${modele} : ${e.message}`); console.log(`    (${erreur.message})`); }
-  }
-  throw erreur;
-};
 
 // Formules plates ou racoleuses : refusées d'office
 const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde|secrets?|mortel\p{L}*|illimité\p{L}*|enfin)(?!\p{L})/iu;

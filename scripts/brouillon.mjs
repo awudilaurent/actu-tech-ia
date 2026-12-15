@@ -6,6 +6,7 @@
 import {XMLParser} from 'fast-xml-parser';
 import fs from 'node:fs';
 import path from 'node:path';
+import {dejaRacontes, memoire} from './repetitions.mjs';
 import {choisirSujets, motsCles} from './selection.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -24,20 +25,7 @@ const ANGLE = args.includes('--pour-toi') ? 'pourToi'
   : EDITION === 'midi' && config.zoomIA ? 'ia' : null;
 const HEURES = Number(opt('--heures', {matin: 36, midi: ANGLE === 'ia' ? 72 : 20, soir: 16, choc: 24}[EDITION]));
 // Titres déjà traités aujourd'hui (éditions précédentes) : à écarter
-// Titres traités récemment : les éditions précédentes du jour, et toutes celles des 2 jours d'avant
-// (pour ne pas parler de Nvidia ou d'Amazon tous les jours)
-const jourAvant = (n) => new Date(new Date(`${date}T12:00:00Z`).getTime() - n * 86400000).toISOString().slice(0, 10);
-const editionsDe = (d) => [d, `${d}-midi`, `${d}-soir`];
-const titresTraites = (avant) => {
-  return avant.flatMap((k) => {
-    try {
-      const sc = JSON.parse(fs.readFileSync(path.join(racine, 'data', `${k}.json`), 'utf8'));
-      if (sc.auto?.titres) return sc.auto.titres;
-      const br = JSON.parse(fs.readFileSync(path.join(racine, 'brouillons', `${k}.json`), 'utf8'));
-      return (sc.auto?.sujets ?? []).map((id) => br.items.find((i) => i.id === id)?.titre).filter(Boolean);
-    } catch { return []; }
-  });
-};
+// et sujets des 7 jours d'avant : voir repetitions.mjs
 const MAX_PAR_FLUX = 10;
 
 const flux = JSON.parse(fs.readFileSync(path.join(racine, 'data/flux.json'), 'utf8'));
@@ -116,14 +104,29 @@ items.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 items = items.map((it, i) => ({id: `${cleEdition}-${String(i + 1).padStart(3, '0')}`, ...it}));
 
 // Sélection automatique des 3 sujets du jour (note + raisons pour chaque titre)
-const exclure = titresTraites({matin: [], choc: [date], midi: [date, `${date}-choc`], soir: [date, `${date}-choc`, `${date}-midi`]}[EDITION]);
-const recents = titresTraites([...editionsDe(jourAvant(1)), ...editionsDe(jourAvant(2))]);
-const {selection, infos} = choisirSujets(items, {...{
-  matin: ANGLE === 'pourToi' ? {zoom: true, recents, frais: 2} : {recents},
+const passe = memoire(date, EDITION);
+const titresDe = (filtre) => passe.filter(filtre).map((p) => p.article);
+const exclure = titresDe((p) => p.jours === 0);
+const recents = titresDe((p) => p.jours === 1 || p.jours === 2);
+const semaine = titresDe((p) => p.jours > 0);
+const reglages = {...{
+  matin: ANGLE === 'pourToi' ? {zoom: true, exclure, recents, frais: 2} : {exclure, recents},
   choc: {zoom: true, choc: true, exclure, recents, frais: 1.5},
   midi: {zoom: true, exclure, recents, frais: 2},
   soir: {nbTech: 3, nbAfrique: 1, nbFun: 1, exclure, recents, frais: 2},
-}[EDITION], pourToi: ANGLE === 'pourToi', fonctionIA: ANGLE === 'ia', divertissant: process.argv.includes('--divertissant') || config.divertissant === true});
+}[EDITION], semaine, pourToi: ANGLE === 'pourToi', fonctionIA: ANGLE === 'ia', divertissant: process.argv.includes('--divertissant') || config.divertissant === true};
+// 1er choix par mots-clés, puis l'IA relit les mieux notés (remplaçants et infos africaines compris) et écarte ce qui a déjà été raconté
+let {selection, infos} = choisirSujets(items, reglages);
+const parNote = [...items].filter((it) => infos.get(it.id).note > -50).sort((a, b) => infos.get(b.id).note - infos.get(a.id).note);
+const aRelire = [...new Set([...parNote.slice(0, 30), ...parNote.filter((it) => it.afrique).slice(0, 12)])];
+const repetes = await dejaRacontes(aRelire, passe);
+if (repetes.size) {
+  // les autres articles du même groupe (même sujet, autre média) partent avec
+  const groupes = new Map([...repetes].map(([id, raison]) => [infos.get(id).groupe, raison]));
+  for (const it of items) if (!repetes.has(it.id) && groupes.has(infos.get(it.id).groupe)) repetes.set(it.id, groupes.get(infos.get(it.id).groupe));
+  for (const it of aRelire) if (repetes.has(it.id)) console.log(`  ♻ écarté : ${it.titre.slice(0, 80)} (${repetes.get(it.id)})`);
+  ({selection, infos} = choisirSujets(items, {...reglages, repetes}));
+}
 items = items.map((it) => ({...it, ...infos.get(it.id)}));
 // Rattachement prudent : même groupe ET au moins 2 mots-clés communs dont un « rare » (pas un nom à la mode ce jour-là,
 // comme « Jensen Huang » cité dans 7 articles différents) et sans compter le nom de la source officielle elle-même
