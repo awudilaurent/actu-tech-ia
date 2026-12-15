@@ -26,6 +26,7 @@ RÈGLES :
 - concret : le titre contient LE fait précis, jamais une généralité ; évite le nom d'une entreprise inconnue, dis ce qu'elle fait ; si l'info parle d'une appli, d'un appareil ou d'un pays connu, NOMME-LE (« ChatGPT », « iPhone », « Kenya ») ; aucun sigle ni nom de version que le grand public ne connaît pas ;
 - le titre reste VRAI : pas d'exagération, aucune promesse que la voix ne tient pas. Ce qui n'est pas décidé ou prouvé est au conditionnel, en question ou avec « veut », « pourrait », « bientôt ? » ;
 - ne vise pas tout le monde si l'info ne concerne qu'un pays, une appli payante ou un modèle précis : dis-le ;
+- une somme est toujours donnée avec sa monnaie (« 44 milliards de rands », pas « 44 milliards ») ;
 - une question se termine par « ? » et la vidéo y répond ; français correct, avec tous les accents (« Écouteurs », « kényan ») ;
 - si tu t'adresses au spectateur : « tu », « ton », jamais « vous » ;
 - interdits : « découvre », « voici », « nouveauté », « se met à jour », « plus puissant », « s'invite », « révolution », « incroyable », point d'exclamation, emoji, tiret long ;
@@ -39,6 +40,7 @@ const CONTROLE = (t, x, choc) => {
   const permis = new Set(nombres(`${x.it.titre} ${x.it.resume ?? ''} ${x.it.texte ?? ''} ${voixDe(x.r)} ${x.r.titre_ecran}`));
   if (mots(t) < 3 || mots(t) > (choc ? 13 : 10) || t.length > (choc ? 80 : 60)) return 'longueur';
   if (PLAT.test(t)) return 'formule plate';
+  if (/(?<!\p{L})(millions?|milliards?|billions?)(?!\p{L})(?!\s+(?:de\s|d['’]))/iu.test(t)) return 'somme sans monnaie ni unité';
   if (/!|\p{Extended_Pictographic}/u.test(t)) return 'ponctuation';
   if (/(?<!\p{L})(vous|votre|vos)(?!\p{L})/iu.test(t)) return 'vouvoiement';
   const invente = nombres(t).find((n) => !permis.has(n));
