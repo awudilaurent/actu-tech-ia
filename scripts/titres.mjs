@@ -9,7 +9,7 @@ const nombres = (t) => (String(t).match(/\d+(?:[\s.,]\d+)*/g) ?? []).map((n) => 
 const propre = (t) => String(t ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '').replace(/\.$/, '');
 
 // Formules plates ou racoleuses : refusées d'office
-const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde|secrets?|mortel\p{L}*|illimité\p{L}*|enfin)(?!\p{L})/iu;
+const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde|secrets?|mortel\p{L}*|illimité\p{L}*|total(e|ement)?|absolue?s?|gagne \d[\d\s]*|enfin)(?!\p{L})/iu;
 
 const SYSTEME = `Tu écris les titres de « Tech en 60 », des vidéos courtes d'actualité tech pour un public d'Afrique francophone.
 Le spectateur fait défiler son téléphone : ton titre a une seconde pour l'arrêter. Il doit se dire « quoi ? », « et moi ? » ou « comment ça ? ».
@@ -23,7 +23,7 @@ Ces exemples montrent la manière : ne les recopie pas, pars toujours des faits 
 
 RÈGLES :
 - 4 à 9 mots, 55 caractères au plus, mots simples, phrase parlée et naturelle ; le mot le plus fort au début ;
-- concret : le titre contient LE fait précis, jamais une généralité ; évite le nom d'une entreprise inconnue, dis ce qu'elle fait ; aucun sigle ni nom de version que le grand public ne connaît pas ;
+- concret : le titre contient LE fait précis, jamais une généralité ; évite le nom d'une entreprise inconnue, dis ce qu'elle fait ; si l'info parle d'une appli, d'un appareil ou d'un pays connu, NOMME-LE (« ChatGPT », « iPhone », « Kenya ») ; aucun sigle ni nom de version que le grand public ne connaît pas ;
 - le titre reste VRAI : pas d'exagération, aucune promesse que la voix ne tient pas. Ce qui n'est pas décidé ou prouvé est au conditionnel, en question ou avec « veut », « pourrait », « bientôt ? » ;
 - ne vise pas tout le monde si l'info ne concerne qu'un pays, une appli payante ou un modèle précis : dis-le ;
 - une question se termine par « ? » et la vidéo y répond ; français correct, avec tous les accents (« Écouteurs », « kényan ») ;
@@ -66,7 +66,7 @@ Titre de l'article : ${x.it.titre}${x.refuses?.length ? `\nTitres REFUSÉS (trom
       temperature: 0.9,
       messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: `${infos.map(fiche).join('\n\n')}
 
-Pour CHAQUE info, écris 8 titres vraiment différents (pas six fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
+Pour CHAQUE info, écris 8 titres vraiment différents (pas huit fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
 Réponds en JSON : {"infos": [{"numero": 1, "titres": ["…", "…"]}]}`}]});
     const choix = infos.map((x, k) => {
       const proposes = (p.infos ?? []).find((i) => Number(i.numero) === k + 1)?.titres ?? [];
@@ -92,6 +92,8 @@ Note CHAQUE titre proposé :
   · fait peur ou accuse sans que la vidéo le dise (« espionne », « tes données volées ») ;
   · donne au spectateur ce qui ne touche qu'un pays, un concours, un abonnement payant, sans le préciser ;
   · confond qui fait l'action (l'IA aide le pilote : ce n'est pas l'IA qui tire) ;
+  · promet un gain ou une somme sans dire qu'il faut un concours, un projet ou une sélection ;
+  · ne laisse pas deviner de quoi parle l'info (appli, appareil ou sujet absent) ;
   · contient un sigle inconnu, une faute de français ou un accent oublié ;
 - "envie" : de 0 à 10. 9 ou 10 = impossible de ne pas s'arrêter ; 5 = correct mais banal ; 2 = communiqué de presse. Un titre vague, ou qu'on ne comprend pas sans connaître le sujet, n'a jamais plus de 4 ;
 Réponds en JSON : {"notes": [{"info": 1, "titre": 1, "preuve": "…", "exact": true, "envie": 7}]}`}]});

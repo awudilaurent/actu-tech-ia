@@ -1,7 +1,7 @@
 // Petits appels à Gemini (titres, répétitions) : modèles rapides, 35 s au plus chacun, puis le suivant (un modèle saturé ne retarde pas la vidéo)
 const MODELES = {
   redacteur: ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
-  verificateur: ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
+  verificateur: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
 };
 const satures = new Set(); // modèles saturés : on ne les attend pas deux fois dans la même édition
 export const demanderGemini = async (role, {messages, format, temperature}) => {
