@@ -118,3 +118,15 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
   const [url, titre = ''] = process.argv.slice(2);
   console.log(await chercherSourcePrimaire({lien: url, titre, resume: ''}));
 }
+
+// Texte complet de l'article (les paragraphes du corps), pour que l'IA explique le concret et pas seulement le titre.
+// 6 000 caractères au plus ; null si la page ne se lit pas (payante, bloquée…) : on garde alors le résumé du flux.
+export const lireArticle = async (url) => {
+  if (!url) return null;
+  const {html} = await lire(url);
+  const corps = html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html;
+  const paras = [...corps.matchAll(/<(p|li|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(([, , t]) => texteDe(t).trim())
+    .filter((t) => t.length >= 40 && !/(cookies?|abonne[sz]?-vous|newsletter|publicité|tous droits|copyright|inscrivez|subscribe|sign up|related|à lire aussi|lire aussi)/i.test(t));
+  const texte = [...new Set(paras)].filter((t) => !/^(&copy;|©|Crédit|Photo|Image)/i.test(t)).join('\n').slice(0, 6000);
+  return texte.length >= 300 ? texte : null;
+};
