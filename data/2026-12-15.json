@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-15",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-15T05:21:03.291Z",
+    "sujets": [
+      "2026-12-15-339"
+    ],
+    "titres": [
+      "ChatGPT devient soudainement très intéressant après cette mise à jour : GPT-6.3 Astra est là et propose un énorme avantage"
+    ]
+  },
+  "titreYoutube": "Ton ChatGPT devient plus puissant avec GPT-6.3 Astra | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Découvre la",
+        "nouvelle puissance",
+        "de ton",
+        "ChatGPT"
+      ],
+      "surligne": 2,
+      "voix": "Découvre la nouvelle puissance de ton ChatGPT. Voici ce que ça change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ton ChatGPT devient plus puissant avec GPT-6.3 Astra",
+      "voix": "Ce qui se passe : OpenAI, l'entreprise derrière l'assistant intelligent ChatGPT, lance un nouveau modèle appelé GPT-6.3 Astra pour gérer les tâches les plus complexes.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "OpenAI lance GPT-6.3"
+        },
+        {
+          "icone": "brain",
+          "texte": "Modèle plus efficace"
+        },
+        {
+          "icone": "credit-card",
+          "texte": "Inclus dans ChatGPT Plus"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Presse-citron IA",
+        "date": "14/12",
+        "url": "https://www.presse-citron.net/chatgpt-mise-a-jour-gpt-6-3-astra-avantage/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 6.3,
+      "suffixe": "version du modèle",
+      "voix": "Selon Presse-citron IA, ce modèle serait presque aussi puissant que Claude Fable 5.2, tout en étant plus efficace, et il est désormais proposé aux abonnés de ChatGPT Plus.",
+      "info": 1,
+      "source": {
+        "nom": "Presse-citron IA",
+        "date": "14/12",
+        "url": "https://www.presse-citron.net/chatgpt-mise-a-jour-gpt-6-3-astra-avantage/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Nouveau modèle GPT-6.3",
+        "Plus efficace que Claude",
+        "Pour les abonnés Plus"
+      ],
+      "voix": "Et pour toi ? Si tu es abonné à ChatGPT Plus, tu pourrais réaliser tes tâches les plus difficiles plus rapidement grâce à cette mise à jour. Mon conseil : vérifie ton abonnement ChatGPT Plus pour voir si tu as accès à cette nouvelle version dès maintenant.",
+      "info": 1,
+      "source": {
+        "nom": "Presse-citron IA",
+        "date": "14/12",
+        "url": "https://www.presse-citron.net/chatgpt-mise-a-jour-gpt-6-3-astra-avantage/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu vas essayer ce nouveau modèle pour ton travail ?",
+      "voix": "Tu vas essayer ce nouveau modèle pour ton travail ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
