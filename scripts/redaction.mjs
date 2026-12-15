@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import {execSync} from 'node:child_process';
 import path from 'node:path';
-import {chercherSourcePrimaire} from './source-primaire.mjs';
+import {chercherSourcePrimaire, lireArticle} from './source-primaire.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -204,11 +204,19 @@ Source OFFICIELLE (site de ${it.primaire.nom} : ${it.primaire.url})
 Titre : ${it.primaire.titre}
 Extrait : ${it.primaire.resume}
 Appuie-toi d'abord sur cette source officielle ; si elle diffère de l'article du média, c'est elle qui a raison.` : '');
+// Article complet (lu sur la page du média) : c'est là que se trouve le concret
+const blocTexte = (it) => (it.texte ? `
+Article complet (extrait) :
+${it.texte}
+
+ÊTRE CONCRET (obligatoire) : quand l'info annonce une nouveauté (fonction, application, outil, mise à jour, loi, service),
+dis précisément CE QU'ELLE FAIT pour les gens, avec un exemple tiré de l'article complet : quoi exactement, comment on s'en sert, qui est concerné.
+Interdit d'écrire « une nouvelle fonction », « une mise à jour », « de nouvelles possibilités » ou « des tâches complexes » sans dire lesquelles.` : '');
 const nomsSources = (it) => [it.primaire?.nom, it.source].filter(Boolean).map((n) => `« selon ${n} »`).join(' ou ');
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
 Si tu cites la source, écris exactement ${nomsSources(it)}.
 Titre : ${it.titre}
-Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}${it.divertissant ? `
+Résumé : ${it.resume || '(aucun)'}${blocTexte(it)}${blocOfficiel(it)}${it.divertissant ? `
 
 Cette info est là pour divertir : ton léger, amusé et complice, comme si tu la racontais à un ami ; l'accroche doit faire sourire ou surprendre. Reste exact : pas d'invention ni d'exagération.` : ''}${it.nouveaute ? `
 
@@ -275,7 +283,7 @@ const nombres = (t) => (String(t).match(/\d[\d\s.,]*/g) ?? []).map((n) => n.repl
 const mots = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
 const FRANCAIS = /\b(le|la|les|des|une|du|est|sont|pour|avec|dans|sur|qui|que|et)\b/i;
 const verifier = (it, r) => {
-  const source = `${it.titre} ${it.resume} ${it.primaire ? `${it.primaire.nom} ${it.primaire.titre} ${it.primaire.resume}` : ''}`;
+  const source = `${it.titre} ${it.resume} ${it.texte ?? ''} ${it.primaire ? `${it.primaire.nom} ${it.primaire.titre} ${it.primaire.resume}` : ''}`;
   const connus = new Set(nombres(source));
   const problemes = [];
   for (const champ of ['titre_ecran', 'phrase1', 'phrase2', 'accroche', 'pourquoi', 'pour_toi']) {
@@ -367,7 +375,7 @@ const relire = async (it, r) => {
   const par = VERIFICATEUR;
   const consigneV = `Article (source : ${it.source}${it.primaire ? `, source officielle : ${it.primaire.nom}` : ''})
 Titre : ${it.titre}
-Résumé : ${it.resume || '(aucun)'}${blocOfficiel(it)}
+Résumé : ${it.resume || '(aucun)'}${blocTexte(it)}${blocOfficiel(it)}
 
 Texte écrit pour la vidéo :
 ${CHAMPS_V.map((c) => `- ${NOMS_V[c]} (${c}) : ${r[c] || '(vide)'}`).join('\n')}
@@ -378,7 +386,9 @@ Compare le texte à l'article et vérifie :
 3. ce qui n'est pas démontré (accusation, soupçon, rôle supposé, intention) est au conditionnel ou attribué à la source (« selon … ») ;
 4. personne n'est présenté comme coupable d'un délit ;
 5. le texte se comprend tout seul, en mots simples, sans avoir lu l'article : sinon, complète-le avec les faits de l'article
-   (présente les noms peu connus, dis pourquoi c'est important) et remplace le jargon par des mots de tous les jours.
+   (présente les noms peu connus, dis pourquoi c'est important) et remplace le jargon par des mots de tous les jours ;
+6. le texte est concret : une nouveauté est décrite par ce qu'elle fait vraiment (pas « une nouvelle fonction » ou « des tâches complexes » sans dire lesquelles) ;
+   sinon, complète-le avec l'exemple concret de l'article complet.
 Réponds en JSON : "ok" (true seulement si tout est juste), "problemes" (liste courte en français, vide si ok),
 et ${CHAMPS_V.map((c) => `"${c}"`).join(', ')} : le texte corrigé, ou recopié à l'identique si tout est juste (une partie vide reste vide).
 Garde le tutoiement et un français simple. Tu peux allonger un peu une phrase si c'est nécessaire pour être compris (35 mots au plus).`;
@@ -441,6 +451,11 @@ const rediger = async (premier, filtre) => {
           // déjà connue : l'info vient d'une page officielle, ou la page officielle traite le même sujet ; sinon on la cherche dans l'article
           it.primaire = it.officiel ? null : it.officielLie ?? await chercherSourcePrimaire(it).catch(() => null);
           console.log(it.officiel ? `  🏛 info publiée directement par ${it.source}` : it.primaire ? `  🔗 source officielle : ${it.primaire.nom} — ${it.primaire.url}` : '  (pas de source officielle trouvée : on garde le média)');
+        }
+        // article complet : lu une seule fois par sujet (le résumé du flux est souvent trop court pour être concret)
+        if (it.texte === undefined) {
+          it.texte = await lireArticle(it.lien).catch(() => null);
+          console.log(it.texte ? `  📄 article complet lu (${it.texte.length} caractères)` : '  (article complet illisible : on garde le résumé)');
         }
         r = await demander(it);
         // vouvoiement : on la fait réessayer (2 fois au plus) en lui demandant de tutoyer
