@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-15",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-15T11:21:07.117Z",
+    "sujets": [
+      "2026-12-15-midi-160"
+    ],
+    "titres": [
+      "iOS 27.3 est disponible : voici ce qui change sur votre iPhone"
+    ]
+  },
+  "titreYoutube": "Ton iPhone se met à jour avec iOS 27.3 | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Découvre les",
+        "nouveautés de",
+        "ton iPhone",
+        "avec iOS"
+      ],
+      "surligne": 2,
+      "voix": "Découvre les nouveautés de ton iPhone avec iOS 27.3. On t’explique simplement à quoi ça sert."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ton iPhone se met à jour avec iOS 27.3",
+      "voix": "Ce qui se passe : Apple, le fabricant américain des iPhone, a lancé iOS 27.3, une mise à jour majeure qui modifie plusieurs outils de ton téléphone, selon Tom's Guide France.",
+      "etapes": [
+        {
+          "icone": "refresh",
+          "texte": "Mise à jour disponible"
+        },
+        {
+          "icone": "stethoscope",
+          "texte": "Santé en français"
+        },
+        {
+          "icone": "eye",
+          "texte": "Safari plus sombre"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "15/12",
+        "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 27,
+      "suffixe": "version d'iOS",
+      "voix": "Elle apporte une application Santé entièrement repensée et enfin disponible en français, un navigateur Safari capable d'assombrir les sites web trop lumineux, et de nouvelles limites pour l'intelligence artificielle.",
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "15/12",
+        "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Application Santé repensée",
+        "Safari plus confortable",
+        "Nouvelles limites IA"
+      ],
+      "voix": "Et pour toi ? Tu pourras désormais utiliser l'application Santé dans ta langue et profiter d'un mode sombre plus efficace sur les sites web qui t'éblouissent. Mon conseil : va dans les réglages de ton iPhone pour vérifier si la mise à jour est prête à être installée.",
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "15/12",
+        "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu as déjà installé cette mise à jour sur ton iPhone ?",
+      "voix": "Tu as déjà installé cette mise à jour sur ton iPhone ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
