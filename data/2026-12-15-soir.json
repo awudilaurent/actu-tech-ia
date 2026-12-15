@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-15",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-flash-latest",
+    "genere": "2026-12-15T16:28:50.809Z",
+    "sujets": [
+      "2026-12-15-soir-094",
+      "2026-12-15-soir-065",
+      "2026-12-15-soir-152"
+    ],
+    "titres": [
+      "Claude peut désormais créer des widgets pour votre smartphone",
+      "L'Assemblée nationale examinera l'interdiction des réseaux sociaux aux moins de 15 ans",
+      "Cassava and AISCA launch US$300,000 Africa AiPreneur Prize for AI startups"
+    ]
+  },
+  "titreYoutube": "Claude crée tes widgets sur smartphone et 2 autres infos | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Crée tes",
+        "widgets par",
+        "simple discussion"
+      ],
+      "surligne": 2,
+      "voix": "Crée tes widgets par simple discussion. L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Claude crée tes widgets sur smartphone",
+      "voix": "D’abord : Claude, le modèle d'intelligence artificielle conçu par l'entreprise Anthropic, permet désormais de créer des widgets personnalisés pour ton écran de smartphone, que tu sois sur iPhone, iPad ou Android. Pour profiter de cette nouveauté, il faut être abonné au service payant de l'outil. Il suffit ensuite de décrire le widget souhaité pour qu'il s'installe automatiquement parmi tes icônes.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "Claude, intelligence artificielle"
+        },
+        {
+          "icone": "messages",
+          "texte": "Décrire son widget"
+        },
+        {
+          "icone": "credit-card",
+          "texte": "Abonnement requis"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Widget installé"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "01net",
+        "date": "15/12",
+        "url": "https://www.01net.com/actualites/claude-peut-desormais-creer-des-widgets-pour-votre-smartphone.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Vers une interdiction des réseaux sociaux pour les mineurs",
+      "voix": "Ensuite : Le gouvernement français relance un projet de loi pour interdire l'accès aux réseaux sociaux aux moins de 15 ans, après une première tentative bloquée par la justice. Ce texte, qui sera débattu mi-janvier, a été modifié pour mieux respecter le droit européen et répondre aux critiques sur la liberté d'expression, selon Journal du Net.",
+      "etapes": [
+        {
+          "icone": "gavel",
+          "texte": "Loi précédente censurée"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Nouveau texte envoyé"
+        },
+        {
+          "icone": "messages",
+          "texte": "Débat à l'Assemblée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Journal du Net",
+        "date": "15/12",
+        "url": "https://www.journaldunet.com/business/action-publique/1560461-l-assemblee-nationale-examinera-l-interdiction-des-reseaux-sociaux-aux-moins-de-15-ans/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Un prix pour les startups africaines de l'IA",
+      "voix": "En Afrique : Selon TechTrends Kenya, Cassava Technologies, une entreprise technologique, et la fondation AISCA lancent le prix Africa AiPreneur pour soutenir les jeunes entreprises africaines qui créent des solutions basées sur l'intelligence artificielle. Ce concours offre jusqu'à 300 000 dollars en argent et en puissance de calcul, une ressource souvent difficile à obtenir pour entraîner les modèles d'IA sur le continent.",
+      "etapes": [
+        {
+          "icone": "heart-handshake",
+          "texte": "Partenariat pour l'IA"
+        },
+        {
+          "icone": "trophy",
+          "texte": "Prix pour startups"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Accès à la puissance"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechTrends Kenya",
+        "date": "15/12",
+        "url": "https://techtrendske.co.ke/2026/12/15/cassava-aisca-africa-aipreneur-prize-ai-startups/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Une info oubliée ?",
+      "voix": "On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
