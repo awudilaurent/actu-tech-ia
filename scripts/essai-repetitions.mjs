@@ -12,4 +12,8 @@ for (const cle of fs.readdirSync('data').map((f) => f.match(/^(\d{4}-\d\d-\d\d(?
   const ia = await dejaRacontes(items, passe);
   console.log(`\n== ${cle}`);
   for (const it of items) { const m = infos.get(it.id); console.log(`  ${ia.has(it.id) || m.note <= -55 ? '♻' : '✔'} ${it.titre.slice(0, 90)}${m.note <= -55 ? ` | mots : ${m.raisons[0]}` : ''}${ia.has(it.id) ? ` | IA : ${ia.get(it.id)}` : ''}`); }
+  // la vraie liste longue du jour (c'est là que l'IA se trompe le plus)
+  const longue = b.items.filter((i) => i.note > -50).sort((x, y) => y.note - x.note).slice(0, 35);
+  const iaLongue = await dejaRacontes(longue, passe);
+  for (const it of longue) if (iaLongue.has(it.id)) console.log(`    liste longue ♻ ${it.titre.slice(0, 90)} | ${iaLongue.get(it.id)}`);
 }

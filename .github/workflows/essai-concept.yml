@@ -36,7 +36,7 @@ jobs:
         run: git fetch origin main --depth=1 && git checkout origin/main -- data brouillons
       - name: Essai des titres et des répétitions (aucune vidéo)
         if: inputs.edition == 'titres'
-        run: node scripts/essai-repetitions.mjs && node scripts/essai-titres.mjs 2026-12-12-soir 2026-12-13 2026-12-14 2026-12-14-midi 2026-12-14-soir 2026-12-15 2026-12-15-choc 2026-12-15-midi 2026-12-15-soir
+        run: node scripts/essai-repetitions.mjs 9 && node scripts/essai-titres.mjs 2026-12-14-soir 2026-12-15 2026-12-15-choc 2026-12-15-midi 2026-12-15-soir
       - uses: actions/setup-node@v7
         if: inputs.edition != 'titres'
         with:

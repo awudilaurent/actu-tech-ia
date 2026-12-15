@@ -9,7 +9,7 @@ const nombres = (t) => (String(t).match(/\d+(?:[\s.,]\d+)*/g) ?? []).map((n) => 
 const propre = (t) => String(t ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '').replace(/\.$/, '');
 
 // Formules plates ou racoleuses : refusées d'office
-const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde|secrets?|mortel\p{L}*|illimité\p{L}*|total(e|ement)?|absolue?s?|gagne \d[\d\s]*|enfin)(?!\p{L})/iu;
+const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde|info ou intox|secrets?|mortel\p{L}*|illimité\p{L}*|total(e|ement)?|absolue?s?|gagne \d[\d\s]*|enfin)(?!\p{L})/iu;
 
 const SYSTEME = `Tu écris les titres de « Tech en 60 », des vidéos courtes d'actualité tech pour un public d'Afrique francophone.
 Le spectateur fait défiler son téléphone : ton titre a une seconde pour l'arrêter. Il doit se dire « quoi ? », « et moi ? » ou « comment ça ? ».
