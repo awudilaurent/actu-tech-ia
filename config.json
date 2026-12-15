@@ -64,9 +64,7 @@
   "photos": {
     "melange": true
   },
-  "pause": [
-    "choc"
-  ],
+  "pause": [],
   "divertissant": true,
   "pourToiMatin": true,
   "zoomIA": true,
