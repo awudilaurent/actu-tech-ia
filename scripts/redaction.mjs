@@ -211,7 +211,8 @@ ${it.texte}
 
 ÊTRE CONCRET (obligatoire) : quand l'info annonce une nouveauté (fonction, application, outil, mise à jour, loi, service),
 dis précisément CE QU'ELLE FAIT pour les gens, avec un exemple tiré de l'article complet : quoi exactement, comment on s'en sert, qui est concerné.
-Interdit d'écrire « une nouvelle fonction », « une mise à jour », « de nouvelles possibilités » ou « des tâches complexes » sans dire lesquelles.` : '');
+Interdit d'écrire « une nouvelle fonction », « une mise à jour », « de nouvelles possibilités » ou « des tâches complexes » sans dire lesquelles.
+Si l'article complet ne dit pas ce que fait une nouveauté (ex. « l'application Santé repensée » sans détail), n'en parle pas : garde seulement ce qui est expliqué.` : '');
 const nomsSources = (it) => [it.primaire?.nom, it.source].filter(Boolean).map((n) => `« selon ${n} »`).join(' ou ');
 const consigne = (it) => `Article (source : ${it.source}, langue : ${it.langue === 'en' ? 'anglais' : 'français'})
 Si tu cites la source, écris exactement ${nomsSources(it)}.
