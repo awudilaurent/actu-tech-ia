@@ -48,10 +48,17 @@ const CONTROLE = (t, x, choc) => {
 // infos : [{it, r}] ; r.titre_ecran et r.accroche (et r.phrase_choc) sont remplacés sur place.
 // Toute erreur laisse les titres d'origine.
 export const accrocherTitres = async (infos, {choc = false} = {}) => {
+  const plats = await unTour(infos, {choc});
+  // 2e tour pour les infos sans bon titre : l'IA sait lesquels ont été refusés
+  if (plats.length) { console.log(`  ↻ 2e tour pour ${plats.length} info(s)`); await unTour(plats, {choc}); }
+};
+// Un tour : propose, juge, garde le meilleur. Rend les infos restées sans titre vraiment bon.
+const unTour = async (infos, {choc}) => {
+  const aRefaire = [];
   const fiche = (x, k) => `INFO ${k + 1}
 Titre actuel (trop plat) : ${choc ? x.r.phrase_choc : x.r.titre_ecran}
 Ce que dit la vidéo : ${voixDe(x.r)}
-Titre de l'article : ${x.it.titre}`;
+Titre de l'article : ${x.it.titre}${x.refuses?.length ? `\nTitres REFUSÉS (trompeurs ou trop banals), n'y reviens pas, pars d'un fait précis que dit la vidéo : ${x.refuses.join(' / ')}` : ''}`;
   try {
     const p = await chat('redacteur', {
       format: {type: 'object', required: ['infos'], properties: {infos: {type: 'array', items: {type: 'object', required: ['numero', 'titres'],
@@ -59,17 +66,17 @@ Titre de l'article : ${x.it.titre}`;
       temperature: 0.9,
       messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: `${infos.map(fiche).join('\n\n')}
 
-Pour CHAQUE info, écris 6 titres vraiment différents (pas six fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
+Pour CHAQUE info, écris 8 titres vraiment différents (pas six fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
 Réponds en JSON : {"infos": [{"numero": 1, "titres": ["…", "…"]}]}`}]});
     const choix = infos.map((x, k) => {
       const proposes = (p.infos ?? []).find((i) => Number(i.numero) === k + 1)?.titres ?? [];
-      return [...new Set(proposes.map((t) => questionner(propre(t))))].filter((t) => {
+      return [...new Set(proposes.map((t) => questionner(propre(String(t).replace(/\s+enfin(?!\p{L})/giu, '')))))].filter((t) => {
         const refus = CONTROLE(t, x, choc);
         if (refus) console.log(`    · écarté (${refus}) : ${t}`);
         return !refus;
       });
     });
-    if (!choix.some((c) => c.length)) return;
+    if (!choix.some((c) => c.length)) return infos;
     const v = await chat('verificateur', {
       format: {type: 'object', required: ['notes'], properties: {notes: {type: 'array', items: {type: 'object', required: ['info', 'titre', 'preuve', 'exact', 'envie'],
         properties: {info: {type: 'integer'}, titre: {type: 'integer'}, preuve: {type: 'string'}, exact: {type: 'boolean'}, envie: {type: 'integer'}}}}}},
@@ -91,9 +98,11 @@ Réponds en JSON : {"notes": [{"info": 1, "titre": 1, "preuve": "…", "exact": 
     infos.forEach((x, k) => {
       const classes = (v.notes ?? []).filter((n) => Number(n.info) === k + 1 && n.exact === true && mots(n.preuve) >= 3 && choix[k][n.titre - 1])
         .sort((a, b) => b.envie - a.envie);
+      x.refuses = choix[k].filter((t, i) => !(classes[0]?.titre === i + 1 && classes[0].envie >= 7));
       const avant = choc ? x.r.phrase_choc : x.r.titre_ecran;
       (v.notes ?? []).filter((n) => Number(n.info) === k + 1 && !classes.includes(n) && choix[k][n.titre - 1]).forEach((n) => console.log(`    · refusé par le juge : ${choix[k][n.titre - 1]}`));
-      if (!classes.length || classes[0].envie < 6) { console.log(`  🎣 info ${k + 1} : titre gardé « ${avant} »`); return; }
+      if (!classes.length || classes[0].envie < 6) { console.log(`  🎣 info ${k + 1} : titre gardé « ${avant} »`); aRefaire.push(x); return; }
+      if (classes[0].envie < 7) aRefaire.push(x);
       const titre = choix[k][classes[0].titre - 1];
       console.log(`  🎣 info ${k + 1} : « ${avant} » → « ${titre} » (${classes[0].envie}/10)`);
       if (choc) {
@@ -108,5 +117,7 @@ Réponds en JSON : {"notes": [{"info": 1, "titre": 1, "preuve": "…", "exact": 
     });
   } catch (e) {
     console.warn(`  (titres accrocheurs indisponibles, on garde les titres d'origine : ${e.message})`);
+    return [];
   }
+  return aRefaire;
 };
