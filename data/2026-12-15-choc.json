@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-15",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-15T14:36:19.236Z",
+    "sujets": [
+      "2026-12-15-choc-222"
+    ],
+    "titres": [
+      "OpenAI lance Skydive, un mode de ChatGPT qui pilote le Mac en temps réel"
+    ]
+  },
+  "titreYoutube": "OpenAI lance Skydive pour piloter ton ordinateur en temps réel | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "OpenAI lance Skydive pour piloter ton ordinateur en temps réel",
+      "motCle": "Skydive",
+      "contexte": "OpenAI a déployé Skydive, un mode de ChatGPT qui observe ton écran en continu pour effectuer des tâches à ta place, comme cliquer et saisir du texte.",
+      "valeur": 10,
+      "suffixe": "fois plus rapide",
+      "etapes": [
+        {
+          "icone": "device-laptop",
+          "texte": "Skydive sur Mac"
+        },
+        {
+          "icone": "video",
+          "texte": "Flux vidéo en direct"
+        },
+        {
+          "icone": "bolt",
+          "texte": "Action ultra rapide"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Blog du Modérateur",
+        "date": "15/12",
+        "url": "https://www.blogdumoderateur.com/openai-lance-skydive/"
+      }
+    }
+  ]
+}
