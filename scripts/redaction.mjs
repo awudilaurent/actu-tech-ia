@@ -570,22 +570,21 @@ if (RETOUCHE) {
 
 // ---------- Titres accrocheurs ----------
 // Étape à part, une fois le texte vérifié. Gemini seulement : sans lui, on garde les titres d'origine (pas d'IA locale pour ça).
-if (!geminiHS) {
-  const chat = async (role, corps) => {
-    let erreur;
-    for (const modele of GEMINI_LISTES[role].slice(GEMINI_LISTES[role].indexOf(GEMINI[role]))) {
-      try { return await geminiChat(modele, corps); } catch (e) { erreur = e; }
-    }
-    throw erreur;
-  };
-  await accrocherTitres(infos.length ? infos : [retouche], chat, {choc: CHOC});
-}
+if (!geminiHS) await accrocherTitres(infos.length ? infos : [retouche], {choc: CHOC});
 
 // ---------- Script ----------
 const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième'];
 const jjmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : `${date.slice(8, 10)}/${date.slice(5, 7)}`);
 // (« ? » et « : » restent collés au mot d'avant)
-const lignes = (t) => { const m = t.replace(/\s+([?:;!»])/g, '\u00a0$1').split(/[^\S\u00a0]+/); const l = []; for (let i = 0; i < m.length && l.length < 4; i += 2) l.push(m.slice(i, i + 2).join(' ')); return l; };
+// Coupe selon la largeur (environ 14 lettres par ligne à l'écran), en 5 lignes au plus, sans jamais perdre un mot
+const lignes = (t) => {
+  const m = t.replace(/\s+([?:;!»])/g, '\u00a0$1').split(/[^\S\u00a0]+/).filter(Boolean);
+  for (let max = 14; ; max += 2) {
+    const l = [];
+    for (const x of m) { if (l.length && `${l.at(-1)} ${x}`.length <= max) l[l.length - 1] += ` ${x}`; else l.push(x); }
+    if (l.length <= 5) return l;
+  }
+};
 const multiRetouche = RETOUCHE && !ZOOM && !CHOC;
 const n = multiRetouche ? Math.max(...ancien.scenes.map((s) => s.info ?? 0)) : infos.length;
 const nLettres = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq'][n] ?? String(n);
@@ -608,7 +607,7 @@ const titreYt = (titre, suffixe, suffixeCourt = suffixe) => {
   const place = 100 - suffixeCourt.length;
   return (titre.length <= place ? titre : `${titre.slice(0, place - 1).replace(/\s+\S*$/, '')}…`) + suffixeCourt;
 };
-const accrocheDe = (r) => (r.accroche && mots(r.accroche) <= 9 ? r.accroche : r.titre_ecran);
+const accrocheDe = (r) => (r.accroche && mots(r.accroche) <= 10 ? r.accroche : r.titre_ecran);
 // Ouverture de la vidéo : l'accroche de la 1re info, puis une phrase d'annonce qui change selon le jour
 const sceneIntro = (r0) => {
   const tc = accrocheDe(r0);

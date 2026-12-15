@@ -6,6 +6,29 @@ const mots = (t) => String(t ?? '').trim().split(/\s+/).filter((m) => /[\p{L}\d]
 const nombres = (t) => (String(t).match(/\d+(?:[\s.,]\d+)*/g) ?? []).map((n) => n.replace(/[\s.,]/g, ''));
 const propre = (t) => String(t ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«\s]+|["»\s]+$/g, '').replace(/\.$/, '');
 
+// Appel de Gemini propre aux titres : modèles rapides, 35 s au plus chacun, puis le suivant (un modèle saturé ne retarde pas la vidéo)
+const MODELES = {
+  redacteur: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
+  verificateur: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
+};
+const chat = async (role, {messages, format, temperature}) => {
+  let erreur;
+  for (const modele of MODELES[role]) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+        method: 'POST', signal: AbortSignal.timeout(35_000),
+        headers: {'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY ?? ''},
+        body: JSON.stringify({systemInstruction: {parts: [{text: messages[0].content}]}, contents: [{role: 'user', parts: [{text: messages[1].content}]}],
+          generationConfig: {temperature, responseMimeType: 'application/json', responseJsonSchema: format}}),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(`${r.status} ${j.error?.message?.slice(0, 80) ?? ''}`);
+      return JSON.parse((j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join(''));
+    } catch (e) { erreur = new Error(`${modele} : ${e.message}`); console.log(`    (${erreur.message})`); }
+  }
+  throw erreur;
+};
+
 // Formules plates ou racoleuses : refusées d'office
 const PLAT = /(?<!\p{L})(s['’]invite|en question|fait peau neuve|se met à jour|plus (puissant|intelligent|utile)e?s?|investit massivement|renforce|booste|dévoile|découvre(z)?|voici|nouveautés?|au quotidien|révolution\p{L}*|incroyable|choquant|tu ne vas pas (y )?croire|tu ne devineras|personne ne|tout le monde)(?!\p{L})/iu;
 
@@ -19,7 +42,7 @@ CE QUI ACCROCHE (choisis ce qui est le plus fort DANS l'info) :
 - le contraste : « Il joue à un GTA de 2002… dans GTA 6 » au lieu de « Jouer à un vieux jeu dans GTA 6 ».
 
 RÈGLES :
-- 4 à 8 mots, 55 caractères au plus, mots simples, phrase parlée et naturelle ; le mot le plus fort au début ;
+- 4 à 9 mots, 55 caractères au plus, mots simples, phrase parlée et naturelle ; le mot le plus fort au début ;
 - concret : le titre contient LE fait précis, jamais une généralité ; évite le nom d'une entreprise inconnue, dis ce qu'elle fait ;
 - le titre reste VRAI : pas d'exagération, aucune promesse que la voix ne tient pas. Ce qui n'est pas décidé ou prouvé est au conditionnel, en question ou avec « veut », « pourrait », « bientôt ? » ;
 - ne vise pas tout le monde si l'info ne concerne qu'un pays, une appli payante ou un modèle précis : dis-le ;
@@ -31,7 +54,7 @@ const voixDe = (r) => [r.phrase1, r.phrase2, r.pourquoi, r.pour_toi, r.contexte]
 const CONTROLE = (titre, x, choc) => {
   const t = propre(titre);
   const permis = new Set(nombres(`${x.it.titre} ${x.it.resume ?? ''} ${x.it.texte ?? ''} ${voixDe(x.r)} ${x.r.titre_ecran}`));
-  if (mots(t) < 3 || mots(t) > (choc ? 12 : 8) || t.length > (choc ? 80 : 60)) return 'longueur';
+  if (mots(t) < 3 || mots(t) > (choc ? 13 : 10) || t.length > (choc ? 80 : 60)) return 'longueur';
   if (PLAT.test(t)) return 'formule plate';
   if (/!|\p{Extended_Pictographic}/u.test(t)) return 'ponctuation';
   if (/(?<!\p{L})(vous|votre|vos)(?!\p{L})/iu.test(t)) return 'vouvoiement';
@@ -40,8 +63,8 @@ const CONTROLE = (titre, x, choc) => {
 };
 
 // infos : [{it, r}] ; r.titre_ecran et r.accroche (et r.phrase_choc) sont remplacés sur place.
-// chat(role, corps) : appel d'IA qui rend le JSON ; toute erreur laisse les titres d'origine.
-export const accrocherTitres = async (infos, chat, {choc = false} = {}) => {
+// Toute erreur laisse les titres d'origine.
+export const accrocherTitres = async (infos, {choc = false} = {}) => {
   const fiche = (x, k) => `INFO ${k + 1}
 Titre actuel (trop plat) : ${choc ? x.r.phrase_choc : x.r.titre_ecran}
 Ce que dit la vidéo : ${voixDe(x.r)}
@@ -50,7 +73,7 @@ Titre de l'article : ${x.it.titre}`;
     const p = await chat('redacteur', {
       format: {type: 'object', required: ['infos'], properties: {infos: {type: 'array', items: {type: 'object', required: ['numero', 'titres'],
         properties: {numero: {type: 'integer'}, titres: {type: 'array', items: {type: 'string'}}}}}}},
-      options: {temperature: 0.9},
+      temperature: 0.9,
       messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: `${infos.map(fiche).join('\n\n')}
 
 Pour CHAQUE info, écris 6 titres vraiment différents (pas six fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
@@ -67,7 +90,7 @@ Réponds en JSON : {"infos": [{"numero": 1, "titres": ["…", "…"]}]}`}]});
     const v = await chat('verificateur', {
       format: {type: 'object', required: ['notes'], properties: {notes: {type: 'array', items: {type: 'object', required: ['info', 'titre', 'exact', 'envie', 'raison'],
         properties: {info: {type: 'integer'}, titre: {type: 'integer'}, exact: {type: 'boolean'}, envie: {type: 'integer'}, raison: {type: 'string'}}}}}},
-      options: {temperature: 0},
+      temperature: 0,
       messages: [{role: 'system', content: 'Tu es le rédacteur en chef d’une chaîne d’actualité tech en vidéos courtes. Tu es exigeant sur deux points : un titre ne trompe jamais le spectateur, et il donne vraiment envie de regarder.'},
         {role: 'user', content: `${infos.map((x, k) => `${fiche(x, k)}\nTitres proposés :\n${choix[k].map((t, i) => `  ${i + 1}. ${t}`).join('\n')}`).join('\n\n')}
 
