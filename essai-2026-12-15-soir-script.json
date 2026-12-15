@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-15",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-15T20:25:10.217Z",
+    "sujets": [
+      "2026-12-15-soir-010",
+      "2026-12-15-soir-254",
+      "2026-12-15-soir-168"
+    ],
+    "titres": [
+      "Avengers: Doomsday écrase déjà Dune 3 avant leur duel à Noël",
+      "Les puces mémoire attendues en baisse à partir de 2028",
+      "MTN could pay up to R44-billion for Telkom"
+    ]
+  },
+  "titreYoutube": "Pourquoi Avengers Doomsday écrase déjà Dune 3 | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Dune 3 risque",
+        "de s'effacer",
+        "face à",
+        "Avengers",
+        "Doomsday"
+      ],
+      "surligne": 2,
+      "voix": "Dune 3 risque de s'effacer face à Avengers Doomsday. L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Pourquoi Avengers Doomsday écrase déjà Dune 3",
+      "voix": "D’abord : Le nouveau film Avengers: Doomsday, la superproduction de Marvel, et Dune: Part Three, la suite de la saga de science-fiction, sortent le même jour et visent un démarrage record. Selon Begeek, les préventes montrent qu'Avengers: Doomsday pourrait rapporter quatre fois plus que Dune, malgré la solide performance attendue pour ce dernier lors des fêtes de fin d'année.",
+      "etapes": [
+        {
+          "icone": "video",
+          "texte": "Sortie simultanée prévue"
+        },
+        {
+          "icone": "chart-bar",
+          "texte": "Avengers domine les préventes"
+        },
+        {
+          "icone": "trophy",
+          "texte": "Deux succès attendus"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Begeek",
+        "date": "15/12",
+        "url": "https://www.begeek.fr/avengers-doomsday-ecrase-deja-dune-3-avant-leur-duel-a-noel-444221"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Stockage moins cher dès 2028, info ou intox",
+      "voix": "Ensuite : Selon Le Monde Informatique, le cabinet d'analyse Omdia prévoit que le prix des puces mémoire, ces composants essentiels pour stocker les données dans tes appareils, pourrait baisser à partir de 2028. Cette baisse serait due à une production plus importante et à un ralentissement des investissements dans les centres de données pour l'intelligence artificielle, même si d'autres experts restent plus prudents.",
+      "etapes": [
+        {
+          "icone": "cpu",
+          "texte": "Puces mémoire"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Production en hausse"
+        },
+        {
+          "icone": "trending-down",
+          "texte": "Prix en baisse"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "15/12",
+        "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/les-puces-memoire-attendues-en-baisse-a-partir-de-2028"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "MTN va-t-il avaler l'opérateur Telkom pour 44 milliards ?",
+      "voix": "En Afrique : MTN, le géant africain des télécoms, pourrait racheter Telkom, un autre opérateur téléphonique majeur, selon TechCentral. Ce projet de fusion est actuellement au cœur de discussions entre les deux entreprises. Ce rachat potentiel représenterait une somme de 44 milliards de rands. Cette offre valorise chaque action de Telkom bien plus cher que son prix habituel avant l'annonce de ces négociations.",
+      "etapes": [
+        {
+          "icone": "antenna-bars-5",
+          "texte": "MTN vise Telkom"
+        },
+        {
+          "icone": "coins",
+          "texte": "Un rachat à 44 milliards"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Action valorisée en hausse"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechCentral",
+        "date": "15/12",
+        "url": "https://techcentral.co.za/mtn-telkom-r44-billion-offer/289626/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Une info oubliée ?",
+      "voix": "On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}

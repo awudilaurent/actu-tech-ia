@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-13",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-flash-lite-latest",
+    "genere": "2026-12-13T16:12:46.421Z",
+    "sujets": [
+      "2026-12-13-midi-428"
+    ],
+    "titres": [
+      "Get more done in Chrome with 3 updates to skills"
+    ]
+  },
+  "titreYoutube": "Ton navigateur Chrome devient plus intelligent | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Ton navigateur",
+        "Chrome devient",
+        "un assistant",
+        "personnel"
+      ],
+      "surligne": 2,
+      "voix": "Ton navigateur Chrome devient un assistant personnel. L’IA utile : à quoi ça sert, pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ton navigateur Chrome devient plus intelligent",
+      "voix": "Ce qui se passe : Selon Google, le navigateur Chrome intègre trois nouvelles fonctions pour Gemini, l'assistant intelligent de Google, afin de t'aider à accomplir tes tâches plus rapidement.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Gemini aide à créer"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Ajoute tes documents"
+        },
+        {
+          "icone": "tool",
+          "texte": "L'IA choisit l'outil"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "10/12",
+        "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 3,
+      "suffixe": "nouveautés",
+      "voix": "Tu peux désormais discuter avec Gemini pour créer une compétence personnalisée, ajouter tes propres documents et laisser l'IA choisir automatiquement l'outil le plus adapté à ton besoin.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "10/12",
+        "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Trois nouvelles fonctions",
+        "IA plus personnalisée",
+        "Gestion de documents"
+      ],
+      "voix": "Et pour toi ? Ces outils pourraient te faire gagner du temps en automatisant des tâches répétitives ou en t'aidant à organiser tes documents directement dans ton navigateur. Mon conseil : ouvre ton navigateur Chrome et commence à discuter avec Gemini pour tester ces nouvelles capacités de création de compétences.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "10/12",
+        "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Est-ce que tu utilises déjà l'IA dans ton navigateur ?",
+      "voix": "Est-ce que tu utilises déjà l'IA dans ton navigateur ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
