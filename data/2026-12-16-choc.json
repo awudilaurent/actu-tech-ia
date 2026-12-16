@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-16",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-16T09:24:28.578Z",
+    "sujets": [
+      "2026-12-16-choc-103"
+    ],
+    "titres": [
+      "Lyria 4 : Google transforme un air fredonné en chanson de 5 minutes"
+    ]
+  },
+  "titreYoutube": "Ton smartphone compose une musique complète rien qu'en t'entendant chanter | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Ton smartphone compose une musique complète rien qu'en t'entendant chanter",
+      "motCle": "t'entendant",
+      "contexte": "Google a dévoilé Lyria 4, un outil capable de créer des morceaux de musique à partir d'un simple enregistrement vocal. Cette technologie permet aux utilisateurs de composer facilement, mais elle arrive dans un contexte où les plateformes de streaming limitent les contenus générés par IA.",
+      "valeur": 5,
+      "suffixe": "minutes",
+      "etapes": [
+        {
+          "icone": "microphone",
+          "texte": "Fredonner une mélodie"
+        },
+        {
+          "icone": "robot",
+          "texte": "L'IA compose le morceau"
+        },
+        {
+          "icone": "tool",
+          "texte": "Modifier les instruments"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "16/12",
+        "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3366703_lyria-4-google-transforme-un-air-fredonne-en-chanson-de-5-minutes"
+      }
+    }
+  ]
+}
