@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-16",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-16T00:45:00.250Z",
+    "sujets": [
+      "2026-12-16-162"
+    ],
+    "titres": [
+      "Nintendo Switch 2 : la nouvelle version européenne avec batterie remplaçable revient à prix cassé sur Amazon"
+    ]
+  },
+  "titreYoutube": "70 € de moins sur la Nintendo Switch 2 | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Économise 70 €",
+        "sur la",
+        "Nintendo",
+        "Switch 2"
+      ],
+      "surligne": 2,
+      "voix": "Économise 70 € sur la Nintendo Switch 2. Une info, et ce qu’elle change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "70 € de moins sur la Nintendo Switch 2",
+      "voix": "Ce qui se passe : Selon Frandroid, la nouvelle version européenne de la Nintendo Switch 2, la console de jeux vidéo de Nintendo, est désormais disponible sur Amazon à un prix réduit de 429,99 euros.",
+      "etapes": [
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Console Nintendo Switch 2"
+        },
+        {
+          "icone": "battery-charging",
+          "texte": "Batterie facilement remplaçable"
+        },
+        {
+          "icone": "currency-dollar",
+          "texte": "Prix en baisse"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "15/12",
+        "url": "https://www.frandroid.com/bons-plans/3272321_nintendo-switch-2-la-nouvelle-version-europeenne-avec-batterie-remplacable-revient-a-prix-casse-sur-amazon"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 429.99,
+      "suffixe": "euros",
+      "voix": "Ce modèle se distingue par une batterie que tu peux remplacer facilement, une nouveauté pratique pour éviter que ta console ne vieillisse trop vite avec le temps.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "15/12",
+        "url": "https://www.frandroid.com/bons-plans/3272321_nintendo-switch-2-la-nouvelle-version-europeenne-avec-batterie-remplacable-revient-a-prix-casse-sur-amazon"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Batterie remplaçable pratique",
+        "Prix réduit sur Amazon",
+        "Manettes magnétiques innovantes"
+      ],
+      "voix": "Et pour toi ? Tu pourrais économiser 70 euros sur ton achat et profiter d'une console plus durable grâce à sa batterie amovible. Mon conseil : vérifie bien les offres sur Amazon pour profiter de cette réduction avant qu'elle ne disparaisse.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "15/12",
+        "url": "https://www.frandroid.com/bons-plans/3272321_nintendo-switch-2-la-nouvelle-version-europeenne-avec-batterie-remplacable-revient-a-prix-casse-sur-amazon"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu préfères jouer sur console portable ou sur télé ?",
+      "voix": "Tu préfères jouer sur console portable ou sur télé ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
