@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-16",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.1-flash-lite",
+    "genere": "2026-12-16T16:25:26.544Z",
+    "sujets": [
+      "2026-12-16-soir-001",
+      "2026-12-16-soir-006",
+      "2026-12-16-soir-159"
+    ],
+    "titres": [
+      "Providing schools and parents controls for AI products",
+      "Avengers: Doomsday : attention, tous les spectateurs n'auront pas le droit à cette scène post-générique",
+      "Egyptian fintech Axis raises $34.5 million Series A to take on telecom wallets"
+    ]
+  },
+  "titreYoutube": "Bloque l'IA de Google sur le compte de ton enfant | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Désactive l'IA",
+        "de Google pour",
+        "tes enfants",
+        "dès maintenant"
+      ],
+      "surligne": 2,
+      "voix": "Désactive l'IA de Google pour tes enfants dès maintenant. Trois infos, bien expliquées : c’est le Flash."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Bloque l'IA de Google sur le compte de ton enfant",
+      "voix": "D’abord : Selon Google, les écoles et les parents peuvent désormais limiter l'utilisation de l'intelligence artificielle pour les élèves, suite à un accord avec la FTC, le gendarme américain de la protection des consommateurs. Concrètement, les administrateurs scolaires et les parents via l'application Family Link pourront désactiver des fonctions comme les résumés automatiques par IA dans le moteur de recherche Google pour leurs enfants.",
+      "etapes": [
+        {
+          "icone": "school",
+          "texte": "Écoles et parents consultés"
+        },
+        {
+          "icone": "settings",
+          "texte": "Réglages de l'IA activables"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Accord de protection signé"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "17/12",
+        "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "La fin d'Avengers manque dans certains cinémas",
+      "voix": "Ensuite : Selon Les Numériques, le film Avengers: Doomsday propose une scène de fin différente selon la salle : seules celles labellisées Infinity Vision diffusent la version complète avec la scène bonus. Ce label Disney désigne des salles équipées d'écrans géants, de projection laser et d'un son immersif. Les spectateurs des autres cinémas voient une version du film plus courte, sans cette scène.",
+      "etapes": [
+        {
+          "icone": "video",
+          "texte": "Nouveau film Marvel"
+        },
+        {
+          "icone": "map-pin",
+          "texte": "Salles Infinity Vision"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Scène bonus absente"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La date de sortie mentionnée dans l'article (16 décembre) est incohérente avec le contexte futuriste du texte (CinemaCon 2026, Secret Wars 2027).",
+          "Le texte pour la vidéo ne précise pas concrètement ce que fait le label Infinity Vision (écrans géants, projection laser, son immersif) comme demandé."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "16/12",
+        "url": "https://www.lesnumeriques.com/cine-svod/avengers-doomsday-attention-tous-les-spectateurs-n-auront-pas-le-droit-a-cette-scene-post-generique-n269711.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Axis veut remplacer ton opérateur mobile pour payer",
+      "voix": "En Afrique : La startup égyptienne Axis, qui propose des portefeuilles numériques pour envoyer de l'argent et payer des factures, vient de lever 34,5 millions de dollars auprès d'investisseurs, selon Benjamin Dada. Cet argent servira à lancer Axis Acceptance, un service qui permettra aux commerçants d'encaisser directement les paiements des clients via leurs portefeuilles mobiles, pour rivaliser avec les opérateurs téléphoniques.",
+      "etapes": [
+        {
+          "icone": "coins",
+          "texte": "Levée de fonds réussie"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Nouveaux services de paiement"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Concurrence avec les opérateurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase 2 manque de précision concrète sur le fonctionnement du service pour les commerçants, comme demandé dans les consignes."
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Benjamin Dada",
+        "date": "16/12",
+        "url": "https://thecondia.com/axis-34-5m-series-a-egypt/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ta préférée ?",
+      "voix": "Ta préférée parmi ces infos ? Écris-la en commentaire, et rendez-vous au prochain Flash."
+    }
+  ]
+}
