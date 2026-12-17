@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-17",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-17T11:15:53.271Z",
+    "sujets": [
+      "2026-12-17-midi-147"
+    ],
+    "titres": [
+      "Gmail et Drive : Google impose des limites à ses concurrents, juste quand Claude arrive sur son terrain"
+    ]
+  },
+  "titreYoutube": "IA sur Gmail : Google serre la vis | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Une IA",
+        "peut-elle",
+        "encore lire",
+        "tes e-mails ?"
+      ],
+      "surligne": 2,
+      "voix": "Une IA peut-elle encore lire tes e-mails ? Une nouveauté IA, expliquée sans jargon."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "IA sur Gmail : Google serre la vis",
+      "voix": "Ce qui se passe : Google, le géant américain de l'internet, impose de nouvelles règles aux outils d'intelligence artificielle qui veulent accéder à tes e-mails Gmail et à tes fichiers Drive.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA accède à tes fichiers"
+        },
+        {
+          "icone": "lock",
+          "texte": "Google impose ses règles"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Changement dès février 2027"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Workspace Updates Blog",
+        "date": "17/12",
+        "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+        "via": "Frandroid IA",
+        "viaUrl": "https://www.frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 30,
+      "suffixe": "jours de conservation",
+      "voix": "Dès février 2027, ces assistants devront obligatoirement passer par les outils officiels de Google pour se connecter, avec une limite de 30 jours pour conserver tes données.",
+      "info": 1,
+      "source": {
+        "nom": "Workspace Updates Blog",
+        "date": "17/12",
+        "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+        "via": "Frandroid IA",
+        "viaUrl": "https://www.frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Nouvelles règles Google",
+        "Données effacées après 30 jours",
+        "Changement en février 2027"
+      ],
+      "voix": "Et pour toi ? Tes e-mails et documents seraient mieux protégés, car les assistants IA ne pourraient plus garder tes informations personnelles indéfiniment. Mon conseil : vérifie régulièrement les autorisations que tu donnes aux applications tierces pour accéder à ton compte Google.",
+      "info": 1,
+      "source": {
+        "nom": "Workspace Updates Blog",
+        "date": "17/12",
+        "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+        "via": "Frandroid IA",
+        "viaUrl": "https://www.frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Utilises-tu souvent des IA pour gérer tes e-mails ?",
+      "voix": "Utilises-tu souvent des IA pour gérer tes e-mails ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
