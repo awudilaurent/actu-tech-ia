@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-17",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-17T05:21:45.583Z",
+    "sujets": [
+      "2026-12-17-067",
+      "2026-12-17-359",
+      "2026-12-17-046"
+    ],
+    "titres": [
+      "Gemini Notebook’s new audio summaries add music, sound effects and accents",
+      "iOS 27.4 débarque déjà en bêta : recherche visuelle dans Safari, voix Siri plus expressives et IA dans Apple Music",
+      "Djibouti/FAJO 2026 : les journaux officiels africains menacés par la rapidité de l’IA"
+    ]
+  },
+  "titreYoutube": "Tes notes deviennent un podcast audio | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Tes notes",
+        "deviennent un",
+        "podcast audio"
+      ],
+      "surligne": 2,
+      "voix": "Tes notes deviennent un podcast audio. Ton point tech du jour commence maintenant."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tes notes deviennent un podcast audio",
+      "voix": "Première info : Google lance une nouveauté pour Gemini Notebook, son outil pour organiser tes documents, qui transforme tes notes en un véritable podcast avec de la musique, des effets sonores et plusieurs voix.",
+      "etapes": [
+        {
+          "icone": "file-text",
+          "texte": "Tes notes importées"
+        },
+        {
+          "icone": "sparkles",
+          "texte": "Création du podcast"
+        },
+        {
+          "icone": "music",
+          "texte": "Écoute ton audio"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "The Next Web",
+        "date": "16/12",
+        "url": "https://thenextweb.com/news/google-gemini-notebook-immersive-audio-overviews-beta"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 250,
+      "suffixe": "millions de résumés audio créés",
+      "voix": "Selon The Next Web, tu peux choisir le style, comme transformer des notes de vocabulaire en cours de langue ou des notes de classe en documentaire, pour écouter tes sources.",
+      "info": 1,
+      "source": {
+        "nom": "The Next Web",
+        "date": "16/12",
+        "url": "https://thenextweb.com/news/google-gemini-notebook-immersive-audio-overviews-beta"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Cherche sur internet avec une photo",
+      "voix": "Deuxième info : Apple, le fabricant américain des iPhone, lance la version d'essai de son système iOS 27.4, qui permet désormais de faire des recherches sur internet à partir d'une simple photo dans Safari.",
+      "etapes": [
+        {
+          "icone": "camera",
+          "texte": "Recherche par image"
+        },
+        {
+          "icone": "microphone",
+          "texte": "Siri plus expressif"
+        },
+        {
+          "icone": "music",
+          "texte": "Musique pilotée par IA"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "16/12",
+        "url": "https://www.frandroid.com/os/ios/3366773_ios-27-4-debarque-deja-en-beta-recherche-visuelle-dans-safari-voix-siri-plus-expressives-et-ia-dans-apple-music"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 20,
+      "suffixe": "milliards de dollars",
+      "voix": "Selon Frandroid IA, cette mise à jour ajoute des voix plus naturelles pour Siri, l'assistant vocal d'Apple, et prépare des fonctions pour gérer ta musique par la voix, bien que ces nouveautés soient limitées.",
+      "info": 2,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "16/12",
+        "url": "https://www.frandroid.com/os/ios/3366773_ios-27-4-debarque-deja-en-beta-recherche-visuelle-dans-safari-voix-siri-plus-expressives-et-ia-dans-apple-music"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'IA au service des journaux officiels africains",
+      "voix": "Troisième info, en Afrique : Le Forum africain des journaux officiels, ou FAJO, s'est ouvert à Djibouti pour réfléchir à l'intégration de l'intelligence artificielle dans la publication des textes juridiques et officiels sur le continent.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA arrive dans l'administration"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Moderniser les publications officielles"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécuriser les données juridiques"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "16/12",
+        "url": "https://www.digitalbusiness.africa/djibouti-fajo-2026-les-journaux-officiels-africains-menaces-par-la-rapidite-de-lia/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 2026,
+      "suffixe": "année de l'événement",
+      "voix": "Selon Digital Business Africa, cette rencontre vise à moderniser les archives et sécuriser les données publiques pour mieux adapter ces documents essentiels aux nouvelles exigences technologiques et juridiques.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "16/12",
+        "url": "https://www.digitalbusiness.africa/djibouti-fajo-2026-les-journaux-officiels-africains-menaces-par-la-rapidite-de-lia/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Bonne ou mauvaise nouvelle ?",
+      "voix": "Pour toi, c’est plutôt une bonne ou une mauvaise nouvelle ? Écris-le en commentaire, et abonne-toi."
+    }
+  ]
+}
