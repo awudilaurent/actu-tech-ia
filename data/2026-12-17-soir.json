@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-17",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-17T16:24:18.811Z",
+    "sujets": [
+      "2026-12-17-soir-291",
+      "2026-12-17-soir-067",
+      "2026-12-17-soir-266"
+    ],
+    "titres": [
+      "Google dévoile Gemini Titanium, un modèle de cybersécurité qui débusque et corrige les failles",
+      "TikTok condamné à une amende de 1,9 milliard d’euros en Europe pour son application jugée trop addictive",
+      "MTN’s own records implicate it in Irancell’s rogue US tech buys"
+    ]
+  },
+  "titreYoutube": "Cette IA Google corrige tes failles de sécurité | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Cette IA",
+        "Google corrige",
+        "tes failles de",
+        "sécurité"
+      ],
+      "surligne": 2,
+      "voix": "Cette IA Google corrige tes failles de sécurité. C’est le Flash : trois infos expliquées simplement."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Cette IA Google corrige tes failles de sécurité",
+      "voix": "D’abord : Google a dévoilé Gemini Titanium, un nouveau modèle d'intelligence artificielle conçu pour repérer et corriger automatiquement les failles de sécurité dans les logiciels informatiques avant qu'elles ne soient exploitées. Cet outil très puissant, réservé aux experts et aux gouvernements, permet de trouver cinq fois plus de vulnérabilités inconnues que les systèmes actuels, protégeant ainsi mieux les infrastructures numériques critiques.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "Gemini Titanium créé"
+        },
+        {
+          "icone": "bug",
+          "texte": "Failles informatiques trouvées"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité renforcée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "17/12",
+        "url": "https://www.zdnet.fr/actualites/google-devoile-gemini-titanium-un-modele-de-cybersecurite-qui-debusque-et-corrige-les-failles-510365.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "TikTok te rend accro : 1,9 milliard d'amende",
+      "voix": "Ensuite : La Commission européenne, le gendarme de l'Union européenne, a infligé une amende de 1,91 milliard d'euros à TikTok, car l'application serait trop addictive pour ses jeunes utilisateurs. Selon Siècle Digital, ce réseau social de vidéos courtes pousserait à une utilisation compulsive, ce qui nuirait à la santé mentale des mineurs, parfois aspirés pendant des heures.",
+      "etapes": [
+        {
+          "icone": "gavel",
+          "texte": "TikTok lourdement sanctionné"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Application jugée trop addictive"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Protection des mineurs exigée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Siècle Digital",
+        "date": "17/12",
+        "url": "https://siecledigital.fr/2026/12/17/tiktok-condamne-a-une-amende-de-19-milliard-deuros-en-europe-pour-son-application-jugee-trop-addictive/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des documents compromettants retrouvés chez MTN",
+      "voix": "En Afrique : MTN, le géant africain des télécoms, aurait été impliqué dans des achats de technologies américaines par Irancell, un opérateur iranien, selon TechCentral. L'entreprise n'est pas poursuivie et collabore volontairement avec la justice américaine en lui transmettant des documents internes retrouvés lors d'une vérification de ses archives historiques.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "MTN, l'opérateur télécom"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Documents transmis volontairement"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Coopération avec la justice"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechCentral",
+        "date": "17/12",
+        "url": "https://techcentral.co.za/mtn-irancell-us-technology-doj/289707/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle t’a surpris ?",
+      "voix": "C’était le Flash. Dis-moi en commentaire laquelle t’a surpris, et abonne-toi."
+    }
+  ]
+}
