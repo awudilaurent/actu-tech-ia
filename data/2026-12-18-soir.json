@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-18",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-18T16:23:44.959Z",
+    "sujets": [
+      "2026-12-18-soir-017",
+      "2026-12-18-soir-213",
+      "2026-12-18-soir-174"
+    ],
+    "titres": [
+      "OpenAI adds live video chat to ChatGPT",
+      "Anthropic va débloquer jusqu'à 100 millions de dollars pour tester ses conjectures",
+      "Zambia Launches UNZA AI UniPod to Drive National Innovation"
+    ]
+  },
+  "titreYoutube": "ChatGPT te guide en direct sur ton écran | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "ChatGPT voit",
+        "désormais ce",
+        "que tu filmes"
+      ],
+      "surligne": 2,
+      "voix": "ChatGPT voit désormais ce que tu filmes. Ton Flash : trois infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "ChatGPT te guide en direct sur ton écran",
+      "voix": "D’abord : Selon TechCrunch, OpenAI, l'entreprise derrière l'assistant intelligent ChatGPT, lance une nouvelle version de son modèle capable de voir et de comprendre ce que tu filmes avec ton téléphone. Cette nouveauté te permet de montrer un objet ou un écran à l'intelligence artificielle pour obtenir de l'aide, comme traduire un menu ou assembler un meuble étape par étape.",
+      "etapes": [
+        {
+          "icone": "camera",
+          "texte": "ChatGPT voit en direct"
+        },
+        {
+          "icone": "bulb",
+          "texte": "Aide pour tes tâches"
+        },
+        {
+          "icone": "microphone",
+          "texte": "15 nouvelles voix ajoutées"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "18/12",
+        "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Une IA veut financer de nouveaux médicaments",
+      "voix": "Ensuite : Anthropic, une entreprise américaine spécialisée dans l'intelligence artificielle, propose jusqu'à 100 millions de dollars pour aider des chercheurs à tester ses nouvelles découvertes scientifiques, selon Journal du Net. Ces pistes, générées par l'IA de l'entreprise, visent à mieux comprendre la biologie moléculaire pour créer, par exemple, de nouveaux traitements médicaux ou des outils de modification génétique.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA génère des pistes"
+        },
+        {
+          "icone": "microscope",
+          "texte": "Des chercheurs testent tout"
+        },
+        {
+          "icone": "coins",
+          "texte": "Anthropic finance les tests"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Journal du Net",
+        "date": "18/12",
+        "url": "https://www.journaldunet.com/business/1560655-anthropic-va-debloquer-jusqu-a-100-millions-de-dollars-pour-tester-ses-conjectures/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Zambie : un centre pour créer des solutions",
+      "voix": "En Afrique : L'université de Zambie, en partenariat avec le Programme des Nations unies pour le développement, une agence internationale qui aide les pays à progresser, lance un espace dédié à l'intelligence artificielle. Ce nouveau centre, appelé UniPod, permet aux étudiants et aux jeunes entrepreneurs de créer des solutions technologiques locales pour résoudre les problèmes concrets du quotidien en Zambie.",
+      "etapes": [
+        {
+          "icone": "heart-handshake",
+          "texte": "Partenariat UNZA et ONU"
+        },
+        {
+          "icone": "bulb",
+          "texte": "Lancement du centre IA"
+        },
+        {
+          "icone": "rocket",
+          "texte": "Soutien aux jeunes innovateurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechAfrica News",
+        "date": "18/12",
+        "url": "https://techafricanews.com/2026/12/18/zambia-launches-unza-ai-unipod-national-innovation/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Laquelle retiens-tu ?",
+      "voix": "Laquelle de ces infos tu retiens ? Dis-le en commentaire, et abonne-toi."
+    }
+  ]
+}
