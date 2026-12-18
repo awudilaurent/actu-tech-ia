@@ -305,9 +305,19 @@ const Doigt: React.FC<{d: string; l: number; c?: string}> = ({d, l, c = PEAU}) =
 export const Main: React.FC<{x: number; y: number; angle?: number; echelle?: number}> = ({x, y, angle = 0, echelle = 1}) => (
   <svg width={10} height={10} style={{position: 'absolute', left: x, top: y, overflow: 'visible', pointerEvents: 'none',
     transform: `rotate(${angle}deg) scale(${echelle})`, transformOrigin: '0 0', filter: 'drop-shadow(16px 24px 16px rgba(0,0,0,0.22))'}}>
-    {/* paume et avant-bras, qui sortent vers le bas à droite */}
-    <path d="M118 -168 C 196 -236, 322 -196, 344 -92 C 362 -4, 334 74, 334 140 L 640 2200 L 420 2200 L 188 166 C 146 112, 104 40, 116 -24 Z"
+    {/* manche de chemise qui s'efface : le bras reste court */}
+    <defs>
+      <linearGradient id="manche" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#2F5BBA" stopOpacity={1} />
+        <stop offset="0.55" stopColor="#2F5BBA" stopOpacity={0.9} />
+        <stop offset="1" stopColor="#2F5BBA" stopOpacity={0} />
+      </linearGradient>
+    </defs>
+    <path d="M206 290 L 416 270 L 470 560 L 196 580 Z" fill="url(#manche)" />
+    {/* paume et poignet */}
+    <path d="M118 -168 C 196 -236, 322 -196, 344 -92 C 362 -4, 334 74, 340 140 L 392 300 L 214 316 L 188 166 C 146 112, 104 40, 116 -24 Z"
       fill={PEAU} stroke={CONTOUR} strokeWidth={4} />
+    <path d="M200 286 L 410 266 L 418 312 L 206 332 Z" fill="#244A9C" stroke="#1B3570" strokeWidth={3} />
     <path d="M300 -60 C 320 20, 300 90, 300 150" fill="none" stroke={OMBRE} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
     {/* doigts repliés sous le feutre */}
     <Doigt d="M262 -118 Q 214 -102 176 -88" l={40} c={OMBRE} />
