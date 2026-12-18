@@ -10,7 +10,7 @@ import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/playfair-display/900.css';
 import '@fontsource/caveat/700.css';
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, random, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import {ACCENTS, ACCENTS_EDITION, C, CORPS, progres, regler, ressort, STYLE, TITRE} from './theme';
 import {TRANSITION} from './timing';
 
@@ -294,48 +294,15 @@ export const Defilant: React.FC<{textes: string[]; couleur: string}> = ({textes,
 // ====================================================================================
 // LA MAIN QUI DESSINE (tableau blanc) : une main tient un feutre, la pointe est en (x, y)
 // ====================================================================================
-const PEAU = '#A86B45', OMBRE = '#8A5434', CONTOUR = '#3A2414';
-// Un doigt = un tube arrondi avec un contour (trait épais foncé, puis trait de peau par-dessus)
-const Doigt: React.FC<{d: string; l: number; c?: string}> = ({d, l, c = PEAU}) => (
-  <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <path d={d} stroke={CONTOUR} strokeWidth={l + 8} />
-    <path d={d} stroke={c} strokeWidth={l} />
-  </g>
-);
-export const Main: React.FC<{x: number; y: number; angle?: number; echelle?: number}> = ({x, y, angle = 0, echelle = 1}) => (
-  <svg width={10} height={10} style={{position: 'absolute', left: x, top: y, overflow: 'visible', pointerEvents: 'none',
-    transform: `rotate(${angle}deg) scale(${echelle})`, transformOrigin: '0 0', filter: 'drop-shadow(16px 24px 16px rgba(0,0,0,0.22))'}}>
-    {/* manche de chemise qui s'efface : le bras reste court */}
-    <defs>
-      <linearGradient id="manche" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#2F5BBA" stopOpacity={1} />
-        <stop offset="0.55" stopColor="#2F5BBA" stopOpacity={0.9} />
-        <stop offset="1" stopColor="#2F5BBA" stopOpacity={0} />
-      </linearGradient>
-    </defs>
-    <path d="M206 290 L 416 270 L 470 560 L 196 580 Z" fill="url(#manche)" />
-    {/* paume et poignet */}
-    <path d="M118 -168 C 196 -236, 322 -196, 344 -92 C 362 -4, 334 74, 340 140 L 392 300 L 214 316 L 188 166 C 146 112, 104 40, 116 -24 Z"
-      fill={PEAU} stroke={CONTOUR} strokeWidth={4} />
-    <path d="M200 286 L 410 266 L 418 312 L 206 332 Z" fill="#244A9C" stroke="#1B3570" strokeWidth={3} />
-    <path d="M300 -60 C 320 20, 300 90, 300 150" fill="none" stroke={OMBRE} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
-    {/* doigts repliés sous le feutre */}
-    <Doigt d="M262 -118 Q 214 -102 176 -88" l={40} c={OMBRE} />
-    <Doigt d="M272 -62 Q 226 -48 190 -40" l={38} c={OMBRE} />
-    {/* le feutre : pointe en (0,0), corps vers le haut à droite */}
-    <g transform="rotate(-56)">
-      <path d="M0 -5 L0 5 L32 15 L32 -15 Z" fill="#222" />
-      <rect x={30} y={-23} width={44} height={46} rx={6} fill="#2B2B2B" />
-      <rect x={72} y={-25} width={270} height={50} rx={12} fill="#F4F4F4" stroke="#B8B8B8" strokeWidth={3} />
-      <rect x={250} y={-25} width={40} height={50} fill="#1f1f1f" />
-      <rect x={336} y={-27} width={70} height={54} rx={14} fill="#1f1f1f" />
-    </g>
-    {/* pouce et index qui pincent le feutre */}
-    <Doigt d="M196 -14 Q 128 -4 74 -44" l={46} />
-    <ellipse cx={80} cy={-46} rx={13} ry={10} fill="#E9BFA2" stroke={CONTOUR} strokeWidth={2.5} transform="rotate(30 80 -46)" />
-    <Doigt d="M214 -164 Q 124 -142 62 -84" l={44} />
-    <ellipse cx={70} cy={-90} rx={15} ry={11} fill="#E9BFA2" stroke={CONTOUR} strokeWidth={2.5} transform="rotate(-42 70 -90)" />
-  </svg>
+// Photo d'une vraie main qui tient un feutre (Pixabay, licence libre : usage commercial permis, sans mention obligatoire).
+// Dans l'image (1280 × 851), la pointe du feutre est en (722, 288). Le bas de la manche s'efface en fondu.
+const PHOTO_MAIN = {src: 'main-feutre.png', l: 1280, h: 851, px: 722, py: 288};
+export const Main: React.FC<{x: number; y: number; angle?: number; echelle?: number}> = ({x, y, angle = 0, echelle = 0.95}) => (
+  <Img src={staticFile(PHOTO_MAIN.src)} style={{position: 'absolute', left: x - PHOTO_MAIN.px * echelle, top: y - PHOTO_MAIN.py * echelle,
+    width: PHOTO_MAIN.l * echelle, height: PHOTO_MAIN.h * echelle, maxWidth: 'none', pointerEvents: 'none',
+    transform: `rotate(${angle}deg)`, transformOrigin: `${PHOTO_MAIN.px * echelle}px ${PHOTO_MAIN.py * echelle}px`,
+    WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 72%, transparent 96%)', maskImage: 'linear-gradient(180deg, #000 0%, #000 72%, transparent 96%)',
+    filter: 'drop-shadow(12px 18px 14px rgba(0,0,0,0.22))'}} />
 );
 
 // Pointe de la main lissée : moyenne des positions visées sur les dernières images (glisse au lieu de sauter)
