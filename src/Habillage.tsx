@@ -84,7 +84,7 @@ export const Tampon: React.FC<{statut: string}> = ({statut}) => (
 // ---------- Sous-titres : les mots s'allument au rythme de la voix ----------
 const MAX_MOTS = 7;
 
-export const SousTitres: React.FC<{piste: Piste; couleur: string}> = ({piste, couleur}) => {
+export const SousTitres: React.FC<{piste: Piste; couleur: string; haut?: number}> = ({piste, couleur, haut = ZONE.sousTitres}) => {
   const frame = useCurrentFrame();
   const t = (frame - MARGE_VOIX) / FPS;
   const segs = piste.segments ?? [];
@@ -118,7 +118,7 @@ export const SousTitres: React.FC<{piste: Piste; couleur: string}> = ({piste, co
     const taille = h === 'carnet' || h === 'tableau' ? 74 : h === 'ecran' ? 48 : h === 'magazine' ? 62 : 56;
     const texte = h === 'jt' ? '#06123A' : C.texte;
     return (
-      <div style={{position: 'absolute', top: ZONE.sousTitres, left: 70, right: 70, height: 220, display: 'flex', alignItems: 'center',
+      <div style={{position: 'absolute', top: haut, left: 70, right: 70, height: 220, display: 'flex', alignItems: 'center',
         justifyContent: h === 'jt' || h === 'ecran' ? 'flex-start' : 'center', opacity: apparition}}>
         <div style={{...boite, fontFamily: police, fontWeight: h === 'magazine' ? 900 : 800, fontSize: taille, lineHeight: 1.2, textAlign: h === 'jt' || h === 'ecran' ? 'left' : 'center', color: texte}}>
           {h === 'ecran' ? <span style={{color: couleur}}>{'> '}</span> : null}
@@ -143,7 +143,7 @@ export const SousTitres: React.FC<{piste: Piste; couleur: string}> = ({piste, co
   }
 
   return (
-    <div style={{position: 'absolute', top: ZONE.sousTitres, left: 80, right: 80, height: 220, display: 'flex', alignItems: 'center',
+    <div style={{position: 'absolute', top: haut, left: 80, right: 80, height: 220, display: 'flex', alignItems: 'center',
       justifyContent: 'center', opacity: apparition}}>
       <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 58, lineHeight: 1.25, textAlign: 'center', color: C.texte,
         textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>

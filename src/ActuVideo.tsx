@@ -18,6 +18,7 @@ import {BandeauSource, BarreHaut, SousTitres, Tampon} from './Habillage';
 import {accentEdition, AMBIANCES, appliquerAmbiance, C} from './theme';
 import {calculer, MARGE_VOIX, Piste, TRANSITION} from './timing';
 import type {Scene, Script, Source} from './types';
+import {FormatVideo, FORMATS, Format} from './Formats';
 import {appliquerHabillage, BarreHabillage, CadreScene, Defilant, FondHabillage, MainBalayage} from './Styles';
 
 export type ActuProps = Script & {
@@ -30,6 +31,7 @@ export type ActuProps = Script & {
   narration?: string; // style de narration (par défaut : rotation quotidienne)
   ambiance?: string; // couleurs et police (par défaut : rotation quotidienne)
   photos?: (string | null)[] | null; // vraies photos en fond, une par scène (essai)
+  format?: string; // façon de raconter (voir src/Formats.tsx) ; par défaut « actuel »
   habillage?: string; // mise en page complète (voir src/Styles.tsx) ; par défaut « nuit », le style d'origine
 };
 
@@ -80,6 +82,8 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
       document.fonts.load('800 80px "Inter"'),
       document.fonts.load('italic 700 80px "Inter"'),
       document.fonts.load('700 60px "Caveat"'),
+      document.fonts.load('900 80px "Playfair Display"'),
+      document.fonts.load('700 60px "JetBrains Mono"'),
     ]).finally(() => continueRender(handle));
   }, [handle]);
 
@@ -104,6 +108,23 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   const dateAffichee = new Date(`${props.date}T12:00:00Z`).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
   const sceneCourante = Math.max(0, t.debuts.filter((d) => d <= frame).length - 1);
   const courante = scenes[sceneCourante];
+
+  const format = (FORMATS as readonly string[]).includes(props.format ?? '') ? (props.format as Format) : 'actuel';
+  if (format !== 'actuel') {
+    const dateLongue = new Date(`${props.date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+    return (
+      <AbsoluteFill style={{backgroundColor: '#000'}}>
+        <FormatVideo format={format} c={{scenes, debuts: t.debuts, durees: t.durees, pistes: t.pistes, total: t.total, couleurs, nom: props.nom, compte: props.compte,
+          date: props.date, dateLongue, edition: props.edition, sources, profil}} />
+        {props.musique ? <Audio src={staticFile(props.musique)} volume={(f) =>
+          interpolate(f, [0, 20, t.total - 40, t.total], [0, 0.06, 0.06, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} loop /> : null}
+        {scenes.map((s, i) => (props.voix?.[i] ? (
+          <Sequence key={i} from={t.debuts[i] + MARGE_VOIX} durationInFrames={t.durees[i]}><Audio src={staticFile(props.voix[i]!.src)} /></Sequence>
+        ) : null))}
+        {props.statut === 'exemple' || props.statut === 'brouillon' || !props.statut ? <Tampon statut={props.statut ?? 'brouillon'} /> : null}
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{backgroundColor: C.nuit}}>
