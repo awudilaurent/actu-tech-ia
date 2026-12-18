@@ -14,8 +14,8 @@ import {FondPhotos} from './FondPhotos';
 import {STYLES_NARRATION, StyleNarration} from './Narrations';
 import {profilDuJour, ProfilPersonnage} from './Illustrations';
 import {Chiffre, Chronologie, Citation, Comparaison, Entreprise, Fin, PointsCles, TitreChoc, TitreInfo} from './Gabarits';
-import {BandeauSource, BarreHaut, SousTitres, Tampon} from './Habillage';
-import {accentEdition, AMBIANCES, appliquerAmbiance, C} from './theme';
+import {BandeauSource, BarreHaut, SOUS_TITRES, SousTitres, Tampon} from './Habillage';
+import {accentEdition, AMBIANCES, appliquerAmbiance, C, STYLE} from './theme';
 import {calculer, MARGE_VOIX, Piste, TRANSITION} from './timing';
 import type {Scene, Script, Source} from './types';
 import {FormatVideo, FORMATS, Format} from './Formats';
@@ -31,6 +31,7 @@ export type ActuProps = Script & {
   narration?: string; // style de narration (par défaut : rotation quotidienne)
   ambiance?: string; // couleurs et police (par défaut : rotation quotidienne)
   photos?: (string | null)[] | null; // vraies photos en fond, une par scène (essai)
+  sousTitres?: string; // style des sous-titres (voir SOUS_TITRES dans Habillage.tsx)
   format?: string; // façon de raconter (voir src/Formats.tsx) ; par défaut « actuel »
   habillage?: string; // mise en page complète (voir src/Styles.tsx) ; par défaut « nuit », le style d'origine
 };
@@ -110,6 +111,8 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   const courante = scenes[sceneCourante];
 
   const format = (FORMATS as readonly string[]).includes(props.format ?? '') ? (props.format as Format) : 'actuel';
+  // style des sous-titres : imposé, sinon il tourne avec les nouveaux formats (le format actuel garde le sien)
+  STYLE.st = (SOUS_TITRES as readonly string[]).includes(props.sousTitres ?? '') ? props.sousTitres! : format === 'actuel' ? 'surligne' : SOUS_TITRES[((numJour * 5) % SOUS_TITRES.length + SOUS_TITRES.length) % SOUS_TITRES.length];
   if (format !== 'actuel') {
     const dateLongue = new Date(`${props.date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
     return (

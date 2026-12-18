@@ -25,7 +25,7 @@ export const accentEdition = (edition: string | undefined, info?: number) => {
 export let TITRE = '"Space Grotesk", "Inter", sans-serif';
 export let CORPS = '"Inter", sans-serif';
 // Habillage en cours (voir src/Styles.tsx) et réglage des polices
-export const STYLE = {nom: 'nuit'};
+export const STYLE = {nom: 'nuit', st: 'surligne'}; // st : style des sous-titres (voir SOUS_TITRES dans Habillage.tsx)
 export const regler = (r: {titre?: string; corps?: string}) => { if (r.titre) TITRE = r.titre; if (r.corps) CORPS = r.corps; };
 
 // ---------- Ambiances : couleurs et police des titres changent selon le jour ----------
