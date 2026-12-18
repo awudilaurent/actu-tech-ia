@@ -23,7 +23,10 @@ export const accentEdition = (edition: string | undefined, info?: number) => {
 };
 
 export let TITRE = '"Space Grotesk", "Inter", sans-serif';
-export const CORPS = '"Inter", sans-serif';
+export let CORPS = '"Inter", sans-serif';
+// Habillage en cours (voir src/Styles.tsx) et réglage des polices
+export const STYLE = {nom: 'nuit'};
+export const regler = (r: {titre?: string; corps?: string}) => { if (r.titre) TITRE = r.titre; if (r.corps) CORPS = r.corps; };
 
 // ---------- Ambiances : couleurs et police des titres changent selon le jour ----------
 // (pour que deux vidéos de suite ne se ressemblent pas ; « nuit » est le style d'origine)

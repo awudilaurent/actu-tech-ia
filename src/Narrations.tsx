@@ -8,12 +8,14 @@ import '@fontsource/caveat/700.css';
 import React from 'react';
 import {Easing, interpolate, spring, useCurrentFrame} from 'remotion';
 import {choisirDessin, Dessin, Etape, FilNarratif, moments, recap} from './FilNarratif';
-import {C, CORPS} from './theme';
+import {getLength, getPointAtLength} from '@remotion/paths';
+import {C, CORPS, STYLE} from './theme';
+import {HORS, lisser, Main} from './Styles';
 import {FPS, Piste} from './timing';
 
 export const STYLES_NARRATION = ['fil', 'carte', 'frise', 'tableau'] as const;
 export type StyleNarration = (typeof STYLES_NARRATION)[number];
-type P = {etapes: Etape[]; couleur: string; duree: number; piste?: Piste | null; titre?: string};
+type P = {etapes: Etape[]; couleur: string; duree: number; piste?: Piste | null; titre?: string; apres?: number};
 
 const LARGEUR = 920, HAUTEUR = 720;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -130,9 +132,12 @@ const Frise: React.FC<P> = ({etapes, couleur, duree, piste}) => {
 // ====================================================================================
 const ENCRE = '#1f2937';
 const MAIN = '"Caveat", cursive';
-const TableauBlanc: React.FC<P> = ({etapes, couleur, duree, piste}) => {
+const TableauBlanc: React.FC<P> = ({etapes, couleur, duree, piste, apres = 0}) => {
   const frame = useCurrentFrame();
-  const t = moments(etapes.length, duree, piste);
+  // avec la main, on ne dessine qu'une chose à la fois : chaque étape attend que la précédente soit finie
+  const t0 = moments(etapes.length, duree, piste);
+  const t: number[] = [];
+  t0.forEach((x, i) => t.push(STYLE.nom === 'tableau' ? Math.max(x, i ? t[i - 1] + 30 + Math.min(etapes[i - 1].texte.length, 16) : apres) : x));
   const tableau = spring({frame, fps: FPS, config: {damping: 14, stiffness: 110}});
   // positions en grille (lecture en Z) : haut gauche, haut droite, bas gauche, bas droite
   const POS = [{x: 230, y: 190}, {x: 690, y: 190}, {x: 230, y: 520}, {x: 690, y: 520}];
@@ -146,12 +151,39 @@ const TableauBlanc: React.FC<P> = ({etapes, couleur, duree, piste}) => {
     const pointe = `M${bx - 26 * Math.cos(ang - 0.45)} ${by - 26 * Math.sin(ang - 0.45)} L${bx} ${by} L${bx - 26 * Math.cos(ang + 0.45)} ${by - 26 * Math.sin(ang + 0.45)}`;
     return {corps: `M${ax} ${ay} Q${mx} ${my} ${bx} ${by}`, pointe};
   };
+  // Habillage « tableau » : pas de cadre, et une main qui suit le feutre (dessin, puis texte, puis flèche vers l'idée suivante)
+  const avecMain = STYLE.nom === 'tableau';
+  const cible = (f: number) => {
+    if (f < apres) return {x: HORS.x - 80, y: HORS.y - 300};
+    for (let i = etapes.length - 1; i >= 0; i--) {
+      const p = pos[i];
+      if (i > 0 && f >= t[i] - 16 && f < t[i]) {
+        const {corps} = fleche(pos[i - 1], p, i - 1);
+        const L = getLength(corps);
+        const q = interpolate(f, [t[i] - 16, t[i] - 2], [0, 1], clamp);
+        return getPointAtLength(corps, L * q) ?? p;
+      }
+      if (f >= t[i] && f < t[i] + 14) {
+        const q = (f - t[i]) / 14;
+        return {x: p.x - 40 + 70 * q + 30 * Math.cos(q * Math.PI * 4), y: p.y - 60 + 90 * q + 30 * Math.sin(q * Math.PI * 4)};
+      }
+      const len = Math.min(etapes[i].texte.length, 16);
+      const finTexte = t[i] + 14 + len * 0.9;
+      if (f >= t[i] + 14 && f < finTexte + 6) {
+        const q = Math.min(1, (f - t[i] - 14) / Math.max(1, finTexte - t[i] - 14));
+        return {x: p.x - len * 11 + q * len * 22, y: p.y + 100 + 6 * Math.sin(f * 1.5)};
+      }
+      if (f >= finTexte + 6) return i === etapes.length - 1 ? HORS : {x: p.x + 160, y: p.y + 220};
+    }
+    return {x: HORS.x - 80, y: HORS.y - 300};
+  };
+  const pointe = avecMain ? lisser(cible, frame) : HORS;
   return (
-    <div style={{position: 'relative', width: LARGEUR, height: HAUTEUR, opacity: tableau,
-      transform: `scale(${(0.9 + 0.1 * tableau) * (1 - recap(frame, duree, t) * 0.06)}) rotate(${(1 - tableau) * -3 + recap(frame, duree, t) * 1.5}deg)`}}>
-      <div style={{position: 'absolute', inset: 0, borderRadius: 26, background: '#f8f5ec', boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+    <div style={{position: 'relative', width: LARGEUR, height: HAUTEUR, opacity: avecMain ? 1 : tableau,
+      transform: avecMain ? undefined : `scale(${(0.9 + 0.1 * tableau) * (1 - recap(frame, duree, t) * 0.06)}) rotate(${(1 - tableau) * -3 + recap(frame, duree, t) * 1.5}deg)`}}>
+      <div style={{position: 'absolute', inset: 0, borderRadius: 26, background: '#f8f5ec', display: avecMain ? 'none' : undefined, boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
         backgroundImage: 'linear-gradient(rgba(31,41,55,0.06) 2px, transparent 2px)', backgroundSize: '100% 56px'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 22, borderRadius: '26px 26px 0 0', background: couleur}} />
+      {avecMain ? null : <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 22, borderRadius: '26px 26px 0 0', background: couleur}} />}
       <svg width={LARGEUR} height={HAUTEUR} style={{position: 'absolute', overflow: 'visible'}}>
         {pos.slice(1).map((b, i) => {
           const {corps, pointe} = fleche(pos[i], b, i);
@@ -176,6 +208,7 @@ const TableauBlanc: React.FC<P> = ({etapes, couleur, duree, piste}) => {
           <div style={{fontFamily: MAIN, fontWeight: 700, fontSize: 52, lineHeight: 1, color: ENCRE, marginTop: 6}}>{ecrit(frame, t[i] + 6, e.texte)}</div>
         </div>
       ))}
+      {avecMain && pointe.x < 1100 ? <Main x={pointe.x} y={pointe.y} /> : null}
     </div>
   );
 };
