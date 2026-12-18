@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-18",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-18T11:14:32.844Z",
+    "sujets": [
+      "2026-12-18-midi-302"
+    ],
+    "titres": [
+      "Mistral 5 est enfin disponible et peut tourner sur des PC gratuitement : voici ses performances"
+    ]
+  },
+  "titreYoutube": "Mistral 5 : gratuit mais dur à faire tourner | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Mistral lance",
+        "deux IA",
+        "gratuites",
+        "surpuissantes"
+      ],
+      "surligne": 2,
+      "voix": "Mistral lance deux IA gratuites surpuissantes. On t’explique simplement à quoi ça sert."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Mistral 5 : gratuit mais dur à faire tourner",
+      "voix": "Ce qui se passe : Mistral AI, la start-up française, vient de publier deux nouveaux modèles d'intelligence artificielle, Mistral 5 Nano et Flash, conçus avec le géant américain Nvidia, le fabricant de puces pour l'IA.",
+      "etapes": [
+        {
+          "icone": "rocket",
+          "texte": "Mistral publie ses modèles"
+        },
+        {
+          "icone": "heart-handshake",
+          "texte": "Partenariat avec Nvidia"
+        },
+        {
+          "icone": "device-laptop",
+          "texte": "Besoin de gros serveurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "17/12",
+        "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 1,
+      "suffixe": "million de jetons de contexte",
+      "voix": "Ces outils, capables d'analyser du texte et des images, sont gratuits à télécharger, mais ils demandent une puissance informatique énorme pour fonctionner, selon Frandroid IA.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "17/12",
+        "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Modèles gratuits et ouverts",
+        "Conçus avec Nvidia",
+        "Matériel très puissant requis"
+      ],
+      "voix": "Et pour toi ? Ces modèles pourraient t'aider à traiter de très longs documents ou des images complexes, si tu as accès à un équipement informatique très puissant. Mon conseil : si tu souhaites tester ces modèles, vérifie d'abord que ton ordinateur possède la puissance nécessaire pour les faire tourner.",
+      "info": 1,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "17/12",
+        "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu as déjà utilisé un modèle d'IA sur ton ordinateur ?",
+      "voix": "Tu as déjà utilisé un modèle d'IA sur ton ordinateur ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
