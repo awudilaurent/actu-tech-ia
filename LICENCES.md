@@ -27,3 +27,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 - `public/main-feutre.png` : photo « Hand holding red marker pen » (Pixabay, image 427516), licence Pixabay Content License (usage commercial permis, sans mention obligatoire). Feutre repeint en noir.
+- `public/main-ecrit.png` : main qui écrit au feutre, découpée de la photo Pixabay 4249412 (licence Pixabay Content License, usage commercial permis, sans mention obligatoire).

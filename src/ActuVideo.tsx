@@ -32,6 +32,7 @@ export type ActuProps = Script & {
   ambiance?: string; // couleurs et police (par défaut : rotation quotidienne)
   photos?: (string | null)[] | null; // vraies photos en fond, une par scène (essai)
   sousTitres?: string; // style des sous-titres (voir SOUS_TITRES dans Habillage.tsx)
+  main?: boolean; // avec un nouveau format : une vraie main écrit les éléments
   format?: string; // façon de raconter (voir src/Formats.tsx) ; par défaut « actuel »
   habillage?: string; // mise en page complète (voir src/Styles.tsx) ; par défaut « nuit », le style d'origine
 };
@@ -118,7 +119,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
     return (
       <AbsoluteFill style={{backgroundColor: '#000'}}>
         <FormatVideo format={format} c={{scenes, debuts: t.debuts, durees: t.durees, pistes: t.pistes, total: t.total, couleurs, nom: props.nom, compte: props.compte,
-          date: props.date, dateLongue, edition: props.edition, sources, profil}} />
+          date: props.date, dateLongue, edition: props.edition, sources, profil, main: !!props.main}} />
         {props.musique ? <Audio src={staticFile(props.musique)} volume={(f) =>
           interpolate(f, [0, 20, t.total - 40, t.total], [0, 0.06, 0.06, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} loop /> : null}
         {scenes.map((s, i) => (props.voix?.[i] ? (

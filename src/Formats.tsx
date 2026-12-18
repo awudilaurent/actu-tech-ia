@@ -7,6 +7,7 @@
 //   plateau       : un journal télé avec présentateur, écran géant et bandeau ;
 //   pile          : des cartes empilées qu'on fait glisser une à une.
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {AbsoluteFill, Easing, interpolate, random, Sequence, spring, useCurrentFrame} from 'remotion';
 import {Dessin, Etape, etapesDepuisVoix, moments} from './FilNarratif';
 import {Personnage, ProfilPersonnage} from './Illustrations';
@@ -21,6 +22,7 @@ export type Format = (typeof FORMATS)[number];
 export type Contexte = {
   scenes: Scene[]; debuts: number[]; durees: number[]; pistes: (Piste | null)[]; total: number; couleurs: string[];
   nom: string; compte: string; date: string; dateLongue: string; edition?: string; sources: Source[]; profil: ProfilPersonnage;
+  main?: boolean; // une vraie main écrit chaque élément au moment où il apparaît
 };
 
 const INTER = '"Inter", sans-serif';
@@ -51,6 +53,41 @@ const Sortie: React.FC<{duree: number; style?: (f: number, d: number) => React.C
   const f = useCurrentFrame();
   const o = interpolate(f, [duree - TRANSITION, duree], [1, 0], clamp);
   return <AbsoluteFill style={style ? style(f, duree) : {opacity: o}}>{children}</AbsoluteFill>;
+};
+
+// ====================================================================================
+// LA MAIN QUI ÉCRIT (option de chaque format) : photo d'une vraie main (Pixabay, licence libre), feutre noir.
+// Elle va sur chaque élément au moment où il apparaît et « l'écrit » de gauche à droite, puis s'écarte.
+// ====================================================================================
+type Cible = {a: number; x: number; y: number; w: number; d?: number};
+const PHOTO = {src: 'main-ecrit.png', l: 360, h: 413, px: 52, py: 68, echelle: 1.45};
+const DEHORS = {x: 1350, y: 1750};
+const MainQuiEcrit: React.FC<{cibles: Cible[]}> = ({cibles}) => {
+  const f = useCurrentFrame();
+  const tri = [...cibles].sort((x, y) => x.a - y.a);
+  const vise = (fr: number) => {
+    let derniere: Cible | null = null;
+    for (const c of tri) {
+      const d = c.d ?? 18;
+      if (fr >= c.a && fr < c.a + d) {
+        const q = (fr - c.a) / d;
+        return {x: c.x + c.w * q, y: c.y + 10 * Math.sin(fr * 1.7) + 6 * Math.sin(fr * 0.6)};
+      }
+      if (c.a + d <= fr) derniere = c;
+    }
+    if (derniere && fr - (derniere.a + (derniere.d ?? 18)) < 30) return {x: derniere.x + derniere.w + 70, y: derniere.y + 140};
+    return DEHORS;
+  };
+  let x = 0, y = 0;
+  for (let k = 0; k < 6; k++) { const p = vise(f - k); x += p.x; y += p.y; }
+  x /= 6; y /= 6;
+  if (x > 1250) return null;
+  const e = PHOTO.echelle;
+  return (
+    <Img src={staticFile(PHOTO.src)} style={{position: 'absolute', left: x - PHOTO.px * e, top: y - PHOTO.py * e, width: PHOTO.l * e, height: PHOTO.h * e, maxWidth: 'none',
+      pointerEvents: 'none', WebkitMaskImage: 'linear-gradient(180deg, #000 78%, transparent 99%)', maskImage: 'linear-gradient(180deg, #000 78%, transparent 99%)',
+      filter: 'drop-shadow(14px 20px 16px rgba(0,0,0,0.3))'}} />
+  );
 };
 
 // ====================================================================================
@@ -153,6 +190,7 @@ const Discussion: React.FC<{c: Contexte}> = ({c}) => {
           </div>
         ) : null}
       </div>
+      {c.main ? <MainQuiEcrit cibles={bullesDe(c).map((x) => ({a: x.a - 2, x: x.cote === 'g' ? 110 : 480, y: 1400, w: 480}))} /> : null}
       {/* barre de saisie */}
       <div style={{position: 'absolute', top: 1440, left: 34, right: 34, height: 100, borderRadius: 50, background: '#17212B', display: 'flex', alignItems: 'center',
         padding: '0 36px', fontSize: 36, color: '#5E7186'}}>Écris un message…</div>
@@ -200,6 +238,7 @@ const Notifications: React.FC<{c: Contexte}> = ({c}) => {
       <ParScene c={c} rendu={(s, i, dur) => <PileNotifs notifs={notifsDe(s, dur, c.pistes[i], c.nom, n)} couleur={c.couleurs[i]} nom={c.nom} />}
         sortie={(fr, d) => ({opacity: interpolate(fr, [d - TRANSITION, d], [1, 0], clamp), transform: `translateY(${interpolate(fr, [d - TRANSITION, d], [0, -120], clamp)}px)`})} />
       <SousTitresScenes c={c} haut={1250} />
+      {c.main ? <MainQuiEcrit cibles={c.scenes.flatMap((s, i) => notifsDe(s as S, c.durees[i], c.pistes[i], c.nom, n).map((x) => ({a: c.debuts[i] + x.a, x: 100, y: 690, w: 620})))} /> : null}
     </AbsoluteFill>
   );
 };
@@ -254,6 +293,13 @@ const Une: React.FC<{c: Contexte}> = ({c}) => {
           return {transform: `perspective(2400px) rotateY(${-p * 100}deg)`, transformOrigin: '0% 50%', opacity: 1 - p * 0.3};
         }} />
       <SousTitresScenes c={c} haut={1300} />
+      {c.main ? <MainQuiEcrit cibles={c.scenes.flatMap((sc, i) => {
+        const s = sc as S;
+        const e = s.gabarit === 'titreInfo' ? etapesDe(s) : s.gabarit === 'pointsCles' ? s.points ?? [] : [];
+        const m = moments(e.length, c.durees[i], c.pistes[i]);
+        return [{a: c.debuts[i] + 6, x: 70, y: 1180, w: 700, d: 24},
+          ...e.slice(0, 4).map((_: unknown, k: number) => ({a: c.debuts[i] + Math.max(10, m[k]) + 4, x: 80, y: 690 + k * 70, w: 380}))];
+      })} /> : null}
     </AbsoluteFill>
   );
 };
@@ -331,6 +377,14 @@ const Enquete: React.FC<{c: Contexte}> = ({c}) => (
     <Liege />
     <ParScene c={c} rendu={(s, i, dur) => <MurScene s={s} i={i} dur={dur} c={c} />} />
     <SousTitresScenes c={c} haut={1360} />
+    {c.main ? <MainQuiEcrit cibles={c.scenes.flatMap((sc, i) => {
+      const s = sc as S;
+      const titre = s.gabarit === 'titreChoc' ? (s.lignes ?? []).join(' ') : s.gabarit === 'chiffre' ? s.legende ?? '' : s.titre ?? '';
+      const e = s.gabarit === 'titreInfo' ? etapesDe(s).slice(0, 4) : s.gabarit === 'pointsCles' ? (s.points ?? []).slice(0, 4) : [];
+      const m = moments(e.length, c.durees[i], c.pistes[i]).map((x, k) => Math.max(x, 18 + k * 14));
+      return [{a: c.debuts[i] + 4, x: 150, y: 400, w: 740, d: Math.max(16, Math.round(titre.length * 0.7))},
+        ...e.map((_: unknown, k: number) => ({a: c.debuts[i] + m[k], x: POS_ENQUETE[k].x - 110, y: POS_ENQUETE[k].y + 150, w: 220}))];
+    })} /> : null}
   </AbsoluteFill>
 );
 const MurScene: React.FC<{s: S; i: number; dur: number; c: Contexte}> = ({s, i, dur, c}) => {
@@ -440,6 +494,11 @@ const Plateau: React.FC<{c: Contexte}> = ({c}) => {
       {/* bandeau du titre */}
       <ParScene c={c} rendu={(s) => <BandeauPlateau s={s} c={c} couleur={coul} />} />
       <SousTitresScenes c={c} haut={1350} />
+      {c.main ? <MainQuiEcrit cibles={c.scenes.flatMap((sc, i) => {
+        const s = sc as S;
+        const n = s.gabarit === 'titreInfo' ? etapesDe(s).length : s.gabarit === 'pointsCles' ? (s.points ?? []).length : s.gabarit === 'fin' ? 3 : 1;
+        return moments(n, c.durees[i], c.pistes[i]).map((x) => ({a: c.debuts[i] + x, x: 400, y: 560, w: 280, d: 20}));
+      })} /> : null}
     </AbsoluteFill>
   );
 };
@@ -520,6 +579,11 @@ const Pile: React.FC<{c: Contexte}> = ({c}) => {
       </div>
       <ParScene c={c} rendu={(s, i, dur) => <PileScene cartes={cartesDe(s, n, c.nom)} dur={dur} piste={c.pistes[i]} couleur={c.couleurs[i]} />} sortie={() => ({})} />
       <SousTitresScenes c={c} haut={1260} />
+      {c.main ? <MainQuiEcrit cibles={c.scenes.flatMap((sc, i) => {
+        const nb = cartesDe(sc as S, n, c.nom).length;
+        const t = nb > 1 ? [0, ...moments(nb - 1, c.durees[i], c.pistes[i]).map((x, k) => Math.max(x + 4, 20 + k * 16))] : [0];
+        return t.map((x) => ({a: c.debuts[i] + x + 4, x: 260, y: 820, w: 560, d: 20}));
+      })} /> : null}
     </AbsoluteFill>
   );
 };
