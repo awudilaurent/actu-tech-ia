@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-18",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-18T05:21:03.580Z",
+    "sujets": [
+      "2026-12-18-004"
+    ],
+    "titres": [
+      "Scandale Nvidia : face aux questions pressantes des sénateurs américains, les contre-feux du secrétaire au commerce, Howard Lutnick"
+    ]
+  },
+  "titreYoutube": "Trafic de puces Nvidia : une affaire d'État éclate | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Des puces",
+        "Nvidia vendues",
+        "illégalement à",
+        "la Chine ?"
+      ],
+      "surligne": 2,
+      "voix": "Des puces Nvidia vendues illégalement à la Chine ? Voici ce que ça change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Trafic de puces Nvidia : une affaire d'État éclate",
+      "voix": "Ce qui se passe : Howard Lutnick, le secrétaire au commerce américain, est interrogé par des sénateurs sur le scandale Nvidia, le fabricant de puces électroniques, soupçonné d'un trafic illégal vers la Chine.",
+      "etapes": [
+        {
+          "icone": "cpu",
+          "texte": "Trafic de puces Nvidia"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Audition au Sénat"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Sécurité nationale menacée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "18/12",
+        "url": "https://www.lemonde.fr/international/article/2026/12/18/scandale-nvidia-face-aux-questions-pressantes-des-senateurs-americains-les-contre-feux-du-secretaire-au-commerce-howard-lutnick_6822764_3210.html"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 17,
+      "suffixe": "décembre",
+      "voix": "Selon Le Monde Pixels, une ancienne maîtresse du patron de Nvidia, Alice Huang, serait impliquée dans le détournement de ces puces via la société Megaspeed, menaçant la sécurité nationale américaine.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "18/12",
+        "url": "https://www.lemonde.fr/international/article/2026/12/18/scandale-nvidia-face-aux-questions-pressantes-des-senateurs-americains-les-contre-feux-du-secretaire-au-commerce-howard-lutnick_6822764_3210.html"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Trafic de puces suspecté",
+        "Audition tendue au Sénat",
+        "Sécurité nationale en jeu"
+      ],
+      "voix": "Et pour toi ? Ce scandale pourrait entraîner un renforcement des contrôles sur les technologies américaines, ce qui influencerait potentiellement la disponibilité de certains produits électroniques à l'avenir. Mon conseil : reste informé sur les actualités technologiques pour mieux comprendre comment les décisions politiques impactent le marché mondial.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Pixels",
+        "date": "18/12",
+        "url": "https://www.lemonde.fr/international/article/2026/12/18/scandale-nvidia-face-aux-questions-pressantes-des-senateurs-americains-les-contre-feux-du-secretaire-au-commerce-howard-lutnick_6822764_3210.html"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Que penses-tu de ces contrôles sur les technologies ?",
+      "voix": "Que penses-tu de ces contrôles sur les technologies ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
