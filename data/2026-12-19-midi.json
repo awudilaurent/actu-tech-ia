@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-19",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-19T11:21:42.779Z",
+    "sujets": [
+      "2026-12-19-midi-228"
+    ],
+    "titres": [
+      "Introducing Gemini Helium"
+    ]
+  },
+  "titreYoutube": "Moins cher et plus rapide : le nouveau Gemini | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Pourquoi cette",
+        "IA de Google",
+        "va changer tes",
+        "recherches"
+      ],
+      "surligne": 2,
+      "voix": "Pourquoi cette IA de Google va changer tes recherches. L’IA utile : à quoi ça sert, pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Moins cher et plus rapide : le nouveau Gemini",
+      "voix": "Ce qui se passe : Google lance Gemini Helium, son nouveau modèle d'intelligence artificielle conçu pour être plus rapide et moins coûteux que les versions précédentes, tout en restant très performant pour tes tâches quotidiennes.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Google lance Gemini Helium"
+        },
+        {
+          "icone": "cpu",
+          "texte": "Plus rapide et efficace"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Disponible sur l'application Gemini"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "18/12",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 40,
+      "suffixe": "pour cent moins de données utilisées",
+      "voix": "Selon Google, cet outil aide à réaliser des projets complexes comme comparer des devis d'assurance, organiser tes notes de réunion ou écrire du code informatique plus efficacement.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "18/12",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Plus rapide et efficace",
+        "Coûts réduits",
+        "Disponible dès aujourd'hui"
+      ],
+      "voix": "Et pour toi ? Tu pourras utiliser cette IA pour gagner du temps sur tes recherches, tes projets d'écriture ou pour organiser tes idées plus rapidement au quotidien. Mon conseil : ouvre l'application Gemini ou Google Search sur ton téléphone pour tester cette nouvelle intelligence artificielle dès maintenant.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "18/12",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu vas essayer cette nouvelle IA pour tes projets ?",
+      "voix": "Tu vas essayer cette nouvelle IA pour tes projets ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
