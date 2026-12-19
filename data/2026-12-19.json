@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-19",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-19T05:21:01.395Z",
+    "sujets": [
+      "2026-12-19-057"
+    ],
+    "titres": [
+      "Mobile money : Airtel Money et TerraPay ouvrent les transferts entre portefeuilles dans six pays africains"
+    ]
+  },
+  "titreYoutube": "Ton transfert Airtel Money passe les frontières | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Ton transfert",
+        "Airtel Money",
+        "passe les",
+        "frontières"
+      ],
+      "surligne": 2,
+      "voix": "Ton transfert Airtel Money passe les frontières. Une info, et ce qu’elle change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ton transfert Airtel Money passe les frontières",
+      "voix": "Ce qui se passe, en Afrique : Airtel Money s'associe à TerraPay pour permettre d'envoyer et de recevoir de l'argent entre portefeuilles dans six pays africains, selon Socialnetlink. Grâce au réseau Xend de TerraPay, les utilisateurs peuvent effectuer des transactions directes entre leurs comptes, facilitant les échanges financiers transfrontaliers.",
+      "etapes": [
+        {
+          "icone": "heart-handshake",
+          "texte": "Partenariat Airtel et TerraPay"
+        },
+        {
+          "icone": "arrows-exchange",
+          "texte": "Transferts entre portefeuilles"
+        },
+        {
+          "icone": "map",
+          "texte": "Six pays concernés"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "18/12",
+        "url": "https://www.socialnetlink.org/2026/12/18/airtel-money-terrapay-transferts-transfrontaliers-six-pays/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Partenariat Airtel et TerraPay",
+        "Transferts simplifiés",
+        "Six pays africains"
+      ],
+      "voix": "Et pour toi ? Tu pourrais envoyer ou recevoir de l'argent plus simplement depuis ton téléphone si tu résides dans l'un de ces six pays africains. Mon conseil : vérifie sur ton application Airtel Money si cette nouvelle option de transfert est disponible pour tes envois vers l'étranger.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "18/12",
+        "url": "https://www.socialnetlink.org/2026/12/18/airtel-money-terrapay-transferts-transfrontaliers-six-pays/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu envoies souvent de l'argent à l'étranger ?",
+      "voix": "Tu envoies souvent de l'argent à l'étranger ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
