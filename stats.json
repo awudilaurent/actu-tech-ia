@@ -1,0 +1,1041 @@
+{
+ "maj": "2026-12-19T12:30:17.666Z",
+ "pages": {
+  "facebook": {
+   "nom": "Tech en 60",
+   "abonnes": 4,
+   "jaime": 4
+  },
+  "instagram": {
+   "nom": "@techen60afrique",
+   "abonnes": 1,
+   "publications": 13
+  },
+  "youtube": {
+   "nom": "Tech en 60",
+   "abonnes": 8,
+   "vues": 1632,
+   "videos": 46
+  }
+ },
+ "historique": [
+  {
+   "jour": "2026-12-06",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 0
+  },
+  {
+   "jour": "2026-12-07",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 0
+  },
+  {
+   "jour": "2026-12-08",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 0
+  },
+  {
+   "jour": "2026-12-09",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 0
+  },
+  {
+   "jour": "2026-12-10",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 0
+  },
+  {
+   "jour": "2026-12-11",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 0
+  },
+  {
+   "jour": "2026-12-12",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 1
+  },
+  {
+   "jour": "2026-12-13",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 1
+  },
+  {
+   "jour": "2026-12-15",
+   "youtube": 7,
+   "facebook": 4,
+   "instagram": 1
+  },
+  {
+   "jour": "2026-12-16",
+   "youtube": 8,
+   "facebook": 4,
+   "instagram": 1
+  },
+  {
+   "jour": "2026-12-17",
+   "youtube": 8,
+   "facebook": 4,
+   "instagram": 1
+  },
+  {
+   "jour": "2026-12-18",
+   "youtube": 8,
+   "facebook": 4,
+   "instagram": 1
+  },
+  {
+   "jour": "2026-12-19",
+   "youtube": 8,
+   "facebook": 4,
+   "instagram": 1
+  }
+ ],
+ "publications": {
+  "2026-11-29": {
+   "titre": "OpenAI accuse Apple | 3 infos tech du jour",
+   "edition": null,
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/aRjv12MuSI0"
+   },
+   "youtube": {
+    "vues": 74,
+    "jaime": 4,
+    "commentaires": 2
+   }
+  },
+  "2026-11-30": {
+   "titre": "IA valide le code, Quad9 (DNS) quitte la France | 3 infos tech du jour",
+   "edition": null,
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/eMsomBVObHs"
+   },
+   "youtube": {
+    "vues": 32,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-01-midi": {
+   "titre": "Antigravity : Google relève le pied | Le Zoom de midi",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/o4PlCFuTKOI"
+   },
+   "youtube": {
+    "vues": 91,
+    "jaime": 5,
+    "commentaires": 0
+   }
+  },
+  "2026-12-01": {
+   "titre": "Trump soutiendrait le patron de Nvidia | 3 infos tech du jour",
+   "edition": null,
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/ign83TPXOBI"
+   },
+   "youtube": {
+    "vues": 14,
+    "jaime": 5,
+    "commentaires": 0
+   }
+  },
+  "2026-12-02-midi": {
+   "titre": "Buffett : leçon tech apple | Le Zoom",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/8h2avYMZr6Q"
+   },
+   "youtube": {
+    "vues": 13,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-02-soir": {
+   "titre": "Spotify Wrapped 2026 : une nouvelle ère musicale et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/bYFZ_HTxLS4"
+   },
+   "youtube": {
+    "vues": 33,
+    "jaime": 6,
+    "commentaires": 0
+   }
+  },
+  "2026-12-02": {
+   "titre": "Jensen Huang dément, Congrès insatisfait | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/L61GtBhy_9A"
+   },
+   "youtube": {
+    "vues": 16,
+    "jaime": 5,
+    "commentaires": 0
+   }
+  },
+  "2026-12-03-midi": {
+   "titre": "Chiffrement quantique : alerte NSA | Le Zoom",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/rC8tdIxDsSk",
+    "facebook": "https://www.facebook.com/reel/1143675525192358"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 6
+   },
+   "youtube": {
+    "vues": 63,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-03-soir": {
+   "titre": "Cryptage Internet : menace imminente et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/9OT6evVgZcs",
+    "facebook": "https://www.facebook.com/reel/29693446867007508"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 7
+   },
+   "youtube": {
+    "vues": 21,
+    "jaime": 4,
+    "commentaires": 1
+   }
+  },
+  "2026-12-03": {
+   "titre": "Robotaxis sans conducteurs à Las Vegas | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/K-w5LsFMQ70",
+    "facebook": "https://www.facebook.com/reel/2216084012279557"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 9
+   },
+   "youtube": {
+    "vues": 15,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-04-midi": {
+   "titre": "IA crash : prédiction des accidents",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/wHrtHv5ws6M",
+    "facebook": "https://www.facebook.com/reel/1216336564418099"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 13
+   },
+   "youtube": {
+    "vues": 3,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-04-soir": {
+   "titre": "Microsoft Teams : IA avec visage | Le CHU de Bordeaux victime d'une cyberattaque",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/pLsDMJ38dv8",
+    "facebook": "https://www.facebook.com/reel/1229256586395592",
+    "instagram": "https://www.instagram.com/reel/DgiSoVMhVw7/"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 7
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 3,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 29,
+    "jaime": 5,
+    "commentaires": 0
+   }
+  },
+  "2026-12-04": {
+   "titre": "Method : IA pour la Sécurité | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/5bx2SkXCV58",
+    "facebook": "https://www.facebook.com/reel/1898020518280725"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 8
+   },
+   "youtube": {
+    "vues": 29,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-05-midi": {
+   "titre": "Claude : Choix de modèles | Le Zoom",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/KjHsCVwgAPU",
+    "facebook": "https://www.facebook.com/reel/1800883747836166",
+    "instagram": "https://www.instagram.com/reel/DgkW3HoB5ht/"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 8
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 21,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 51,
+    "jaime": 7,
+    "commentaires": 0
+   }
+  },
+  "2026-12-05-soir": {
+   "titre": "Logiciel espion : ton iPhone surveillé et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/-I5ZCYi2tvA",
+    "facebook": "https://www.facebook.com/reel/1696127148811164",
+    "instagram": "https://www.instagram.com/reel/Dglijx0INjN/"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 2
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 3,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 116,
+    "jaime": 6,
+    "commentaires": 0
+   }
+  },
+  "2026-12-05": {
+   "titre": "Nvidia : faiblesses internes avouées | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/2HXE_iQjz80",
+    "facebook": "https://www.facebook.com/reel/1089632274127890"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 6
+   },
+   "youtube": {
+    "vues": 21,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-06": {
+   "titre": "Samsung Galaxy S25 Ultra : prix baissé ! | 2 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/cxyMjoBlVr0",
+    "facebook": "https://www.facebook.com/reel/2123903238244484"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 2
+   },
+   "youtube": {
+    "vues": 11,
+    "jaime": 5,
+    "commentaires": 2
+   }
+  },
+  "2026-12-06-soir": {
+   "titre": "Bill Gates alerte le Congrès américain et 2 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/qRKMRSwJNAI",
+    "facebook": "https://www.facebook.com/reel/2104749656898029"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "youtube": {
+    "vues": 44,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-07-choc": {
+   "titre": "L'ancien patron de Google en Chine craint pour 40 % des emplois | L’info choc",
+   "edition": "choc",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/nNH0QyF8qjA",
+    "facebook": "https://www.facebook.com/reel/1849778079388733",
+    "instagram": "https://www.instagram.com/reel/DgpjdsFBzo7/"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 6
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 2,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 126,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-07-midi": {
+   "titre": "Des agents IA bientôt intégrés aux applications iPhone | Le Zoom",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/Ronm1-w5ce0",
+    "facebook": "https://www.facebook.com/reel/2756359504787554"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "youtube": {
+    "vues": 36,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-07": {
+   "titre": "YouTube change les règles pour la musique IA | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/jqGoppuPWeI",
+    "facebook": "https://www.facebook.com/reel/1736491431437390",
+    "instagram": "https://www.instagram.com/reel/Dgo9DEQyVxK/"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 3
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 3,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 8,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-07-soir": {
+   "titre": "Pas de fusion entre Tesla et SpaceX et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/EN-vza4AlYw",
+    "facebook": "https://www.facebook.com/reel/2261597251424111"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 4
+   },
+   "youtube": {
+    "vues": 6,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-08": {
+   "titre": "Le patron de ChatGPT doute de l'avenir | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/dPl8xr4VfKc",
+    "facebook": "https://www.facebook.com/reel/1038724478512079",
+    "instagram": "https://www.instagram.com/reel/DgsCpX3SrNU/"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 3
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 1,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 36,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-08-soir": {
+   "titre": "Microsoft appelle Washington à agir face aux risques de l'intelligence artificielle | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/SSFj2ciiTZQ",
+    "facebook": "https://www.facebook.com/reel/1059268640525854"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 3
+   },
+   "youtube": {
+    "vues": 37,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-09-soir": {
+   "titre": "Google veut remplacer Photoshop sur ton smartphone et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/8IsgLHMtZcs",
+    "facebook": "https://www.facebook.com/reel/1827559825130938"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 3
+   },
+   "youtube": {
+    "vues": 6,
+    "jaime": 2,
+    "commentaires": 0
+   }
+  },
+  "2026-12-09": {
+   "titre": "Anthropic renforce la sécurité de son IA | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/3BNXSqjyAL0",
+    "facebook": "https://www.facebook.com/reel/1088098044246342"
+   },
+   "facebook": {
+    "jaime": 4,
+    "commentaires": 0,
+    "vues": 4
+   },
+   "youtube": {
+    "vues": 10,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-10-soir": {
+   "titre": "DeepSeek vise une introduction en Bourse géante et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/tRtc6-TY0aM",
+    "facebook": "https://www.facebook.com/reel/1889793022340950"
+   },
+   "facebook": {
+    "jaime": 4,
+    "commentaires": 0,
+    "vues": 3
+   },
+   "youtube": {
+    "vues": 3,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-10": {
+   "titre": "Meta lance son IA sur les sites marchands | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/DsFx2bhu2rc",
+    "facebook": "https://www.facebook.com/reel/1170057338972746"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 4
+   },
+   "youtube": {
+    "vues": 18,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-11-soir": {
+   "titre": "L'avenir du cinéma en question et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/BBsiNiuqN08",
+    "facebook": "https://www.facebook.com/reel/1157952003704894",
+    "instagram": "https://www.instagram.com/reel/Dg0VAUHS9Uh/"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 6
+   },
+   "instagram": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 1,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 11,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-11": {
+   "titre": "Nvidia veut mieux contrôler ses puces IA | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/qp71Kps70WU",
+    "facebook": "https://www.facebook.com/reel/3864882273670042"
+   },
+   "facebook": {
+    "jaime": 2,
+    "commentaires": 0,
+    "vues": 3
+   },
+   "youtube": {
+    "vues": 7,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-12-soir": {
+   "titre": "L'intelligence artificielle s'invite dans les avions de chasse et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/QEO4AoKeoy8",
+    "facebook": "https://www.facebook.com/reel/2941001999612373"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 6
+   },
+   "youtube": {
+    "vues": 71,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-12": {
+   "titre": "OpenAI lance GPT-6.3 Astra pour ChatGPT | 3 infos tech du jour",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/I9jAqVsFCf0",
+    "facebook": "https://www.facebook.com/reel/1148316201413127"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 6
+   },
+   "youtube": {
+    "vues": 18,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-13-soir": {
+   "titre": "Un jeu vidéo pour défendre Kiev et 3 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/aDmVIsrQM4s",
+    "facebook": "https://www.facebook.com/reel/1699955905144255"
+   },
+   "facebook": {
+    "jaime": 3,
+    "commentaires": 0,
+    "vues": 5
+   },
+   "youtube": {
+    "vues": 6,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-14-midi": {
+   "titre": "Bose lance des écouteurs filaires avec réduction de bruit | Tech en 60",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/-d-GtdG6yhU",
+    "facebook": "https://www.facebook.com/reel/1362073995977728"
+   },
+   "facebook": {
+    "jaime": 0,
+    "commentaires": 0,
+    "vues": 0
+   },
+   "youtube": {
+    "vues": 26,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-14-soir": {
+   "titre": "Siri devient plus intelligent sur ton iPhone et 2 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/23B9xKISzw8",
+    "facebook": "https://www.facebook.com/reel/1748177623334569"
+   },
+   "facebook": {
+    "jaime": 0,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "youtube": {
+    "vues": 73,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-14": {
+   "titre": "Tes paiements mobiles bientôt liés aux impôts | Tech en 60",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/j0zpxT_rL6A",
+    "facebook": "https://www.facebook.com/reel/2025037948165066",
+    "instagram": "https://www.instagram.com/reel/Dg68m9QBvjq/"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "instagram": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 0,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 54,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-15-choc": {
+   "titre": "OpenAI lance Skydive pour piloter ton ordinateur en temps réel | L’info choc",
+   "edition": "choc",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/GaD-Xz_jKzI",
+    "facebook": "https://www.facebook.com/reel/1503639891706257",
+    "instagram": "https://www.instagram.com/reel/Dg-TE-DRyjW/"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 4
+   },
+   "instagram": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 2,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 106,
+    "jaime": 5,
+    "commentaires": 0
+   }
+  },
+  "2026-12-15-soir": {
+   "titre": "Claude crée tes widgets sur smartphone et 2 autres infos | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/tiUvMddE4cI",
+    "facebook": "https://www.facebook.com/reel/3707125502797712"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "youtube": {
+    "vues": 20,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-15": {
+   "titre": "Ton ChatGPT devient plus puissant avec GPT-6.3 Astra | Tech en 60",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/JmPZdmBmyFQ",
+    "facebook": "https://www.facebook.com/reel/1067373076392157"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 0
+   },
+   "youtube": {
+    "vues": 87,
+    "jaime": 5,
+    "commentaires": 0
+   }
+  },
+  "2026-12-16-choc": {
+   "titre": "Ton smartphone compose une musique complète rien qu'en t'entendant chanter | L’info choc",
+   "edition": "choc",
+   "format": "image",
+   "liens": {
+    "facebook": "https://www.facebook.com/1552174097972513_122110507443571560",
+    "instagram": "https://www.instagram.com/p/DhAe3NCD4J_/"
+   },
+   "facebook": {},
+   "instagram": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 0,
+    "partages": 0,
+    "enregistrements": 0
+   }
+  },
+  "2026-12-16-midi": {
+   "titre": "Commander ton repas directement dans WhatsApp | Tech en 60",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/9RXYkuzExCQ",
+    "facebook": "https://www.facebook.com/reel/1142706632079952"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "youtube": {
+    "vues": 6,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-16": {
+   "titre": "70 € de moins sur la Nintendo Switch 2 | Tech en 60",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/7TA3W_t5Ut0",
+    "facebook": "https://www.facebook.com/reel/4290101987947661"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 1
+   },
+   "youtube": {
+    "vues": 73,
+    "jaime": 6,
+    "commentaires": 0
+   }
+  },
+  "2026-12-17-midi": {
+   "titre": "IA sur Gmail : Google serre la vis | Tech en 60",
+   "edition": "midi",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/xHavP0l9j5A",
+    "facebook": "https://www.facebook.com/reel/2173187030229788",
+    "instagram": "https://www.instagram.com/reel/DhDQB_RIkQd/"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 0
+   },
+   "instagram": {
+    "jaime": 0,
+    "commentaires": 0,
+    "vues": 2,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 62,
+    "jaime": 3,
+    "commentaires": 0
+   }
+  },
+  "2026-12-17": {
+   "titre": "Tes notes deviennent un podcast audio | Tech en 60",
+   "edition": "matin",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/SN3DZ7rwJIo",
+    "facebook": "https://www.facebook.com/reel/1686954556504201"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 0
+   },
+   "youtube": {
+    "vues": 7,
+    "jaime": 4,
+    "commentaires": 0
+   }
+  },
+  "2026-12-17-soir": {
+   "titre": "Cette IA Google corrige tes failles de sécurité | Le Flash",
+   "edition": "soir",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/bms4veyl7v0",
+    "facebook": "https://www.facebook.com/reel/1929666971356600"
+   },
+   "facebook": {
+    "jaime": 1,
+    "commentaires": 0,
+    "vues": 2
+   },
+   "youtube": {
+    "vues": 52,
+    "jaime": 1,
+    "commentaires": 0
+   }
+  },
+  "2026-12-18-choc": {
+   "titre": "Dicte tes messages sur PC sans jamais toucher ton clavier | L’info choc",
+   "edition": "choc",
+   "format": "image",
+   "liens": {
+    "facebook": "https://www.facebook.com/1552174097972513_122111612019571560",
+    "instagram": "https://www.instagram.com/p/DhGV6IuHa1b/"
+   },
+   "facebook": {},
+   "instagram": {
+    "jaime": 0,
+    "commentaires": 0,
+    "vues": 0,
+    "partages": 0,
+    "enregistrements": 0
+   }
+  },
+  "2026-12-19-choc": {
+   "titre": "Tes confidences à Muse servent à cibler tes pubs Meta | L’info choc",
+   "edition": "choc",
+   "format": "video",
+   "liens": {
+    "youtube": "https://youtube.com/shorts/lpsuww1T7J4",
+    "facebook": "https://www.facebook.com/reel/2246447459609229",
+    "instagram": "https://www.instagram.com/reel/DhIG9atI5Nr/"
+   },
+   "facebook": {
+    "jaime": 0,
+    "commentaires": 0,
+    "vues": 0
+   },
+   "instagram": {
+    "jaime": 0,
+    "commentaires": 0,
+    "vues": 2,
+    "partages": 0,
+    "enregistrements": 0
+   },
+   "youtube": {
+    "vues": 4,
+    "jaime": 1,
+    "commentaires": 0
+   }
+  }
+ },
+ "manquant": [
+  "Posts Facebook : (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://develope"
+ ]
+}
