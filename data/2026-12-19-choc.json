@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-19",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-19T09:21:07.817Z",
+    "sujets": [
+      "2026-12-19-choc-026"
+    ],
+    "titres": [
+      "Vos conversations avec Muse peuvent servir à cibler vos publicités Facebook et Instagram, et c’est activé d’office pour les nouveaux"
+    ]
+  },
+  "titreYoutube": "Tes confidences à Muse servent à cibler tes pubs Meta | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Tes confidences à Muse servent à cibler tes pubs Meta",
+      "motCle": "Meta",
+      "contexte": "Meta, le propriétaire de Facebook et Instagram, permet désormais à son assistant intelligent Muse d'analyser tes échanges pour mieux te vendre des produits. Concrètement, si tu parles de randonnée avec l'IA, tu verras ensuite des publicités pour du matériel adapté.",
+      "valeur": 10,
+      "suffixe": "millions de téléchargements",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Muse analyse tes discussions"
+        },
+        {
+          "icone": "ad",
+          "texte": "Publicités ciblées sur Facebook"
+        },
+        {
+          "icone": "settings",
+          "texte": "Option désactivable dans réglages"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "19/12",
+        "url": "https://www.frandroid.com/marques/meta/3372147_vos-conversations-avec-muse-peuvent-servir-a-cibler-vos-publicites-facebook-et-instagram-et-cest-active-doffice-pour-les-nouveaux"
+      }
+    }
+  ]
+}
