@@ -12,6 +12,9 @@ const MOTS_VIDES = new Set(('un les des une pour avec dans sur par aux est sont 
   'just new its it\'s they them who can could would should says said').split(' '));
 
 const ECARTER = /\b(bon plan|bons plans|promo|promos|promotion|soldes|réduction|remise|code promo|prix cassé|prix en chute|à prix|moins cher|black friday|cyber monday|french days|prime day|deal|deals|meilleures? offres?|vente flash|coupon|sponsoris|partenaire|horoscope|giveaway|concours)\b/i;
+// Promos de boutiques (« Amazon brade… à 399 € », « -10 % chez… ») : jamais une info
+const PROMO_PRIX = /(\d[\d\s.,]*\s?€|\d+\s?euros?\b|-\s?\d+\s?%)/i;
+const BOUTIQUE = /(?<![\p{L}\d])(Amazon|Cdiscount|Fnac|Darty|Boulanger|Rakuten|AliExpress|Temu|chez|brade\p{L}*|bradé\p{L}*|retire|à seulement|plus que \d+|exemplaires?|stock)(?![\p{L}\d])/iu;
 const PENALITE = /\b(test|tests|avis|comparatif|meilleur|meilleurs|meilleure|meilleures|guide d'achat|tuto|tutoriel|comment faire|astuce|astuces|podcast|review|hands-on|best|vs\.?|how to|quiz|en images|photos)\b/i;
 // Sujets pour développeurs : intéressants, mais pas pour le grand public
 const GRAND_PUBLIC = /\b(PDG|CEO|patron|patronne|dirigeant\w*|fondat\w*|founder|président\w*|ministre|minister|gouvernement|rencontre\w*|sommet|summit|visite|meets?|accord|deal|partenariat|rach[eè]t\w*|acquisition|acquires?|lève|levée|raises?|milliards?|billion|investi\w*|interdi\w*|bans?|loi|law|régul\w*|procès|lawsuit|amende|fine[ds]?|condamn\w*|enquête|investigation|emplois?|jobs?|licenci\w*|layoffs?|arnaque\w*|fraude|scam|panne|outage|piratage|hack\w*|cyberattaque|prix|price|gratuit|free|abonnement|smartphone|WhatsApp|TikTok|Instagram|Facebook|YouTube|Starlink|mobile money|élève\w*|école|santé|agricult\w*)\b/i;
@@ -29,7 +32,12 @@ export const OUTILS_GRAND_PUBLIC = /(?<![\p{L}\d])(ChatGPT|Claude|Gemini|Copilot
 // Afrique « vivante » : innovation, jeunes, applis, école, santé… plutôt que des rachats et des financements
 export const AFRIQUE_VIVANTE = /(?<![\p{L}\d])(innov\p{L}*|invent\p{L}*|jeunes?|étudiant\p{L}*|students?|startups?|start-ups?|applis?|applications?|apps?|robot\p{L}*|drones?|satellites?|IA|AI|école\p{L}*|schools?|santé|health|hôpita\p{L}*|agricult\p{L}*|farmers?|solaire|solar|énergie|energy|records?|premi[eè]re?s?|first|lance\p{L}*|launch\p{L}*|gratuit\p{L}*|free|femmes?|women|hackathon|concours|prix|award\p{L}*|smartphones?|internet|connexion|Starlink|mobile money|cinéma|musique|music|gaming|jeux? vidéo|créat\p{L}*|creators?|influenceu\p{L}*|monétis\p{L}*|réseaux sociaux|TikTok|YouTube|WhatsApp|Facebook|Instagram)(?![\p{L}\d])/iu;
 // Les grands assistants d'IA : leurs nouveautés touchent le plus de monde
-const GRANDS_ASSISTANTS = /(?<![\p{L}\d])(ChatGPT|Claude|Gemini|Copilot|Meta AI|Grok|Le Chat|Mistral|Perplexity|Siri|Alexa|Apple Intelligence|Galaxy AI|Sora|Veo|NotebookLM)(?![\p{L}\d])/iu;
+export const GRANDS_ASSISTANTS = /(?<![\p{L}\d])(ChatGPT|Claude|Gemini|Copilot|Meta AI|Grok|Le Chat|Mistral|Perplexity|Siri|Alexa|Apple Intelligence|Galaxy AI|Sora|Veo|NotebookLM)(?![\p{L}\d])/iu;
+// Ce qui touche les gens (statistiques de décembre 2026 : « L'IA qui casse le rêve des enfants ce Noël » a fait 4 fois plus
+// de vues que tout le reste ; les annonces d'entreprise, 3 à 10 vues) : enfants, famille, emploi, argent, arnaques, vie privée, santé, école
+const TOUCHE = /(?<![\p{L}\d])(enfants?|kids?|children|ados?|adolescents?|parents?|familles?|famil\p{L}*|bébés?|Noël|Christmas|élèves?|écoles?|schools?|étudiants?|students?|emplois?|jobs?|métiers?|chômage|salaires?|licenci\p{L}*|layoffs?|remplac\p{L}*|replace[sd]?|ton argent|économies|factures?|arnaques?|escroc\p{L}*|scams?|fraudes?|phishing|espion\p{L}*|surveill\p{L}*|vie privée|privacy|données personnelles|santé|health|médecins?|doctors?|hôpita\p{L}*|dangers?|danger\p{L}*|addiction|dépendance|harcèlement|bullying|deepfakes?|fausses? photos?|fake)(?![\p{L}\d])/iu;
+// Ce qui intéresse un public d'Afrique francophone, d'où que vienne l'info : téléphone, paiement mobile, connexion, applis du quotidien
+const INTERET_AFRIQUE = /(?<![\p{L}\d])(mobile money|Orange Money|M-Pesa|Wave|MTN|Airtel|Moov|paiements? (?:mobiles?|sur mobile)|transferts? d'argent|smartphones? (?:pas cher|abordables?|à petit prix)|Android|WhatsApp|TikTok|Facebook|YouTube|Starlink|internet|connexion|données mobiles|4G|5G|réseau mobile|coupures? d'électricité|solaire|solar|Transsion|Tecno|Infinix|langues? africaines?|wolof|swahili|lingala|yoruba|haoussa|bambara|traduction|translation|visa|diaspora|agricult\p{L}*|farmers?|crypto\p{L}*|bitcoin|cryptomonnaies?)(?![\p{L}\d])/iu;
 const AFFAIRES = /(?<![\p{L}\d])(facility|financement|levée|lève|raises?|secures?|acquiert|acquisition|rachat|rach[eè]te|résultats|chiffre d'affaires|bénéfices?|dividendes?|obligat\p{L}*|bonds?|fusion|merger|actionna\p{L}*|shareholders?|capital|IPO|Bourse|licence|appel d'offres)(?![\p{L}\d])/iu;
 const TECHNIQUE = /\b(API|SDK|developers?|d[ée]veloppeurs?|benchmarks?|framework|open[- ]weights?|fine-tun\w*|inference|VLM|LLMs?|embeddings?|tokens?)\b/i;
 // « Ce que ça change pour toi » : sujets qui touchent directement le spectateur (son téléphone, son argent, son travail, sa sécurité, un outil à essayer)
@@ -104,6 +112,8 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     const raisons = [];
     let note = 0;
     if (ECARTER.test(c.titre) || ECARTER.test(c.resume ?? '')) return {...c, note: -99, raisons: ['bon plan / promo : écarté']};
+    if (PROMO_PRIX.test(c.titre) && BOUTIQUE.test(c.titre)) return {...c, note: -99, raisons: ['prix en boutique : écarté']};
+    if (/(?<![\p{L}\d])(forfaits?|box|offres?)(?![\p{L}\d])/iu.test(c.titre) && /(?<![\p{L}\d])(Free|Sosh|SFR|Bouygues|B&You|RED by SFR|Orange France|Proximus|Swisscom)(?![\p{L}\d])/u.test(c.titre)) return {...c, note: -99, raisons: ['offre d’opérateur européen : écarté']};
     if (dejaTraite(c)) return {...c, note: -60, raisons: ['déjà traité dans une édition précédente']};
     if (repetes.has(c.id)) return {...c, note: -60, raisons: [repetes.get(c.id)]};
     if (motsSemaine.some((m) => memeProduit(c.mots, m))) return {...c, note: -55, raisons: ['même produit déjà traité cette semaine']};
@@ -126,6 +136,12 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }
+    const texte = `${c.titre} ${c.resume ?? ''}`.slice(0, 400);
+    const touche = TOUCHE.test(c.titre);
+    if (touche) { note += 2.5; raisons.push('touche les gens (enfants, argent, emploi, arnaques…)'); }
+    if (INTERET_AFRIQUE.test(texte)) { note += 2; raisons.push('intéresse un public africain'); }
+    // simple annonce d'entreprise (rien à essayer, rien qui touche le spectateur) : moins prioritaire
+    if (GRANDS_NOMS.test(c.titre) && !touche && !c.nouveaute && !POUR_TOI.test(c.titre) && !DIVERTISSANT.test(c.titre)) { note -= 2; raisons.push('annonce d’entreprise'); }
     if (c.langue === 'fr') { note += 1; raisons.push('en français'); }
     if (c.date) {
       const heures = (maintenant - new Date(c.date).getTime()) / 3.6e6;

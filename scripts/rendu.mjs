@@ -39,10 +39,10 @@ const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) + ({
 
 // « L'info choc » : pas de voix, une musique rythmée créée par le code (aucun droit d'auteur)
 const CHOC = script.edition === 'choc';
-// Un jour sur deux, l'info choc est une IMAGE fixe (Facebook, Instagram, TikTok) au lieu d'une vidéo animée
+// L'info choc est toujours une vidéo (une des plus vues sur YouTube) ; image fixe seulement si on la demande (« format »: "image" ou --format image)
 // (« format » dans le script, ou --format image|video, pour forcer)
 const formatImpose = args.includes('--format') ? args[args.indexOf('--format') + 1] : script.format;
-const IMAGE = CHOC && (formatImpose ? formatImpose === 'image' : Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) % 2 === 1);
+const IMAGE = CHOC && formatImpose === 'image';
 let musiqueChoc = null;
 if (CHOC && !IMAGE) {
   genererMusique('pulse', 12.2, `${script.date}-choc`, path.join(racine, 'public', 'musique', `${cle}.wav`));
