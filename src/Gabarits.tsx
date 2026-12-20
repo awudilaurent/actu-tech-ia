@@ -3,7 +3,8 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame, random} from 'remotion';
 import {BadgeAfrique, ZONE} from './Habillage';
-import {C, CORPS, progres, ressort, TITRE} from './theme';
+import {C, CORPS, progres, ressort, STYLE, TITRE} from './theme';
+import {finDuTexte, HORS, lisser, Main, MAIN, MONO} from './Styles';
 import {decoupe} from './timing';
 import {Personnage, Pose, ProfilPersonnage} from './Illustrations';
 import {Dessin, choisirDessin, etapesDepuisVoix, FilNarratif} from './FilNarratif';
@@ -77,10 +78,60 @@ export const TitreInfo: React.FC<Props<'titreInfo'>> = ({scene, couleur, duree, 
         </div>
         <div style={{flex: 1, height: 6, borderRadius: 3, background: couleur, transform: `scaleX(${trait})`, transformOrigin: 'left', opacity: 0.6}} />
       </div>
-      <MotsAnimes texte={scene.titre} depart={4} pas={2} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.1, color: C.texte, marginBottom: 18}} />
-      <Narration style={narration} etapes={etapes} couleur={couleur} duree={duree} piste={piste} titre={scene.titre} />
+      <TitreHabille titre={scene.titre} taille={taille} couleur={couleur} />
+      <Narration style={narration} etapes={etapes} couleur={couleur} duree={duree} piste={piste} titre={scene.titre} apres={STYLE.nom === 'tableau' ? finEcriture(scene.titre) + 4 : 0} />
     </div>
   );
+};
+
+// Titre d'info selon l'habillage : écrit à la main, tapé à l'ordinateur, en bandeau télé…
+const finEcriture = (titre: string) => 4 + Math.round(titre.length * 0.8);
+const TitreHabille: React.FC<{titre: string; taille: number; couleur: string}> = ({titre, taille, couleur}) => {
+  const frame = useCurrentFrame();
+  const h = STYLE.nom;
+  if (h === 'tableau' || h === 'carnet') {
+    // écrit lettre par lettre au feutre ; au tableau, la main tient le feutre au bout du texte
+    const t2 = Math.round(taille * 1.35);
+    const n = Math.round(interpolate(frame, [4, finEcriture(titre)], [0, titre.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const cible = (f: number) => {
+      if (f < 0 || f > finEcriture(titre) + 2) return {x: HORS.x - 80, y: HORS.y - 300};
+      const k = Math.round(interpolate(f, [4, finEcriture(titre)], [0, titre.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+      return finDuTexte(titre, k, t2, 920, 1.05, 0.4);
+    };
+    const pointe = lisser(cible, frame, 4);
+    const souligne = progres(frame, finEcriture(titre), finEcriture(titre) + 10);
+    return (
+      <div style={{position: 'relative', marginBottom: 14}}>
+        <div style={{fontFamily: MAIN, fontWeight: 700, fontSize: t2, lineHeight: 1.05, color: C.texte}}>{titre.slice(0, n)}</div>
+        <svg width={920} height={30} style={{display: 'block'}}>
+          <path d="M4 16 C 200 6, 500 26, 900 10" fill="none" stroke={couleur} strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - souligne} />
+        </svg>
+        {h === 'tableau' && frame <= finEcriture(titre) + 8 ? <Main x={pointe.x} y={pointe.y} /> : null}
+      </div>
+    );
+  }
+  if (h === 'ecran') {
+    const n = Math.round(interpolate(frame, [4, 4 + titre.length * 0.7], [0, titre.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    return (
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: Math.round(taille * 0.92), lineHeight: 1.2, color: C.texte, marginBottom: 18, textShadow: `0 0 18px ${couleur}88`}}>
+        <span style={{color: couleur}}>$ </span>{titre.slice(0, n)}<span style={{color: couleur, opacity: Math.floor(frame / 8) % 2}}>█</span>
+      </div>
+    );
+  }
+  if (h === 'jt') {
+    const e = ressort(frame, 2, 120);
+    return (
+      <div style={{display: 'flex', marginBottom: 22, transform: `translateX(${(1 - e) * -700}px)`}}>
+        <div style={{width: 18, background: couleur}} />
+        <div style={{background: '#fff', padding: '18px 26px', fontFamily: TITRE, fontWeight: 800, fontSize: Math.round(taille * 0.9), lineHeight: 1.12, color: C.nuit}}>{titre}</div>
+      </div>
+    );
+  }
+  if (h === 'magazine') {
+    return <MotsAnimes texte={titre} depart={4} pas={2} style={{fontFamily: TITRE, fontWeight: 900, fontSize: Math.round(taille * 1.2), lineHeight: 1.02, letterSpacing: -1,
+      color: C.texte, marginBottom: 18}} />;
+  }
+  return <MotsAnimes texte={titre} depart={4} pas={2} style={{fontFamily: TITRE, fontWeight: 700, fontSize: taille, lineHeight: 1.1, color: C.texte, marginBottom: 18}} />;
 };
 
 // 2. NOM D'ENTREPRISE EN TYPOGRAPHIE (pas de logo)
@@ -136,7 +187,8 @@ export const Chiffre: React.FC<Props<'chiffre'>> = ({scene, couleur, graine = 'x
           <span style={{fontFamily: TITRE, fontWeight: 700, fontSize: 230, lineHeight: 1, color: C.texte}}>
             {scene.prefixe ?? ''}{nombre}
           </span>
-          {scene.suffixe ? <span style={{fontFamily: CORPS, fontWeight: 800, fontSize: 64, color: couleur, marginTop: 10}}>{scene.suffixe}</span> : null}
+          {scene.suffixe ? <span style={{fontFamily: CORPS, fontWeight: 800, fontSize: scene.suffixe.length > 14 ? 40 : scene.suffixe.length > 8 ? 48 : 64, color: couleur, marginTop: 10,
+            maxWidth: 440, textAlign: 'center', lineHeight: 1.1}}>{scene.suffixe}</span> : null}
         </div>
       </div>
       {scene.legende ? <MotsAnimes texte={scene.legende} depart={30} style={{marginTop: 40, fontFamily: CORPS, fontWeight: 600, fontSize: 56,

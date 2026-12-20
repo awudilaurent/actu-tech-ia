@@ -1,8 +1,9 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {C, CORPS, progres, ressort, TITRE} from './theme';
+import {C, CORPS, progres, ressort, STYLE, TITRE} from './theme';
 import {decoupe, FPS, MARGE_VOIX, Piste} from './timing';
 import type {Source} from './types';
+import {estClair} from './Styles';
 
 // Zones de l'écran (1080 × 1920). Le bas (> 1560) reste libre : YouTube y affiche titre et boutons.
 export const ZONE = {haut: 300, bas: 1150, sousTitres: 1190, source: 1440};
@@ -42,7 +43,7 @@ export const BandeauSource: React.FC<{source: Source; couleur: string}> = ({sour
   return (
     <div style={{position: 'absolute', top: ZONE.source, left: 0, right: 0, display: 'flex', justifyContent: 'center',
       opacity: e, transform: `translateY(${(1 - e) * 20}px)`}}>
-      <div style={{fontFamily: CORPS, fontSize: 32, color: C.texte, background: 'rgba(7,11,26,0.72)', border: `2px solid ${couleur}66`,
+      <div style={{fontFamily: CORPS, fontSize: 32, color: C.texte, background: estClair() ? 'rgba(255,255,255,0.88)' : 'rgba(7,11,26,0.72)', border: `2px solid ${couleur}66`,
         padding: '12px 28px', borderRadius: 14, display: 'flex', gap: 14, alignItems: 'center'}}>
         <span style={{fontWeight: 800, color: couleur, letterSpacing: 2}}>SOURCE</span>
         <span style={{fontWeight: 600}}>{source.nom}</span>
@@ -82,8 +83,16 @@ export const Tampon: React.FC<{statut: string}> = ({statut}) => (
 
 // ---------- Sous-titres : les mots s'allument au rythme de la voix ----------
 const MAX_MOTS = 7;
+// Styles de sous-titres qui changent d'une vidéo à l'autre :
+//   surligne : le mot dit est surligné dans une pastille de couleur (style d'origine) ;
+//   karaoke  : les mots se colorent au fur et à mesure, comme au karaoké ;
+//   mot      : un seul gros mot à la fois au centre, qui saute (style TikTok) ;
+//   bandeau  : bande blanche, texte foncé, le mot dit en gras de couleur ;
+//   souligne : le mot dit est souligné d'un trait épais qui glisse ;
+//   machine  : les mots s'écrivent un à un, sans retour, avec un curseur.
+export const SOUS_TITRES = ['surligne', 'karaoke', 'mot', 'bandeau', 'souligne', 'machine'] as const;
 
-export const SousTitres: React.FC<{piste: Piste; couleur: string}> = ({piste, couleur}) => {
+export const SousTitres: React.FC<{piste: Piste; couleur: string; haut?: number}> = ({piste, couleur, haut = ZONE.sousTitres}) => {
   const frame = useCurrentFrame();
   const t = (frame - MARGE_VOIX) / FPS;
   const segs = piste.segments ?? [];
@@ -107,9 +116,82 @@ export const SousTitres: React.FC<{piste: Piste; couleur: string}> = ({piste, co
   const debut = Math.floor(courant / taille) * taille;
   const visibles = mots.slice(debut, debut + taille);
   const apparition = interpolate(t, [departs[debut] - 0.15, departs[debut]], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const st = STYLE.st;
+  if (STYLE.nom === 'nuit' && st !== 'surligne') {
+    const base: React.CSSProperties = {fontFamily: CORPS, fontWeight: 800, fontSize: 58, lineHeight: 1.25, textAlign: 'center', color: C.texte};
+    const cadre = (enfant: React.ReactNode, style: React.CSSProperties = {}) => (
+      <div style={{position: 'absolute', top: haut, left: 70, right: 70, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: apparition}}>
+        <div style={{...base, maxWidth: '100%', ...style}}>{enfant}</div>
+      </div>
+    );
+    if (st === 'mot') {
+      // un seul mot, gros, qui saute à chaque mot dit
+      const d = departs[courant] * FPS + MARGE_VOIX;
+      const e = ressort(frame, d, 300);
+      return cadre(<span style={{display: 'inline-block', transform: `scale(${0.7 + 0.3 * e}) rotate(${(courant % 2 ? 1 : -1) * 3 * (1 - e)}deg)`,
+        color: courant % 3 === 2 ? couleur : C.texte, textTransform: 'uppercase', WebkitTextStroke: '3px rgba(0,0,0,0.75)', paintOrder: 'stroke'}}>{mots[courant]}</span>,
+        {fontSize: 110, fontWeight: 900, letterSpacing: 1, textShadow: '0 8px 24px rgba(0,0,0,0.6)'});
+    }
+    if (st === 'machine') {
+      const dits = visibles.filter((_, j) => departs[debut + j] <= t);
+      return cadre(<>{dits.join(' ')}<span style={{color: couleur, opacity: Math.floor(frame / 8) % 2}}>▌</span></>,
+        {fontFamily: '"JetBrains Mono", Consolas, monospace', fontWeight: 700, fontSize: 50, textAlign: 'left', background: 'rgba(0,0,0,0.55)', padding: '16px 26px', borderRadius: 12});
+    }
+    return cadre(visibles.map((m, j) => {
+      const i = debut + j;
+      const dit = departs[i] <= t;
+      const actif = i === courant;
+      if (st === 'karaoke') {
+        // le mot se remplit de couleur de gauche à droite pendant qu'il est dit
+        const fin = i + 1 < departs.length ? departs[i + 1] : s.fin;
+        const p = Math.max(0, Math.min(1, (t - departs[i]) / Math.max(0.05, fin - departs[i])));
+        return <span key={i} style={{display: 'inline-block', marginRight: '0.22em', backgroundImage: `linear-gradient(90deg, ${couleur} ${p * 100}%, ${C.texte} ${p * 100}%)`,
+          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.7))'}}>{m}</span>;
+      }
+      if (st === 'bandeau') {
+        return <span key={i} style={{display: 'inline-block', marginRight: '0.22em', color: actif ? couleur : '#0B1220', opacity: dit ? 1 : 0.35}}>{m}</span>;
+      }
+      // souligne
+      return <span key={i} style={{display: 'inline-block', marginRight: '0.22em', opacity: dit ? 1 : 0.4, borderBottom: `8px solid ${actif ? couleur : 'transparent'}`,
+        textShadow: '0 4px 18px rgba(0,0,0,0.7)', paddingBottom: 2}}>{m}</span>;
+    }), st === 'bandeau' ? {background: '#fff', padding: '18px 34px', borderRadius: 16, boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontSize: 52} : {});
+  }
+  const h = STYLE.nom;
+  if (h !== 'nuit') {
+    // sous-titres propres à chaque habillage
+    const boite: React.CSSProperties = h === 'jt' ? {background: '#fff', padding: '18px 30px', borderLeft: `16px solid ${couleur}`, boxShadow: '0 10px 30px rgba(0,0,0,0.4)'}
+      : h === 'ecran' ? {background: 'rgba(0,0,0,0.6)', padding: '14px 24px', border: `2px solid ${couleur}66`}
+      : h === 'cartes' ? {background: '#F3F4F6', padding: '18px 28px', borderRadius: 28} : {};
+    const police = h === 'ecran' ? CORPS : h === 'carnet' || h === 'tableau' ? '"Caveat", cursive' : h === 'magazine' ? TITRE : CORPS;
+    const taille = h === 'carnet' || h === 'tableau' ? 74 : h === 'ecran' ? 48 : h === 'magazine' ? 62 : 56;
+    const texte = h === 'jt' ? '#06123A' : C.texte;
+    return (
+      <div style={{position: 'absolute', top: haut, left: 70, right: 70, height: 220, display: 'flex', alignItems: 'center',
+        justifyContent: h === 'jt' || h === 'ecran' ? 'flex-start' : 'center', opacity: apparition}}>
+        <div style={{...boite, fontFamily: police, fontWeight: h === 'magazine' ? 900 : 800, fontSize: taille, lineHeight: 1.2, textAlign: h === 'jt' || h === 'ecran' ? 'left' : 'center', color: texte}}>
+          {h === 'ecran' ? <span style={{color: couleur}}>{'> '}</span> : null}
+          {visibles.map((m, j) => {
+            const i = debut + j;
+            const dit = departs[i] <= t;
+            const actif = i === courant;
+            const fond = !actif ? 'transparent' : h === 'carnet' ? 'rgba(250,204,21,0.75)' : h === 'magazine' ? `linear-gradient(transparent 60%, ${couleur}88 60%)`
+              : h === 'tableau' ? 'transparent' : h === 'ecran' ? couleur : couleur;
+            const coul = actif ? (h === 'jt' || h === 'cartes' || h === 'ecran' ? (h === 'ecran' ? '#000' : '#fff') : h === 'tableau' ? couleur : texte) : texte;
+            return (
+              <span key={i} style={{color: coul, background: fond, borderRadius: h === 'carnet' ? 6 : h === 'ecran' ? 0 : 10, padding: actif && h !== 'tableau' ? '0 8px' : 0,
+                opacity: dit ? 1 : 0.3, marginRight: '0.22em', display: 'inline-block', textDecoration: actif && h === 'tableau' ? `underline ${couleur} 5px` : undefined}}>
+                {m}
+              </span>
+            );
+          })}
+          {h === 'ecran' ? <span style={{color: couleur, opacity: Math.floor(frame / 8) % 2}}>█</span> : null}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div style={{position: 'absolute', top: ZONE.sousTitres, left: 80, right: 80, height: 220, display: 'flex', alignItems: 'center',
+    <div style={{position: 'absolute', top: haut, left: 80, right: 80, height: 220, display: 'flex', alignItems: 'center',
       justifyContent: 'center', opacity: apparition}}>
       <div style={{fontFamily: CORPS, fontWeight: 800, fontSize: 58, lineHeight: 1.25, textAlign: 'center', color: C.texte,
         textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>
