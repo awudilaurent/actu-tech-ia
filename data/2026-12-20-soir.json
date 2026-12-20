@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-20",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-20T16:21:39.326Z",
+    "sujets": [
+      "2026-12-20-soir-048",
+      "2026-12-20-soir-054",
+      "2026-12-20-soir-059"
+    ],
+    "titres": [
+      "GTA VI est interdit en Iran pour ses scènes de nudité et de drogue, dix jours après l'Irak",
+      "Pour un bon robot-pâtissier à prix abordable, privilégiez...",
+      "The Next Wave: African tech ran out of excuses in 2026"
+    ]
+  },
+  "titreYoutube": "GTA VI interdit pour nudité en Iran | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "GTA VI",
+        "interdit",
+        "officiellement",
+        "en Iran"
+      ],
+      "surligne": 2,
+      "voix": "GTA VI interdit officiellement en Iran. Trois infos, bien expliquées : c’est le Flash."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "GTA VI interdit pour nudité en Iran",
+      "voix": "D’abord : La Fondation iranienne pour les jeux informatiques, l'organisme qui classe les jeux vidéo dans le pays, a officiellement interdit la vente et la publication de GTA VI. Selon Clubic, les autorités reprochent au jeu ses scènes de nudité, de drogue et de crime. Cette décision complique l'accès au titre pour les joueurs iraniens, déjà confrontés à des sanctions internationales.",
+      "etapes": [
+        {
+          "icone": "device-gamepad-2",
+          "texte": "GTA VI interdit"
+        },
+        {
+          "icone": "ban",
+          "texte": "Contenu jugé inapproprié"
+        },
+        {
+          "icone": "map-pin",
+          "texte": "Accès difficile en Iran"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte de base mentionne 'nudité et de violence', mais l'article parle de nudité, de drogues et de crimes, pas spécifiquement de violence."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Clubic",
+        "date": "20/12",
+        "url": "https://www.clubic.com/actualite-645244-iran-interdit-gta-vi-nudite-drogue-dix-jours-apres-irak.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Ce robot pâtissier compact est le meilleur",
+      "voix": "Ensuite : Le site Les Numériques, un laboratoire qui teste des produits technologiques, désigne le robot pâtissier Kenwood Go comme le meilleur modèle abordable parmi vingt-deux appareils passés au crible. Ce robot de la marque Kenwood se distingue par son format compact, conçu pour être facilement transporté ou rangé dans une cuisine, sans sacrifier ses performances pour préparer tes pâtisseries.",
+      "etapes": [
+        {
+          "icone": "microscope",
+          "texte": "Test en laboratoire"
+        },
+        {
+          "icone": "robot",
+          "texte": "Robot pâtissier sélectionné"
+        },
+        {
+          "icone": "home",
+          "texte": "Format compact pratique"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "20/12",
+        "url": "https://www.lesnumeriques.com/robot-patissier/pour-un-bon-robot-patissier-a-prix-abordable-privilegiez-n269863.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tech africaine : fini les promesses en 2026",
+      "voix": "En Afrique : Selon TechCabal, le secteur technologique en Afrique a délaissé les grandes promesses pour se concentrer sur la réalité économique concrète tout au long de l'année 2026. Tu dois savoir que cette période a marqué un tournant vers des modèles d'affaires plus solides, avec des changements notables dans le paiement mobile et le développement des infrastructures.",
+      "etapes": [
+        {
+          "icone": "chart-line",
+          "texte": "Priorité à la réalité"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Paiements mobiles évoluent"
+        },
+        {
+          "icone": "building",
+          "texte": "Modèles d'affaires solides"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechCabal",
+        "date": "20/12",
+        "url": "https://techcabal.com/2026/12/20/african-tech-ran-out-of-excuses-2026/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Une info oubliée ?",
+      "voix": "On en a oublié une ? Partage-la en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
