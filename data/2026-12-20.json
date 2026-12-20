@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-20",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-20T05:21:06.094Z",
+    "sujets": [
+      "2026-12-20-093"
+    ],
+    "titres": [
+      "L'« apocalypse des hackers » de l'IA est en marche — découvrez comment vous y préparer"
+    ]
+  },
+  "titreYoutube": "Ton quotidien menacé par des cyberattaques liées à l'IA | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Ton quotidien",
+        "est-il menacé",
+        "par l'IA ?"
+      ],
+      "surligne": 2,
+      "voix": "Ton quotidien est-il menacé par l'IA ? Ça te concerne : on t’explique."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ton quotidien menacé par des cyberattaques liées à l'IA",
+      "voix": "Ce qui se passe : Selon BBC Afrique, des experts en cybersécurité alertent sur une hausse des attaques informatiques facilitées par l'intelligence artificielle, capable d'exploiter les failles numériques à une vitesse sans précédent.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA aide les pirates"
+        },
+        {
+          "icone": "bug",
+          "texte": "Les systèmes sont vulnérables"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Risque de pannes majeures"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "BBC Afrique",
+        "date": "19/12",
+        "url": "https://www.bbc.com/afrique/articles/cry49e40y019o?at_medium=RSS&at_campaign=rss"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 8.5,
+      "suffixe": "millions d'ordinateurs paralysés",
+      "voix": "Cette technologie permet à des pirates moins expérimentés de paralyser des services essentiels, comme les systèmes de paiement ou les réseaux de distribution, rendant notre vie numérique plus vulnérable.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "BBC Afrique",
+        "date": "19/12",
+        "url": "https://www.bbc.com/afrique/articles/cry49e40y019o?at_medium=RSS&at_campaign=rss"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Attaques facilitées par l'IA",
+        "Services essentiels menacés",
+        "Risque de pannes fréquentes"
+      ],
+      "voix": "Et pour toi ? Tes services quotidiens, comme les paiements en magasin ou l'accès à tes comptes, pourraient être temporairement bloqués par des pannes numériques majeures. Mon conseil : prépare-toi à d'éventuelles coupures en gardant un peu d'argent liquide sur toi et en restant vigilant face aux pannes de services.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "BBC Afrique",
+        "date": "19/12",
+        "url": "https://www.bbc.com/afrique/articles/cry49e40y019o?at_medium=RSS&at_campaign=rss"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "As-tu déjà subi une panne de service numérique ?",
+      "voix": "As-tu déjà subi une panne de service numérique ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
