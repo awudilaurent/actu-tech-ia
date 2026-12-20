@@ -68,7 +68,8 @@ Titre de l'article : ${x.it.titre}${x.refuses?.length ? `\nTitres REFUSÉS (trom
       temperature: 0.9,
       messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: `${infos.map(fiche).join('\n\n')}
 
-Pour CHAQUE info, écris 8 titres vraiment différents (pas huit fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
+Pour CHAQUE info, écris 8 titres vraiment différents (pas huit fois la même phrase retournée) : conséquence pour le spectateur, détail surprenant, chiffre s'il y en a un, question, tension, contraste.
+Si l'info parle d'une appli ou d'un produit connu (ChatGPT, WhatsApp, iPhone, Gmail, TikTok…), mets son nom dans les premiers mots du titre : les gens le tapent dans la recherche YouTube.${choc ? '\nIci le titre est affiché seul, en très grand : 6 à 11 mots, 75 caractères au plus, et il dit clairement QUI fait QUOI.' : ''}
 Réponds en JSON : {"infos": [{"numero": 1, "titres": ["…", "…"]}]}`}]});
     const choix = infos.map((x, k) => {
       const proposes = (p.infos ?? []).find((i) => Number(i.numero) === k + 1)?.titres ?? [];

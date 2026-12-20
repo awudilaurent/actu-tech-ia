@@ -11,6 +11,7 @@ import {execSync} from 'node:child_process';
 import path from 'node:path';
 import {chercherSourcePrimaire, lireArticle} from './source-primaire.mjs';
 import {accrocherTitres} from './titres.mjs';
+import {GRANDS_ASSISTANTS, OUTILS_GRAND_PUBLIC} from './selection.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -723,7 +724,15 @@ if (multiRetouche) {
   }
   if (FINS) {
     const [titreFin, voixFin] = tourne(FINS);
-    scenes.push({gabarit: 'fin', titre: titreFin, voix: voixFin});
+    // toujours un appel à s'abonner (99 % des spectateurs sont nouveaux)
+    scenes.push({gabarit: 'fin', titre: titreFin, voix: /abonne/i.test(voixFin) ? voixFin : `${voixFin} Et abonne-toi pour ne rien rater.`});
+  }
+  // Recherche YouTube (21 % des vues) : le nom de l'appli ou du produit en tête du titre, s'il n'y est pas déjà
+  {
+    const source = `${infos[0]?.it?.titre ?? ''} ${titreYoutube ?? ''}`;
+    const sensible = (re) => new RegExp(re.source, 'u'); // majuscules respectées : « Le Chat » (Mistral), pas « le chat »
+    const nom = source.match(sensible(GRANDS_ASSISTANTS))?.[0] ?? source.match(sensible(OUTILS_GRAND_PUBLIC))?.[0];
+    if (nom && titreYoutube && !titreYoutube.toLowerCase().includes(nom.toLowerCase()) && titreYoutube.length + nom.length + 3 <= 100) titreYoutube = `${nom} : ${titreYoutube}`;
   }
   script = {
     date, edition: EDITION, statut: 'a_valider',
