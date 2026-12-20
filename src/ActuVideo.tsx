@@ -111,7 +111,12 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
   const sceneCourante = Math.max(0, t.debuts.filter((d) => d <= frame).length - 1);
   const courante = scenes[sceneCourante];
 
-  const format = (FORMATS as readonly string[]).includes(props.format ?? '') ? (props.format as Format) : 'actuel';
+  // Rotation : chaque édition (matin, midi, soir) prend le format suivant parmi les 7 ;
+  // d'un tour à l'autre, un même format alterne sans main / avec la main qui écrit. « format » ou « main » dans le script imposent.
+  const edi = ({matin: 0, midi: 1, soir: 2} as Record<string, number>)[props.edition ?? 'matin'] ?? 0;
+  const tour = (Math.floor(new Date(`${props.date}T12:00:00Z`).getTime() / 86400000) || 0) * 3 + edi;
+  const format = (FORMATS as readonly string[]).includes(props.format ?? '') ? (props.format as Format) : FORMATS[((tour % FORMATS.length) + FORMATS.length) % FORMATS.length];
+  const avecMain = props.main ?? Math.floor(tour / FORMATS.length) % 2 === 1;
   // style des sous-titres : imposé, sinon il tourne avec les nouveaux formats (le format actuel garde le sien)
   STYLE.st = (SOUS_TITRES as readonly string[]).includes(props.sousTitres ?? '') ? props.sousTitres! : format === 'actuel' ? 'surligne' : SOUS_TITRES[((numJour * 5) % SOUS_TITRES.length + SOUS_TITRES.length) % SOUS_TITRES.length];
   if (format !== 'actuel') {
@@ -119,7 +124,7 @@ export const ActuVideo: React.FC<ActuProps> = (props) => {
     return (
       <AbsoluteFill style={{backgroundColor: '#000'}}>
         <FormatVideo format={format} c={{scenes, debuts: t.debuts, durees: t.durees, pistes: t.pistes, total: t.total, couleurs, nom: props.nom, compte: props.compte,
-          date: props.date, dateLongue, edition: props.edition, sources, profil, main: !!props.main}} />
+          date: props.date, dateLongue, edition: props.edition, sources, profil, main: avecMain}} />
         {props.musique ? <Audio src={staticFile(props.musique)} volume={(f) =>
           interpolate(f, [0, 20, t.total - 40, t.total], [0, 0.06, 0.06, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} loop /> : null}
         {scenes.map((s, i) => (props.voix?.[i] ? (
