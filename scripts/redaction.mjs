@@ -175,8 +175,10 @@ const SCHEMA = {
 if (ZOOM) {
   Object.assign(SCHEMA.properties, {pourquoi: {type: 'string'}, pour_toi: {type: 'string'}, points: {type: 'array', items: {type: 'string'}}});
   SCHEMA.required.push('pourquoi', 'pour_toi', 'points');
-  if (POUR_TOI) { Object.assign(SCHEMA.properties, {conseil: {type: 'string'}, question_fin: {type: 'string'}}); SCHEMA.required.push('conseil', 'question_fin'); }
+  if (POUR_TOI) { Object.assign(SCHEMA.properties, {conseil: {type: 'string'}}); SCHEMA.required.push('conseil'); }
 }
+// toutes les vidéos avec voix finissent par une question propre au sujet (pas « tu en penses quoi ? »)
+if (!CHOC) { SCHEMA.properties.question_fin = {type: 'string'}; SCHEMA.required.push('question_fin'); }
 if (CHOC) {
   Object.assign(SCHEMA.properties, {phrase_choc: {type: 'string'}, mot_cle: {type: 'string'}, contexte: {type: 'string'}});
   SCHEMA.required.push('phrase_choc', 'mot_cle', 'contexte');
@@ -248,7 +250,9 @@ Format « Ce que ça change pour toi » : raconte l'info depuis la vie du specta
 - "titre_ecran" et "accroche" lui parlent directement avec « tu » ou « ton » et disent ce qui le concerne (ex. « Ton WhatsApp peut être espionné », « Cette IA gratuite écrit ton CV ») ; reste exact, sans exagérer ;
 - "pour_toi" est OBLIGATOIRE ici : ce que ça change concrètement pour lui, 10 à 24 mots, au conditionnel si l'article ne l'affirme pas ;
 - "conseil" : UNE chose simple qu'il peut faire dès aujourd'hui (essayer l'outil, vérifier un réglage, se méfier d'un message…), 8 à 22 mots, à l'impératif avec « tu ». Conseil de bon sens uniquement : aucun fait, chiffre ou fonction qui n'est pas dans l'article.
-- "question_fin" : la question posée au spectateur à la fin, 5 à 12 mots, avec « tu », réaliste et adaptée au sujet, à laquelle il peut répondre facilement en commentaire (ex. pour une arnaque : « Tu as déjà reçu ce genre de message ? » ; pour un outil : « Tu vas l'essayer ? » ; pour l'emploi : « Ton métier est-il concerné ? »).` : ''}${ZOOM_IA ? `
+` : ''}${CHOC ? '' : `
+- "question_fin" : la question posée au spectateur à la fin de la vidéo, 5 à 14 mots, avec « tu ». Elle porte sur LE problème précis que pose cette info (un risque, un choix, un dilemme, un usage) et le spectateur y répond avec son expérience ou son avis, en une phrase. Jamais une question générale (« tu en penses quoi ? », « bonne ou mauvaise nouvelle ? »).
+  Exemples : pour des pubs de jouets faites par IA : « Tu saurais reconnaître une pub créée par l'IA ? » ; pour une arnaque WhatsApp : « Tu as déjà reçu ce genre de message ? » ; pour une IA qui remplace des emplois : « Ton métier pourrait-il être fait par une IA ? » ; pour une appli payante : « Tu paierais pour cette fonction ? ».`}${ZOOM_IA ? `
 Format « L'IA utile pour toi » : présente cette fonction ou cet outil d'IA de façon terre à terre, comme à quelqu'un qui n'a jamais utilisé l'IA.
 - "phrase1" : ce que c'est et ce que ça fait, avec un exemple concret de la vie de tous les jours (écrire un message, préparer un exposé, comprendre une facture, traduire…) ;
 - "phrase2" : comment on s'en sert ou comment l'essayer, seulement d'après l'article (appli, gratuit ou payant, disponible ou pas encore) ;
@@ -640,6 +644,13 @@ const scenesInfo = ({it, r}, k) => {
   }
   return [{gabarit: 'titreInfo', titre: r.titre_ecran, voix: [intro, point(r.phrase2)].filter(Boolean).join(' '), ...extras(r), ...c}];
 };
+// question de fin écrite pour le sujet (null si absente, trop courte ou trop générale)
+const questionFin = (r) => {
+  const q = nettoyer(r?.question_fin ?? '').replace(/\s*\?*$/, ' ?');
+  if (!q || mots(q) < 4 || mots(q) > 16) return null;
+  if (/en penses quoi|ton avis|bonne ou (une )?mauvaise|tu le savais|t'en penses/i.test(q)) return null;
+  return q;
+};
 const titreMulti = (r0) => (FLASH ? titreYt(r0.titre_ecran, ' | Le Flash') : titreYt(r0.titre_ecran, ' | Tech en 60'));
 
 let script;
@@ -690,9 +701,7 @@ if (multiRetouche) {
       ['Le prochain Zoom ?', 'Sur quelle info tu veux qu’on zoome la prochaine fois ? Propose-la en commentaire.'],
       ['Tu étais au courant ?', 'Tu étais déjà au courant ? Dis-le en commentaire, et rendez-vous au prochain Zoom.'],
     ];
-    // la question de fin est écrite pour le sujet (une arnaque ne s'« essaie » pas) ; sinon question générale
-    const q = POUR_TOI && nettoyer(r.question_fin ?? '').replace(/\s*\?*$/, ' ?');
-    if (POUR_TOI && q && mots(q) >= 4 && mots(q) <= 14) FINS = [[q, `${q} Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.`]];
+    if (questionFin(r)) FINS = [[questionFin(r), `${questionFin(r)} Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.`]];
     else if (POUR_TOI) FINS = [      ['Ça te concerne ?', 'Ça te concerne ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider.'],
       ['Tu savais ?', 'Tu le savais déjà ? Réponds en commentaire, et abonne-toi : chaque jour, une info qui te concerne.'],
     ];
@@ -720,6 +729,8 @@ if (multiRetouche) {
       ['Ton coup de cœur du jour ?', 'Quel est ton coup de cœur parmi ces trois infos ? Dis-le en commentaire, et abonne-toi.'],
       ['Ça change quoi pour toi ?', 'Qu’est-ce que ça change pour toi, au quotidien ? Raconte-le en commentaire, et abonne-toi pour la suite.'],
     ];
+    // question propre au sujet de la 1re info (la plus importante), sinon une question générale qui tourne
+    if (questionFin(premier)) FINS = [[questionFin(premier), `${questionFin(premier)} Réponds en commentaire, et abonne-toi${FLASH ? ' pour le prochain Flash' : ' pour ne rien rater'}.`]];
     titreYoutube = titreMulti(premier);
   }
   if (FINS) {
