@@ -1,0 +1,43 @@
+name: Essai vidéos paysage (temporaire, rien n'est publié)
+on:
+  push:
+    branches: [videos-paysage]
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [explique, protege, dossier, semaine, tuto]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Texte
+        id: texte
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: echo "id=$(node scripts/ecrire-long.mjs ${{ matrix.format }})" >> "$GITHUB_OUTPUT"
+      - name: Fabrication
+        run: node scripts/long.mjs "${{ steps.texte.outputs.id }}"
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: essai-${{ matrix.format }}
+          path: |
+            out/long-*.mp4
+            out/long-*.json
+            data/longs/*.json
+          retention-days: 3
