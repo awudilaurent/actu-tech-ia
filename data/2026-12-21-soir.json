@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-21",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-flash-lite-latest",
+    "verificateur": "gemini-flash-lite-latest",
+    "genere": "2026-12-21T16:23:38.080Z",
+    "sujets": [
+      "2026-12-21-soir-212",
+      "2026-12-21-soir-075",
+      "2026-12-21-soir-278"
+    ],
+    "titres": [
+      "« Hey ChatGPT » sur Samsung Galaxy : OpenAI s’attaquerait frontalement à Gemini au cœur d’Android",
+      "Rachat de SFR : Orange, Free et Bouygues Telecom s’accordent sur un montant de 20,35 milliards d’euros",
+      "Gabon IA 2030 : le pays présente sa stratégie nationale d’intelligence artificielle et prépare une loi-cadre pour réguler l’IA"
+    ]
+  },
+  "titreYoutube": "ChatGPT va piloter ton Samsung à la voix | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Dis Hey",
+        "ChatGPT pour",
+        "contrôler ton",
+        "téléphone"
+      ],
+      "surligne": 2,
+      "voix": "Dis Hey ChatGPT pour contrôler ton téléphone. C’est le Flash : trois infos expliquées simplement."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "ChatGPT va piloter ton Samsung à la voix",
+      "voix": "D’abord : Selon Frandroid IA, OpenAI, le créateur de l'assistant intelligent ChatGPT, préparerait un mot d'activation vocal « Hey ChatGPT » spécialement pour les smartphones Samsung Galaxy. Cette nouveauté permettrait de piloter ton téléphone à la voix pour consulter ton agenda, tes notes ou tes photos sans toucher à ton écran, comme le fait déjà Google.",
+      "etapes": [
+        {
+          "icone": "code",
+          "texte": "Code caché découvert"
+        },
+        {
+          "icone": "microphone",
+          "texte": "Hey ChatGPT arrive"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Contrôle tes applications"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid IA",
+        "date": "21/12",
+        "url": "https://www.frandroid.com/marques/samsung/3372687_hey-chatgpt-sur-samsung-galaxy-openai-sattaquerait-frontalement-a-gemini-au-coeur-dandroid"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Orange Free et Bouygues s'unissent pour SFR",
+      "voix": "Ensuite : Orange, Free et Bouygues Telecom, des opérateurs téléphoniques, ont signé un accord de rachat pour SFR d'un montant de 20,35 milliards d'euros. L'Autorité de la concurrence, le gendarme des marchés, doit encore valider cette opération qui pourrait modifier le marché en regroupant les abonnés sur plusieurs années.",
+      "etapes": [
+        {
+          "icone": "heart-handshake",
+          "texte": "Accord signé pour SFR"
+        },
+        {
+          "icone": "scale",
+          "texte": "Validation en attente"
+        },
+        {
+          "icone": "users",
+          "texte": "Abonnés et salariés concernés"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Siècle Digital",
+        "date": "21/12",
+        "url": "https://siecledigital.fr/2026/12/21/rachat-de-sfr-orange-free-et-bouygues-telecom-saccordent-sur-un-montant-de-2035-milliards-deuros/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Le Gabon prépare sa loi sur l'IA",
+      "voix": "En Afrique : Mark Alexandre Doumba, le ministre gabonais de l'Économie numérique, a présenté la stratégie Gabon IA 2030 et un projet de loi pour encadrer l'intelligence artificielle. Élaborée avec l'accompagnement du Programme des Nations unies pour le développement, cette initiative vise à moderniser les services publics et à développer les compétences locales.",
+      "etapes": [
+        {
+          "icone": "map-pin",
+          "texte": "Stratégie présentée au Gabon"
+        },
+        {
+          "icone": "scale",
+          "texte": "Projet de loi encadrant l'IA"
+        },
+        {
+          "icone": "building",
+          "texte": "Modernisation des services publics"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "21/12",
+        "url": "https://www.digitalbusiness.africa/gabon-ia-2030-le-pays-presente-sa-strategie-nationale-dintelligence-artificielle-et-prepare-une-loi-cadre-pour-reguler-lia/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu préférerais utiliser ChatGPT ou Google pour contrôler ton téléphone à la voix ?",
+      "voix": "Tu préférerais utiliser ChatGPT ou Google pour contrôler ton téléphone à la voix ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
