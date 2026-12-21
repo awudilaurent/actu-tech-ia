@@ -4,6 +4,7 @@
 //   node scripts/rendu.mjs data/exemple.json    → un script précis
 //   … --sans-voix                               → sans voix off (plus rapide, pour tester l'animation)
 //   … --apercu                                  → quelques images fixes dans out/apercu/ au lieu de la vidéo
+import {seoTech} from './seo.mjs';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
@@ -106,6 +107,8 @@ const composition = await selectComposition({serveUrl, id: IMAGE ? 'ChocImage' :
 fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
 
 const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
+const seo = seoTech({date: script.date, titres: [script.titreYoutube, ...script.scenes.filter((x) => x.info || CHOC).map((x) => x.titre)]});
+const piedDePage = `🔔 Abonne-toi : chaque jour, la tech et l'IA expliquées simplement.\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${seo.hashtags}`;
 const listeSources = sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}${s.via ? `\n  (relayé par ${s.via}${s.viaUrl ? ` : ${s.viaUrl}` : ''})` : ''}`).join('\n');
 if (IMAGE) {
   // image fixe 1080×1350 (le format portrait accepté par Instagram), prise quand tout est affiché
@@ -114,7 +117,8 @@ if (IMAGE) {
   fs.writeFileSync(sortie.replace('.jpg', '.json'), JSON.stringify(sansTirets({
     titre: script.titreYoutube ?? 'L’info choc',
     edition: script.edition, format: 'image',
-    description: `${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${config.hashtags}`,
+    description: `${seo.entete}\n\n${[script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n')}\n\nSources :\n${listeSources}\n\n${piedDePage}`,
+    motsCles: seo.motsCles,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
     apercuSec: Math.round((Math.min(CHOC ? 150 : 45, composition.durationInFrames - 1) / 30) * 10) / 10, // aperçu (changeable dans le Studio)
@@ -147,7 +151,8 @@ if (IMAGE) {
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify(sansTirets({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
-    description: `${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${config.hashtags}`,
+    description: `${seo.entete}\n\n${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${piedDePage}`,
+    motsCles: seo.motsCles,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
   }), null, 2));

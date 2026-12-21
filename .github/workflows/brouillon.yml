@@ -98,6 +98,20 @@ jobs:
             echo "Édition à préparer : $ED ($CLE)"
           fi
 
+      # GitHub oublie ou retarde souvent les tâches programmées de long.yml : chaque passage automatique de cette tâche-ci
+      # relance donc la vidéo paysage du jour, tant qu'elle n'est pas faite (long.yml sort tout de suite les jours sans vidéo).
+      - name: Vidéo paysage du jour (si elle n'est pas encore faite)
+        if: ${{ (github.event_name == 'schedule' || inputs.auto) && !inputs.retouche }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$((10#$(date -u +%H)))
+          case "$(date -u +%u)" in 4|6) echo "Pas de vidéo paysage aujourd'hui."; exit 0 ;; esac
+          if [ $H -ge 20 ]; then echo "Trop tard pour aujourd'hui."; exit 0; fi
+          if grep -q "^$(date -u +%F) " historique-longs.txt 2>/dev/null; then echo "Vidéo paysage du jour déjà faite."; exit 0; fi
+          gh workflow run long.yml --repo "$GITHUB_REPOSITORY" --ref main
+
   matin:
     needs: verif
     if: ${{ needs.verif.outputs.fait != 'oui' }}
