@@ -168,7 +168,7 @@ const verifier = (j) => {
   const v = (x, max, nom) => { court(x, max, nom); if (typeof x === 'string') voix.push(x); };
   const liste = (l, min, max, nom, maxT = 50, maxV = 450) => {
     if (!(l?.length >= min && l.length <= max)) err(`${nom} : ${min} à ${max} éléments`);
-    for (const x of l ?? []) { court(x.t ?? x.titre, maxT + 20, nom); if (x.grand) court(x.grand, 90, nom); v(x.voix, maxV + 250, `${nom} (voix)`); }
+    for (const x of l ?? []) { if (x.t != null || x.titre != null || !x.grand) court(x.t ?? x.titre, maxT + 20, nom); if (x.grand) court(x.grand, 110, nom); v(x.voix, maxV + 250, `${nom} (voix)`); }
   };
   const tout = JSON.stringify(j);
   if (/—/.test(tout)) err('tiret cadratin');
