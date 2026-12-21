@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-21",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-21T09:21:49.881Z",
+    "sujets": [
+      "2026-12-21-choc-089"
+    ],
+    "titres": [
+      "Apple confirme une grande nouveauté iPhone dans cette offre d’emploi : “Nous développons la prochaine génération d’agents et les déployons à la plus grande échelle client au monde”"
+    ]
+  },
+  "titreYoutube": "Ton futur iPhone exécutera tes tâches sans internet | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Ton futur iPhone exécutera tes tâches sans internet",
+      "motCle": "exécutera",
+      "contexte": "Apple cherche à créer un agent capable d'accomplir des tâches complexes directement sur ton téléphone. Selon Presse-citron, cette technologie permettrait de mieux protéger tes données personnelles en évitant de les envoyer sur internet.",
+      "etapes": [
+        {
+          "icone": "briefcase",
+          "texte": "Apple recrute des experts"
+        },
+        {
+          "icone": "brain",
+          "texte": "Création d'un agent IA"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Fonctionnement sur iPhone"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Presse-citron",
+        "date": "21/12",
+        "url": "https://www.presse-citron.net/apple-confirme-une-grande-nouveaute-iphone/"
+      }
+    }
+  ]
+}
