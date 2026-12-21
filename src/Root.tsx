@@ -7,11 +7,16 @@ import {calculer, FPS} from './timing';
 import {BanniereTech, LogoTech} from './Marque';
 import type {Script} from './types';
 import {ChocVideo, DUREE_CHOC} from './Choc';
+import {TechLong} from './long/TechLong';
 
 const defaut: ActuProps = {...(exemple as Script), nom: config.nom, compte: config.compte, voix: null, musique: null};
 
 export const Root: React.FC = () => (
   <>
+  {/* vidéos paysage de 3 minutes (scripts/long.mjs) */}
+  <Composition id="TechLong" component={TechLong as any} width={1920} height={1080} fps={FPS} durationInFrames={300}
+    defaultProps={{plans: [], sections: [], musique: null, compte: config.compte, total: 300}}
+    calculateMetadata={({props}: any) => ({durationInFrames: Math.max(30, props.total)})} />
   <Composition id="Logo" component={LogoTech} width={800} height={800} fps={FPS} durationInFrames={1} />
   <Composition id="Banniere" component={BanniereTech} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="ChocImage" component={ChocVideo} width={1080} height={1350} fps={FPS} durationInFrames={DUREE_CHOC}

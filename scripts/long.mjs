@@ -1,0 +1,117 @@
+// Vidéo paysage de 3 minutes (16:9) de Tech en 60, à partir de data/longs/<id>.json (écrit par scripts/ecrire-long.mjs).
+//   node scripts/long.mjs explique-agent-ia   → out/long-explique-agent-ia.mp4 et out/long-explique-agent-ia.json
+// Même mécanique que les vidéos paysage de Verset du jour : plans qui s'enchaînent, mots qui s'allument avec la voix,
+// photos libres en fond (Pixabay, Pexels ou Openverse) ou fonds animés, musique créée par le code.
+import fs from 'node:fs';
+import path from 'node:path';
+import {bundle} from '@remotion/bundler';
+import {renderMedia, selectComposition} from '@remotion/renderer';
+import {creerMoteur, piste} from './voix.mjs';
+import {genererMusique} from './musique.mjs';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const id = process.argv.slice(2).find((a) => !a.startsWith('--'));
+if (!id) throw new Error('Donne l’identifiant : node scripts/long.mjs explique-agent-ia');
+const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
+const doc = JSON.parse(fs.readFileSync(path.join(racine, 'data', 'longs', `${id}.json`), 'utf8'));
+const FPS = 30;
+const dossierPublic = path.join(racine, 'public');
+const sansTirets = (t) => t.replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+
+export const INFOS = {
+  explique: {photos: 'technologie du quotidien, smartphone, ordinateur, personnes au travail', hashtags: '#IA #intelligenceartificielle #tech #expliqué #afrique #techen60'},
+  protege: {photos: 'smartphone, sécurité, cadenas, personne qui vérifie un message', hashtags: '#arnaque #cybersécurité #protègetoi #smartphone #afrique #techen60'},
+  dossier: {photos: 'technologie, entreprise, ville, personnes, écrans', hashtags: '#tech #IA #actu #dossier #afrique #techen60'},
+  semaine: {photos: 'technologie, smartphone, ville moderne, réseau, personnes', hashtags: '#tech #IA #actu #semaine #afrique #techen60'},
+  tuto: {photos: 'personne qui utilise un smartphone ou un ordinateur, bureau, étude', hashtags: '#IA #ChatGPT #tuto #astuce #afrique #techen60'},
+};
+
+// ---------- Plans à plat ----------
+const plans = [];
+const sections = [];
+for (const [si, s] of doc.sections.entries()) {
+  sections.push({nom: s.nom, fond: s.fond, palette: s.palette});
+  for (const p of s.plans) {
+    if (p.k === 'liste') {
+      p.items.forEach((it, i) => plans.push({section: si, qui: 'denise', voix: it.voix, vis: {k: 'liste', titre: p.titre, numeros: !!p.numeros, items: p.items.map(({t}) => ({t})), actif: i}}));
+    } else {
+      const {voix, ...vis} = p;
+      plans.push({section: si, qui: p.k === 'chapitre' ? 'henri' : 'denise', voix, vis});
+    }
+  }
+}
+for (const p of plans) p.voix = sansTirets(p.voix);
+
+// ---------- Voix (Denise explique, Henri annonce les parties) ----------
+const edge = (voix, debit) => creerMoteur({voix: {...config.voix, moteur: 'edge', edge: {...config.voix.edge, voix, debit}}});
+const moteurs = {denise: await edge('fr-FR-DeniseNeural', '+0%'), henri: await edge('fr-FR-HenriNeural', '+0%')};
+const pauses = {virgule: 0, pointVirgule: 0.35, point: 0.5, ...(config.voix?.pauses ?? {})};
+fs.rmSync(path.join(dossierPublic, 'voix', `long-${id}`), {recursive: true, force: true});
+const motsDatés = (segments) => segments.flatMap((s) => {
+  const mots = s.texte.replace(/«\s+/g, '«\u00a0').replace(/\s+([»?!:;])/g, '\u00a0$1').split(/[ \t\n]+/).filter(Boolean);
+  const total = mots.reduce((a, m) => a + m.length + 1, 0);
+  let c = 0;
+  return mots.map((m) => { const t = s.debut + ((s.fin - s.debut) * c) / total; c += m.length + 1; return {m, t}; });
+});
+const MARGE = {chapitre: 0.8, titre: 1.2, liste: 0.5, fin: 2.5, question: 1.5};
+const DEBUT_VOIX = 8;
+let t = 0;
+for (const [i, p] of plans.entries()) {
+  const rel = `voix/long-${id}/${String(i).padStart(3, '0')}.wav`;
+  const {duree, segments} = await piste(moteurs[p.qui], p.voix, path.join(dossierPublic, rel), pauses);
+  p.audio = rel;
+  p.mots = motsDatés(segments);
+  p.debut = t;
+  p.duree = Math.ceil((duree + (MARGE[p.vis.k] ?? 0.7)) * FPS) + DEBUT_VOIX;
+  if (p.vis.k === 'chapitre') p.duree = Math.max(p.duree, Math.round(2.5 * FPS));
+  t += p.duree;
+  process.stdout.write(`\r🎙  Voix ${i + 1}/${plans.length}`);
+}
+console.log(`\n⏱  Durée : ${(t / FPS / 60).toFixed(1)} min`);
+for (const [si, s] of sections.entries()) {
+  const ps = plans.filter((p) => p.section === si);
+  s.debut = ps[0].debut;
+  s.duree = ps.at(-1).debut + ps.at(-1).duree - s.debut;
+}
+
+// ---------- Photos en fond ----------
+let photos = null;
+if (!process.env.SANS_PHOTOS) {
+  const groupes = [];
+  for (const [i, p] of plans.entries()) {
+    const prec = groupes.at(-1);
+    if (prec && p.vis.k === 'liste' && plans[i - 1].vis.k === 'liste' && plans[i - 1].section === p.section && p.vis.actif > 0) { prec.texte += ` ${p.voix}`; continue; }
+    groupes.push({debut: p.debut, texte: p.vis.k === 'liste' ? `${p.vis.titre} : ${p.voix}` : p.voix});
+  }
+  try {
+    const {chercherPhotos} = await import('./photos.mjs');
+    const srcs = await chercherPhotos({
+      textes: groupes.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone',
+      consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.`,
+    });
+    if (srcs) photos = groupes.map((g, k) => ({debut: g.debut, src: srcs[k]})).filter((x) => x.src);
+  } catch (e) { console.warn(`⚠ photos : ${e.message} (on garde les fonds animés)`); }
+}
+
+// ---------- Musique ----------
+const STYLES = ['lofi', 'electro', 'cosmos', 'fond'];
+const style = STYLES[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % STYLES.length];
+genererMusique(style, t / FPS + 2, id, path.join(dossierPublic, 'musique', `long-${id}.wav`));
+console.log(`🎵 Musique : ${style}`);
+
+// ---------- Rendu ----------
+const inputProps = {plans: plans.map(({section, audio, mots, debut, duree, vis, qui}) => ({section, audio, mots, debut, duree, vis, qui})),
+  sections, musique: `musique/long-${id}.wav`, compte: config.compte, total: t, format: doc.format, photos};
+const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
+const composition = await selectComposition({serveUrl, id: 'TechLong', inputProps, browserExecutable: process.env.CHROME_PATH || null});
+fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
+const sortie = path.join(racine, 'out', `long-${id}.mp4`);
+let dernier = -1;
+await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, browserExecutable: process.env.CHROME_PATH || null,
+  x264Preset: 'veryfast', onProgress: ({progress}) => { const p = Math.floor(progress * 100); if (p !== dernier && p % 5 === 0) { dernier = p; console.log(`🎬 ${p} %`); } }});
+const chapitres = sections.map((s) => `${new Date((s.debut / FPS) * 1000).toISOString().slice(14, 19)} ${s.nom}`);
+const question = plans.find((p) => p.vis.k === 'question');
+const description = `${plans[0].voix}\n\n${chapitres.join('\n')}\n\n${question ? `💬 ${question.vis.texte} Réponds en commentaire.\n\n` : ''}${doc.sources?.length ? `Sources :\n${doc.sources.join('\n')}\n\n` : ''}${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${INFOS[doc.format].hashtags}`;
+fs.writeFileSync(path.join(racine, 'out', `long-${id}.json`), JSON.stringify({id, format: doc.format, titre: doc.titreYoutube, fichier: `long-${id}.mp4`, duree: t / FPS,
+  chapitres, description}, null, 2));
+console.log(`✅ ${sortie}`);

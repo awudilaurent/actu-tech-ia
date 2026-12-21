@@ -1,0 +1,148 @@
+name: Vidéo paysage (3 min)
+
+# Vidéos paysage de 3 minutes de Tech en 60, en ligne à 18 h (heure de Lomé = UTC), 5 par semaine :
+#   lundi « L'IA expliquée simplement », mardi « Protège-toi », mercredi « Le dossier » (l'info la plus forte de la semaine),
+#   vendredi « La semaine tech » (les infos de la semaine), dimanche « L'IA pratique ». Jeudi et samedi : rien.
+# Gemini écrit le texte (data/longs/programme.json donne les sujets), le code le contrôle (rien d'inventé, chiffres vérifiés),
+# puis la vidéo est fabriquée et programmée sur YouTube et Facebook. Les Shorts ne changent pas.
+# GitHub retarde souvent les tâches programmées : on tente tôt, avec deux renforts ; une vidéo déjà faite n'est pas refaite.
+on:
+  schedule:
+    - cron: '17 2 * * *'   # chaque jour (le format dépend du jour), avec deux renforts
+    - cron: '17 7 * * *'
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Vidéo à écrire et fabriquer (auto = selon le jour)"
+        type: choice
+        options: [auto, explique, protege, dossier, semaine, tuto]
+        default: auto
+      release:
+        description: "OU : brouillon de release contenant une vidéo déjà faite (long-<id>.mp4 + .json)"
+        type: string
+        default: ''
+      id:
+        description: "OU : fiche data/longs/<id>.json déjà écrite à fabriquer"
+        type: string
+        default: ''
+      heure:
+        description: "Heure de mise en ligne (ISO, ex. 2026-12-14T19:00:00Z) ; vide = heure habituelle du format, aujourd'hui"
+        type: string
+        default: ''
+      sans_youtube:
+        description: "Facebook seulement (YouTube déjà fait)"
+        type: boolean
+        default: false
+      forcer:
+        description: "Refaire même si la vidéo du jour est déjà faite"
+        type: boolean
+        default: false
+      essai:
+        description: "Essai : fabriquer sans publier (la vidéo est jointe au lancement)"
+        type: boolean
+        default: false
+
+run-name: ${{ format('Vidéo paysage {0}{1}{2}', inputs.release, inputs.id, inputs.format || 'auto') }}
+
+concurrency:
+  group: paysage-${{ inputs.release }}${{ inputs.id }}${{ inputs.essai && inputs.format || '' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Quelle vidéo ?
+        id: quoi
+        run: |
+          F="${{ inputs.format || 'auto' }}"
+          if [ -z "${{ inputs.release }}${{ inputs.id }}" ]; then
+            J=$(date -u +%u)
+            if [ "$F" = "auto" ]; then
+              case "$J" in 1) F=explique ;; 2) F=protege ;; 3) F=dossier ;; 5) F=semaine ;; 7) F=tuto ;; *) F=aucune ;; esac
+            fi
+            if [ "$F" = "aucune" ]; then echo "Pas de vidéo longue aujourd'hui."; echo "faire=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "${{ inputs.forcer }}" != "true" ] && [ "${{ inputs.essai }}" != "true" ] && grep -q "^$(date -u +%F) .* $F$" historique-longs.txt 2>/dev/null; then
+              echo "Vidéo longue du jour ($F) déjà faite."; echo "faire=non" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
+          echo "format=$F" >> "$GITHUB_OUTPUT"
+          echo "faire=oui" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        if: ${{ steps.quoi.outputs.faire == 'oui' }}
+        with:
+          node-version: 22
+          cache: npm
+      - if: ${{ steps.quoi.outputs.faire == 'oui' }}
+        run: npm ci
+
+      - name: Vidéo déjà faite
+        if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.release != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p out && gh release download "${{ inputs.release }}" -D out -p 'long-*'
+
+      - name: Texte écrit par Gemini et contrôlé
+        id: texte
+        if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.release == '' && inputs.id == '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: echo "id=$(node scripts/ecrire-long.mjs ${{ steps.quoi.outputs.format }})" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v7
+        if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.release == '' }}
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.release == '' }}
+        run: pip install -r requirements.txt
+      - name: Fabrication
+        if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.release == '' }}
+        run: node scripts/long.mjs "${{ inputs.id || steps.texte.outputs.id }}"
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Essai (sans publier)
+        if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.essai }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: essai-long
+          path: |
+            out/long-*.mp4
+            out/long-*.json
+            data/longs/*.json
+          retention-days: 3
+
+      - name: Publication YouTube et Facebook
+        if: ${{ steps.quoi.outputs.faire == 'oui' && !inputs.essai }}
+        run: for f in out/long-*.json; do node scripts/publier-long.mjs "$f" "${{ inputs.heure }}"; done
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          SANS_YOUTUBE: ${{ inputs.sans_youtube && '1' || '' }}
+
+      - name: Historique
+        if: ${{ steps.quoi.outputs.faire == 'oui' && inputs.release == '' && !inputs.essai }}
+        run: |
+          for f in out/long-*.json; do
+            node -e "const m=require('./$f'); console.log(new Date().toISOString().slice(0,10)+' '+m.id+' '+(m.youtube||'-')+' '+m.format)" >> historique-longs.txt
+          done
+          cat historique-longs.txt | tail -3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historique-longs.txt data/longs
+          git commit -m "Vidéo paysage : $(tail -1 historique-longs.txt)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
