@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-21",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-21T11:21:15.368Z",
+    "sujets": [
+      "2026-12-21-midi-067"
+    ],
+    "titres": [
+      "Bonne nouvelle : Siri AI est enfin disponible en France … mais il y a un mais"
+    ]
+  },
+  "titreYoutube": "Ton Mac reçoit le vrai Siri IA | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Siri devient",
+        "intelligent",
+        "sur ton Mac"
+      ],
+      "surligne": 2,
+      "voix": "Siri devient intelligent sur ton Mac. On t’explique simplement à quoi ça sert."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ton Mac reçoit le vrai Siri IA",
+      "voix": "Ce qui se passe : Apple, le géant américain de l'informatique, lance enfin Siri AI en Europe, son assistant intelligent capable de répondre à des questions complexes, mais pour l'instant, cela ne concerne que les ordinateurs Mac. Selon Journal du Geek, cette nouvelle version de l'assistant, encore en phase de test, permettrait à Apple de revenir sur ses hésitations liées aux règles de protection des données en Europe.",
+      "etapes": [
+        {
+          "icone": "device-laptop",
+          "texte": "Mise à jour Mac"
+        },
+        {
+          "icone": "microphone",
+          "texte": "Apprendre ta voix"
+        },
+        {
+          "icone": "sparkles",
+          "texte": "Utiliser l'IA"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "21/12",
+        "url": "https://www.journaldugeek.com/2026/12/21/bonne-nouvelle-siri-ai-est-enfin-disponible-en-france-mais-il-y-a-un-mais/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Siri AI sur Mac",
+        "Version en test",
+        "ChatGPT intégré"
+      ],
+      "voix": "Et pour toi ? Tu pourrais utiliser cette nouvelle application sur ton Mac pour poser des questions complexes, envoyer des fichiers ou discuter avec l'IA, comme tu le ferais avec ChatGPT. Mon conseil : installe la mise à jour macOS 27.3 sur ton ordinateur et suis les instructions à l'écran pour configurer et tester Siri AI.",
+      "info": 1,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "21/12",
+        "url": "https://www.journaldugeek.com/2026/12/21/bonne-nouvelle-siri-ai-est-enfin-disponible-en-france-mais-il-y-a-un-mais/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Est-ce que tu utilises souvent Siri sur ton ordinateur ?",
+      "voix": "Est-ce que tu utilises souvent Siri sur ton ordinateur ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
