@@ -51,7 +51,8 @@ const programmer = Boolean(sortieA) && script.date === maintenant.toISOString().
 const res = await youtube.videos.insert({
   part: ['snippet', 'status'],
   requestBody: {
-    snippet: {title: meta.titre.slice(0, 100), description: meta.description, categoryId: '28', defaultLanguage: 'fr'},
+    snippet: {title: meta.titre.slice(0, 100), description: meta.description, categoryId: '28', defaultLanguage: 'fr', defaultAudioLanguage: 'fr',
+      ...(meta.motsCles?.length ? {tags: meta.motsCles} : {})},
     status: programmer
       ? {privacyStatus: 'private', publishAt: sortieA.toISOString(), selfDeclaredMadeForKids: false}
       : {privacyStatus: 'public', selfDeclaredMadeForKids: false},

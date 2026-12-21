@@ -89,7 +89,7 @@ ${commun}
 ${pedago}
 Réponds seulement par un objet JSON :
 {
- "titreYoutube": "titre clair et accrocheur, 90 caractères au plus, finit par « | L'IA expliquée simplement »",
+ "titreYoutube": "titre clair, 90 caractères au plus, commence par la question que les gens tapent (ex. « C'est quoi un deepfake ? »), finit par « | L'IA expliquée simplement »",
  "titre": "la notion, 1 à 5 mots", "sous": "sous-titre de 3 à 8 mots",
  "intro": "voix : 2 ou 3 phrases qui partent d'une situation de tous les jours et donnent envie de comprendre",
  "definition": {"grand": "définition en 5 à 12 mots", "voix": "3 ou 4 phrases : c'est quoi, avec une image simple"},
@@ -104,7 +104,7 @@ ${commun}
 ${pedago}
 Réponds seulement par un objet JSON :
 {
- "titreYoutube": "titre qui alerte sans faire peur inutilement, 90 caractères au plus, finit par « | Protège-toi »",
+ "titreYoutube": "titre qui alerte sans faire peur inutilement, 90 caractères au plus, commence par les mots que les gens cherchent (ex. « Arnaque WhatsApp : », « Arnaque mobile money : »), finit par « | Protège-toi »",
  "titre": "le risque, 2 à 6 mots", "sous": "sous-titre de 3 à 8 mots",
  "intro": "voix : 2 ou 3 phrases qui racontent une situation que le spectateur pourrait vivre",
  "scenario": {"grand": "comment ça se passe, 5 à 12 mots", "voix": "3 ou 4 phrases : le déroulé typique, sans nom réel"},
@@ -120,7 +120,7 @@ ${commun}
 ${factuel}
 Réponds seulement par un objet JSON :
 {
- "titreYoutube": "titre exact et accrocheur, 90 caractères au plus, finit par « | Le dossier »",
+ "titreYoutube": "titre exact et accrocheur, 90 caractères au plus, commence par le nom de l'appli, du produit ou du pays concerné, finit par « | Le dossier »",
  "titre": "4 à 9 mots", "sous": "sous-titre de 3 à 8 mots",
  "intro": "voix : 2 ou 3 phrases qui donnent envie de comprendre",
  "quoi": [ 2 éléments {"grand": "4 à 10 mots", "voix": "3 ou 4 phrases : ce qui se passe, qui fait quoi"} ],
@@ -147,7 +147,7 @@ ${commun}
 ${pedago} Ne promets aucune fonction précise d'une appli : parle de « un assistant d'IA comme ChatGPT, Gemini ou Meta AI ».
 Réponds seulement par un objet JSON :
 {
- "titreYoutube": "titre concret, 90 caractères au plus, finit par « | L'IA pratique »",
+ "titreYoutube": "titre concret, 90 caractères au plus, commence par « Comment » (ex. « Comment utiliser l'IA pour écrire un CV »), finit par « | L'IA pratique »",
  "titre": "2 à 7 mots", "sous": "sous-titre de 3 à 8 mots",
  "intro": "voix : 2 ou 3 phrases sur le problème de tous les jours que ça règle",
  "etapes": [ 4 éléments {"t": "à l'impératif, 2 à 7 mots", "voix": "2 phrases"} ],
@@ -203,6 +203,7 @@ const demander = async (modele, consigne) => {
   return JSON.parse(j.candidates?.[0]?.content?.parts?.map((x) => x.text ?? '').join('') ?? '{}');
 };
 let res = null;
+let secours = null; // texte bon sur tout, sauf un peu court : gardé si aucun autre ne passe (vidéo d'environ 2 min 20)
 const base = CONSIGNES[format]();
 recherche: for (const modele of MODELES) {
   let consigne = base;
@@ -211,13 +212,17 @@ recherche: for (const modele of MODELES) {
       const j = await demander(modele, consigne);
       if (verifier(j)) { res = j; console.error(`✔ Texte accepté (${modele}, essai ${essai})`); break recherche; }
       console.error(`⚠ ${modele}, essai ${essai} refusé : ${erreurs.slice(0, 5).join(' ; ')}`);
-      consigne = `${base}\n\nTa réponse précédente a été refusée pour ces raisons, corrige-les : ${erreurs.join(' ; ')}`;
+      const n = Number(erreurs.length === 1 && erreurs[0].match(/trop court \((\d+) mots\)/)?.[1]);
+      if (n >= 290 && n > (secours?.n ?? 0)) secours = {n, j};
+      consigne = n ? `${base}\n\nVoici ta réponse précédente. Elle est bonne mais trop courte (${n} mots, il en faut au moins 420) :\n${JSON.stringify(j)}\n\nRends le même JSON complet, en ajoutant 1 ou 2 phrases utiles à CHAQUE champ "voix", sans rien inventer et sans répéter.`
+        : `${base}\n\nTa réponse précédente a été refusée pour ces raisons, corrige-les : ${erreurs.join(' ; ')}`;
     } catch (e) {
       console.error(`⚠ ${modele} : ${e.message}`);
       if (/Gemini (400|404|429)/.test(e.message)) continue recherche;
     }
   }
 }
+if (!res && secours) { res = secours.j; console.error(`✔ Texte un peu court accepté faute de mieux (${secours.n} mots)`); }
 if (!res) throw new Error('Aucun texte n’a passé les contrôles : pas de vidéo paysage cette fois.');
 
 // ---------- Fiche de la vidéo (sections → plans), lue par scripts/long.mjs ----------
