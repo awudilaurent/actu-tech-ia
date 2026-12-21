@@ -61,12 +61,17 @@ const Titre: React.FC<{v: Vis; p: Palette; duree: number}> = ({v, p, duree}) => 
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: s, transform: `scale(${1 + f / duree * 0.06})`}}>
       <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 34, letterSpacing: 18, color: p.accent, opacity: interpolate(f, [0, 15], [0, 1], clamp),
         transform: `translateY(${interpolate(f, [0, 15], [-20, 0], clamp)}px)`}}>{v.surtitre}</div>
-      <div style={{display: 'flex', marginTop: 20}}>
-        {lettres.map((l, i) => {
-          const e = spring({frame: f - 8 - i * 3, fps, config: {damping: 12, stiffness: 110}});
-          return <span key={i} style={{fontFamily: SERIF, fontWeight: 700, fontSize: 190, color: p.texte, whiteSpace: 'pre', display: 'inline-block',
-            opacity: e, transform: `translateY(${(1 - e) * 80}px) scale(${0.6 + 0.4 * e})`, filter: `blur(${(1 - e) * 10}px)`,
-            textShadow: `0 0 60px ${p.accent}55`}}>{l}</span>;
+      {/* titre long : plus petit, et coupé entre les mots (jamais au milieu d'un mot) */}
+      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', maxWidth: 1700, columnGap: '0.28em', marginTop: 20,
+        fontSize: lettres.length <= 14 ? 190 : lettres.length <= 24 ? 140 : lettres.length <= 40 ? 110 : 88, lineHeight: 1.1, textAlign: 'center'}}>
+        {v.titre.split(' ').map((mot: string, w: number, tous: string[]) => {
+          const avant = tous.slice(0, w).join(' ').length + (w ? 1 : 0);
+          return <span key={w} style={{display: 'inline-flex', whiteSpace: 'pre'}}>{[...mot].map((l, k) => {
+            const e = spring({frame: f - 8 - (avant + k) * 2, fps, config: {damping: 12, stiffness: 110}});
+            return <span key={k} style={{fontFamily: SERIF, fontWeight: 700, color: p.texte, display: 'inline-block',
+              opacity: e, transform: `translateY(${(1 - e) * 80}px) scale(${0.6 + 0.4 * e})`, filter: `blur(${(1 - e) * 10}px)`,
+              textShadow: `0 0 60px ${p.accent}55`}}>{l}</span>;
+          })}</span>;
         })}
       </div>
       <div style={{width: 520 * trait, height: 4, borderRadius: 2, background: p.accent, margin: '18px 0 28px', boxShadow: `0 0 24px ${p.accent}`}} />
@@ -196,7 +201,7 @@ const Liste: React.FC<{v: Vis; p: Palette; duree: number}> = ({v, p, duree}) => 
               transform: `translateX(${(1 - e) * 160}px) scale(${0.85 + 0.15 * e})`}}>
               <div style={{flex: 'none', width: 84, height: 84, borderRadius: '50%', background: actif ? p.accent : 'rgba(255,255,255,0.15)', color: actif ? '#111' : p.texte,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 40,
-                transform: `rotate(${(1 - e) * -180}deg)`}}>{v.numeros ? i + 1 : (it.t.replace(/^(Le |La |Les |L')/, '').match(/\p{L}/u)?.[0] ?? '•').toUpperCase()}</div>
+                transform: `rotate(${(1 - e) * -180}deg)`}}>{v.numeros ? i + 1 : '✓'}</div>
               <div>
                 <div style={{fontFamily: SANS, fontWeight: 800, fontSize: deuxCol ? 44 : 52, color: p.texte, lineHeight: 1.1}}>{it.t}</div>
                 {it.s ? <div style={{fontFamily: SANS, fontWeight: 500, fontSize: deuxCol ? 30 : 34, color: p.texte, opacity: 0.75, marginTop: 6}}>{it.s}</div> : null}
