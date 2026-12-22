@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-22T09:21:06.196Z",
+    "sujets": [
+      "2026-12-22-choc-001"
+    ],
+    "titres": [
+      "Samsung To Unveil New Bespoke AI Appliances Designed To Make Better Use of Space and Time at CES 2027"
+    ]
+  },
+  "titreYoutube": "Ce four Samsung reconnaît tes plats tout seul | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Ce four Samsung reconnaît tes plats tout seul",
+      "motCle": "Samsung",
+      "contexte": "Samsung présentera au salon CES 2027 un réfrigérateur plus spacieux et un four qui suggère des recettes grâce à sa caméra pour gagner du temps et de la place chez toi.",
+      "valeur": 702,
+      "suffixe": "litres de capacité",
+      "etapes": [
+        {
+          "icone": "home",
+          "texte": "Maison intelligente"
+        },
+        {
+          "icone": "robot",
+          "texte": "IA intégrée"
+        },
+        {
+          "icone": "package",
+          "texte": "Nouveaux appareils"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Samsung",
+        "date": "22/12",
+        "url": "https://news.samsung.com/global/samsung-to-unveil-new-bespoke-ai-appliances-designed-to-make-better-use-of-space-and-time-at-ces-2027"
+      }
+    }
+  ]
+}
