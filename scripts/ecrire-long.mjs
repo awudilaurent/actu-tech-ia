@@ -91,7 +91,7 @@ Réponds seulement par un objet JSON :
 {
  "titreYoutube": "titre clair, 90 caractères au plus, commence par la question que les gens tapent (ex. « C'est quoi un deepfake ? »), finit par « | L'IA expliquée simplement »",
  "titre": "la notion, 1 à 5 mots", "sous": "sous-titre de 3 à 8 mots",
- "intro": "voix : 2 ou 3 phrases qui partent d'une situation de tous les jours et donnent envie de comprendre",
+ "intro": "2 ou 3 phrases qui partent d'une situation de tous les jours et donnent envie de comprendre",
  "definition": {"grand": "définition en 5 à 12 mots", "voix": "3 ou 4 phrases : c'est quoi, avec une image simple"},
  "fonctionnement": [ 3 éléments {"t": "2 à 6 mots", "voix": "2 phrases : comment ça marche, étape par étape"} ],
  "usages": [ 3 éléments {"t": "2 à 6 mots", "voix": "2 phrases : un exemple concret dans la vie de tous les jours"} ],
@@ -106,7 +106,7 @@ Réponds seulement par un objet JSON :
 {
  "titreYoutube": "titre qui alerte sans faire peur inutilement, 90 caractères au plus, commence par les mots que les gens cherchent (ex. « Arnaque WhatsApp : », « Arnaque mobile money : »), finit par « | Protège-toi »",
  "titre": "le risque, 2 à 6 mots", "sous": "sous-titre de 3 à 8 mots",
- "intro": "voix : 2 ou 3 phrases qui racontent une situation que le spectateur pourrait vivre",
+ "intro": "2 ou 3 phrases qui racontent une situation que le spectateur pourrait vivre",
  "scenario": {"grand": "comment ça se passe, 5 à 12 mots", "voix": "3 ou 4 phrases : le déroulé typique, sans nom réel"},
  "signes": [ 3 ou 4 éléments {"t": "un signe d'alerte, 2 à 7 mots", "voix": "1 ou 2 phrases"} ],
  "reflexes": [ 3 ou 4 éléments {"t": "un bon réflexe, à l'impératif, 2 à 7 mots", "voix": "1 ou 2 phrases"} ],
@@ -122,7 +122,7 @@ Réponds seulement par un objet JSON :
 {
  "titreYoutube": "titre exact et accrocheur, 90 caractères au plus, commence par le nom de l'appli, du produit ou du pays concerné, finit par « | Le dossier »",
  "titre": "4 à 9 mots", "sous": "sous-titre de 3 à 8 mots",
- "intro": "voix : 2 ou 3 phrases qui donnent envie de comprendre",
+ "intro": "2 ou 3 phrases qui donnent envie de comprendre",
  "quoi": [ 2 éléments {"grand": "4 à 10 mots", "voix": "3 ou 4 phrases : ce qui se passe, qui fait quoi"} ],
  "pourquoi": [ 3 éléments {"t": "2 à 7 mots", "voix": "2 phrases : pourquoi c'est important, d'après les textes"} ],
  "pourToi": {"grand": "5 à 12 mots", "voix": "3 phrases : ce que ça peut changer pour le spectateur, au conditionnel si les textes ne l'affirment pas"},
@@ -138,7 +138,7 @@ Réponds seulement par un objet JSON :
 {
  "titreYoutube": "titre accrocheur qui cite la plus forte des infos, 90 caractères au plus, finit par « | La semaine tech »",
  "sous": "sous-titre de 3 à 8 mots",
- "intro": "voix : 2 phrases qui annoncent les infos de la semaine",
+ "intro": "2 phrases qui annoncent les infos de la semaine",
  "infos": [ ${sujet.length} éléments, dans l'ordre {"titre": "4 à 9 mots", "grand": "l'essentiel en 5 à 12 mots", "voix": "4 ou 5 phrases : ce qui se passe et ce que ça change, avec la source"} ],
  ${question}
 }`,
@@ -149,7 +149,7 @@ Réponds seulement par un objet JSON :
 {
  "titreYoutube": "titre concret, 90 caractères au plus, commence par « Comment » (ex. « Comment utiliser l'IA pour écrire un CV »), finit par « | L'IA pratique »",
  "titre": "2 à 7 mots", "sous": "sous-titre de 3 à 8 mots",
- "intro": "voix : 2 ou 3 phrases sur le problème de tous les jours que ça règle",
+ "intro": "2 ou 3 phrases sur le problème de tous les jours que ça règle",
  "etapes": [ 4 éléments {"t": "à l'impératif, 2 à 7 mots", "voix": "2 phrases"} ],
  "exemple": {"grand": "un exemple de demande à écrire à l'assistant, 8 à 20 mots, entre guillemets", "voix": "2 ou 3 phrases : ce qu'il faut écrire et pourquoi"},
  "astuces": [ 3 éléments {"t": "2 à 7 mots", "voix": "1 ou 2 phrases"} ],
@@ -193,6 +193,10 @@ const verifier = (j) => {
 };
 
 // ---------- Gemini ----------
+// L'IA recopie parfois l'étiquette du modèle (« voix : … », lue à voix haute dans Verset le 22/12) : on l'enlève partout
+const ETIQUETTE = /^\s*[«"']?\s*(voix( off)?|voice|narrat(eur|rice)|intro(duction)?|texte)\s*:\s*/i;
+const sansEtiquette = (o) => (typeof o === 'string' ? o.replace(ETIQUETTE, '') : Array.isArray(o) ? o.map(sansEtiquette)
+  : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, sansEtiquette(x)])) : o);
 const demander = async (modele, consigne) => {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', signal: AbortSignal.timeout(180000), headers: {'x-goog-api-key': GEMINI, 'Content-Type': 'application/json'},
@@ -200,7 +204,7 @@ const demander = async (modele, consigne) => {
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`Gemini ${r.status} : ${(j.error?.message ?? '').slice(0, 100)}`);
-  return JSON.parse(j.candidates?.[0]?.content?.parts?.map((x) => x.text ?? '').join('') ?? '{}');
+  return sansEtiquette(JSON.parse(j.candidates?.[0]?.content?.parts?.map((x) => x.text ?? '').join('') ?? '{}'));
 };
 let res = null;
 let secours = null; // texte bon sur tout, sauf un peu court : gardé si aucun autre ne passe (vidéo d'environ 2 min 20)
