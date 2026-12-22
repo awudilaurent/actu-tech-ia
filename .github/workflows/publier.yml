@@ -15,6 +15,7 @@ run-name: Publication du ${{ inputs.date }}
 
 permissions:
   contents: write
+  actions: write # pour lancer Instagram à l'heure prévue
 
 concurrency:
   group: publier-${{ inputs.date }}
@@ -78,6 +79,15 @@ jobs:
           git add -A && git commit -q -m "Publication du $DATE"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
 
+      - name: Instagram à l'heure prévue (vidéo programmée)
+        if: ${{ success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          A=$(node -p "const m=require('./out/$DATE.json'); m.enLigneA && !m.instagram && new Date(m.enLigneA) > new Date() ? m.enLigneA : ''")
+          if [ -n "$A" ]; then gh workflow run instagram.yml -f date="$DATE"; echo "Instagram partira à $A."; fi
+
       - name: Notification « publiée »
         if: ${{ success() }}
         env:
@@ -91,13 +101,13 @@ jobs:
             *) NOM="Tech en 60" ;;
           esac
           if [ "$(node -p "require('./out/$DATE.json').publication")" = "programme" ]; then
-            MSG="Programmée sur YouTube : elle sortira à son heure."
+            H=$(node -p "new Date(require('./out/$DATE.json').enLigneA).getUTCHours()"); MSG="Programmée : elle sortira à $H h."; FAIT="programmé"
           elif [ "$(node -p "Boolean(require('./out/$DATE.json').youtube)")" = "true" ]; then
             MSG="En ligne sur YouTube."
           else
             MSG="Validée. YouTube pas encore relié : télécharge-la dans l'app."
           fi
-          node scripts/notifier.mjs "✔ $NOM publié" "$MSG" "https://awudilaurent.github.io/studio-videos/#tech"
+          node scripts/notifier.mjs "✔ $NOM ${FAIT:-publié}" "$MSG" "https://awudilaurent.github.io/studio-videos/#tech"
 
       - name: Notification en cas de problème
         if: ${{ failure() }}
