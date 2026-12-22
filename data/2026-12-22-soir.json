@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-22",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-22T16:26:19.501Z",
+    "sujets": [
+      "2026-12-22-soir-130",
+      "2026-12-22-soir-132",
+      "2026-12-22-soir-193"
+    ],
+    "titres": [
+      "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise",
+      "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
+      "Souveraineté et investissements dans l’IA : ministres africains et investisseurs attendus à Nairobi en février 2027"
+    ]
+  },
+  "titreYoutube": "SAP s'offre une pépite de l'IA française | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Pigment",
+        "bientôt",
+        "absorbée par",
+        "le géant SAP ?"
+      ],
+      "surligne": 2,
+      "voix": "Pigment bientôt absorbée par le géant SAP ? Ton Flash : trois infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "SAP s'offre une pépite de l'IA française",
+      "voix": "D’abord : SAP, le géant allemand des logiciels pour entreprises, est entré en négociations pour racheter Pigment, une start-up française qui utilise l'intelligence artificielle pour aider les sociétés à mieux planifier leurs activités. Selon le Financial Times, cette opération pourrait atteindre 3 milliards d'euros et permettrait aux entreprises de connecter leurs prévisions financières à leurs ventes ou à leurs stocks.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "SAP négocie le rachat"
+        },
+        {
+          "icone": "brain",
+          "texte": "Planification par intelligence artificielle"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Meilleures décisions pour entreprises"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "22/12",
+        "url": "https://www.lemondeinformatique.fr/it-direction/sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entreprise"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Les cyberattaques doublent : garde de l'argent liquide",
+      "voix": "Ensuite : Anneli Tuominen, membre de la Banque centrale européenne, conseille aux particuliers de conserver de l'argent liquide chez eux pour pouvoir payer en cas de panne. Selon Journal du Geek, les cyberattaques touchant les banques ont doublé en un an. Avoir des billets permet de rester autonome si les paiements électroniques sont bloqués.",
+      "etapes": [
+        {
+          "icone": "building-bank",
+          "texte": "Alerte de la BCE"
+        },
+        {
+          "icone": "bug",
+          "texte": "Pannes bancaires en hausse"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Prévoir du liquide"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "22/12",
+        "url": "https://www.journaldugeek.com/2026/12/22/la-bce-vous-conseille-de-garder-de-largent-liquide-chez-vous-voici-combien-et-pourquoi/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Souveraineté numérique : l'Afrique mise sur l'IA",
+      "voix": "En Afrique : En février 2027, des ministres et des investisseurs se réunissent à Nairobi, au Kenya, pour le sommet AIFOD, une rencontre internationale dédiée au développement de l'intelligence artificielle, selon Digital Business Africa. L'objectif est de transformer les besoins des pays, comme la gestion des services publics ou la connectivité, en contrats concrets avec des entreprises technologiques pour favoriser la souveraineté numérique africaine.",
+      "etapes": [
+        {
+          "icone": "map-pin",
+          "texte": "Rencontre à Nairobi"
+        },
+        {
+          "icone": "heart-handshake",
+          "texte": "Nouveaux partenariats"
+        },
+        {
+          "icone": "robot",
+          "texte": "Projets technologiques concrets"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Digital Business Africa",
+        "date": "22/12",
+        "url": "https://www.digitalbusiness.africa/souverainete-et-investissements-dans-lia-ministres-africains-et-investisseurs-attendus-a-nairobi-en-fevrier-2027/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu penses que l'IA peut vraiment mieux gérer une entreprise qu'un humain ?",
+      "voix": "Tu penses que l'IA peut vraiment mieux gérer une entreprise qu'un humain ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
