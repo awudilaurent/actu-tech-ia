@@ -1,0 +1,140 @@
+{
+  "id": "protege-le-faux-message-de-transfert-mobile-money-envoye-par-erreur",
+  "format": "protege",
+  "titreYoutube": "Arnaque mobile money : attention aux faux transferts par erreur | Protège-toi",
+  "sources": [],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "PROTÈGE-TOI",
+          "titre": "Le faux transfert par erreur",
+          "sous": "Reconnaître le piège et réagir sereinement",
+          "voix": "Tu es tranquillement chez toi ou au travail, et ton téléphone vibre pour annoncer l'arrivée d'un message. Tu découvres une notification qui ressemble trait pour trait à un vrai transfert d'argent sur ton compte mobile money. Quelques instants plus tard, un inconnu t'appelle en panique pour te dire qu'il s'est trompé de destinataire et te supplie de lui renvoyer la somme sans attendre."
+        }
+      ]
+    },
+    {
+      "nom": "Comment ça se passe",
+      "fond": "etoiles",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "Comment ça se passe",
+          "voix": "Voici comment ça se passe."
+        },
+        {
+          "k": "idee",
+          "grand": "Le piège de la fausse erreur de transfert",
+          "voix": "L'escroc utilise une méthode très simple pour tromper ta vigilance au quotidien. Il t'envoie lui-même un simple message classique qui copie parfaitement l'apparence des notifications de ton opérateur, avec les mêmes mots et les mêmes détails. Ensuite, il joue sur tes sentiments et sur le sentiment d'urgence en inventant une histoire difficile, comme des frais d'hôpital ou les études d'un proche. Si tu lui renvoies de l'argent de bonne foi, c'est ton propre argent durement gagné que tu lui donnes, car son transfert initial n'a jamais existé."
+        }
+      ]
+    },
+    {
+      "nom": "Les signes",
+      "fond": "aurore",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Les signes d'alerte",
+          "voix": "Les signes qui doivent t’alerter."
+        },
+        {
+          "k": "liste",
+          "titre": "Les signes d'alerte",
+          "numeros": false,
+          "items": [
+            {
+              "t": "Le message vient d'un numéro personnel",
+              "voix": "Regarde bien qui t'écrit. Les messages officiels viennent toujours du nom de l'opérateur, alors que le faux message provient souvent d'un simple numéro de téléphone ordinaire."
+            },
+            {
+              "t": "Ton véritable solde reste inchangé",
+              "voix": "Le texte prétend que tu as reçu un dépôt, mais la somme disponible sur ton compte n'a pas bougé. Un simple message sur l'écran ne remplace jamais la réalité de ton compte."
+            },
+            {
+              "t": "L'inconnu te met une forte pression",
+              "voix": "La personne au bout du fil insiste lourdement et refuse de te laisser le temps de réfléchir. Elle invente un drame familial pour t'empêcher de faire les vérifications nécessaires."
+            },
+            {
+              "t": "Des anomalies visibles dans le texte",
+              "voix": "Les notifications officielles sont automatiques et sans fautes. Dans un faux message, tu peux souvent repérer des erreurs d'orthographe, des espaces manquants ou une mise en forme inhabituelle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Les bons réflexes",
+      "fond": "vagues",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 3,
+          "titre": "Les bons réflexes",
+          "voix": "Les bons réflexes."
+        },
+        {
+          "k": "liste",
+          "titre": "Les bons réflexes",
+          "numeros": true,
+          "items": [
+            {
+              "t": "Consulte ton solde par toi-même",
+              "voix": "Ne te fie jamais au texte que tu viens de lire. Ouvre ton application habituelle ou compose ton code habituel pour vérifier si le solde a réellement changé."
+            },
+            {
+              "t": "Refuse tout renvoi d'argent immédiat",
+              "voix": "Même si ton interlocuteur pleure ou s'énerve, ne fais aucun transfert de ton propre chef. Garde la tête froide et refuse poliment d'envoyer tes propres économies."
+            },
+            {
+              "t": "Renvoie la personne vers l'opérateur",
+              "voix": "Explique calmement à la personne qu'elle doit joindre elle-même le service client pour faire une réclamation. Les opérateurs disposent de procédures légales pour corriger les vraies erreurs sans te demander d'argent."
+            },
+            {
+              "t": "Bloque immédiatement le contact indésirable",
+              "voix": "Si l'inconnu commence à te menacer ou refuse de raccrocher, coupe court à l'échange. Bloque son contact sur ton téléphone pour retrouver ta tranquillité."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Si ça t’arrive",
+      "fond": "bokeh",
+      "palette": "or",
+      "plans": [
+        {
+          "k": "idee",
+          "grand": "Les bons gestes si tu as cédé",
+          "voix": "Contacte immédiatement le service d'assistance de ton opérateur téléphonique pour signaler la tentative d'escroquerie ou le vol de tes fonds. Modifie ensuite ton code secret personnel par sécurité afin de protéger l'accès à ton compte. Enfin, préviens tes collègues et tes proches de cette méthode malhonnête pour éviter qu'ils ne se fassent piéger à leur tour."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "question",
+          "texte": "As-tu déjà reçu un faux message de transfert d'argent par erreur ?",
+          "voix": "As-tu déjà reçu un faux message de transfert d'argent par erreur ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
