@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-22",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-22T11:21:42.530Z",
+    "sujets": [
+      "2026-12-22-midi-057"
+    ],
+    "titres": [
+      "OpenAI lance GPT-6.2 Cyber"
+    ]
+  },
+  "titreYoutube": "Cette IA détecte les failles sans aide humaine | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Cette IA",
+        "détecte les",
+        "failles sans",
+        "aide humaine"
+      ],
+      "surligne": 2,
+      "voix": "Cette IA détecte les failles sans aide humaine. L’IA utile : à quoi ça sert, pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Cette IA détecte les failles sans aide humaine",
+      "voix": "Ce qui se passe : OpenAI, le créateur de ChatGPT, a lancé GPT-6.2 Cyber, un modèle d'intelligence artificielle conçu pour aider les experts à trouver et corriger des failles de sécurité dans les logiciels.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "OpenAI lance l'IA"
+        },
+        {
+          "icone": "bug",
+          "texte": "Détecte les failles"
+        },
+        {
+          "icone": "lock",
+          "texte": "Accès très restreint"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "22/12",
+        "url": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 82.7,
+      "suffixe": "pour cent de réussite",
+      "voix": "Selon Le Monde Informatique, cet outil est très performant pour analyser des programmes complexes, mais il n'est pas accessible au grand public pour des raisons de sécurité.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "22/12",
+        "url": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "IA spécialisée cybersécurité",
+        "Détecte et corrige",
+        "Accès très limité"
+      ],
+      "voix": "Et pour toi ? Cet outil ne sera pas disponible pour toi directement, car OpenAI limite son accès à des entreprises partenaires sélectionnées pour éviter tout usage malveillant. Mon conseil : si tu travailles dans l'informatique, reste attentif aux outils de sécurité que ton entreprise pourrait adopter pour mieux protéger vos systèmes contre les piratages.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "22/12",
+        "url": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Penses-tu que les IA devraient aider à trouver des failles de sécurité ?",
+      "voix": "Penses-tu que les IA devraient aider à trouver des failles de sécurité ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
