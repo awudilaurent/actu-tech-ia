@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-23",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-23T11:21:14.071Z",
+    "sujets": [
+      "2026-12-23-midi-047"
+    ],
+    "titres": [
+      "ElevenLabs lance ElevenAI, un assistant IA pour automatiser les comptes rendus de réunion"
+    ]
+  },
+  "titreYoutube": "ElevenAI prépare tes e-mails de suivi | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "ElevenAI",
+        "prépare tes",
+        "e-mails de",
+        "suivi"
+      ],
+      "surligne": 2,
+      "voix": "ElevenAI prépare tes e-mails de suivi. Une nouveauté IA, expliquée sans jargon."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "ElevenAI prépare tes e-mails de suivi",
+      "voix": "Ce qui se passe : Selon Le Monde Informatique, ElevenLabs, une entreprise spécialisée dans la synthèse vocale, lance ElevenAI, une application pour Mac qui transcrit tes réunions et rédige tes comptes rendus automatiquement.",
+      "etapes": [
+        {
+          "icone": "microphone",
+          "texte": "Enregistre tes réunions"
+        },
+        {
+          "icone": "brain",
+          "texte": "L'IA résume les échanges"
+        },
+        {
+          "icone": "mail",
+          "texte": "Prépare tes e-mails"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "23/12",
+        "url": "https://www.lemondeinformatique.fr/applications-developpement/elevenlabs-lance-elevenai-un-assistant-ia-pour-automatiser-les-comptes-rendus-de-reunion"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 11,
+      "suffixe": "dollars par mois",
+      "voix": "Cet outil, qui fonctionne avec Zoom ou Teams, peut aussi corriger ta dictée en direct et préparer tes e-mails de suivi après tes échanges professionnels.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "23/12",
+        "url": "https://www.lemondeinformatique.fr/applications-developpement/elevenlabs-lance-elevenai-un-assistant-ia-pour-automatiser-les-comptes-rendus-de-reunion"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Transcription automatique",
+        "Résumé de réunions",
+        "Dictée assistée"
+      ],
+      "voix": "Et pour toi ? Tu pourrais retrouver rapidement une décision prise en réunion sans avoir à réécouter tout l'enregistrement ou relire une longue transcription. Mon conseil : si tu testes cet outil, vérifie bien les règles de ton entreprise concernant la confidentialité des données avant d'enregistrer tes échanges.",
+      "info": 1,
+      "source": {
+        "nom": "Le Monde Informatique",
+        "date": "23/12",
+        "url": "https://www.lemondeinformatique.fr/applications-developpement/elevenlabs-lance-elevenai-un-assistant-ia-pour-automatiser-les-comptes-rendus-de-reunion"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu serais prêt à laisser une IA résumer tes réunions de travail ?",
+      "voix": "Tu serais prêt à laisser une IA résumer tes réunions de travail ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
