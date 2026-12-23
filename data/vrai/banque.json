@@ -1,0 +1,48 @@
+[
+  {"id": "vocal", "titre": "« Je fais vite » : le vocal de 7 minutes | La tech en vrai", "accroche": "« Je fais vite »", "musique": "lofi",
+   "motsTitres": ["WhatsApp", "message vocal"],
+   "scenes": [
+    {"ecran": "chat", "nom": "Kossi", "heure": "20:14", "batterie": [64, 64], "voix": "Kossi t'envoie un vocal. Il commence par : je fais vite.",
+     "elements": [{"seg": 0, "de": "autre", "vocal": "7:12"}, {"seg": 2, "de": "autre", "texte": "Je fais vite"}]},
+    {"ecran": "vocal", "nom": "Kossi", "heure": "20:14", "batterie": [64, 58], "duree": 432, "voix": "Durée : sept minutes et douze secondes. À la minute deux, il salue quelqu'un dans la rue. À la minute cinq, il commande à manger. À la minute sept, il conclut : bon, je t'appelle pour t'expliquer.",
+     "elements": [{"seg": 2, "a": 120, "texte": "« Eh, bonsoir tantie ! »"}, {"seg": 3, "a": 300, "texte": "« Oui, avec piment »"}, {"seg": 5, "a": 425, "texte": "« Bon, je t'appelle »"}]},
+    {"ecran": "astuce", "titre": "Sur WhatsApp", "voix": "L'astuce : lance le vocal, puis appuie sur la vitesse, à côté. En deux fois plus vite, sept minutes en deviennent à peu près trois et demie.",
+     "points": [{"seg": 1, "icone": "microphone", "texte": "Lance le vocal"}, {"seg": 1, "icone": "bolt", "texte": "Appuie sur « 1× », puis « 2× »"}, {"seg": 2, "icone": "clock", "texte": "7 min → 3 min 36"}]},
+    {"ecran": "question", "titre": "Qui « fait vite » en 7 minutes ?", "voix": "Tu connais quelqu'un qui fait toujours vite ? Envoie-lui cette vidéo. Elle est plus courte que son vocal. Et abonne-toi."}
+   ]},
+  {"id": "batterie", "titre": "2 % de batterie : tout le monde t'appelle | La tech en vrai", "accroche": "2 % de batterie", "musique": "electro",
+   "motsTitres": ["batterie", "téléphone"],
+   "scenes": [
+    {"ecran": "accueil", "heure": "14:05", "batterie": [100, 97], "grand": "Aucun appel", "voix": "Toute la journée, ta batterie est pleine. Personne ne t'appelle. Même pas un faux numéro."},
+    {"ecran": "appels", "heure": "19:58", "batterie": [2, 1], "voix": "Et puis il te reste 2 % de batterie. Là, tout le monde a besoin de toi. Ta mère. Ton patron. Et le cousin qui avait disparu depuis 2019.",
+     "elements": [{"seg": 2, "nom": "Maman", "texte": "C'est urgent"}, {"seg": 3, "nom": "Le patron", "texte": "2 minutes ?"}, {"seg": 4, "nom": "Cousin (2019)", "texte": "Tu te souviens de moi ?"}]},
+    {"ecran": "noir", "voix": "Tu décroches. Allô ? Écran noir."},
+    {"ecran": "astuce", "titre": "Dès 20 %", "voix": "L'astuce, dès 20 % : active l'économie d'énergie, baisse la luminosité, et coupe les données mobiles si tu attends seulement un appel.",
+     "points": [{"seg": 1, "part": 0, "icone": "battery-charging", "texte": "Économie d'énergie"}, {"seg": 1, "part": 0.25, "icone": "sun", "texte": "Luminosité au plus bas"}, {"seg": 1, "part": 0.5, "icone": "wifi", "texte": "Données mobiles coupées"}]},
+    {"ecran": "question", "titre": "Qui t'appelle toujours à 2 % ?", "voix": "C'est qui, la personne qui t'appelle toujours à 2 % ? Envoie-lui la vidéo, vite, avant que ça coupe. Et abonne-toi."}
+   ]},
+  {"id": "reseau", "titre": "Le réseau coupe au moment de payer | La tech en vrai", "accroche": "Au moment de payer…", "musique": "lofi",
+   "motsTitres": ["Mobile Money", "paiement"],
+   "scenes": [
+    {"ecran": "accueil", "heure": "17:30", "batterie": [71, 71], "reseau": 4, "grand": "Réseau parfait", "voix": "Toute la journée, le réseau est parfait. Les vidéos passent. Même les publicités passent."},
+    {"ecran": "paiement", "heure": "18:02", "batterie": [70, 70], "reseau": 0, "montant": "4 500 F", "voix": "Puis tu arrives à la caisse. Dix personnes derrière toi. Tu valides ton paiement. Et là : plus de réseau.", "coupe": 4},
+    {"ecran": "recherche", "heure": "18:04", "batterie": [69, 69], "reseau": 1, "voix": "Tu lèves le bras. Tu recules de trois pas. Tu parles au téléphone comme à un ami : allez, s'il te plaît.",
+     "elements": [{"seg": 0, "texte": "Bras levé"}, {"seg": 1, "texte": "Trois pas en arrière"}, {"seg": 3, "texte": "« Allez, s'il te plaît »"}]},
+    {"ecran": "astuce", "titre": "Avant de repayer", "voix": "L'astuce : ne paie pas tout de suite une deuxième fois. Regarde d'abord ton solde, ou attends le message de confirmation. Sinon, tu risques de payer deux fois.",
+     "points": [{"seg": 1, "icone": "ban", "texte": "Ne repaie pas tout de suite"}, {"seg": 2, "icone": "wallet", "texte": "Vérifie ton solde"}, {"seg": 2, "part": 0.5, "icone": "messages", "texte": "Attends la confirmation"}]},
+    {"ecran": "question", "titre": "Ton endroit secret pour capter ?", "voix": "Et chez toi, c'est où, l'endroit secret pour capter ? Dis-le en commentaire. Et abonne-toi, pendant que ça passe."}
+   ]},
+  {"id": "lettre", "titre": "L'IA a corrigé son message au patron | La tech en vrai", "accroche": "L'IA corrige ton message", "musique": "electro",
+   "motsTitres": ["ChatGPT", "IA", "message professionnel"],
+   "scenes": [
+    {"ecran": "chat", "nom": "Assistant IA", "heure": "07:41", "batterie": [83, 83], "voix": "Tu seras en retard demain. Alors tu demandes à l'IA de corriger ton message au patron.",
+     "elements": [{"seg": 0, "de": "moi", "texte": "Chef, demain je serai un peu en retard."}, {"seg": 1, "de": "moi", "texte": "Corrige et rends ça professionnel"}]},
+    {"ecran": "chat", "nom": "Assistant IA", "heure": "07:41", "batterie": [83, 82], "voix": "L'IA est très fière d'elle. Voici ton message : Monsieur, après mûre réflexion, je quitte l'entreprise.",
+     "elements": [{"seg": 0, "de": "autre", "texte": "J'ai amélioré ton texte :"}, {"seg": 2, "de": "autre", "texte": "« Monsieur, après mûre réflexion, je quitte l'entreprise. »"}]},
+    {"ecran": "chat", "nom": "Le patron", "heure": "07:42", "batterie": [82, 82], "voix": "Le problème, c'est que tu as déjà appuyé sur envoyer. Et le patron, qui ne répond jamais, a répondu en deux secondes : accepté.",
+     "elements": [{"seg": 0, "de": "moi", "texte": "Monsieur, après mûre réflexion, je quitte l'entreprise."}, {"seg": 2, "de": "autre", "texte": "Accepté."}]},
+    {"ecran": "astuce", "titre": "Ce qu'il faut écrire", "voix": "L'astuce : demande à l'IA de corriger seulement les fautes, sans changer le sens. Et relis toujours avant d'envoyer.",
+     "points": [{"seg": 1, "icone": "checklist", "texte": "« Corrige seulement les fautes »"}, {"seg": 1, "part": 0.5, "icone": "scale", "texte": "« Ne change pas le sens »"}, {"seg": 2, "icone": "eye", "texte": "Relis avant d'envoyer"}]},
+    {"ecran": "question", "titre": "Le pire message parti trop vite ?", "voix": "Et toi, quel message tu as envoyé trop vite ? Raconte en commentaire. Et relis-toi. Puis abonne-toi."}
+   ]}
+]

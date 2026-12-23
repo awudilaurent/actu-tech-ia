@@ -198,6 +198,16 @@ export const genererMusique = (style, duree, graine, sortie) => {
   return sortie;
 };
 
+// Petite notification de téléphone (« La tech en vrai »), créée par le code elle aussi
+export const genererDing = (sortie) => {
+  const n = Math.round(TAUX * 0.45), b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVE', 8); b.write('fmt ', 12); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(TAUX, 24); b.writeUInt32LE(TAUX * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  const note = (t, f0) => (t < 0 ? 0 : Math.sin(2 * Math.PI * f0 * t) * Math.exp(-t * 14) * Math.min(1, t * 400));
+  for (let i = 0; i < n; i++) { const t = i / TAUX; b.writeInt16LE(Math.round((note(t, 880) + note(t - 0.09, 1320)) * 0.4 * 32767), 44 + i * 2); }
+  fs.mkdirSync(path.dirname(sortie), {recursive: true}); fs.writeFileSync(sortie, b);
+};
+
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
   const [style = 'doux', duree = '10', graine = 'essai', sortie = 'out/musique.wav'] = process.argv.slice(2);
   console.log(`🎵 ${genererMusique(style, Number(duree), graine, sortie)}`);

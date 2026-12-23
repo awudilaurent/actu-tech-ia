@@ -7,7 +7,7 @@ export const TRANSITION = 8; // images de fondu en sortie de scène
 
 // Durée minimale de chaque gabarit (en secondes), même si la voix est courte
 const MINIMUM: Record<Scene['gabarit'], number> = {
-  titreChoc: 3, titreInfo: 3, entreprise: 3, chiffre: 3, comparaison: 3.5, chronologie: 4, citation: 3.5, pointsCles: 4, fin: 4, choc: 12,
+  titreChoc: 3, titreInfo: 3, entreprise: 3, chiffre: 3, comparaison: 3.5, chronologie: 4, citation: 3.5, pointsCles: 4, fin: 4, choc: 12, vrai: 2.5,
 };
 
 export type Segment = {texte: string; debut: number; fin: number}; // une phrase, en secondes
