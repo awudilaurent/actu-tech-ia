@@ -21,13 +21,14 @@ export type Scene = Base & (
   | {gabarit: 'pointsCles'; titre: string; points: string[]}
   | {gabarit: 'fin'; titre: string}
   | {gabarit: 'choc'; titre: string; motCle?: string; contexte?: string; valeur?: number; suffixe?: string} // « L'info choc » (image seule)
+  | {gabarit: 'vrai'; ecran: string} // « La tech en vrai » (src/Vrai.tsx)
 );
 
 export type Colonne = {label: string; valeur: number; affiche: string};
 
 export type Script = {
   date: string;
-  edition?: 'matin' | 'midi' | 'soir'; // matin : 3 infos ; midi : « Le Zoom » (1 info) ; soir : « Le Flash » (5 infos express)
+  edition?: 'matin' | 'midi' | 'soir' | 'vrai'; // matin : 3 infos ; midi : « Le Zoom » (1 info) ; soir : « Le Flash » (5 infos express)
   statut?: 'exemple' | 'brouillon' | 'a_valider' | 'valide'; // exemple / brouillon : bandeau rouge ; a_valider : vidéo propre, mais publication bloquée
   titreYoutube?: string;
   scenes: Scene[];

@@ -7,7 +7,7 @@ export const TRANSITION = 8; // images de fondu en sortie de scène
 
 // Durée minimale de chaque gabarit (en secondes), même si la voix est courte
 const MINIMUM: Record<Scene['gabarit'], number> = {
-  titreChoc: 3, titreInfo: 3, entreprise: 3, chiffre: 3, comparaison: 3.5, chronologie: 4, citation: 3.5, pointsCles: 4, fin: 4, choc: 12,
+  titreChoc: 3, titreInfo: 3, entreprise: 3, chiffre: 3, comparaison: 3.5, chronologie: 4, citation: 3.5, pointsCles: 4, fin: 4, choc: 12, vrai: 2.5,
 };
 
 export type Segment = {texte: string; debut: number; fin: number}; // une phrase, en secondes
@@ -32,7 +32,7 @@ export const estimer = (texte: string): Piste => {
 export const calculer = (scenes: Scene[], voix?: (Piste | null)[] | null) => {
   const pistes = scenes.map((s, i) => voix?.[i] ?? (s.voix ? estimer(s.voix) : null));
   const durees = scenes.map((s, i) => {
-    const parole = pistes[i] ? MARGE_VOIX + Math.ceil(pistes[i]!.duree * FPS) + FIN_SCENE : 0;
+    const parole = pistes[i] ? MARGE_VOIX + Math.ceil(pistes[i]!.duree * FPS) + FIN_SCENE + Math.round(((s as {tenue?: number}).tenue ?? 0) * FPS) : 0; // tenue : temps laissé pour rire après la chute
     return Math.max(Math.round(MINIMUM[s.gabarit] * FPS), parole);
   });
   const debuts: number[] = [];

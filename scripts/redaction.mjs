@@ -11,6 +11,7 @@ import {execSync} from 'node:child_process';
 import path from 'node:path';
 import {chercherSourcePrimaire, lireArticle} from './source-primaire.mjs';
 import {accrocherTitres} from './titres.mjs';
+import {trouverBlague} from './humour.mjs';
 import {GRANDS_ASSISTANTS, OUTILS_GRAND_PUBLIC} from './selection.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -576,6 +577,11 @@ if (RETOUCHE) {
 // ---------- Titres accrocheurs ----------
 // Étape à part, une fois le texte vérifié. Gemini seulement : sans lui, on garde les titres d'origine (pas d'IA locale pour ça).
 if (!geminiHS) await accrocherTitres(infos.length ? infos : [retouche], {choc: CHOC});
+// Une touche d'humour en ouverture (jamais sur un sujet grave ; pas pour l'info choc, qui n'a pas de voix)
+if (!geminiHS && !CHOC && config.humour !== false && (!RETOUCHE || ZOOM || RETOUCHE === 1)) {
+  const premiere = infos[0] ?? retouche;
+  if (premiere) premiere.r.blague = await trouverBlague(premiere);
+}
 
 // ---------- Script ----------
 const ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième'];
@@ -619,7 +625,8 @@ const sceneIntro = (r0) => {
   const N = nLettres[0].toUpperCase() + nLettres.slice(1);
   return {
     gabarit: 'titreChoc', surtitre: ZOOM_IA ? 'L’IA utile pour toi' : POUR_TOI ? 'Ce que ça change pour toi' : ZOOM ? 'Le Zoom' : FLASH ? `Le Flash · ${n} infos` : `Tes ${n} infos tech du jour`, lignes: lignes(tc), surligne: Math.min(2, lignes(tc).length - 1),
-    voix: `${point(tc)} ${POUR_TOI
+    // avec une blague : la situation d'abord, puis l'info (et le nombre d'infos pour le Flash)
+    voix: r0.blague ? [point(r0.blague), point(tc), FLASH ? `Et ce n’est pas tout : ${nLettres} infos dans ton Flash.` : ''].filter(Boolean).join(' ') : `${point(tc)} ${POUR_TOI
       ? ZOOM_IA ? tourne(['On t’explique simplement à quoi ça sert.', 'L’IA utile : à quoi ça sert, pour toi.', 'Une nouveauté IA, expliquée sans jargon.'])
       : tourne(['Voici ce que ça change pour toi.', 'Une info, et ce qu’elle change pour toi.', 'Ça te concerne : on t’explique.'])
       : ZOOM
@@ -748,7 +755,7 @@ if (multiRetouche) {
   script = {
     date, edition: EDITION, statut: 'a_valider',
     auto: {modele: avecIA ? (geminiHS ? MODELE : GEMINI.redacteur) : null, verificateur: avecIA ? (geminiHS ? VERIFICATEUR : GEMINI.verificateur) : null, genere: new Date().toISOString(),
-      sujets: infos.map(({it}) => it.id), titres: infos.map(({it}) => it.titre),
+      sujets: infos.map(({it}) => it.id), titres: infos.map(({it}) => it.titre), ...(infos[0]?.r.blague ? {blague: infos[0].r.blague} : {}),
       ...(RETOUCHE ? {retouches: [...(ancien?.auto?.retouches ?? []), {info: RETOUCHE, mode: MODE, note: NOTE, quand: new Date().toISOString()}]} : {})},
     titreYoutube,
     scenes,

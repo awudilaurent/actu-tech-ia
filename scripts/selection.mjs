@@ -132,7 +132,7 @@ export const choisirSujets = (items, {maintenant = Date.now(), nbTech = 2, nbAfr
     // IA : une nouveauté que chacun peut essayer passe avant les affaires d'entreprises
     if (c.ia && NOUVEAUTE.test(c.titre)) { note += 2.5; raisons.push('nouveauté'); c.nouveaute = true; if (OUTILS_GRAND_PUBLIC.test(c.titre)) { note += 2; raisons.push('outil grand public'); } if (GRANDS_ASSISTANTS.test(c.titre)) { note += 1.5; raisons.push('grand assistant d’IA'); } }
     if (c.afrique && AFRIQUE_VIVANTE.test(`${c.titre} ${c.resume ?? ''}`)) { note += 1.5; raisons.push('Afrique : innovation, vie quotidienne'); }
-    if (AFFAIRES.test(c.titre)) { note -= 1.5; raisons.push('affaires (financement, rachat)'); }
+    if (AFFAIRES.test(c.titre)) { note -= TOUCHE.test(c.titre) ? 1.5 : 4; raisons.push('affaires (financement, rachat)'); } // une histoire d'entreprises n'intéresse pas le grand public
     if (c.afrique) { note += 1; raisons.push('Afrique'); }
     if (c.afriqueTexte) { note += 1.5; raisons.push('parle vraiment de l’Afrique'); } // pas seulement un média africain
     if (GRANDS_NOMS.test(c.titre)) { note += 1.5; raisons.push('grand nom de la tech'); }

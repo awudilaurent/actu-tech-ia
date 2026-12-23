@@ -10,7 +10,7 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 import {creerMoteur, genererScenes, lecturePerso, voixPerso} from './voix.mjs';
-import {genererMusique} from './musique.mjs';
+import {genererDing, genererMusique} from './musique.mjs';
 // Pas de tiret cadratin (« — ») dans les textes ni les descriptions : remplacé par une virgule
 const sansTirets = (x) => (typeof x === 'string' ? x.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ').replace(/^, /gm, '')
   : Array.isArray(x) ? x.map(sansTirets) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansTirets(v)])) : x);
@@ -25,7 +25,7 @@ const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
 const cle = path.basename(fichier, '.json');
 
 // Vérifications simples avant de lancer un long rendu
-const GABARITS = ['choc', 'titreChoc', 'titreInfo', 'entreprise', 'chiffre', 'comparaison', 'chronologie', 'citation', 'pointsCles', 'fin'];
+const GABARITS = ['choc', 'titreChoc', 'titreInfo', 'entreprise', 'chiffre', 'comparaison', 'chronologie', 'citation', 'pointsCles', 'fin', 'vrai'];
 script.scenes.forEach((s, i) => {
   if (!GABARITS.includes(s.gabarit)) throw new Error(`Scène ${i + 1} : gabarit inconnu « ${s.gabarit} » (possibles : ${GABARITS.join(', ')})`);
   if (s.info && !s.source) console.warn(`⚠ Scène ${i + 1} : pas de source. Une info doit toujours citer sa source.`);
@@ -40,6 +40,7 @@ const numJour = Math.floor(new Date(`${script.date}T12:00:00Z`) / 86400000) + ({
 
 // « L'info choc » : pas de voix, une musique rythmée créée par le code (aucun droit d'auteur)
 const CHOC = script.edition === 'choc';
+const VRAI = script.edition === 'vrai'; // « La tech en vrai » : petite scène drôle sur un téléphone
 // L'info choc est toujours une vidéo (une des plus vues sur YouTube) ; image fixe seulement si on la demande (« format »: "image" ou --format image)
 // (« format » dans le script, ou --format image|video, pour forcer)
 const formatImpose = args.includes('--format') ? args[args.indexOf('--format') + 1] : script.format;
@@ -59,7 +60,7 @@ if (!CHOC && config.voix?.active !== false && !args.includes('--sans-voix')) {
   const conf = {...config, voix: {...config.voix, edge: {...config.voix?.edge, voix: nomVoix}}};
   // voix Gemini : seulement avec --voix-gemini (essai) ; femme si la voix du jour est Denise, homme si c'est Henri
   // voix Gemini : avec --voix-gemini, ou une vidéo sur deux si config.voix.gemini.melange (variété : voix habituelle / Gemini)
-  const avecGemini = args.includes('--voix-gemini') || (config.voix?.gemini?.melange === true && numJour % 2 === 1);
+  const avecGemini = !VRAI && (args.includes('--voix-gemini') || (config.voix?.gemini?.melange === true && numJour % 2 === 1));
   if (avecGemini) conf.voix.gemini = {voix: /Henri/.test(nomVoix) ? 'Charon' : 'Kore', ...config.voix?.gemini};
   const dossierPublic = path.join(racine, 'public');
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
@@ -80,7 +81,7 @@ let musiqueFond = null;
 if (!CHOC && !musiques.length && config.musiqueFond !== false) {
   // fond qui change selon le jour et l'édition : rythmé, lo-fi, électro douce, cosmos
   const AMBIANCES = config.ambiances ?? ['fond', 'lofi', 'electro', 'cosmos'];
-  const ambiance = AMBIANCES[numJour % AMBIANCES.length];
+  const ambiance = script.ambianceMusique ?? AMBIANCES[numJour % AMBIANCES.length];
   console.log(`🎵 Ambiance : ${ambiance}`);
   genererMusique(ambiance, 120, cle, path.join(racine, 'public', 'musique', `fond-${cle}.wav`));
   musiqueFond = `musique/fond-${cle}.wav`;
@@ -89,9 +90,10 @@ const inputProps = {
   ...script, nom: config.nom, compte: config.compte, voix,
   musique: CHOC ? musiqueChoc : musiques.length ? `music/${musiques[numJour % musiques.length]}` : musiqueFond,
 };
+if (VRAI) { genererDing(path.join(racine, 'public', 'musique', 'ding.wav')); inputProps.ding = 'musique/ding.wav'; }
 // vraies photos en fond : seulement avec --photos (essai)
 // photos : avec --photos, ou une vidéo sur deux si config.photos.melange (décalé par rapport à la voix : 4 combinaisons)
-if (args.includes('--photos') || (!CHOC && config.photos?.melange === true && Math.floor(numJour / 2) % 2 === 0)) {
+if (!VRAI && args.includes('--photos') || !VRAI && (!CHOC && config.photos?.melange === true && Math.floor(numJour / 2) % 2 === 0)) {
   const {chercherPhotos} = await import('./photos.mjs');
   inputProps.photos = await chercherPhotos({
     textes: script.scenes.map((s) => [s.titre, s.voix].filter(Boolean).join(' — ').slice(0, 300) || JSON.stringify(s).slice(0, 200)),
@@ -103,11 +105,11 @@ if (args.includes('--photos') || (!CHOC && config.photos?.melange === true && Ma
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const navigateur = process.env.CHROME_PATH || null;
 Object.assign(inputProps, sansTirets(inputProps)); // textes affichés sans tiret cadratin
-const composition = await selectComposition({serveUrl, id: IMAGE ? 'ChocImage' : CHOC ? 'Choc' : 'Actu', inputProps, browserExecutable: navigateur});
+const composition = await selectComposition({serveUrl, id: IMAGE ? 'ChocImage' : CHOC ? 'Choc' : VRAI ? 'Vrai' : 'Actu', inputProps, browserExecutable: navigateur});
 fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
 
 const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
-const seo = seoTech({date: script.date, titres: [script.titreYoutube, ...script.scenes.filter((x) => x.info || CHOC).map((x) => x.titre)]});
+const seo = seoTech({date: script.date, titres: [script.titreYoutube, ...(script.motsTitres ?? []), ...script.scenes.filter((x) => x.info || CHOC).map((x) => x.titre)]});
 const piedDePage = `🔔 Abonne-toi : chaque jour, la tech et l'IA expliquées simplement.\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${seo.hashtags}`;
 const listeSources = sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}${s.via ? `\n  (relayé par ${s.via}${s.viaUrl ? ` : ${s.viaUrl}` : ''})` : ''}`).join('\n');
 if (IMAGE) {
@@ -151,7 +153,7 @@ if (IMAGE) {
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify(sansTirets({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
-    description: `${seo.entete}\n\n${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources :\n${listeSources}\n\n${piedDePage}`,
+    description: `${seo.entete}\n\n${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\n${listeSources ? `Sources :\n${listeSources}\n\n` : ''}${piedDePage}`,
     motsCles: seo.motsCles,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),
