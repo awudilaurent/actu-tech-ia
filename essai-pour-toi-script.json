@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-12",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-12T20:43:22.900Z",
+    "sujets": [
+      "2026-12-12-midi-145"
+    ],
+    "titres": [
+      "QR codes piégés, faux messages de réservation : j'ai appris à repérer ces 5 arnaques qui explosent avant les fêtes"
+    ]
+  },
+  "titreYoutube": "Protège-toi des arnaques avant les fêtes | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Évite ces",
+        "5 arnaques",
+        "avant les",
+        "fêtes"
+      ],
+      "surligne": 2,
+      "voix": "Évite ces 5 arnaques avant les fêtes. Voici ce que ça change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Protège-toi des arnaques avant les fêtes",
+      "voix": "Ce qui se passe : Selon Les Numériques, les tentatives de fraude se multiplient à l'approche des fêtes de fin d'année, une période où l'on est souvent moins vigilant face aux messages suspects.",
+      "etapes": [
+        {
+          "icone": "alert-triangle",
+          "texte": "Arnaques en hausse"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "QR codes piégés"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Reste vigilant"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "12/12",
+        "url": "https://www.lesnumeriques.com/societe-numerique/qr-codes-pieges-faux-messages-de-reservation-j-ai-appris-a-reperer-ces-5-arnaques-qui-explosent-avant-les-fetes-n269489.html"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 5,
+      "suffixe": "arnaques identifiées",
+      "voix": "Ces escroqueries utilisent des techniques variées, comme des QR codes piégés ou de faux messages de réservation, pour tromper les utilisateurs et voler leurs informations personnelles.",
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "12/12",
+        "url": "https://www.lesnumeriques.com/societe-numerique/qr-codes-pieges-faux-messages-de-reservation-j-ai-appris-a-reperer-ces-5-arnaques-qui-explosent-avant-les-fetes-n269489.html"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Vigilance accrue nécessaire",
+        "QR codes suspects",
+        "Faux messages de réservation"
+      ],
+      "voix": "Et pour toi ? En restant attentif, tu pourrais éviter de tomber dans ces pièges et protéger tes données personnelles ainsi que ton argent. Mon conseil : sois toujours méfiant face aux messages inattendus et aux QR codes inconnus, surtout pendant cette période de fêtes.",
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "12/12",
+        "url": "https://www.lesnumeriques.com/societe-numerique/qr-codes-pieges-faux-messages-de-reservation-j-ai-appris-a-reperer-ces-5-arnaques-qui-explosent-avant-les-fetes-n269489.html"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu as déjà reçu ce genre de message suspect ?",
+      "voix": "Tu as déjà reçu ce genre de message suspect ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}

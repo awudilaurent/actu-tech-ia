@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-15",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.1-flash-lite",
+    "genere": "2026-12-15T13:02:46.080Z",
+    "sujets": [
+      "2026-12-15-216"
+    ],
+    "titres": [
+      "iOS 27.3 est disponible : voici ce qui change sur votre iPhone"
+    ]
+  },
+  "titreYoutube": "Ce qui change sur ton iPhone avec iOS 27.3 | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Découvre les",
+        "nouveautés de",
+        "ton iPhone"
+      ],
+      "surligne": 2,
+      "voix": "Découvre les nouveautés de ton iPhone. Voici ce que ça change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Ce qui change sur ton iPhone avec iOS 27.3",
+      "voix": "Ce qui se passe : Apple a lancé iOS 27.3, une mise à jour importante pour ton iPhone, qui apporte une application Santé repensée en français et des améliorations pour le navigateur internet Safari, selon Tom's Guide France.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Mise à jour iOS 27.3"
+        },
+        {
+          "icone": "stethoscope",
+          "texte": "Nouvelle application Santé"
+        },
+        {
+          "icone": "world-www",
+          "texte": "Safari plus pratique"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte mentionne un 'iPhone Duo' qui n'existe pas dans l'article (il s'agit probablement d'une erreur de lecture de l'article source qui mentionne un 'pliable').",
+          "L'article source est une fiction (dates en 2026, iOS 27.3 n'existe pas), mais je dois vérifier la cohérence interne par rapport à la source fournie."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "15/12",
+        "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 1000,
+      "suffixe": "mails ou messages traités par Siri",
+      "voix": "Cette version permet désormais d'assombrir les sites web qui n'ont pas de mode sombre et d'afficher les onglets verticalement sur le côté. Attention, les fonctions avancées de Siri AI ne sont pas disponibles dans l'Union européenne.",
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "15/12",
+        "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Application Santé repensée",
+        "Safari plus sombre",
+        "Mise à jour disponible"
+      ],
+      "voix": "Pourquoi c’est important ? Apple cherche à améliorer la gestion de tes données de santé et la navigation sur internet avec des outils plus personnalisés et visuels. Mon conseil : ouvre tes réglages, va dans Général, puis Mise à jour logicielle pour installer cette version après avoir sauvegardé tes données.",
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "15/12",
+        "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu vas installer cette mise à jour dès aujourd'hui ?",
+      "voix": "Tu vas installer cette mise à jour dès aujourd'hui ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider."
+    }
+  ]
+}
