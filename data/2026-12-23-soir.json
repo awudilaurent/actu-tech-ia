@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-23",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-flash-lite-latest",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-23T16:25:55.812Z",
+    "sujets": [
+      "2026-12-23-soir-081",
+      "2026-12-23-soir-261",
+      "2026-12-23-soir-198"
+    ],
+    "titres": [
+      "Google lance Antigravity sur Android et iOS pour piloter ses agents de code, mais pas en Europe",
+      "Nouvelle application Copilot : vous avez jusqu’au 31 décembre pour sauver vos données (et ce qui va disparaître)",
+      "9 African startups that cut jobs in 2026 and the reasons they gave"
+    ]
+  },
+  "titreYoutube": "Android : Des agents IA codent même ton PC éteint | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Antigravity :",
+        "l'IA qui code",
+        "pour toi sur",
+        "mobile"
+      ],
+      "surligne": 2,
+      "voix": "Antigravity : l'IA qui code pour toi sur mobile. L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des agents IA codent même ton PC éteint",
+      "voix": "D’abord : Google a lancé une application mobile pour Antigravity, sa plateforme d'agents d'intelligence artificielle qui écrivent et testent du code informatique à la place des développeurs, selon Frandroid IA. Cette application permet de surveiller et de guider ces assistants à distance depuis un smartphone, même quand l'ordinateur est éteint, mais elle n'est pas disponible en Europe, au Royaume-Uni ni en Suisse.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Agents IA de code"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Application de pilotage"
+        },
+        {
+          "icone": "lock",
+          "texte": "Non disponible en Europe"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Google Antigravity",
+        "date": "23/12",
+        "url": "https://antigravity.google/blog/antigravity-mobile/",
+        "via": "Frandroid IA",
+        "viaUrl": "https://www.frandroid.com/marques/google/3376105_google-lance-antigravity-sur-android-et-ios-pour-piloter-ses-agents-de-code-mais-pas-en-europe"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Copilot : sauve tes discussions avant le 31 décembre",
+      "voix": "Ensuite : Selon ZDNet France, Microsoft demande à tous ses utilisateurs de se connecter à sa nouvelle application unique, appelée Copilot, avant le 31 décembre prochain. Si tu ne le fais pas, tu perdras tout l'historique de tes anciennes discussions, tes images et tes autres contenus enregistrés dans l'ancienne version de l'outil.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Nouvelle application Copilot"
+        },
+        {
+          "icone": "user",
+          "texte": "Connexion obligatoire"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Risque de perte données"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "ZDNet France",
+        "date": "23/12",
+        "url": "https://www.zdnet.fr/actualites/nouvelle-application-copilot-vous-avez-jusquau-31-decembre-pour-sauver-vos-donnees-et-ce-qui-va-disparaitre-510882.htm#xtor=RSS-1"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'IA remplace des centaines d'emplois en Afrique",
+      "voix": "En Afrique : Selon Benjamin Dada, plusieurs jeunes entreprises technologiques en Afrique ont supprimé des centaines d'emplois, en raison d'un virage vers l'intelligence artificielle et l'automatisation. Des structures comme Jumia, la plateforme de commerce en ligne, et Kuda, l'application financière, expliquent que cette réorganisation vise à faire des économies et à devenir rentables.",
+      "etapes": [
+        {
+          "icone": "briefcase",
+          "texte": "Des emplois supprimés"
+        },
+        {
+          "icone": "robot",
+          "texte": "Arrivée de l'intelligence artificielle"
+        },
+        {
+          "icone": "chart-line",
+          "texte": "Recherche de rentabilité"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Benjamin Dada",
+        "date": "23/12",
+        "url": "https://thecondia.com/african-startup-layoffs-2026/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Si tu étais développeur, laisserais-tu une IA écrire ton code ?",
+      "voix": "Si tu étais développeur, laisserais-tu une IA écrire ton code ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
