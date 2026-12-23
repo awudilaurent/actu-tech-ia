@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-23",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-23T05:21:26.177Z",
+    "sujets": [
+      "2026-12-23-040"
+    ],
+    "titres": [
+      "Mistral lance « Discovery », une équipe de recherche pour démocratiser l’IA scientifique"
+    ]
+  },
+  "titreYoutube": "Mistral Discovery : des outils IA ouverts à tous | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Mistral",
+        "Discovery :",
+        "des outils IA",
+        "ouverts à tous"
+      ],
+      "surligne": 2,
+      "voix": "Mistral Discovery : des outils IA ouverts à tous. Ça te concerne : on t’explique."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Mistral Discovery : des outils IA ouverts à tous",
+      "voix": "Ce qui se passe : Mistral AI, une start-up française spécialisée dans l'intelligence artificielle, vient de créer « Mistral Discovery », une équipe de recherche dédiée aux outils scientifiques pour la physique, la chimie et les mathématiques. Cette équipe va concevoir des modèles d'IA ouverts, c'est-à-dire des programmes informatiques accessibles à tous, pour aider les chercheurs à réaliser de grandes découvertes scientifiques plus facilement.",
+      "etapes": [
+        {
+          "icone": "rocket",
+          "texte": "Lancement de l'équipe"
+        },
+        {
+          "icone": "microscope",
+          "texte": "Recherche scientifique ouverte"
+        },
+        {
+          "icone": "brain",
+          "texte": "Nouveaux outils IA"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Mistral AI",
+        "date": "22/12",
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "via": "Socialnetlink",
+        "viaUrl": "https://www.socialnetlink.org/2026/12/22/mistral-lance-discovery-une-equipe-de-recherche-pour-democratiser-lia-scientifique/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Équipe de recherche créée",
+        "Outils pour scientifiques",
+        "Modèles d'IA ouverts"
+      ],
+      "voix": "Et pour toi ? Ces outils pourraient permettre aux chercheurs de ton pays d'accéder plus facilement à des technologies de pointe pour leurs travaux scientifiques. Mon conseil : rends-toi sur le site officiel de Mistral AI pour découvrir les outils et les modèles qu'ils proposent aux chercheurs.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Mistral AI",
+        "date": "22/12",
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "via": "Socialnetlink",
+        "viaUrl": "https://www.socialnetlink.org/2026/12/22/mistral-lance-discovery-une-equipe-de-recherche-pour-democratiser-lia-scientifique/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu penses que l'IA peut vraiment aider à faire des découvertes scientifiques ?",
+      "voix": "Tu penses que l'IA peut vraiment aider à faire des découvertes scientifiques ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
