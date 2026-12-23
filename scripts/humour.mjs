@@ -12,7 +12,7 @@ const mots = (t) => String(t ?? '').trim().split(/\s+/).filter((m) => /[\p{L}\d]
 const propre = (t) => String(t ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim();
 
 // On ne plaisante pas sur ces sujets : victimes, argent perdu, emplois, santé, religion, politique, enfants, justice
-export const GRAVE = /(?<![\p{L}\d])(morts?|décès|décéd\p{L}*|tué\p{L}*|suicid\p{L}*|guerres?|militaires?|armées?|armes?|missiles?|attentats?|terroris\p{L}*|victimes?|viols?|violences?|agress\p{L}*|harc[eè]l\p{L}*|pédo\p{L}*|enfants?|mineurs?|licenci\p{L}*|suppressions? (de postes|d['’]emplois)|chômage|arnaqu\p{L}*|escroc\p{L}*|fraudes?|vol(s|é|és|ée|ées)?|pirat\p{L}*|cyberattaques?|hack\p{L}*|chantage|espion\p{L}*|cancers?|malad\p{L}*|patients?|hôpita\p{L}*|virus|épidémi\p{L}*|séismes?|inondations?|accidents?|incendies?|procès|condamn\p{L}*|prison|police|interdi\p{L}*|censur\p{L}*|nudité|trafics?|arrest\p{L}*|élections?|présidents?|ministres?|gouvernements?|religi\p{L}*|église|mosquée|islam\p{L}*|chrétien\p{L}*|migrants?|racis\p{L}*|layoffs?|killed|deaths?|war|scams?|victims?|children|kids)(?![\p{L}\d])/iu;
+export const GRAVE = /(?<![\p{L}\d])(morts?|décès|décéd\p{L}*|tué\p{L}*|suicid\p{L}*|guerres?|militaires?|armées?|armes?|missiles?|attentats?|terroris\p{L}*|victimes?|viols?|violences?|agress\p{L}*|harc[eè]l\p{L}*|pédo\p{L}*|mineurs?|licenci\p{L}*|suppressions? (de postes|d['’]emplois)|chômage|arnaqu\p{L}*|escroc\p{L}*|fraudes?|vol(s|é|és|ée|ées)?|pirat\p{L}*|cyberattaques?|hack\p{L}*|chantage|espion\p{L}*|cancers?|malad\p{L}*|patients?|hôpita\p{L}*|virus|épidémi\p{L}*|séismes?|inondations?|accidents?|incendies?|procès|condamn\p{L}*|prison|police|interdi\p{L}*|censur\p{L}*|nudité|trafics?|arrest\p{L}*|élections?|présidents?|ministres?|gouvernements?|religi\p{L}*|église|mosquée|islam\p{L}*|chrétien\p{L}*|migrants?|racis\p{L}*|layoffs?|killed|deaths?|war|scams?|victims?)(?![\p{L}\d])/iu;
 const VISE = /(?<![\p{L}\d])(grosse?s?|moche\p{L}*|idiot\p{L}*|stupid\p{L}*|bête|débile\p{L}*|villageois\p{L}*|pauvres?|belle-mère|blondes?|handicap\p{L}*|alcool|bière|ivre|sexe|sexy|dieu|pasteur|imam)(?![\p{L}\d])/iu;
 
 const SYSTEME = `Tu écris la première phrase de « Tech en 60 », des vidéos courtes sur la tech, vues surtout en Afrique francophone.
@@ -36,10 +36,15 @@ RÈGLES :
 // les blagues des derniers jours, pour ne pas resservir la même situation
 const dejaDites = () => {
   try {
-    return fs.readdirSync(path.join(racine, 'data')).filter((f) => /^\d{4}-\d{2}-\d{2}.*\.json$/.test(f)).sort().slice(-40)
+    return fs.readdirSync(path.join(racine, 'data')).filter((f) => /^\d{4}-\d{2}-\d{2}.*\.json$/.test(f)).sort().slice(-150)
       .map((f) => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', f), 'utf8')).auto?.blague; } catch { return null; } }).filter(Boolean);
   } catch { return []; }
 };
+// Réserve de blagues écrites et relues à la main, par thème : l'IA n'a plus qu'à choisir celle qui colle à l'info.
+const RESERVE = (() => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', 'humour', 'reserve.json'), 'utf8')); } catch { return []; } })();
+export const deLaReserve = (contenu, dites = []) => RESERVE
+  .map((x) => ({texte: propre(x.texte), n: new Set([...contenu.toLowerCase().matchAll(new RegExp(`(?<![\\p{L}\\d])(?:${x.mots})`, 'giu'))].map((m) => m[0])).size}))
+  .filter((x) => x.n && !dites.includes(x.texte)).sort((a, b) => b.n - a.n).slice(0, 10).map((x) => x.texte);
 export const refusBlague = (b, dites = []) => {
   if (mots(b) < 7 || mots(b) > 25) return 'longueur';
   if (/!|\p{Extended_Pictographic}/u.test(b)) return 'ponctuation';
@@ -62,12 +67,15 @@ export const trouverBlague = async ({it, r}) => {
   if (grave) { console.log(`  😐 pas de blague : sujet sérieux (« ${grave[0]} »)`); return null; }
   const dites = dejaDites();
   try {
+    // l'IA en propose aussi de nouvelles ; si elle ne répond pas, la réserve suffit
     const p = await chat('redacteur', {
       format: {type: 'object', required: ['blagues'], properties: {blagues: {type: 'array', items: {type: 'string'}}}}, temperature: 1,
       messages: [{role: 'system', content: SYSTEME}, {role: 'user', content: `L'INFO : ${contenu}
 ${dites.length ? `Déjà dites, change de situation : ${dites.slice(-12).join(' / ')}\n` : ''}
-Écris 12 ouvertures, avec 12 situations vraiment différentes. Réponds en JSON : {"blagues": ["…"]}`}]});
-    const choix = [...new Set((p.blagues ?? []).map(propre))].filter((b) => {
+Écris 12 ouvertures, avec 12 situations vraiment différentes. Réponds en JSON : {"blagues": ["…"]}`}]}).catch((e) => { console.warn(`  (nouvelles blagues indisponibles : ${e.message.slice(0, 80)})`); return {}; });
+    const reserve = deLaReserve(contenu, dites);
+    const choix = [...new Set([...reserve, ...(p.blagues ?? []).map(propre)])].filter((b) => {
+      if (reserve.includes(b)) return true;
       const refus = refusBlague(b, dites);
       if (refus) console.log(`    · blague écartée (${refus}) : ${b}`);
       return !refus;
@@ -85,13 +93,15 @@ ${choix.map((b, i) => `${i + 1}. ${b}`).join('\n')}
 Pour CHACUNE :
 - "risque" : true si elle se moque d'une personne, d'un groupe, d'un pays, d'un métier, d'une religion ou du malheur de quelqu'un ;
 - "trompe" : true si un spectateur peut en tirer une idée fausse sur l'info, ou si elle promet ce que l'info ne dit pas ;
-- "claire" : true si on comprend la situation du premier coup, à l'oral, et si elle mène à cette info ;
+- "claire" : true si on comprend la situation du premier coup, à l'oral, et si le thème a un vrai rapport avec cette info (même objet, même appli, même geste) : false si le lien est tiré par les cheveux ;
 - "drole" : 0 à 10. 8 et plus = on sourit vraiment et on pense à quelqu'un à qui l'envoyer ; 5 = gentil mais plat ; 2 = publicité. Repères : « Tu cherches ton téléphone partout. Avec la lampe de ton téléphone. » vaut 9 ; « Tu recopies tes notes parce que tu as eu la flemme. » vaut 4. Une phrase sans vraie chute ne dépasse jamais 5.
 Réponds en JSON : {"notes": [{"numero": 1, "risque": false, "trompe": false, "claire": true, "drole": 6}]}`}]});
     const bonnes = (v.notes ?? []).filter((x) => choix[x.numero - 1] && !x.risque && !x.trompe && x.claire).sort((a, b) => b.drole - a.drole);
-    if (!bonnes.length || bonnes[0].drole < 8) { console.log('  😐 pas de blague assez bonne : ouverture habituelle'); return null; }
+    const top = bonnes.slice(0, 3).map((x) => `${x.drole}/10 ${choix[x.numero - 1]}`);
+    if (top.length) console.log(`    · meilleures : ${top.join(' | ')}`);
+    if (!bonnes.length || bonnes[0].drole < 7) { console.log('  😐 pas de blague assez bonne : ouverture habituelle'); return null; }
     const b = choix[bonnes[0].numero - 1];
-    console.log(`  😄 blague (${bonnes[0].drole}/10) : ${b}`);
+    console.log(`  😄 blague (${bonnes[0].drole}/10${reserve.includes(b) ? ', réserve' : ''}) : ${b}`);
     return b;
   } catch (e) { console.warn(`  (blague indisponible, ouverture habituelle : ${e.message})`); return null; }
 };
