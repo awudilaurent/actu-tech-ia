@@ -4,7 +4,7 @@
 //   node scripts/rendu.mjs data/exemple.json    → un script précis
 //   … --sans-voix                               → sans voix off (plus rapide, pour tester l'animation)
 //   … --apercu                                  → quelques images fixes dans out/apercu/ au lieu de la vidéo
-import {seoTech} from './seo.mjs';
+import {motsCles, seoTech} from './seo.mjs';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
@@ -110,6 +110,12 @@ fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
 
 const sources = [...new Map(script.scenes.filter((s) => s.source).map((s) => [s.source.nom, s.source])).values()];
 const seo = seoTech({date: script.date, titres: [script.titreYoutube, ...(script.motsTitres ?? []), ...script.scenes.filter((x) => x.info || CHOC).map((x) => x.titre)]});
+if (VRAI) {
+  // pas une actualité : une scène drôle et une astuce
+  seo.entete = 'La tech en vrai : une petite scène que tout le monde a vécue, puis une vraie astuce.';
+  seo.motsCles = motsCles([...(script.motsTitres ?? []), 'astuce téléphone', 'astuce smartphone', 'humour tech', 'humour afrique', 'sketch', 'tech afrique', 'Tech en 60']);
+  seo.hashtags = seo.hashtags.replace('#actutech', '#humour #astuce');
+}
 const piedDePage = `🔔 Abonne-toi : chaque jour, la tech et l'IA expliquées simplement.\n\n${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}${seo.hashtags}`;
 const listeSources = sources.map((s) => `• ${s.nom}${s.date ? ` (${s.date})` : ''}${s.url ? ` : ${s.url}` : ''}${s.via ? `\n  (relayé par ${s.via}${s.viaUrl ? ` : ${s.viaUrl}` : ''})` : ''}`).join('\n');
 if (IMAGE) {
@@ -153,7 +159,7 @@ if (IMAGE) {
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify(sansTirets({
     titre: script.titreYoutube ?? `Tes 3 infos tech du jour`,
     edition: script.edition ?? 'matin',
-    description: `${seo.entete}\n\n${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\n${listeSources ? `Sources :\n${listeSources}\n\n` : ''}${piedDePage}`,
+    description: `${seo.entete}\n\n${CHOC ? [script.scenes[0]?.titre, script.scenes[0]?.contexte].filter(Boolean).join('\n') : VRAI ? script.scenes.find((s) => s.ecran === 'astuce')?.voix ?? '' : script.scenes.filter((s) => s.voix).map((s) => s.voix).slice(1, -1).join(' ')}\n\n${listeSources ? `Sources :\n${listeSources}\n\n` : ''}${piedDePage}`,
     motsCles: seo.motsCles,
     statut: script.statut ?? 'brouillon',
     fichier: path.basename(sortie),

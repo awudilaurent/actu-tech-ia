@@ -45,7 +45,7 @@ on:
       edition:
         description: "Édition (auto = selon l'heure)"
         type: choice
-        options: [auto, matin, choc, midi, soir]
+        options: [auto, matin, choc, midi, soir, vrai]
         default: auto
 
 run-name: ${{ github.event_name == 'schedule' && 'Créneau programmé' || format('Édition {0}', inputs.edition || 'auto') }}
@@ -98,6 +98,19 @@ jobs:
             echo "Édition à préparer : $ED ($CLE)"
           fi
 
+      # « La tech en vrai » : samedi et dimanche, une scène drôle en plus, à valider pour 15 h.
+      # Chaque passage automatique du week-end la lance tant qu'elle n'est pas faite (rien si elle est en pause).
+      - name: La tech en vrai (samedi et dimanche)
+        if: ${{ (github.event_name == 'schedule' || inputs.auto) && !inputs.retouche && steps.deja.outputs.edition != 'vrai' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$(date -u +%u)" in 6|7) ;; *) echo "Seulement le week-end."; exit 0 ;; esac
+          if [ $((10#$(date -u +%H))) -ge 15 ]; then echo "Trop tard pour aujourd'hui."; exit 0; fi
+          if [ -f "data/$(date -u +%F)-vrai.json" ]; then echo "Déjà préparée."; exit 0; fi
+          gh workflow run brouillon.yml --repo "$GITHUB_REPOSITORY" --ref main -f edition=vrai -f auto=true
+
       # GitHub oublie ou retarde souvent les tâches programmées de long.yml : chaque passage automatique de cette tâche-ci
       # relance donc la vidéo paysage du jour, tant qu'elle n'est pas faite (long.yml sort tout de suite les jours sans vidéo).
       - name: Vidéo paysage du jour (si elle n'est pas encore faite)
@@ -132,7 +145,7 @@ jobs:
       - run: npm ci --ignore-scripts
 
       - name: 1. Titres des flux RSS et choix des sujets
-        if: ${{ !inputs.retouche }}
+        if: ${{ !inputs.retouche && needs.verif.outputs.edition != 'vrai' }}
         run: node scripts/brouillon.mjs --edition "$EDITION"
 
       # IA en ligne gratuite (Gemini) si la clé existe ; sinon IA locale (Ollama), qui tourne dans la machine GitHub mais prend ~30 min
@@ -153,7 +166,10 @@ jobs:
           RETOUCHE: ${{ inputs.retouche }}
           MODE: ${{ inputs.mode }}
         run: |
-          if [[ "$RETOUCHE" =~ ^[0-9]+$ ]]; then
+          if [ "$EDITION" = "vrai" ]; then
+            # scène déjà écrite et relue (data/vrai/banque.json) : pas d'IA
+            node scripts/vrai.mjs --date "$JOUR" ${{ inputs.refaire && '--force' || '' }}
+          elif [[ "$RETOUCHE" =~ ^[0-9]+$ ]]; then
             node scripts/redaction.mjs --edition "$EDITION" --date "$JOUR" --retouche "$RETOUCHE" --mode "$MODE"
           else
             node scripts/redaction.mjs --edition "$EDITION" --date "$JOUR" ${{ inputs.refaire && '--force' || '' }}
@@ -183,9 +199,12 @@ jobs:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: |
           if [ "$(node -p "require('./data/$CLE.json').statut")" = "sans_edition" ]; then
-            case "$EDITION" in midi) NOM="Pas de Zoom aujourd'hui" ;; choc) NOM="Pas d'info choc aujourd'hui" ;; *) NOM="Pas de Flash aujourd'hui" ;; esac
+            case "$EDITION" in midi) NOM="Pas de Zoom aujourd'hui" ;; choc) NOM="Pas d'info choc aujourd'hui" ;; vrai) NOM="Pas de « Tech en vrai » aujourd'hui" ;; *) NOM="Pas de Flash aujourd'hui" ;; esac
             RAISON=$(node -p "require('./data/$CLE.json').raison")
-            node scripts/notifier.mjs "⏸ $NOM" "Pas assez d'infos nouvelles ($RAISON). Rien à valider." "https://awudilaurent.github.io/studio-videos/#tech"
+            if [ "$EDITION" = "vrai" ]; then TEXTE="$RAISON"; else TEXTE="Pas assez d'infos nouvelles ($RAISON). Rien à valider."; fi
+            node scripts/notifier.mjs "⏸ $NOM" "$TEXTE" "https://awudilaurent.github.io/studio-videos/#tech"
+          elif [ "$EDITION" = "vrai" ] && [ "$(node -p "require('./data/$CLE.json').reste")" -le 2 ]; then
+            node scripts/notifier.mjs "✍️ La tech en vrai" "Il reste $(node -p "require('./data/$CLE.json').reste") scène(s) d'avance. Demande à Claude d'en écrire d'autres." "https://awudilaurent.github.io/studio-videos/#tech"
           fi
 
       - name: Notification en cas de problème
