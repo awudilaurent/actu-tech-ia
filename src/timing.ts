@@ -32,7 +32,7 @@ export const estimer = (texte: string): Piste => {
 export const calculer = (scenes: Scene[], voix?: (Piste | null)[] | null) => {
   const pistes = scenes.map((s, i) => voix?.[i] ?? (s.voix ? estimer(s.voix) : null));
   const durees = scenes.map((s, i) => {
-    const parole = pistes[i] ? MARGE_VOIX + Math.ceil(pistes[i]!.duree * FPS) + FIN_SCENE : 0;
+    const parole = pistes[i] ? MARGE_VOIX + Math.ceil(pistes[i]!.duree * FPS) + FIN_SCENE + Math.round(((s as {tenue?: number}).tenue ?? 0) * FPS) : 0; // tenue : temps laissé pour rire après la chute
     return Math.max(Math.round(MINIMUM[s.gabarit] * FPS), parole);
   });
   const debuts: number[] = [];
