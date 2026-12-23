@@ -1,0 +1,118 @@
+{
+  "id": "dossier-commander-ton-repas-directement-dans-whatsapp",
+  "format": "dossier",
+  "titreYoutube": "WhatsApp et Muse en Inde : l'IA de Meta bloque ses concurrents | Le dossier",
+  "sources": [
+    "The Next Web : https://thenextweb.com/news/meta-muse-ai-agent-india-launch-whatsapp"
+  ],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "LE DOSSIER",
+          "titre": "Meta déploie son assistant Muse sur WhatsApp",
+          "sous": "Un blocage des concurrents qui fait débat",
+          "voix": "Imagine pouvoir commander ton repas ou réserver ton billet de voyage directement dans ton application de messagerie habituelle sans jamais avoir à la quitter. C'est exactement ce que propose l'entreprise Meta avec Muse, son tout nouvel assistant intelligent qui vient de sortir en Inde dans WhatsApp. Mais cette nouveauté cache aussi une grande bataille de concurrence avec d'autres entreprises de la technologie."
+        }
+      ]
+    },
+    {
+      "nom": "Ce qui se passe",
+      "fond": "etoiles",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "Ce qui se passe",
+          "voix": "D’abord, ce qui se passe."
+        },
+        {
+          "k": "idee",
+          "grand": "Un assistant virtuel totalement intégré dans WhatsApp",
+          "voix": "Meta a officiellement lancé son assistant intelligent nommé Muse en Inde, sur les téléphones de la marque Apple et directement dans l'application WhatsApp. Cet outil gratuit dans sa version de base permet d'exécuter des tâches concrètes à ta place, comme commander de la nourriture, réserver des voyages ou gérer tes e-mails. L'Inde représente un terrain immense pour ce déploiement, car WhatsApp y compte plus de cinq cents millions d'utilisateurs. Pour réussir ce lancement, Meta s'est associée à près de vingt partenaires locaux très populaires comme Zomato ou MakeMyTrip."
+        },
+        {
+          "k": "idee",
+          "grand": "Les assistants concurrents soudainement écartés de la plateforme",
+          "voix": "Selon le site d'information The Next Web, Meta a débarrassé le terrain dans sa propre application quelques jours seulement avant ce lancement en Inde. Des assistants intelligents concurrents comme Instinct et Twin ont brutalement perdu leur accès à WhatsApp en Inde et dans la majorité des autres marchés. Cette décision découle d'une politique de Meta qui interdit désormais aux assistants virtuels tiers d'usage général d'opérer sur sa plateforme. Cependant, ces concurrents conservent leur accès dans des zones comme l'Europe, le Brésil ou la Turquie suite à des interventions des régulateurs."
+        }
+      ]
+    },
+    {
+      "nom": "Pourquoi c’est important",
+      "fond": "aurore",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Pourquoi c’est important",
+          "voix": "Pourquoi c’est important ?"
+        },
+        {
+          "k": "liste",
+          "titre": "Pourquoi c’est important",
+          "numeros": true,
+          "items": [
+            {
+              "t": "Une compétition mondiale sur les agents",
+              "voix": "Ces agents virtuels capables d'agir directement au nom d'un utilisateur sont devenus le nouveau terrain de bataille principal de toute l'industrie informatique. Des entreprises rivales comme OpenAI, Anthropic et Google développent également des fonctionnalités similaires pour renforcer leurs propres outils intelligents."
+            },
+            {
+              "t": "La vision d'une superintelligence personnelle",
+              "voix": "Le chef de Meta, Mark Zuckerberg, présente ce lancement comme une étape importante pour apporter ce qu'il nomme une superintelligence personnelle à des milliards de personnes. Son objectif est d'intégrer ces technologies directement au cœur des applications que le grand public utilise déjà quotidiennement."
+            },
+            {
+              "t": "Des enquêtes des autorités de concurrence",
+              "voix": "Le gendarme de la concurrence du Royaume-Uni a ordonné à Meta de maintenir les assistants rivaux sur WhatsApp pendant qu'il enquête sur cette nouvelle politique. De leur côté, les autorités de l'Union européenne et du Brésil examinent elles aussi cette décision de très près."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Pour toi",
+      "fond": "vagues",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 3,
+          "titre": "Ce que ça change pour toi",
+          "voix": "Et pour toi, ça change quoi ?"
+        },
+        {
+          "k": "idee",
+          "grand": "Ce que cela changerait dans ton utilisation quotidienne",
+          "voix": "Si cet outil arrivait dans ta région, tu pourrais commander à manger ou réserver tes billets de transport sans quitter ton application de messagerie. Cela te permettrait d'accomplir des démarches du quotidien beaucoup plus rapidement qu'avant. Mon conseil est de tester d'abord cet outil sur des tâches simples avant de lui donner accès à des informations personnelles importantes."
+        },
+        {
+          "k": "idee",
+          "grand": "Une expansion internationale surveillée de très près",
+          "voix": "Les coûts de fonctionnement élevés de ces agents intelligents freinent pour le moment un déploiement mondial encore plus rapide. Il faudra surveiller si les enquêtes des régulateurs forceront Meta à rouvrir sa plateforme de messagerie aux assistants concurrents."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "question",
+          "texte": "Utiliserais-tu un assistant virtuel dans WhatsApp pour commander tes repas ?",
+          "voix": "Utiliserais-tu un assistant virtuel dans WhatsApp pour commander tes repas ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
