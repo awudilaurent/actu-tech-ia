@@ -10,7 +10,7 @@ on:
       edition:
         description: 'matin = « Ce que ça change pour toi » ; midi = « L’IA utile pour toi » (Zoom) ; soir = « Le Flash »'
         type: choice
-        options: [matin, midi, soir, titres, blagues]
+        options: [matin, midi, soir, vrai, titres, blagues]
         default: matin
 
 run-name: Essai de concept (${{ inputs.edition }})
@@ -62,11 +62,14 @@ jobs:
           path: .voix
           key: voix-${{ hashFiles('config.json') }}
 
+      - name: La tech en vrai (scène déjà écrite)
+        if: inputs.edition == 'vrai'
+        run: node scripts/vrai.mjs && echo "DATE=$(date -u +%F)-vrai" >> "$GITHUB_ENV"
       - name: 1. Choix du sujet qui te concerne
-        if: ${{ !contains(fromJSON('["titres","blagues"]'), inputs.edition) }}
+        if: ${{ !contains(fromJSON('["titres","blagues","vrai"]'), inputs.edition) }}
         run: node scripts/brouillon.mjs --edition "${{ inputs.edition }}" ${{ inputs.edition == 'matin' && '--pour-toi' || '' }}
       - name: 2. Rédaction « Ce que ça change pour toi »
-        if: ${{ !contains(fromJSON('["titres","blagues"]'), inputs.edition) }}
+        if: ${{ !contains(fromJSON('["titres","blagues","vrai"]'), inputs.edition) }}
         run: |
           JOUR=$(date -u +%F)
           ED="${{ inputs.edition }}"; CLE="$JOUR"; [ "$ED" = matin ] || CLE="$JOUR-$ED"

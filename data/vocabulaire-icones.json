@@ -101,5 +101,10 @@
   {"nom": "certificate", "desc": "diplôme, certification", "mots": "diplôme|certification|licence"},
   {"nom": "rosette-discount-check", "desc": "vérifié, badge", "mots": "vérifié|badge|label"},
   {"nom": "settings", "desc": "réglages, technique", "mots": "réglage|paramètre|technique|configur"},
-  {"nom": "bell", "desc": "notification, abonnement", "mots": "notification|abonne|cloche|alerte reçue"}
+  {"nom": "bell", "desc": "notification, abonnement", "mots": "notification|abonne|cloche|alerte reçue"},
+  {"nom": "trash", "desc": "corbeille, supprimer", "mots": "corbeille|poubelle"},
+  {"nom": "microphone-off", "desc": "micro coupé", "mots": "micro coupé"},
+  {"nom": "keyboard", "desc": "clavier d'ordinateur", "mots": "clavier"},
+  {"nom": "check", "desc": "coche, c'est fait", "mots": "c'est fait"},
+  {"nom": "paperclip", "desc": "trombone, pièce jointe", "mots": "pièce jointe|trombone"}
 ]

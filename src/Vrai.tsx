@@ -13,7 +13,7 @@ const JAUNE = '#FFC93C', VERT = '#34D399', ROUGE = '#FF5D5D', FOND = '#14213D';
 const P = '"Poppins", "Inter", sans-serif', I = '"Inter", sans-serif';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 type El = {seg?: number; part?: number; de?: string; nom?: string; texte?: string; vocal?: string; a?: number; icone?: string};
-type S = {ecran: string; voix?: string; nom?: string; heure?: string; batterie?: number[]; reseau?: number; grand?: string; montant?: string; titre?: string; duree?: number; coupe?: number; elements?: El[]; points?: El[]};
+type S = {ecran: string; voix?: string; nom?: string; heure?: string; batterie?: number[]; reseau?: number; grand?: string; grandSeg?: number; montant?: string; titre?: string; duree?: number; coupe?: number; elements?: El[]; points?: El[]};
 const Icone: React.FC<{nom: string; couleur: string; taille: number; p: number}> = ({nom, couleur, taille, p}) => <Dessin nom={nom} couleur={couleur} taille={taille} progres={p} epaisseur={1.8} />;
 const quand = (e: {seg?: number; part?: number}, piste?: Piste | null) => {
   const s = piste?.segments ?? [];
@@ -102,7 +102,7 @@ const Ecran: React.FC<{s: S; duree: number; piste?: Piste | null}> = ({s, duree,
     <Telephone s={s} f={f} duree={duree}>
       <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 34}}>
         <div style={{fontFamily: P, fontWeight: 700, fontSize: 150, color: '#fff', lineHeight: 1}}>{s.heure}</div>
-        <div style={{fontFamily: P, fontWeight: 700, fontSize: 56, color: JAUNE, background: 'rgba(0,0,0,0.3)', borderRadius: 30, padding: '18px 40px'}}>{s.grand}</div>
+        <div style={{opacity: s.grandSeg != null && f < quand({seg: s.grandSeg}, piste) ? 0 : 1, fontFamily: P, fontWeight: 700, fontSize: 56, color: JAUNE, background: 'rgba(0,0,0,0.3)', borderRadius: 30, padding: '18px 40px'}}>{s.grand}</div>
       </div>
     </Telephone>
   );

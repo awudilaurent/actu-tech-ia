@@ -44,5 +44,51 @@
     {"ecran": "astuce", "titre": "Ce qu'il faut écrire", "voix": "L'astuce : demande à l'IA de corriger seulement les fautes, sans changer le sens. Et relis toujours avant d'envoyer.",
      "points": [{"seg": 1, "icone": "checklist", "texte": "«\u00a0Corrige juste les fautes\u00a0»"}, {"seg": 1, "part": 0.5, "icone": "scale", "texte": "«\u00a0Ne change pas le sens\u00a0»"}, {"seg": 2, "icone": "eye", "texte": "Relis avant d'envoyer"}]},
     {"ecran": "question", "titre": "Le pire message parti trop vite ?", "voix": "Et toi, quel message tu as envoyé trop vite ? Raconte en commentaire. Et relis-toi. Puis abonne-toi."}
+   ]},
+  {"id": "memoire", "titre": "Mémoire pleine, juste avant la photo | La tech en vrai", "accroche": "Mémoire pleine", "musique": "electro",
+   "motsTitres": ["mémoire pleine", "WhatsApp", "stockage"],
+   "scenes": [
+    {"ecran": "accueil", "heure": "16:20", "batterie": [77, 77], "grand": "Mémoire pleine", "grandSeg": 3, "voix": "C'est l'anniversaire de ta fille. Elle va souffler ses bougies. Tu sors ton téléphone. Mémoire pleine."},
+    {"ecran": "chat", "nom": "Ta galerie", "heure": "16:21", "batterie": [77, 75], "voix": "Vite, tu fais le tri. Onze photos de la même assiette. Deux cents captures d'écran jamais relues. Et une vidéo de l'intérieur de ta poche. Six minutes.",
+     "elements": [{"seg": 1, "de": "autre", "texte": "Assiette (11 photos)"}, {"seg": 2, "de": "autre", "texte": "Captures d'écran (200)"}, {"seg": 3, "de": "autre", "texte": "Ma poche, le film (6 min)"}]},
+    {"ecran": "accueil", "heure": "16:34", "batterie": [74, 74], "tenue": 0.9, "grand": "Plus de gâteau", "grandSeg": 2, "voix": "Ça y est, tu as de la place. Tu relèves la tête. Il n'y a plus de gâteau."},
+    {"ecran": "astuce", "titre": "Fais de la place", "voix": "L'astuce, sur WhatsApp : ouvre les paramètres, puis stockage et données, puis gérer le stockage. Tu vois tout de suite les plus gros fichiers.",
+     "points": [{"seg": 1, "part": 0, "icone": "settings", "texte": "Paramètres"}, {"seg": 1, "part": 0.35, "icone": "database", "texte": "Stockage et données"}, {"seg": 1, "part": 0.7, "icone": "trash", "texte": "Gérer le stockage"}]},
+    {"ecran": "question", "titre": "Combien de captures dans ton téléphone ?", "voix": "Et toi, tu as combien de captures d'écran que tu ne regarderas jamais ? Donne ton chiffre en commentaire. Et abonne-toi, ça ne prend pas de place."}
+   ]},
+  {"id": "motdepasse", "titre": "Mot de passe oublié, encore | La tech en vrai", "accroche": "Mot de passe oublié", "musique": "lofi",
+   "motsTitres": ["mot de passe", "sécurité"],
+   "scenes": [
+    {"ecran": "chat", "nom": "Le site", "heure": "09:12", "batterie": [90, 90], "voix": "Tu tapes ton mot de passe. Incorrect. Tu tapes l'autre. Incorrect aussi.",
+     "elements": [{"seg": 0, "de": "moi", "texte": "• • • • • • • •"}, {"seg": 1, "de": "autre", "texte": "Mot de passe incorrect"}, {"seg": 2, "de": "moi", "texte": "• • • • • • • • 1"}, {"seg": 3, "de": "autre", "texte": "Toujours incorrect"}]},
+    {"ecran": "chat", "nom": "Le site", "heure": "09:15", "batterie": [89, 89], "tenue": 1.2, "voix": "D'accord. Mot de passe oublié. Tu en inventes un tout nouveau. Et là, le site te répond : c'est déjà votre mot de passe actuel.",
+     "elements": [{"seg": 1, "de": "moi", "texte": "Mot de passe oublié"}, {"seg": 2, "de": "moi", "texte": "Nouveau : • • • • • • • •"}, {"seg": 4, "de": "autre", "texte": "C'est déjà votre mot de passe actuel."}]},
+    {"ecran": "astuce", "titre": "Ne les retiens plus", "voix": "L'astuce : laisse ton téléphone les retenir. Android et iPhone ont déjà un gestionnaire de mots de passe gratuit. Il en crée des solides, et il les remplit à ta place.",
+     "points": [{"seg": 1, "icone": "device-mobile", "texte": "Ton téléphone les retient"}, {"seg": 2, "icone": "key", "texte": "Gestionnaire déjà inclus"}, {"seg": 3, "icone": "lock", "texte": "Un mot de passe solide par site"}]},
+    {"ecran": "question", "titre": "Tu l'oublies combien de fois par mois ?", "voix": "Tu oublies ton mot de passe combien de fois par mois ? Dis-le en commentaire. Le nombre, hein. Pas le mot de passe. Et abonne-toi."}
+   ]},
+  {"id": "visio", "titre": "Dix minutes de discours, micro coupé | La tech en vrai", "accroche": "Micro coupé", "musique": "electro",
+   "motsTitres": ["Zoom", "visio", "micro"],
+   "scenes": [
+    {"ecran": "accueil", "heure": "10:00", "batterie": [66, 62], "grand": "Réunion en cours", "voix": "Réunion en visio. Tu parles depuis dix minutes. Tu es clair. Tu es brillant. Tu es presque ému."},
+    {"ecran": "chat", "nom": "L'équipe", "heure": "10:10", "batterie": [62, 62], "tenue": 0.9, "voix": "Puis un message arrive. On ne t'entend pas.",
+     "elements": [{"seg": 1, "de": "autre", "texte": "On ne t'entend pas."}]},
+    {"ecran": "chat", "nom": "L'équipe", "heure": "10:11", "batterie": [62, 61], "tenue": 1.0, "voix": "Tu actives enfin ton micro. Pile au moment où ta mère crie dans le couloir : tu as mangé ? Et là, tout le monde a très bien entendu.",
+     "elements": [{"seg": 0, "de": "moi", "texte": "Micro activé"}, {"seg": 2, "de": "autre", "texte": "On t'entend très bien."}, {"seg": 3, "de": "autre", "texte": "Alors, tu as mangé ?"}]},
+    {"ecran": "astuce", "titre": "Sur Zoom, à l'ordinateur", "voix": "L'astuce, sur Zoom, à l'ordinateur : garde le micro coupé, et maintiens la barre d'espace pendant que tu parles. Tu la relâches, et le micro se coupe.",
+     "points": [{"seg": 1, "part": 0, "icone": "microphone-off", "texte": "Micro coupé au départ"}, {"seg": 1, "part": 0.4, "icone": "keyboard", "texte": "Maintiens la barre d'espace"}, {"seg": 2, "icone": "check", "texte": "Relâche : il se coupe"}]},
+    {"ecran": "question", "titre": "Ta pire honte en visio ?", "voix": "Et toi, c'est quoi ta pire honte en visio ? Raconte en commentaire. Ici, on t'entend. Et abonne-toi."}
+   ]},
+  {"id": "enroute", "titre": "« J'arrive, je suis en route » | La tech en vrai", "accroche": "« Je suis en route »", "musique": "lofi",
+   "motsTitres": ["WhatsApp", "localisation", "position en direct"],
+   "scenes": [
+    {"ecran": "chat", "nom": "Afi", "heure": "18:00", "batterie": [55, 55], "voix": "Il est 18 heures. Afi t'attend déjà. Tu lui réponds : je suis en route, j'arrive.",
+     "elements": [{"seg": 1, "de": "autre", "texte": "Tu es où ?"}, {"seg": 3, "de": "moi", "texte": "Je suis en route, j'arrive"}]},
+    {"ecran": "accueil", "heure": "18:01", "batterie": [55, 54], "grand": "En serviette", "grandSeg": 1, "voix": "En vrai, tu sors de la douche. Tu es en serviette. Et tu cherches ta deuxième chaussure."},
+    {"ecran": "chat", "nom": "Afi", "heure": "18:02", "batterie": [54, 54], "tenue": 1.0, "voix": "Alors Afi t'écrit : super, partage ta position. Et là, bizarrement, tu n'as plus de réseau.",
+     "elements": [{"seg": 1, "de": "autre", "texte": "Super ! Partage ta position."}, {"seg": 2, "de": "moi", "texte": "Allô ? Ça coupe…"}]},
+    {"ecran": "astuce", "titre": "Position en direct", "voix": "L'astuce, sur WhatsApp : touche le trombone, puis localisation, puis position en direct. Choisis 15 minutes, et seulement avec quelqu'un de confiance.",
+     "points": [{"seg": 1, "part": 0, "icone": "paperclip", "texte": "Trombone, puis Localisation"}, {"seg": 1, "part": 0.5, "icone": "map-pin", "texte": "Position en direct"}, {"seg": 2, "icone": "clock", "texte": "15 minutes, avec un proche"}]},
+    {"ecran": "question", "titre": "Qui est toujours « en route » ?", "voix": "Tu connais quelqu'un qui est toujours en route ? Envoie-lui la vidéo. Il a le temps, il est encore chez lui. Et abonne-toi."}
    ]}
 ]
