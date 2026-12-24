@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-24",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-24T16:22:16.836Z",
+    "sujets": [
+      "2026-12-24-soir-079",
+      "2026-12-24-soir-026",
+      "2026-12-24-soir-046"
+    ],
+    "titres": [
+      "WhatsApp a une excellente nouvelle pour ses 3 milliards d’utilisateurs : la messagerie de Meta déploie le chiffrement post-quantique pour protéger vos messages des attaques du futur",
+      "Roblox to pay $75M to settle Texas child safety lawsuit",
+      "RD Congo : que sait-on des détentions secrètes et des présumés actes de torture au « Palais de marbre » de Kinshasa ?"
+    ]
+  },
+  "titreYoutube": "WhatsApp protège déjà tes messages des futurs hackers | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "WhatsApp",
+        "prépare tes",
+        "messages aux",
+        "cyberattaques",
+        "de demain"
+      ],
+      "surligne": 2,
+      "voix": "WhatsApp prépare tes messages aux cyberattaques de demain. Trois infos, bien expliquées : c’est le Flash."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "WhatsApp protège déjà tes messages des futurs hackers",
+      "voix": "D’abord : Meta, l'entreprise qui possède Facebook et WhatsApp, commence à mettre à jour son système de sécurité pour protéger tes messages privés avec une technologie appelée chiffrement post-quantique. Selon Journal du Geek, cette protection est nécessaire car des entreprises comme OpenAI ont découvert des faiblesses dans les méthodes actuelles, rendant cette mise à jour indispensable pour contrer les cyberattaques du futur.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "WhatsApp sécurise tes discussions"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Protection contre les futurs piratages"
+        },
+        {
+          "icone": "lock",
+          "texte": "Tes messages restent bien privés"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "24/12",
+        "url": "https://www.journaldugeek.com/2026/12/24/whatsapp-messagerie-meta-deploie-le-chiffrement-post-quantique/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Sécurité des enfants : Roblox prend une amende géante",
+      "voix": "Ensuite : Roblox, la plateforme de jeux vidéo très populaire chez les jeunes, va payer 75 millions de dollars après un accord avec le procureur du Texas, selon Texas Attorney General. L'entreprise était accusée de ne pas assez protéger les mineurs contre les prédateurs sexuels et les contenus dangereux. Elle doit désormais renforcer ses contrôles parentaux et limiter le temps d'écran.",
+      "etapes": [
+        {
+          "icone": "gavel",
+          "texte": "Accord avec la justice"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Nouvelles règles de sécurité"
+        },
+        {
+          "icone": "users",
+          "texte": "Protection des mineurs"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Texas Attorney General",
+        "date": "24/12",
+        "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation",
+        "via": "TechCrunch",
+        "viaUrl": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Palais de Marbre : la RDC face à de graves accusations",
+      "voix": "En Afrique : Des vidéos diffusées sur les réseaux sociaux dénoncent l'existence de lieux de détention secrets au Palais de Marbre à Kinshasa, où des personnes seraient enfermées sans jugement, selon BBC Afrique. Le gouvernement congolais a promis d'enquêter sur ces accusations, qui viseraient notamment le Conseil national de cyberdéfense, un service chargé de la sécurité informatique rattaché à la présidence.",
+      "etapes": [
+        {
+          "icone": "video",
+          "texte": "Vidéos sur les réseaux"
+        },
+        {
+          "icone": "search",
+          "texte": "Enquête gouvernementale lancée"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité et droits humains"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "BBC Afrique",
+        "date": "24/12",
+        "url": "https://www.bbc.com/afrique/articles/cm799zvpqneno?at_medium=RSS&at_campaign=rss"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Est-ce que tu te sens plus en sécurité avec ces nouvelles protections ?",
+      "voix": "Est-ce que tu te sens plus en sécurité avec ces nouvelles protections ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
