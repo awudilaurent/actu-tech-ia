@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-24",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-24T05:21:22.214Z",
+    "sujets": [
+      "2026-12-24-304"
+    ],
+    "titres": [
+      "MTN Uganda wins 16-year mobile money copyright case"
+    ]
+  },
+  "titreYoutube": "MTN garde son service mobile money après 16 ans | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "MTN garde son",
+        "service mobile",
+        "money après 16",
+        "ans"
+      ],
+      "surligne": 2,
+      "voix": "MTN garde son service mobile money après 16 ans. Voici ce que ça change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "MTN garde son service mobile money après 16 ans",
+      "voix": "Ce qui se passe, en Afrique : MTN Uganda, l'opérateur de téléphonie mobile, a remporté un procès de 16 ans contre Richard Okidi, qui l'accusait d'avoir copié son idée pour le service de transfert d'argent mobile.",
+      "etapes": [
+        {
+          "icone": "gavel",
+          "texte": "Procès de 16 ans"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Service mobile money"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "MTN gagne le procès"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Benjamin Dada",
+        "date": "23/12",
+        "url": "https://thecondia.com/mtn-uganda-mobile-money-copyright-case/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 16,
+      "suffixe": "années de procédure",
+      "voix": "La justice a tranché en faveur de l'entreprise, car Richard Okidi n'a pas réussi à prouver que ses documents techniques avaient été réellement copiés par l'opérateur pour créer son service.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Benjamin Dada",
+        "date": "23/12",
+        "url": "https://thecondia.com/mtn-uganda-mobile-money-copyright-case/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Procès de 16 ans",
+        "Plainte pour copie rejetée",
+        "Service mobile money maintenu"
+      ],
+      "voix": "Et pour toi ? Ce résultat confirme que les services de transfert d'argent que tu utilises quotidiennement via ton téléphone restent inchangés et sécurisés. Mon conseil : vérifie toujours les conditions d'utilisation de tes applications de paiement pour mieux comprendre comment tes données sont gérées.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Benjamin Dada",
+        "date": "23/12",
+        "url": "https://thecondia.com/mtn-uganda-mobile-money-copyright-case/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "As-tu déjà eu peur que tes applications de paiement soient copiées ?",
+      "voix": "As-tu déjà eu peur que tes applications de paiement soient copiées ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
