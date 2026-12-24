@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-24",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-24T11:22:55.570Z",
+    "sujets": [
+      "2026-12-24-midi-353"
+    ],
+    "titres": [
+      "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
+    ]
+  },
+  "titreYoutube": "ChatGPT aide les professionnels de la finance | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "ChatGPT",
+        "devient un",
+        "expert en",
+        "finance"
+      ],
+      "surligne": 2,
+      "voix": "ChatGPT devient un expert en finance. On t’explique simplement à quoi ça sert."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "ChatGPT aide les professionnels de la finance",
+      "voix": "Ce qui se passe : OpenAI, le créateur de l'assistant ChatGPT, lance une version améliorée de son outil pour les experts financiers, propulsée par son nouveau modèle d'IA, le cerveau numérique nommé GPT-6.3 Astra.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "IA plus intelligente"
+        },
+        {
+          "icone": "file-text",
+          "texte": "Analyse de documents"
+        },
+        {
+          "icone": "briefcase",
+          "texte": "Outils pour analystes"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "OpenAI",
+        "date": "22/12",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 50.9,
+      "suffixe": "pour cent de réussite",
+      "voix": "Cette mise à jour permet aux analystes de mieux comprendre les documents financiers complexes, de comparer des données d'entreprises et d'automatiser certaines tâches répétitives dans Excel ou par e-mail.",
+      "info": 1,
+      "source": {
+        "nom": "OpenAI",
+        "date": "22/12",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Analyse financière précise",
+        "Outils pour Excel",
+        "Données d'entreprises intégrées"
+      ],
+      "voix": "Et pour toi ? Si tu travailles dans la finance, cet outil pourrait t'aider à gagner du temps pour analyser des entreprises ou préparer tes présentations clients. Mon conseil : si tu utilises des outils d'IA pour ton travail, vérifie toujours les informations importantes dans les documents officiels avant de prendre une décision.",
+      "info": 1,
+      "source": {
+        "nom": "OpenAI",
+        "date": "22/12",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Ferais-tu confiance à une intelligence artificielle pour analyser tes investissements financiers ?",
+      "voix": "Ferais-tu confiance à une intelligence artificielle pour analyser tes investissements financiers ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
