@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-24",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-24T09:21:49.018Z",
+    "sujets": [
+      "2026-12-24-choc-028"
+    ],
+    "titres": [
+      "Fêtes de fin d’année : la Police nationale met en garde contre les arnaques au mobile money"
+    ]
+  },
+  "titreYoutube": "Mobile money : un faux appel du service client vide ton solde | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Mobile money : un faux appel du service client vide ton solde",
+      "motCle": "service",
+      "contexte": "Des escrocs utilisent de faux messages pour voler les codes secrets des utilisateurs de services de paiement mobile. Il est conseillé de ne jamais partager son code PIN et de vérifier ses transactions directement sur son compte.",
+      "valeur": 121,
+      "suffixe": "victimes d'une arnaque passée",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Mobile money utilisé"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Risque d'arnaques"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Garde ton code secret"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "24/12",
+        "url": "https://www.socialnetlink.org/2026/12/24/police-nationale-arnaques-mobile-money-fetes/"
+      }
+    }
+  ]
+}
