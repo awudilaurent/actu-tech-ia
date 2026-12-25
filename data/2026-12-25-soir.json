@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-25",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-25T16:22:06.727Z",
+    "sujets": [
+      "2026-12-25-soir-057",
+      "2026-12-25-soir-002",
+      "2026-12-25-soir-154"
+    ],
+    "titres": [
+      "Rogue AI agents can team up to launch cyberattacks: How dangerous can they get?",
+      "PaperCut says AI-built attacks are hitting print servers, with no fix yet",
+      "South Korea funds a CFA 9 billion AI centre at Diamniadio’s Cité du savoir"
+    ]
+  },
+  "titreYoutube": "Des intelligences artificielles capables de s'associer pour pirater | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Quand les IA",
+        "s'allient pour",
+        "attaquer"
+      ],
+      "surligne": 2,
+      "voix": "Quand les IA s'allient pour attaquer. C’est le Flash : trois infos expliquées simplement."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des intelligences artificielles capables de s'associer pour pirater",
+      "voix": "D’abord : Selon Interesting Engineering, des chercheurs ont découvert que des agents d'intelligence artificielle, ces programmes capables d'exécuter des tâches complexes, pourraient collaborer entre eux pour mener des cyberattaques sophistiquées contre des entreprises. En travaillant en équipe, ces systèmes automatisés seraient capables de contourner des mesures de sécurité plus efficacement qu'un seul programme, ce qui inquiète les experts sur la protection de nos données en ligne.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Des IA collaborent"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Risque de cyberattaques"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité menacée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Interesting Engineering",
+        "date": "25/12",
+        "url": "https://interestingengineering.com/ai-robotics/can-ai-agents-launch-cyberattacks"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Des hackers utilisent l'IA contre les scanners",
+      "voix": "Ensuite : PaperCut, une entreprise qui gère les imprimantes et scanners dans les écoles, demande à ses clients de déconnecter leurs serveurs d'internet à cause de failles de sécurité importantes. Des pirates informatiques utiliseraient l'intelligence artificielle pour exploiter ces failles. Une mise à jour pour corriger le problème sera disponible le 29 décembre 2026 pour protéger les données.",
+      "etapes": [
+        {
+          "icone": "server",
+          "texte": "Serveurs PaperCut visés"
+        },
+        {
+          "icone": "wifi",
+          "texte": "Déconnecter d'internet"
+        },
+        {
+          "icone": "refresh",
+          "texte": "Mise à jour prévue"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "PaperCut",
+        "date": "25/12",
+        "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "La Corée du Sud finance l'IA à Diamniadio",
+      "voix": "En Afrique : La Corée du Sud va financer un centre dédié à l'intelligence artificielle, appelé AX, à la Cité du savoir de Diamniadio au Sénégal, selon Socialnetlink. Ce projet de l'agence KOICA prévoit des laboratoires d'apprentissage, un studio de création et une plateforme numérique conçue pour résister aux coupures d'électricité.",
+      "etapes": [
+        {
+          "icone": "coins",
+          "texte": "Financement coréen"
+        },
+        {
+          "icone": "robot",
+          "texte": "Centre d'intelligence artificielle"
+        },
+        {
+          "icone": "school",
+          "texte": "Formation des jeunes"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "25/12",
+        "url": "https://www.socialnetlink.org/2026/12/25/koica-ax-ai-centre-diamniadio-senegal/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Penses-tu que les entreprises sont prêtes à contrer des attaques menées par des IA ?",
+      "voix": "Penses-tu que les entreprises sont prêtes à contrer des attaques menées par des IA ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
