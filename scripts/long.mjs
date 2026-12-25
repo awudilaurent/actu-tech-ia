@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
-import {creerMoteur, piste} from './voix.mjs';
+import {creerMoteur, memeVoix, piste} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
 import {seoTech} from './seo.mjs';
 
@@ -28,6 +28,22 @@ export const INFOS = {
 };
 
 // ---------- Plans à plat ----------
+// Racontée comme un film (doc.film) : une phrase = un plan avec sa photo, le titre arrive après la scène, et la fin y revient.
+const phrases = (x) => (x.match(/[^.!?…]+[.!?…]+["»\s]*/g) ?? [x]).map((y) => y.trim()).filter(Boolean);
+const enPlans = (ph) => {
+  const l = [];
+  for (const x of ph) { if (l.length && (l.at(-1).length < 28 || x.length < 28) && l.at(-1).length + x.length < 80) l[l.length - 1] += ` ${x}`; else l.push(x); }
+  return l.map((voix) => ({k: 'priere', voix, accroche: true}));
+};
+const introEntiere = doc.sections[0].plans[0].voix;
+if (doc.film) {
+  const [titre, ...suite] = doc.sections[0].plans;
+  const ph = phrases(titre.voix);
+  const annonce = ph.pop(); // la dernière phrase annonce le sujet : elle est dite sur l'écran de titre
+  doc.sections[0].plans = [...enPlans(ph), {...titre, voix: annonce}, ...suite];
+}
+for (const s of doc.sections) s.plans = s.plans.flatMap((p) => (p.k === 'retour' ? enPlans(phrases(p.voix)) : [p]));
+
 const plans = [];
 const sections = [];
 for (const [si, s] of doc.sections.entries()) {
@@ -57,7 +73,7 @@ const motsDatés = (segments) => segments.flatMap((s) => {
 const MARGE = {chapitre: 0.8, titre: 1.2, liste: 0.5, fin: 2.5, question: 1.5};
 const DEBUT_VOIX = 8;
 let t = 0;
-for (const [i, p] of plans.entries()) {
+await memeVoix(Object.values(moteurs), async () => { t = 0; for (const [i, p] of plans.entries()) {
   const rel = `voix/long-${id}/${String(i).padStart(3, '0')}.wav`;
   const {duree, segments} = await piste(moteurs[p.qui], p.voix, path.join(dossierPublic, rel), pauses);
   p.audio = rel;
@@ -67,7 +83,7 @@ for (const [i, p] of plans.entries()) {
   if (p.vis.k === 'chapitre') p.duree = Math.max(p.duree, Math.round(2.5 * FPS));
   t += p.duree;
   process.stdout.write(`\r🎙  Voix ${i + 1}/${plans.length}`);
-}
+} });
 console.log(`\n⏱  Durée : ${(t / FPS / 60).toFixed(1)} min`);
 for (const [si, s] of sections.entries()) {
   const ps = plans.filter((p) => p.section === si);
@@ -82,13 +98,13 @@ if (!process.env.SANS_PHOTOS) {
   for (const [i, p] of plans.entries()) {
     const prec = groupes.at(-1);
     if (prec && p.vis.k === 'liste' && plans[i - 1].vis.k === 'liste' && plans[i - 1].section === p.section && p.vis.actif > 0) { prec.texte += ` ${p.voix}`; continue; }
-    groupes.push({debut: p.debut, texte: p.vis.k === 'liste' ? `${p.vis.titre} : ${p.voix}` : p.voix});
+    groupes.push({debut: p.debut, texte: p.vis.k === 'liste' ? `${p.vis.titre} : ${p.voix}` : p.vis.accroche ? `[FILM] ${p.voix}` : p.voix});
   }
   try {
-    const {chercherPhotos} = await import('./photos.mjs');
+    const {chercherPhotos} = await import(doc.film ? './photos-film.mjs' : './photos.mjs');
     const srcs = await chercherPhotos({
       textes: groupes.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone',
-      consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.`,
+      consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.` + (doc.film ? ' EXCEPTION : les textes marqués [FILM] racontent une scène comme au cinéma ; donne pour chacun le plan de film qui montre cette phrase (cadre serré sur un téléphone dans des mains, personne de dos, chambre le soir, cour, rue, marché africain, taxi-moto…), ambiance de film, lumière réelle.' : ''),
     });
     if (srcs) photos = groupes.map((g, k) => ({debut: g.debut, src: srcs[k]})).filter((x) => x.src);
   } catch (e) { console.warn(`⚠ photos : ${e.message} (on garde les fonds animés)`); }
@@ -112,16 +128,17 @@ await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie,
   x264Preset: 'veryfast', onProgress: ({progress}) => { const p = Math.floor(progress * 100); if (p !== dernier && p % 5 === 0) { dernier = p; console.log(`🎬 ${p} %`); } }});
 // Miniature : l'écran de titre une fois affiché en entier (sinon YouTube prend une image au hasard)
 const miniature = `long-${id}.jpg`;
+const ecranTitre = plans.find((p) => p.vis.k === 'titre') ?? plans[0];
 let avecMiniature = false;
 try {
-  await renderStill({composition, serveUrl, output: path.join(racine, 'out', miniature), frame: Math.min(plans[0].duree - 14, 130), inputProps,
+  await renderStill({composition, serveUrl, output: path.join(racine, 'out', miniature), frame: ecranTitre.debut + Math.min(ecranTitre.duree - 14, 130), inputProps,
     browserExecutable: process.env.CHROME_PATH || null, imageFormat: 'jpeg', jpegQuality: 88});
   avecMiniature = true;
 } catch (e) { console.warn(`⚠ Miniature non créée : ${e.message}`); }
 const chapitres = sections.map((s) => `${new Date((s.debut / FPS) * 1000).toISOString().slice(14, 19)} ${s.nom}`);
 const question = plans.find((p) => p.vis.k === 'question');
 const seo = seoTech({format: doc.format, titres: [doc.titreYoutube, ...(doc.format === 'semaine' ? sections.map((s) => s.nom) : [])]});
-const description = `${plans[0].voix}\n\n${chapitres.join('\n')}\n\n${question ? `💬 ${question.vis.texte} Réponds en commentaire.\n\n` : ''}${doc.sources?.length ? `Sources :\n${doc.sources.join('\n')}\n\n` : ''}${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}🔔 Abonne-toi : chaque jour, la tech et l'IA expliquées simplement.\n\n${seo.hashtags} #techen60`;
+const description = `${sansTirets(introEntiere)}\n\n${chapitres.join('\n')}\n\n${question ? `💬 ${question.vis.texte} Réponds en commentaire.\n\n` : ''}${doc.sources?.length ? `Sources :\n${doc.sources.join('\n')}\n\n` : ''}${config.lienChaines ? `🔗 Toutes nos chaînes : ${config.lienChaines}\n\n` : ''}🔔 Abonne-toi : chaque jour, la tech et l'IA expliquées simplement.\n\n${seo.hashtags} #techen60`;
 fs.writeFileSync(path.join(racine, 'out', `long-${id}.json`), JSON.stringify({id, format: doc.format, titre: doc.titreYoutube, fichier: `long-${id}.mp4`, duree: t / FPS,
   chapitres, description, motsCles: seo.motsCles, ...(avecMiniature ? {miniature} : {})}, null, 2));
 console.log(`✅ ${sortie}`);

@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {lireArticle} from './source-primaire.mjs';
+import {FILM, STYLE_FILM, filmPb} from './style-film.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 export const FORMATS = ['explique', 'protege', 'dossier', 'semaine', 'tuto'];
@@ -76,7 +77,7 @@ const commun = `Chaîne « Tech en 60 » : actualité tech et IA pour un public 
 Tutoiement, mots simples, phrases courtes, ton chaleureux et clair, comme à un ami. Explique tout mot technique en quelques mots.
 Les champs "voix" sont lus à voix haute : phrases naturelles, sans abréviation, sans parenthèses, sans liste à puces.
 Français correct avec tous les accents. Jamais de tiret cadratin (« — »). Pas d'emoji.
-La vidéo dure environ 3 minutes : tous les champs "voix" ensemble font 420 à 520 mots.`;
+La vidéo dure environ 3 minutes : tous les champs "voix" ensemble font 420 à 520 mots.${FILM.includes(format) ? `\n${STYLE_FILM}` : ''}`;
 const pedago = `RÈGLE ABSOLUE : uniquement des explications générales et durables. Aucun chiffre, aucune date, aucun prix, aucun nom de version,
 aucune actualité ni annonce d'entreprise, aucune statistique. Exemples de la vie de tous les jours (téléphone, WhatsApp, mobile money, école, travail).`;
 const factuel = `RÈGLE ABSOLUE : tu n'inventes rien. Uniquement les faits des textes ci-dessous. Aucun chiffre, nom, date ou citation qui n'y est pas.
@@ -106,10 +107,11 @@ Réponds seulement par un objet JSON :
 {
  "titreYoutube": "titre qui alerte sans faire peur inutilement, 90 caractères au plus, commence par les mots que les gens cherchent (ex. « Arnaque WhatsApp : », « Arnaque mobile money : »), finit par « | Protège-toi »",
  "titre": "le risque, 2 à 6 mots", "sous": "sous-titre de 3 à 8 mots",
- "intro": "2 ou 3 phrases qui racontent une situation que le spectateur pourrait vivre",
+ "intro": "6 à 8 phrases courtes : LA SCÈNE (voir ci-dessus), puis UNE phrase qui annonce le sujet et donne envie de rester",
  "scenario": {"grand": "comment ça se passe, 5 à 12 mots", "voix": "3 ou 4 phrases : le déroulé typique, sans nom réel"},
  "signes": [ 3 ou 4 éléments {"t": "un signe d'alerte, 2 à 7 mots", "voix": "1 ou 2 phrases"} ],
  "reflexes": [ 3 ou 4 éléments {"t": "un bon réflexe, à l'impératif, 2 à 7 mots", "voix": "1 ou 2 phrases"} ],
+ "retour": "3 ou 4 phrases courtes : LE RETOUR dans la scène du début (voir ci-dessus)",
  "victime": {"grand": "si c'est déjà arrivé, 5 à 12 mots", "voix": "3 phrases : quoi faire tout de suite (prévenir sa banque ou son opérateur, changer ses mots de passe, prévenir ses proches…), sans numéro de téléphone"},
  ${question}
 }`,
@@ -176,6 +178,7 @@ const verifier = (j) => {
   court(j.titreYoutube, 100, 'titre YouTube'); court(j.sous, 70, 'sous-titre'); v(j.intro, 700, 'intro');
   court(j.question?.texte, 110, 'question'); v(j.question?.voix, 400, 'question (voix)');
   if (/en penses quoi|ton avis \?|bonne ou (une )?mauvaise/i.test(j.question?.texte ?? '')) err('question trop générale');
+  if (FILM.includes(format)) { v(j.retour, 420, 'retour'); }
   const bloc = (x, nom) => { court(x?.grand, 110, nom); v(x?.voix, 750, `${nom} (voix)`); };
   if (format === 'explique') { court(j.titre, 50, 'titre'); bloc(j.definition, 'définition'); liste(j.fonctionnement, 3, 3, 'fonctionnement'); liste(j.usages, 3, 3, 'usages'); bloc(j.attention, 'attention'); bloc(j.retenir, 'à retenir'); }
   if (format === 'protege') { court(j.titre, 60, 'titre'); bloc(j.scenario, 'scénario'); liste(j.signes, 3, 4, 'signes'); liste(j.reflexes, 3, 4, 'réflexes'); bloc(j.victime, 'victime'); }
@@ -207,6 +210,7 @@ const demander = async (modele, consigne) => {
   return sansEtiquette(JSON.parse(j.candidates?.[0]?.content?.parts?.map((x) => x.text ?? '').join('') ?? '{}'));
 };
 let res = null;
+let reserve = null; // texte juste, avec un défaut de style (formats racontés comme un film)
 let secours = null; // texte bon sur tout, sauf un peu court : gardé si aucun autre ne passe (vidéo d'environ 2 min 20)
 const base = CONSIGNES[format]();
 recherche: for (const modele of MODELES) {
@@ -214,7 +218,15 @@ recherche: for (const modele of MODELES) {
   for (let essai = 1; essai <= 3; essai++) {
     try {
       const j = await demander(modele, consigne);
-      if (verifier(j)) { res = j; console.error(`✔ Texte accepté (${modele}, essai ${essai})`); break recherche; }
+      const juste = verifier(j);
+      const style = juste && FILM.includes(format) ? filmPb(j) : [];
+      if (juste && !style.length) { res = j; console.error(`✔ Texte accepté (${modele}, essai ${essai})`); break recherche; }
+      if (juste) { // juste, mais la scène n'est pas assez vivante : on le garde en réserve et on demande mieux
+        if (!reserve || style.length < reserve.n) reserve = {n: style.length, j};
+        console.error(`⚠ ${modele}, essai ${essai} : à rendre plus vivant : ${style.join(' ; ')}`);
+        consigne = `${base}\n\nVoici ta réponse précédente :\n${JSON.stringify(j)}\n\nElle est juste, mais corrige ces points et rends le même JSON complet : ${style.join(' ; ')}`;
+        continue;
+      }
       console.error(`⚠ ${modele}, essai ${essai} refusé : ${erreurs.slice(0, 5).join(' ; ')}`);
       const n = Number(erreurs.length === 1 && erreurs[0].match(/trop court \((\d+) mots\)/)?.[1]);
       if (n >= 290 && n > (secours?.n ?? 0)) secours = {n, j};
@@ -226,6 +238,7 @@ recherche: for (const modele of MODELES) {
     }
   }
 }
+if (!res && reserve) { res = reserve.j; console.error(`✔ Texte gardé malgré ${reserve.n} défaut(s) de style`); }
 if (!res && secours) { res = secours.j; console.error(`✔ Texte un peu court accepté faute de mieux (${secours.n} mots)`); }
 if (!res) throw new Error('Aucun texte n’a passé les contrôles : pas de vidéo paysage cette fois.');
 
@@ -234,7 +247,7 @@ const r = JSON.parse(JSON.stringify(res).replace(/\s*—\s*/g, ', '));
 const idee = (x) => ({k: 'idee', grand: x.grand, voix: x.voix});
 const liste = (titre, l, numeros = false) => ({k: 'liste', titre, numeros, items: l.map((x) => ({t: x.t ?? x.titre, voix: x.voix}))});
 const chap = (num, titre, voix) => ({k: 'chapitre', num, titre, voix});
-const fin = (palette) => ({nom: 'Et toi ?', fond: 'particules', palette, plans: [{k: 'question', texte: r.question.texte, voix: r.question.voix},
+const fin = (palette) => ({nom: 'Et toi ?', fond: 'particules', palette, plans: [...(r.retour ? [{k: 'retour', voix: r.retour}] : []), {k: 'question', texte: r.question.texte, voix: r.question.voix},
   {k: 'fin', voix: 'Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt.'}]});
 const intro = (surtitre, titre, palette) => ({nom: 'Introduction', fond: 'rayons', palette, plans: [{k: 'titre', surtitre, titre, sous: r.sous, voix: r.intro}]});
 const SECTIONS = {
@@ -261,7 +274,7 @@ const SECTIONS = {
     {nom: 'Les astuces', fond: 'vagues', palette: 'nuit', plans: [liste('Les astuces', r.astuces)]},
     {nom: 'Attention', fond: 'bokeh', palette: 'or', plans: [idee(r.attention)]}, fin('mer')],
 };
-const doc = {id, format, titreYoutube: r.titreYoutube, sources: sourcesDesc, sections: SECTIONS[format]()};
+const doc = {id, format, ...(FILM.includes(format) ? {film: true} : {}), titreYoutube: r.titreYoutube, sources: sourcesDesc, sections: SECTIONS[format]()};
 fs.mkdirSync(path.join(racine, 'data', 'longs'), {recursive: true});
 fs.writeFileSync(path.join(racine, 'data', 'longs', `${id}.json`), JSON.stringify(doc, null, 2));
 console.log(id);
