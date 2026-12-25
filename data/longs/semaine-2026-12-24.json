@@ -1,0 +1,134 @@
+{
+  "id": "semaine-2026-12-24",
+  "format": "semaine",
+  "titreYoutube": "Claude 5.6 devient gratuit et Apple lance Siri AI sur Mac | La semaine tech",
+  "sources": [
+    "Clubic : https://www.clubic.com/actualite-645463-claude-passe-gratuitement-a-sonnet-5-6-lance-opus5-6-et-reserve-une-autre-surprise-a-ses-abonnes-pour-noel.html",
+    "Socialnetlink : https://www.socialnetlink.org/2026/12/22/mistral-lance-discovery-une-equipe-de-recherche-pour-democratiser-lia-scientifique/",
+    "Le Monde Informatique : https://www.lemondeinformatique.fr/applications-developpement/elevenlabs-lance-elevenai-un-assistant-ia-pour-automatiser-les-comptes-rendus-de-reunion",
+    "Journal du Geek : https://www.journaldugeek.com/2026/12/21/bonne-nouvelle-siri-ai-est-enfin-disponible-en-france-mais-il-y-a-un-mais/",
+    "Frandroid IA : https://www.frandroid.com/marques/google/3376105_google-lance-antigravity-sur-android-et-ios-pour-piloter-ses-agents-de-code-mais-pas-en-europe"
+  ],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "LA SEMAINE TECH",
+          "titre": "Les 5 infos de la semaine",
+          "sous": "Les cinq actualités intelligence artificielle de la semaine",
+          "voix": "Bienvenue dans ton rendez-vous hebdomadaire pour tout savoir sur les dernières innovations technologiques. Cette semaine, nous découvrons des assistants plus intelligents, des outils scientifiques ouverts et des applications pour simplifier ton travail."
+        }
+      ]
+    },
+    {
+      "nom": "Anthropic rend son assistant Claude 5.6 gratuit",
+      "fond": "etoiles",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "Anthropic rend son assistant Claude 5.6 gratuit",
+          "voix": "Info numéro 1."
+        },
+        {
+          "k": "idee",
+          "grand": "Le modèle Sonnet 5.6 devient gratuit pour tes travaux quotidiens",
+          "voix": "Anthropic, l'entreprise derrière l'assistant Claude, lance deux nouveaux modèles d'intelligence artificielle appelés Opus 5.6 et Sonnet 5.6. Selon Clubic, ces deux modèles sont encore plus performants pour coder des programmes et analyser tes images. La grande nouveauté est que la version Sonnet 5.6 devient accessible gratuitement pour tes tâches quotidiennes ou ton travail. La version la plus puissante, Opus 5.6, reste cependant réservée aux abonnés payants. Mon conseil est de te connecter à ton compte Claude pour tester dès maintenant les nouvelles capacités de Sonnet 5.6 sur tes documents."
+        }
+      ]
+    },
+    {
+      "nom": "Mistral AI offre des outils ouverts aux chercheurs",
+      "fond": "aurore",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Mistral AI offre des outils ouverts aux chercheurs",
+          "voix": "Info numéro 2."
+        },
+        {
+          "k": "idee",
+          "grand": "Une nouvelle équipe crée des modèles ouverts pour la science",
+          "voix": "Mistral AI, une start-up française spécialisée dans l'intelligence artificielle, vient de créer une équipe de recherche appelée Mistral Discovery. D'après le site Socialnetlink, cette équipe va concevoir des modèles d'intelligence artificielle ouverts pour la science. Ces programmes informatiques seront accessibles à tous pour aider à la physique, la chimie et les mathématiques. Ces outils pourraient permettre aux chercheurs de ton pays d'accéder plus facilement à des technologies de pointe pour réaliser de grandes découvertes. N'hésite pas à visiter le site officiel de Mistral AI pour découvrir ces modèles."
+        }
+      ]
+    },
+    {
+      "nom": "ElevenAI prépare tes comptes rendus de réunion",
+      "fond": "vagues",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 3,
+          "titre": "ElevenAI prépare tes comptes rendus de réunion",
+          "voix": "Info numéro 3."
+        },
+        {
+          "k": "idee",
+          "grand": "Une application Mac rédige tes comptes rendus et tes e-mails",
+          "voix": "Selon Le Monde Informatique, l'entreprise ElevenLabs spécialisée dans la synthèse vocale lance une application pour Mac appelée ElevenAI. Cet outil fonctionne directement avec des logiciels de réunion comme Zoom ou Teams pour transcrire tes échanges et rédiger tes comptes rendus automatiquement. Il peut aussi corriger ta dictée en direct et préparer tes e-mails de suivi après tes réunions professionnelles. Tu pourras ainsi retrouver rapidement une décision prise en réunion sans réécouter tout l'enregistrement. Pense toutefois à vérifier les règles de confidentialité de ton entreprise avant de l'utiliser."
+        }
+      ]
+    },
+    {
+      "nom": "Apple lance son assistant Siri AI sur Mac",
+      "fond": "bokeh",
+      "palette": "or",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 4,
+          "titre": "Apple lance son assistant Siri AI sur Mac",
+          "voix": "Info numéro 4."
+        },
+        {
+          "k": "idee",
+          "grand": "L'assistant intelligent d'Apple arrive en Europe sur ordinateurs Mac",
+          "voix": "Apple lance enfin son assistant intelligent Siri AI en Europe, mais cela ne concerne pour l'instant que les ordinateurs Mac. Selon le Journal du Geek, cette nouvelle version encore en phase de test permet de répondre à des questions complexes, envoyer des fichiers ou discuter comme avec ChatGPT. Cette nouveauté permet à l'entreprise américaine de revenir sur ses hésitations liées aux règles de protection des données en Europe. Tu peux installer la mise à jour macOS 27.3 sur ton ordinateur pour configurer et tester Siri AI dès aujourd'hui."
+        }
+      ]
+    },
+    {
+      "nom": "Google permet de coder avec son ordinateur éteint",
+      "fond": "rayons",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 5,
+          "titre": "Google permet de coder avec son ordinateur éteint",
+          "voix": "Info numéro 5."
+        },
+        {
+          "k": "idee",
+          "grand": "Une application mobile pour piloter des agents d'intelligence artificielle",
+          "voix": "Google a lancé une application mobile pour Antigravity, sa plateforme d'agents d'intelligence artificielle qui écrivent et testent du code informatique. Selon Frandroid IA, ces assistants travaillent à la place des développeurs. L'application mobile permet de surveiller et de guider ces agents à distance depuis un simple smartphone, même quand ton ordinateur principal est éteint. Il faut savoir que cette application n'est pas disponible en Europe, au Royaume-Uni ni en Suisse. C'est quand même une avancée impressionnante pour le travail à distance."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "question",
+          "texte": "Quel outil présenté cette semaine vas-tu utiliser en premier pour ton travail ?",
+          "voix": "Quel outil présenté cette semaine vas-tu utiliser en premier pour ton travail ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
