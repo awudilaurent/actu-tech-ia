@@ -7,47 +7,55 @@
     "verificateur": "gemini-3.5-flash-lite",
     "genere": "2026-12-25T05:25:30.029Z",
     "sujets": [
-      "2026-12-25-062",
+      "2026-12-25-203",
       "2026-12-25-154",
       "2026-12-25-179"
     ],
     "titres": [
-      "Vous pouvez photographier la Super Lune de Noël ce soir au smartphone, sans flash et avec une luminosité réduite",
+      "eSIM Canada : 10 Go à partir de 12,75 € avec le code de Noël Ubigi",
       "Dutch court bans sale of Meta ‘pervert glasses,’ citing public privacy risks",
       "TikTok Seller Center update and 2027 setup guide"
     ],
-    "blague": "Tu cherches ton téléphone partout. Avec la lampe de ton téléphone."
+    "blague": "Tu cherches ton téléphone partout. Avec la lampe de ton téléphone.",
+    "retouches": [
+      {
+        "info": 1,
+        "mode": "remplacer",
+        "note": "",
+        "quand": "2026-12-25T11:31:04.656Z"
+      }
+    ]
   },
-  "titreYoutube": "Astuce pour photographier la Lune sans tache blanche | Tech en 60",
+  "titreYoutube": "WhatsApp au Canada sans WiFi dès l'aéroport | Tech en 60",
   "scenes": [
     {
       "gabarit": "titreChoc",
       "surtitre": "Tes 3 infos tech du jour",
       "lignes": [
-        "Réussis tes",
-        "photos de la",
-        "Super Lune ce",
-        "soir"
+        "WhatsApp",
+        "marche dès ton",
+        "arrivée au",
+        "Canada"
       ],
       "surligne": 2,
-      "voix": "Tu cherches ton téléphone partout. Avec la lampe de ton téléphone. Réussis tes photos de la Super Lune ce soir."
+      "voix": "Tu refuses de payer le roaming de ton opérateur. Tu mendies le code wifi du terminal. WhatsApp marche dès ton arrivée au Canada."
     },
     {
       "gabarit": "titreInfo",
-      "titre": "Astuce pour photographier la Lune sans tache blanche",
-      "voix": "Première info : Ce soir, tu peux photographier la plus grande pleine Lune de 2026 avec ton smartphone, selon Clubic, en suivant quelques conseils simples pour réussir tes clichés sans matériel professionnel.",
+      "titre": "WhatsApp au Canada sans WiFi dès l'aéroport",
+      "voix": "Première info : Ubigi, un fournisseur de cartes SIM virtuelles pour les voyageurs, propose des forfaits de données mobiles à prix réduit pour ceux qui partent au Canada pendant les fêtes de fin d'année.",
       "etapes": [
         {
-          "icone": "camera",
-          "texte": "Régler ton smartphone"
+          "icone": "device-mobile",
+          "texte": "Installation de l'eSIM"
         },
         {
-          "icone": "sun",
-          "texte": "Baisser la luminosité"
+          "icone": "plane",
+          "texte": "Connexion dès l'atterrissage"
         },
         {
-          "icone": "robot",
-          "texte": "Désactiver l'IA"
+          "icone": "messages",
+          "texte": "Messageries accessibles partout"
         }
       ],
       "verification": {
@@ -57,21 +65,25 @@
       },
       "info": 1,
       "source": {
-        "nom": "Clubic",
+        "nom": "Ubigi",
         "date": "24/12",
-        "url": "https://www.clubic.com/actualite-645751-super-lune-noel-2026-photographier-smartphone-reglages.html"
+        "url": "https://cellulardata.ubigi.com/fr/futura/?session=3wVUgs0xnxyeRLywSGXTHWPNUkrThsyIcVrN0o0&sharedid=futura&code=&subId1=&subId2=&uvalue=3wVUgs0xnxyeRLywSGXTHWPNUkrThsyIcVrN0o0&irgwc=1&afsrc=1",
+        "via": "Futura Sciences",
+        "viaUrl": "https://www.futura-sciences.com/conso/bons-plans/guides-telecoms-esim-canada-10-go-partir-1275-code-noel-ubigi-12216/#xtor%3DRSS-8"
       }
     },
     {
       "gabarit": "chiffre",
-      "valeur": 99,
-      "suffixe": "pour cent d'éclairage",
-      "voix": "Pour éviter une simple tache blanche, coupe ton flash et baisse la luminosité sur ton écran, car la Lune brille très fort dans le ciel nocturne.",
+      "valeur": 10,
+      "suffixe": "gigaoctets",
+      "voix": "Cette carte SIM numérique, ou eSIM, s'installe directement dans ton téléphone pour te permettre d'utiliser tes applications de messagerie habituelles comme WhatsApp ou Skype dès ton arrivée, sans avoir besoin de WiFi.",
       "info": 1,
       "source": {
-        "nom": "Clubic",
+        "nom": "Ubigi",
         "date": "24/12",
-        "url": "https://www.clubic.com/actualite-645751-super-lune-noel-2026-photographier-smartphone-reglages.html"
+        "url": "https://cellulardata.ubigi.com/fr/futura/?session=3wVUgs0xnxyeRLywSGXTHWPNUkrThsyIcVrN0o0&sharedid=futura&code=&subId1=&subId2=&uvalue=3wVUgs0xnxyeRLywSGXTHWPNUkrThsyIcVrN0o0&irgwc=1&afsrc=1",
+        "via": "Futura Sciences",
+        "viaUrl": "https://www.futura-sciences.com/conso/bons-plans/guides-telecoms-esim-canada-10-go-partir-1275-code-noel-ubigi-12216/#xtor%3DRSS-8"
       }
     },
     {
