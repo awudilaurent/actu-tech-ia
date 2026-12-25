@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-25",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-25T11:22:02.544Z",
+    "sujets": [
+      "2026-12-25-midi-023"
+    ],
+    "titres": [
+      "YouTube Music voit plus grand et ajoute une fonction très pratique"
+    ],
+    "blague": "Tu prends l'essai gratuit en promettant d'annuler. Tu paies depuis un an."
+  },
+  "titreYoutube": "YouTube Music : fini de chercher tes morceaux préférés | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "YouTube",
+        "Music : tes",
+        "albums",
+        "préférés en",
+        "grand écran"
+      ],
+      "surligne": 2,
+      "voix": "Tu prends l'essai gratuit en promettant d'annuler. Tu paies depuis un an. YouTube Music : tes albums préférés en grand écran."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "YouTube Music : fini de chercher tes morceaux préférés",
+      "voix": "Ce qui se passe : Selon Tom's Guide France, YouTube Music, le service de streaming musical de Google, propose désormais aux abonnés payants d'afficher les pochettes d'album en plein écran, tout en offrant à tous les utilisateurs une nouvelle option pour épingler leurs contenus favoris. Cette mise à jour, disponible sur Android et iOS, permet de retrouver plus facilement tes albums ou playlists préférés en les gardant visibles en haut de ta bibliothèque.",
+      "etapes": [
+        {
+          "icone": "music",
+          "texte": "Pochettes en plein écran"
+        },
+        {
+          "icone": "tool",
+          "texte": "Épingler tes favoris"
+        },
+        {
+          "icone": "refresh",
+          "texte": "Mise à jour disponible"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "25/12",
+        "url": "https://www.tomsguide.fr/youtube-music-voit-plus-grand-et-ajoute-une-fonction-tres-pratique/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Pochettes plein écran",
+        "Épinglage de favoris",
+        "Mise à jour Android/iOS"
+      ],
+      "voix": "Et pour toi ? Tu pourras accéder plus vite à tes playlists favorites et profiter d'un affichage plus immersif si tu as un abonnement Premium. Mon conseil : appuie sur le menu à trois points à côté de tes albums pour les épingler et les retrouver instantanément.",
+      "info": 1,
+      "source": {
+        "nom": "Tom's Guide France",
+        "date": "25/12",
+        "url": "https://www.tomsguide.fr/youtube-music-voit-plus-grand-et-ajoute-une-fonction-tres-pratique/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu préfères avoir un accès rapide à tes playlists ou une belle image ?",
+      "voix": "Tu préfères avoir un accès rapide à tes playlists ou une belle image ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
