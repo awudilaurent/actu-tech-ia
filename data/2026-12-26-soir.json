@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-26",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-26T16:22:36.591Z",
+    "sujets": [
+      "2026-12-26-soir-057",
+      "2026-12-26-soir-030",
+      "2026-12-26-soir-163"
+    ],
+    "titres": [
+      "Rétrospective 2026 : une année sous haute tension pour la cybersécurité, entre piratages record et percées de l’IA",
+      "L’IA empêche-t-elle les élèves de réfléchir ? Même Anthropic commence à s’inquiéter",
+      "Rwanda : la portabilité des numéros mobiles démarre le 27 janvier 2027, mobile money compris"
+    ]
+  },
+  "titreYoutube": "Une année 2026 sous haute tension numérique | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "La",
+        "cybersécurité",
+        "devient un",
+        "défi quotidien"
+      ],
+      "surligne": 2,
+      "voix": "La cybersécurité devient un défi quotidien. Ton Flash : trois infos express."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Une année 2026 sous haute tension numérique",
+      "voix": "D’abord : Selon Futura Tech, l'année 2026 a été marquée par une multiplication des cyberattaques visant des entreprises et des administrations, exposant des millions de données personnelles sur le dark Web. Ces fuites sont devenues banales, mais les conséquences pour les victimes peuvent être dramatiques.",
+      "etapes": [
+        {
+          "icone": "bug",
+          "texte": "Cyberattaques en hausse"
+        },
+        {
+          "icone": "microphone",
+          "texte": "Arnaques par clonage vocal"
+        },
+        {
+          "icone": "lock",
+          "texte": "Chiffrement menacé par l'IA"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "La phrase 2 mentionne le clonage vocal et les IA brisant les systèmes de protection, qui ne sont pas dans l'extrait de l'article complet fourni."
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Futura Tech",
+        "date": "26/12",
+        "url": "https://www.futura-sciences.com/tech/actualites/cybersecurite-retrospective-2026-annee-sous-haute-tension-cybersecurite-piratages-record-percees-ia-140109/#xtor%3DRSS-8"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "L'IA menace-t-elle la réflexion des élèves ?",
+      "voix": "Ensuite : Anthropic, l'entreprise derrière l'assistant intelligent Claude, s'inquiète des effets de ses outils sur la réflexion des élèves, selon Journal du Geek. Le créateur de cette intelligence artificielle reconnaît sa part de responsabilité dans ce problème et propose désormais des conseils aux enseignants pour mieux encadrer l'usage de ces outils en classe.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Anthropic s'inquiète"
+        },
+        {
+          "icone": "brain",
+          "texte": "Réflexion des élèves"
+        },
+        {
+          "icone": "school",
+          "texte": "Conseils aux enseignants"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "26/12",
+        "url": "https://www.journaldugeek.com/2026/12/26/lia-empeche-t-elle-les-eleves-de-reflechir-meme-anthropic-commence-a-sinquieter/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Garde ton numéro et ton argent mobile au Rwanda",
+      "voix": "En Afrique : Dès le 27 janvier 2027, la RURA, le régulateur des télécoms au Rwanda, autorise les abonnés à changer d'opérateur mobile tout en gardant leur numéro de téléphone actuel et leur argent mobile. Selon Socialnetlink, cette mesure gratuite permet de conserver son solde d'argent mobile, mais tu devras utiliser de nouveaux codes secrets pour accéder à ton portefeuille après le changement d'opérateur.",
+      "etapes": [
+        {
+          "icone": "map-pin",
+          "texte": "Aller en agence"
+        },
+        {
+          "icone": "device-mobile",
+          "texte": "Garder son numéro"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Transférer son argent"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "26/12",
+        "url": "https://www.socialnetlink.org/2026/12/26/rwanda-portabilite-numeros-mobiles-27-janvier-2027/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "As-tu déjà été victime d'une tentative de piratage en ligne ?",
+      "voix": "As-tu déjà été victime d'une tentative de piratage en ligne ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
