@@ -33,6 +33,8 @@ if (['explique', 'protege', 'tuto'].includes(format)) {
   const liste = JSON.parse(fs.readFileSync(path.join(racine, 'data', 'longs', 'programme.json'), 'utf8'))[format];
   const p = liste.find((x) => !dejaFait(`${format}-${slug(x)}`)) ?? liste[0]; // liste finie : on recommence
   sujet = p; id = `${format}-${slug(p)}`;
+  // texte déjà relu et approuvé (« relu »: true dans la fiche), pas encore publié : on le garde tel quel
+  if (!dejaFait(id) && lire(path.join(racine, 'data', 'longs', `${id}.json`))?.relu) { console.log(id); process.exit(0); }
 } else {
   // les vidéos de la semaine (déjà relues et vérifiées) : leurs infos, avec l'article d'origine
   const infos = [];

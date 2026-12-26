@@ -34,7 +34,10 @@ const recherches = async (textes, consigne, defaut) => {
   return textes.map(() => defaut);
 };
 
-const HORS_SUJET = /halloween|bikini|lingerie|\bnude|sexy|rotary phone|typewriter/i;
+// L'IA qui regarde les photos en laisse passer (26/12) : ces mots-clés sont refusés d'office
+const HORS_SUJET = /halloween|bikini|lingerie|\bnude|naked|sexy|\blegs\b|rotary phone|typewriter|\b(bab(y|ies)|child(ren)?|kids?|toddlers?|boys?|girls?|infants?)\b|photo ?manipulation|photo ?montage|composing|surreal|railway|railroad|train tracks|source code|\bhtml\b|\bcss\b|javascript|programming|programmer|\bbinary\b|temple|helmet|prohibit|forbidden|vector|illustration|clip ?art/i;
+// photos vues et refusées à l'œil (numéros Pixabay)
+const REFUSEES = new Set(['px1853922', 'px2507499', 'px1119239', 'px7108054', 'px1076536', 'px3194286', 'px2915451', 'px2854067', 'px7209118', 'px4867454', 'px1853305', 'px3653432', 'px5894831', 'px2993000']);
 const convient = (...textes) => !HORS_SUJET.test(textes.filter(Boolean).join(' ').replace(/[-_/]/g, ' '));
 
 // Renvoie une liste de photos {id, url, auteur, banque}
@@ -50,7 +53,7 @@ const chercher = async (requete, paysage = false) => {
   if (PIXABAY) {
     const r = await fetch(`https://pixabay.com/api/?key=${PIXABAY}&q=${q}&image_type=photo&orientation=${paysage ? 'horizontal' : 'vertical'}&safesearch=true&per_page=20`, {signal: AbortSignal.timeout(30000)});
     if (!r.ok) throw new Error(`Pixabay ${r.status}`);
-    return ((await r.json()).hits ?? []).filter((x) => convient(x.tags, x.pageURL)).map((x) => ({id: `px${x.id}`, url: x.largeImageURL, auteur: x.user, banque: 'Pixabay', sujet: x.tags, petite: x.previewURL}));
+    return ((await r.json()).hits ?? []).filter((x) => !REFUSEES.has(`px${x.id}`) && convient(x.tags, x.pageURL)).map((x) => ({id: `px${x.id}`, url: x.largeImageURL, auteur: x.user, banque: 'Pixabay', sujet: x.tags, petite: x.previewURL}));
   }
   if (PEXELS) {
     const r = await fetch(`https://api.pexels.com/v1/search?query=${q}&orientation=${paysage ? 'landscape' : 'portrait'}&per_page=15`, {headers: {Authorization: PEXELS}, signal: AbortSignal.timeout(30000)});
