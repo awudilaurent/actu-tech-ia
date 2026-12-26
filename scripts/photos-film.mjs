@@ -107,7 +107,7 @@ const regarder = async (textes, listes, consigne) => {
     const lot = textes.slice(d, d + 6);
     const parts = [{text: `Tu es directeur photo d'une vidéo d'explication tech filmée comme au cinéma. ${consigne}
 Pour chaque PHRASE, regarde ses photos et choisis celle que tu mettrais dans le film : elle montre ce que dit la phrase, ou une ambiance qui lui va, avec dignité. Le texte de la vidéo sera posé dessus.
-REFUSE : dessin, icône ou image de synthèse, pirate caricatural (capuche et code vert), logo de marque lisible, photo de mode ou de publicité, texte en gros dans une autre langue, téléphone ou ordinateur d'il y a vingt ans, animal, heure visible qui contredit la phrase, image ridicule. À qualité égale, préfère les personnes africaines. Choisis dès qu'une photo convient à peu près ; refuse seulement ce qui est hors sujet.
+REFUSE : dessin, icône, montage ou image de synthèse, bébé ou enfant, personne peu vêtue, pirate caricatural (capuche et code vert), logo de marque lisible, photo de mode ou de publicité, texte en gros dans une autre langue, téléphone ou ordinateur d'il y a vingt ans, animal, heure visible qui contredit la phrase, image ridicule. À qualité égale, préfère les personnes africaines. Choisis dès qu'une photo convient à peu près ; refuse seulement ce qui est hors sujet.
 Réponds seulement par un tableau JSON de ${lot.length} nombres : le numéro de la photo choisie pour chaque phrase, ou -1 si aucune ne convient.`}];
     for (const [i, t] of lot.entries()) {
       parts.push({text: `PHRASE ${i + 1} : ${t.slice(0, 200)}`});
@@ -176,7 +176,7 @@ export const chercherPhotos = async ({textes, dossierPublic, cle, consigne, defa
     calmes = await imagesCalmes(graine);
     if (!calmes.length) calmes = await chercher(defaut, true).catch(() => []);
     choisies = await regarder(textes, candidats, consigne);
-    if (choisies) choisies = choisies.map((x, k) => (candidats[k][x] ? x : -1)); // photo inexistante = aucune ne convient
+    if (choisies) choisies = choisies.map((x, k) => (/^id:/.test(req[k]) && candidats[k].length ? 0 : candidats[k][x] ? x : -1)); // photo inexistante = aucune ne convient
     // deuxième chance : une autre recherche, plus simple, pour les phrases restées sans photo
     const vides = (choisies ?? []).flatMap((x, k) => (x < 0 ? [k] : []));
     if (vides.length) {
@@ -196,7 +196,7 @@ export const chercherPhotos = async ({textes, dossierPublic, cle, consigne, defa
       if (choisies?.[i] < 0 && i > 0 && res.at(-1) && choisies[i - 1] >= 0) { res.push(res.at(-1)); console.log(`  📷 ${i + 1}. on garde la photo précédente`); continue; }
       let photos = candidats ? candidats[i] : await chercher(req[i], paysage);
       const n = /^id:/.test(req[i]) && photos.length ? 0 : choisies?.[i]; // choisie à la main : jamais refusée
-      if (n >= 0 && photos[n]) photos = [photos[n], ...calmes]; else if (n < 0) photos = calmes;
+      if (n >= 0 && photos[n]) photos = /^id:/.test(req[i]) ? [photos[n]] : [photos[n], ...calmes]; else if (n < 0) photos = calmes;
       if (!photos.length) photos = candidats ? calmes : await chercher(defaut, paysage);
       const libres = photos.filter((p) => !prises.has(p.id));
       const choix = (choisies ? libres[0] : libres[(graine + i) % Math.max(1, Math.min(5, libres.length))]) ?? photos[0];
