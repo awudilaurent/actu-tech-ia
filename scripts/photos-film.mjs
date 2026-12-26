@@ -107,11 +107,11 @@ const regarder = async (textes, listes, consigne) => {
     const lot = textes.slice(d, d + 6);
     const parts = [{text: `Tu es directeur photo d'une vidéo d'explication tech filmée comme au cinéma. ${consigne}
 Pour chaque PHRASE, regarde ses photos et choisis celle que tu mettrais dans le film : elle montre ce que dit la phrase, ou une ambiance qui lui va, avec dignité. Le texte de la vidéo sera posé dessus.
-REFUSE : dessin, icône ou image de synthèse, pirate caricatural (capuche et code vert), logo de marque lisible, photo de mode ou de publicité, texte en gros dans une autre langue, téléphone ou ordinateur d'il y a vingt ans, animal, heure visible qui contredit la phrase, image ridicule. À qualité égale, préfère les personnes africaines. Au moindre doute, refuse : une image calme sera mise à la place.
+REFUSE : dessin, icône ou image de synthèse, pirate caricatural (capuche et code vert), logo de marque lisible, photo de mode ou de publicité, texte en gros dans une autre langue, téléphone ou ordinateur d'il y a vingt ans, animal, heure visible qui contredit la phrase, image ridicule. À qualité égale, préfère les personnes africaines. Choisis dès qu'une photo convient à peu près ; refuse seulement ce qui est hors sujet.
 Réponds seulement par un tableau JSON de ${lot.length} nombres : le numéro de la photo choisie pour chaque phrase, ou -1 si aucune ne convient.`}];
     for (const [i, t] of lot.entries()) {
       parts.push({text: `PHRASE ${i + 1} : ${t.slice(0, 200)}`});
-      const petites = await Promise.all(listes[d + i].slice(0, 5).map(async (p) => {
+      const petites = await Promise.all(listes[d + i].slice(0, 8).map(async (p) => {
         try { const r = await fetch(p.petite, {headers: AGENT, signal: AbortSignal.timeout(20000)}); return r.ok ? Buffer.from(await r.arrayBuffer()).toString('base64') : null; } catch { return null; }
       }));
       petites.forEach((data, k) => { if (data) parts.push({text: `photo ${k} :`}, {inlineData: {mimeType: 'image/jpeg', data}}); });
@@ -126,7 +126,7 @@ Réponds seulement par un tableau JSON de ${lot.length} nombres : le numéro de 
         });
         if (!r.ok) { await dormir(3000); continue; }
         const l = JSON.parse((await r.json()).candidates?.[0]?.content?.parts?.[0]?.text ?? '[]').map(Number);
-        if (l.length === lot.length && l.every((x) => Number.isInteger(x) && x < 5)) { choix = l; break; }
+        if (l.length === lot.length && l.every((x) => Number.isInteger(x) && x < 8)) { choix = l; break; }
       } catch { /* modèle suivant */ }
     }
     if (!choix) return null;
@@ -148,8 +148,8 @@ const telecharger = async (url) => {
 
 // Images de remplacement : seulement des paysages sûrs, vérifiés sur leurs mots-clés
 // (« peaceful nature light » ramenait un chat, un chien et une cafetière, 22/12)
-const PAYSAGES = ['bokeh lights night', 'dark blue light blur', 'night sky stars', 'sunset sky clouds'];
-const PAS_CALME = /\b(cats?|kittens?|dogs?|pupp(y|ies)|pets?|animals?|birds?|horses?|cows?|insects?|coffee|tea|cups?|mugs?|food|drinks?|wom[ae]n|m[ae]n|girls?|boys?|people|persons?|couples?|portraits?|models?|cars?|vehicles?|city|buildings?|clocks?|snow|winter|christmas|fantasy|toys?|dolls?)\b/i;
+const PAYSAGES = ['man silhouette sunset', 'hands holding smartphone', 'person smartphone night', 'african man smartphone', 'city street night people'];
+const PAS_CALME = /\b(cats?|kittens?|dogs?|pupp(y|ies)|pets?|animals?|birds?|horses?|cows?|insects?|food|clocks?|snow|winter|christmas|fantasy|toys?|dolls?|wedding|kiss|couple|gun|weapon|smoking|cigarette|beer|wine)\b/i;
 const HORLOGE = /\b(clocks?|watch(es)?|alarm)\b/i; // une horloge montre presque toujours une autre heure que celle du texte
 const imagesCalmes = async (graine) => {
   const listes = [];
@@ -177,6 +177,16 @@ export const chercherPhotos = async ({textes, dossierPublic, cle, consigne, defa
     if (!calmes.length) calmes = await chercher(defaut, true).catch(() => []);
     choisies = await regarder(textes, candidats, consigne);
     if (choisies) choisies = choisies.map((x, k) => (candidats[k][x] ? x : -1)); // photo inexistante = aucune ne convient
+    // deuxième chance : une autre recherche, plus simple, pour les phrases restées sans photo
+    const vides = (choisies ?? []).flatMap((x, k) => (x < 0 ? [k] : []));
+    if (vides.length) {
+      const autres = await recherches(vides.map((k) => textes[k]), `${consigne} ATTENTION : les premières recherches (${vides.map((k) => req[k]).join(', ')}) n'ont rien donné de bon. Donne pour chacune une recherche DIFFÉRENTE et très simple, 2 mots, avec une personne, des mains, un téléphone ou un lieu courant.`, defaut);
+      const l2 = [];
+      for (const q of autres) { l2.push((await chercherSouple(q).catch(() => [])).slice(0, 10)); await dormir(700); }
+      const c2 = await regarder(vides.map((k) => textes[k]), l2, consigne);
+      if (c2) vides.forEach((k, n) => { if (l2[n][c2[n]]) { candidats[k] = l2[n]; choisies[k] = c2[n]; req[k] = autres[n]; } });
+      console.log(`  🔁 Deuxième recherche : ${vides.length - choisies.filter((x) => x < 0).length} photo(s) trouvée(s) sur ${vides.length}`);
+    }
     if (choisies) console.log('  👁  Photos regardées une par une'); else choisies = await trier(textes, candidats);
     console.log(choisies ? `  🎞  Photos triées : ${choisies.filter((x) => x < 0).length} refusée(s) sur ${textes.length}` : '  ⚠ tri des photos impossible : premières photos trouvées');
   }
@@ -197,7 +207,7 @@ export const chercherPhotos = async ({textes, dossierPublic, cle, consigne, defa
       const nom = `${String(i + 1).padStart(2, '0')}.jpg`;
       fs.writeFileSync(path.join(dossier, nom), img);
       res.push(`photos/${cle}/${nom}`);
-      console.log(`  📷 ${i + 1}. « ${req[i]} » → ${choix.auteur} (${choix.banque})`);
+      console.log(`  📷 ${i + 1}. « ${req[i]} » → ${choix.auteur} (${choix.banque} ${choix.id})`);
     } catch (e) {
       console.warn(`  ⚠ photo ${i + 1} (« ${req[i]} ») : ${e.message}`);
       res.push(res.at(-1) ?? null);

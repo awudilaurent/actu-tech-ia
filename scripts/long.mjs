@@ -119,12 +119,18 @@ if (!process.env.SANS_PHOTOS) {
   try {
     const {chercherPhotos} = await import(doc.film ? './photos-film.mjs' : './photos.mjs');
     const srcs = await chercherPhotos({
-      textes: aChercher.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone',
+      textes: aChercher.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone', requetes: doc.photosChoisies ?? null,
       consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.` + (doc.film ? ' EXCEPTION : les textes marqués [FILM] racontent une scène comme au cinéma ; donne pour chacun le plan de film qui montre cette phrase (cadre serré sur un téléphone dans des mains, personne de dos, chambre le soir, cour, rue, marché africain, taxi-moto…), ambiance de film, lumière réelle.' : ''),
     });
     const srcDe = (g) => srcs[aChercher.indexOf(g.reprise === undefined ? g : groupes[g.reprise])];
     if (srcs) photos = groupes.map((g) => ({debut: g.debut, src: srcDe(g)})).filter((x, k, l) => x.src && x.src !== l[k - 1]?.src); // même photo deux fois de suite : elle continue, sans fondu
   } catch (e) { console.warn(`⚠ photos : ${e.message} (on garde les fonds animés)`); }
+}
+
+if (process.env.PHOTOS_SEULEMENT) { // essai rapide : on regarde les photos sans fabriquer la vidéo
+  fs.mkdirSync(path.join(racine, 'out', 'photos'), {recursive: true});
+  for (const [k, x] of (photos ?? []).entries()) fs.copyFileSync(path.join(dossierPublic, x.src), path.join(racine, 'out', 'photos', `${String(k).padStart(2, '0')}-${(x.debut / FPS).toFixed(0)}s.jpg`));
+  process.exit(0);
 }
 
 // ---------- Musique ----------
