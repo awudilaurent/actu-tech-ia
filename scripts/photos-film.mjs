@@ -107,7 +107,7 @@ const regarder = async (textes, listes, consigne) => {
     const lot = textes.slice(d, d + 6);
     const parts = [{text: `Tu es directeur photo d'une vidéo d'explication tech filmée comme au cinéma. ${consigne}
 Pour chaque PHRASE, regarde ses photos et choisis celle que tu mettrais dans le film : elle montre ce que dit la phrase, ou une ambiance qui lui va, avec dignité. Le texte de la vidéo sera posé dessus.
-REFUSE : dessin, icône, montage ou image de synthèse, bébé ou enfant, personne peu vêtue, pirate caricatural (capuche et code vert), logo de marque lisible, photo de mode ou de publicité, texte en gros dans une autre langue, téléphone ou ordinateur d'il y a vingt ans, animal, heure visible qui contredit la phrase, image ridicule. À qualité égale, préfère les personnes africaines. Choisis dès qu'une photo convient à peu près ; refuse seulement ce qui est hors sujet.
+REFUSE : dessin, icône, montage ou image de synthèse, bébé ou enfant, personne peu vêtue, écran de code informatique, pirate caricatural (capuche et code vert), logo de marque lisible, photo de mode ou de publicité, texte en gros dans une autre langue, téléphone ou ordinateur d'il y a vingt ans, animal, heure visible qui contredit la phrase, image ridicule. À qualité égale, préfère les personnes africaines. Choisis dès qu'une photo convient à peu près ; refuse seulement ce qui est hors sujet.
 Réponds seulement par un tableau JSON de ${lot.length} nombres : le numéro de la photo choisie pour chaque phrase, ou -1 si aucune ne convient.`}];
     for (const [i, t] of lot.entries()) {
       parts.push({text: `PHRASE ${i + 1} : ${t.slice(0, 200)}`});
