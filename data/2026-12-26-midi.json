@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-26",
+  "edition": "midi",
+  "statut": "valide",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-26T11:17:14.646Z",
+    "sujets": [
+      "2026-12-26-midi-029"
+    ],
+    "titres": [
+      "You’ll Need to Update Your Phone More Often Now"
+    ]
+  },
+  "titreYoutube": "L'IA aide les pirates, ton smartphone s'actualise en urgence | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "L'IA aide les",
+        "pirates, ton",
+        "smartphone",
+        "s'actualise en",
+        "urgence"
+      ],
+      "surligne": 2,
+      "voix": "L'IA aide les pirates, ton smartphone s'actualise en urgence. Une nouveauté IA, expliquée sans jargon."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "L'IA aide les pirates, ton smartphone s'actualise en urgence",
+      "voix": "Ce qui se passe : Selon Wired, Apple et Google, les géants du smartphone, vont devoir envoyer des mises à jour de sécurité plus souvent, car l'intelligence artificielle permet désormais de trouver les failles de nos téléphones beaucoup plus vite.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "L'IA trouve les failles"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Les entreprises réagissent vite"
+        },
+        {
+          "icone": "refresh",
+          "texte": "Plus de mises à jour"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "26/12",
+        "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 798,
+      "suffixe": "failles corrigées sur iPhone en 2026",
+      "voix": "Ces correctifs, qui servent à boucher les trous de sécurité, seront désormais envoyés dès que nécessaire, au lieu d'être regroupés dans de grosses mises à jour globales.",
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "26/12",
+        "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Mises à jour plus fréquentes",
+        "Sécurité renforcée",
+        "Risque de bugs"
+      ],
+      "voix": "Et pour toi ? Tu pourrais recevoir des notifications de mise à jour plus souvent, ce qui pourrait rendre ton téléphone parfois moins stable ou plus contraignant à gérer. Mon conseil : vérifie régulièrement tes réglages de mise à jour dans les paramètres de ton téléphone pour t'assurer qu'elles s'installent bien.",
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "26/12",
+        "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Est-ce que tu installes tes mises à jour dès qu'elles sont disponibles ?",
+      "voix": "Est-ce que tu installes tes mises à jour dès qu'elles sont disponibles ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}

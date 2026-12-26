@@ -1,6 +1,6 @@
 // Relie une chaîne YouTube à un dépôt GitHub, une seule fois, pour la publication automatique.
 // Ce script :
-//  1. ouvre la page de connexion Google, où TU choisis la chaîne (Tech en 60 ou Verset du jour) et acceptes ;
+//  1. ouvre la page de connexion Google, où TU choisis la chaîne (Tech en 60) et acceptes ;
 //  2. reçoit l'autorisation sur ton PC (adresse locale 127.0.0.1, rien ne passe ailleurs que chez Google) ;
 //  3. range les 3 secrets directement dans le dépôt GitHub (gh secret set), sans les afficher.
 //
@@ -15,6 +15,7 @@ import http from 'node:http';
 const args = process.argv.slice(2);
 const opt = (nom) => (args.includes(nom) ? args[args.indexOf(nom) + 1] : undefined);
 const depot = opt('--depot') ?? 'awudilaurent/actu-tech-ia';
+const attendue = opt('--chaine') ?? 'Tech en 60'; // nom de la chaîne à relier
 const fichierClient = opt('--client');
 if (!fichierClient || !fs.existsSync(fichierClient)) {
   console.error('✖ Indique le fichier JSON de ton ID client OAuth : --client chemin/vers/client_secret_....json');
@@ -33,7 +34,7 @@ await new Promise((ok) => serveur.listen(0, '127.0.0.1', ok));
 const redirection = `http://127.0.0.1:${serveur.address().port}`;
 const url = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
   client_id: client.client_id, redirect_uri: redirection, response_type: 'code', access_type: 'offline', prompt: 'consent select_account',
-  scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', state: etat,
+  scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl', state: etat,
   code_challenge: defi, code_challenge_method: 'S256',
 })}`;
 
@@ -73,9 +74,13 @@ const chaine = await (await fetch('https://www.googleapis.com/youtube/v3/channel
 })).json();
 const nom = chaine.items?.[0]?.snippet?.title ?? '(nom inconnu)';
 console.log(`2. Chaîne autorisée : « ${nom} »`);
+// Mauvaise chaîne choisie : on n'enregistre rien (sinon les vidéos partiraient au mauvais endroit)
+const simple = (t) => t.normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
+if (!simple(nom).includes(simple(attendue))) { console.error(`✖ Ce n'est pas « ${attendue} » : rien n'a été changé. Relance et choisis la bonne chaîne.`); process.exit(1); }
+const compte = spawnSync('gh', ['auth', 'token', '--user', depot.split('/')[0]], {encoding: 'utf8'}).stdout?.trim();
 
 const secret = (nomSecret, valeur) => {
-  const r = spawnSync('gh', ['secret', 'set', nomSecret, '-R', depot], {input: valeur, encoding: 'utf8'});
+  const r = spawnSync('gh', ['secret', 'set', nomSecret, '-R', depot], {input: valeur, encoding: 'utf8', env: {...process.env, ...(compte ? {GH_TOKEN: compte} : {})}});
   if (r.status !== 0) throw new Error(`gh secret set ${nomSecret} : ${r.stderr}`);
 };
 secret('YT_CLIENT_ID', client.client_id);

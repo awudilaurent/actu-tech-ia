@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-26",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-26T09:21:44.711Z",
+    "sujets": [
+      "2026-12-26-choc-055"
+    ],
+    "titres": [
+      "Services publics numériques : le Sénégal retient cinq secteurs et prépare un bootcamp d’intégration début 2027"
+    ]
+  },
+  "titreYoutube": "Santé et justice : le Sénégal simplifie tes démarches | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Santé et justice : le Sénégal simplifie tes démarches",
+      "motCle": "simplifie",
+      "contexte": "Le ministère du Numérique a sélectionné cinq domaines clés pour moderniser l'accès aux services de l'État. Grâce à ces nouvelles infrastructures, tes démarches administratives pourraient devenir plus rapides et sécurisées d'ici 2034.",
+      "valeur": 80,
+      "suffixe": "% d'adoption visé",
+      "etapes": [
+        {
+          "icone": "map-pin",
+          "texte": "Cinq secteurs prioritaires"
+        },
+        {
+          "icone": "tool",
+          "texte": "Services publics simplifiés"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Bootcamp début 2027"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "26/12",
+        "url": "https://www.socialnetlink.org/2026/12/26/infrastructure-publique-numerique-senegal-bootcamp-2027/"
+      }
+    }
+  ]
+}

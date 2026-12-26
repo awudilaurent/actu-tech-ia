@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-26",
+  "edition": "vrai",
+  "statut": "a_valider",
+  "idVrai": "vocal",
+  "reste": 7,
+  "titreYoutube": "« Je fais vite » : le vocal de 7 minutes | La tech en vrai",
+  "accroche": "« Je fais vite »",
+  "ambianceMusique": "lofi",
+  "motsTitres": [
+    "WhatsApp",
+    "message vocal"
+  ],
+  "scenes": [
+    {
+      "gabarit": "vrai",
+      "ecran": "chat",
+      "nom": "Kossi",
+      "heure": "20:14",
+      "batterie": [
+        64,
+        64
+      ],
+      "voix": "Kossi t'envoie un vocal. Il commence par : je fais vite.",
+      "elements": [
+        {
+          "seg": 0,
+          "de": "autre",
+          "vocal": "7:12"
+        },
+        {
+          "seg": 2,
+          "de": "autre",
+          "texte": "Je fais vite"
+        }
+      ]
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "vocal",
+      "nom": "Kossi",
+      "heure": "20:14",
+      "batterie": [
+        64,
+        58
+      ],
+      "duree": 432,
+      "tenue": 0.9,
+      "voix": "Durée : sept minutes et douze secondes. À la minute deux, il salue quelqu'un dans la rue. À la minute cinq, il commande à manger. À la minute sept, il conclut : bon, je t'appelle pour t'expliquer.",
+      "elements": [
+        {
+          "seg": 2,
+          "a": 120,
+          "texte": "« Eh, bonsoir tantie ! »"
+        },
+        {
+          "seg": 3,
+          "a": 300,
+          "texte": "« Oui, avec piment »"
+        },
+        {
+          "seg": 5,
+          "a": 425,
+          "texte": "« Bon, je t'appelle »"
+        }
+      ]
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "astuce",
+      "titre": "Sur WhatsApp",
+      "voix": "L'astuce : lance le vocal, puis appuie sur la vitesse, à côté. En deux fois plus vite, sept minutes en deviennent à peu près trois et demie.",
+      "points": [
+        {
+          "seg": 1,
+          "icone": "microphone",
+          "texte": "Lance le vocal"
+        },
+        {
+          "seg": 1,
+          "icone": "bolt",
+          "texte": "Appuie sur « 1× », puis « 2× »"
+        },
+        {
+          "seg": 2,
+          "icone": "clock",
+          "texte": "7 min → 3 min 36"
+        }
+      ]
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "question",
+      "titre": "Qui « fait vite » en 7 minutes ?",
+      "voix": "Tu connais quelqu'un qui fait toujours vite ? Envoie-lui cette vidéo. Elle est plus courte que son vocal. Et abonne-toi."
+    }
+  ]
+}
