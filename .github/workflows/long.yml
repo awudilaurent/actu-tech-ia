@@ -38,6 +38,10 @@ on:
         description: "Refaire même si la vidéo du jour est déjà faite"
         type: boolean
         default: false
+      photos_seulement:
+        description: "Avec essai : seulement choisir les photos (rapide, pas de vidéo)"
+        type: boolean
+        default: false
       essai:
         description: "Essai : fabriquer sans publier (la vidéo est jointe au lancement)"
         type: boolean
@@ -112,6 +116,7 @@ jobs:
         run: node scripts/long.mjs "${{ inputs.id || steps.texte.outputs.id }}"
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PHOTOS_SEULEMENT: ${{ inputs.essai && inputs.photos_seulement && '1' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Essai (sans publier)
@@ -120,6 +125,7 @@ jobs:
         with:
           name: essai-long
           path: |
+            out/photos/*
             out/long-*.mp4
             out/long-*.jpg
             out/long-*.json
