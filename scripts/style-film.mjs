@@ -6,10 +6,11 @@ export const STYLE_FILM = `ÉCRITURE COMME UN FILM (c'est ce qui retient la pers
   Exemples de ton, à ne JAMAIS recopier : « Il est neuf heures du soir, tu ranges la boutique. », « Ton téléphone vibre sur la table. », « C'est ta cousine. Enfin, c'est son numéro. ». La vie d'Afrique francophone : la cour, le marché, le zémidjan, la boutique, le bureau, la salle de classe. Aucun nom de famille, aucun vrai nom d'opérateur.
 - LE RETOUR ("retour") : à la fin, on revient dans la MÊME scène, au même instant, avec le même détail. Cette fois, la personne fait le bon geste. 3 ou 4 phrases courtes. La dernière est simple et calme, sans morale.
 - ENTRE LES DEUX : reviens au moins une fois à la scène (« Souviens-toi du message de ta cousine »). Une idée par phrase, 6 à 18 mots. Varie : une phrase très courte après une longue.
+- Parle comme on parle : « le code à six chiffres », « un SMS », « le voleur ». Jamais « chiffre à six positions », « message texte », « usurpateur », « en toutes circonstances ». Relis chaque phrase à voix haute : si personne ne la dirait, réécris-la.
 - Les heures et les sommes s'écrivent en lettres (« neuf heures du soir »), jamais avec un chiffre.
 - INTERDIT : « Imagine », « tranquillement chez toi », « Bienvenue », « dans cette vidéo », « à l'ère du numérique », « de nos jours », « il est important de », « plus que jamais », « véritable ».`;
 
-const CREUX = /\bimagine[zr]?\b|tranquillement chez toi|bienvenue|dans cette vidéo|ère (du )?numérique|de nos jours|il est important de|plus que jamais|\bvéritables?\b/i;
+const CREUX = /\bimagine[zr]?\b|tranquillement chez toi|bienvenue|dans cette vidéo|ère (du )?numérique|de nos jours|il est important de|plus que jamais|\bvéritables?\b|à \S+ positions|messages? textes?\b|usurpateur|en toutes circonstances/i;
 const phrases = (t) => (String(t ?? '').match(/[^.!?…]+[.!?…]+/g) ?? []).map((x) => x.trim());
 const nb = (x) => x.split(/\s+/).filter(Boolean).length;
 export const filmPb = (j) => {

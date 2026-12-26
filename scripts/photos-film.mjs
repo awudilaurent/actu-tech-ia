@@ -165,6 +165,8 @@ export const chercherPhotos = async ({textes, dossierPublic, cle, consigne, defa
   }
   for (let i = 0; i < textes.length; i++) {
     try {
+      // aucune photo ne convient : on garde la précédente un plan de plus, plutôt qu'un ciel sans rapport (jamais deux fois de suite)
+      if (choisies?.[i] < 0 && i > 0 && res.at(-1) && choisies[i - 1] >= 0) { res.push(res.at(-1)); console.log(`  📷 ${i + 1}. on garde la photo précédente`); continue; }
       let photos = candidats ? candidats[i] : await chercher(req[i], paysage);
       const n = /^id:/.test(req[i]) && photos.length ? 0 : choisies?.[i]; // choisie à la main : jamais refusée
       if (n >= 0 && photos[n]) photos = [photos[n], ...calmes]; else if (n < 0) photos = calmes;

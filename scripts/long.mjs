@@ -97,6 +97,19 @@ if (!process.env.SANS_PHOTOS) {
   const groupes = [];
   for (const [i, p] of plans.entries()) {
     const prec = groupes.at(-1);
+    if (doc.film && !p.vis.accroche && ['idee', 'liste'].includes(p.vis.k)) { // une nouvelle photo à chaque phrase (au moins 4,5 s chacune)
+      const debuts = p.mots.flatMap((m, k) => (k === 0 || /[.!?…]["»\s]*$/.test(p.mots[k - 1].m) ? [k] : []));
+      for (const [n, k] of debuts.entries()) {
+        const debut = n === 0 ? p.debut : p.debut + DEBUT_VOIX + Math.round(p.mots[k].t * FPS);
+        const texte = p.mots.slice(k, debuts[n + 1] ?? p.mots.length).map((m) => m.m).join(' ');
+        const reste = p.debut + p.duree - debut;
+        if (n > 0 && (debut - groupes.at(-1).debut < 4.5 * FPS || reste < 3 * FPS)) groupes.at(-1).texte += ` ${texte}`;
+        else groupes.push({debut, texte});
+      }
+      continue;
+    }
+    if (doc.film && p.vis.k === 'chapitre') { groupes.push({debut: p.debut, texte: `${p.vis.titre} (${doc.titreYoutube}) : ${plans[i + 1]?.voix ?? ''}`}); continue; }
+    if (doc.film && p.vis.k === 'titre') { groupes.push({debut: p.debut, texte: `Image forte qui résume le sujet : ${p.vis.titre}. ${p.vis.sous ?? ''}`}); continue; }
     if (prec && p.vis.k === 'liste' && plans[i - 1].vis.k === 'liste' && plans[i - 1].section === p.section && p.vis.actif > 0) { prec.texte += ` ${p.voix}`; continue; }
     groupes.push({debut: p.debut, texte: p.vis.k === 'liste' ? `${p.vis.titre} : ${p.voix}` : p.vis.accroche ? `[FILM] ${p.voix}` : p.voix});
   }
@@ -106,7 +119,7 @@ if (!process.env.SANS_PHOTOS) {
       textes: groupes.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone',
       consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.` + (doc.film ? ' EXCEPTION : les textes marqués [FILM] racontent une scène comme au cinéma ; donne pour chacun le plan de film qui montre cette phrase (cadre serré sur un téléphone dans des mains, personne de dos, chambre le soir, cour, rue, marché africain, taxi-moto…), ambiance de film, lumière réelle.' : ''),
     });
-    if (srcs) photos = groupes.map((g, k) => ({debut: g.debut, src: srcs[k]})).filter((x) => x.src);
+    if (srcs) photos = groupes.map((g, k) => ({debut: g.debut, src: srcs[k]})).filter((x, k, l) => x.src && x.src !== l[k - 1]?.src); // même photo deux fois de suite : elle continue, sans fondu
   } catch (e) { console.warn(`⚠ photos : ${e.message} (on garde les fonds animés)`); }
 }
 
