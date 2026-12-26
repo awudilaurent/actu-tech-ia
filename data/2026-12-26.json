@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-26",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-26T05:21:28.828Z",
+    "sujets": [
+      "2026-12-26-078"
+    ],
+    "titres": [
+      "Google dévoile ses 70 astuces et prompts de 2026 à connaître (Gemini, Gmail, Chrome, Maps…)"
+    ]
+  },
+  "titreYoutube": "Utilise Gemini pour repérer les faux SMS | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "Cuisiner tes",
+        "restes :",
+        "Google t'aide",
+        "en un clic"
+      ],
+      "surligne": 2,
+      "voix": "Cuisiner tes restes : Google t'aide en un clic. Ça te concerne : on t’explique."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Utilise Gemini pour repérer les faux SMS",
+      "voix": "Ce qui se passe : Google a publié 70 conseils pour mieux utiliser ses outils d'intelligence artificielle, comme Gemini, son assistant intelligent, ou Gmail, pour te simplifier la vie au quotidien, selon Les Numériques.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Google publie ses astuces"
+        },
+        {
+          "icone": "tool",
+          "texte": "Des outils pour t'aider"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Sécurité et gestion simplifiée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "25/12",
+        "url": "https://www.lesnumeriques.com/intelligence-artificielle/google-devoile-ses-70-astuces-et-prompts-de-2026-a-connaitre-gemini-gmail-chrome-maps-n270022.html"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 70,
+      "suffixe": "astuces et conseils",
+      "voix": "Ces astuces permettent de cuisiner avec tes restes, de rédiger ton CV ou de repérer des arnaques par SMS, bien que certaines fonctions restent limitées en Europe.",
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "25/12",
+        "url": "https://www.lesnumeriques.com/intelligence-artificielle/google-devoile-ses-70-astuces-et-prompts-de-2026-a-connaitre-gemini-gmail-chrome-maps-n270022.html"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "70 astuces IA",
+        "Gemini et Gmail",
+        "Usage quotidien simplifié"
+      ],
+      "voix": "Et pour toi ? Tu pourrais gagner du temps en utilisant ces commandes simples pour rédiger tes documents, planifier tes déplacements ou vérifier la fiabilité d'un message suspect. Mon conseil : essaie de demander à Gemini de t'aider à rédiger ton CV ou à trouver une recette avec ce qu'il te reste dans ton frigo.",
+      "info": 1,
+      "source": {
+        "nom": "Les Numériques",
+        "date": "25/12",
+        "url": "https://www.lesnumeriques.com/intelligence-artificielle/google-devoile-ses-70-astuces-et-prompts-de-2026-a-connaitre-gemini-gmail-chrome-maps-n270022.html"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Quelle tâche quotidienne aimerais-tu confier à une intelligence artificielle ?",
+      "voix": "Quelle tâche quotidienne aimerais-tu confier à une intelligence artificielle ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
