@@ -1,0 +1,137 @@
+{
+  "id": "protege-le-piratage-de-compte-whatsapp-avec-un-code-a-six-chiffres",
+  "format": "protege",
+  "film": true,
+  "titreYoutube": "Arnaque WhatsApp : ne donne jamais ce code à six chiffres | Protège-toi",
+  "sources": [],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "PROTÈGE-TOI",
+          "titre": "Le vol de compte WhatsApp",
+          "sous": "Protéger tes messages du piratage par code",
+          "voix": "Tu es assis dans la cour après une longue journée. Dehors, un zémidjan passe. Ton téléphone vibre. C'est ton frère : « Je t'ai envoyé mon code par erreur, donne-le-moi vite ! » Tu recopies les six chiffres, sans réfléchir. D'un coup, WhatsApp se ferme. Tous tes messages ont disparu. Voici comment cette arnaque fonctionne, et comment la bloquer."
+        }
+      ]
+    },
+    {
+      "nom": "Comment ça se passe",
+      "fond": "etoiles",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "Comment ça se passe",
+          "voix": "Voici comment ça se passe."
+        },
+        {
+          "k": "idee",
+          "grand": "Le piège du code de vérification volé par un faux proche",
+          "voix": "Un escroc essaie d'ouvrir ton compte WhatsApp sur son propre téléphone. WhatsApp t'envoie alors un code à six chiffres par SMS, pour vérifier que c'est bien toi. Il lui manque ce code. Alors il te le demande, en se faisant passer pour un proche déjà piraté. Le message de ton frère, dans la cour, c'était lui."
+        }
+      ]
+    },
+    {
+      "nom": "Les signes",
+      "fond": "aurore",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Les signes d'alerte",
+          "voix": "Les signes qui doivent t’alerter."
+        },
+        {
+          "k": "liste",
+          "titre": "Les signes d'alerte",
+          "numeros": false,
+          "items": [
+            {
+              "t": "Un code de vérification non demandé",
+              "voix": "Tu reçois un code par SMS alors que tu n'as rien demandé. Quelqu'un est sans doute en train d'essayer ton numéro."
+            },
+            {
+              "t": "Une demande urgente d'un ami",
+              "voix": "Un proche t'écrit, pressé, pour avoir ce code. L'urgence et la confiance : c'est tout ce qu'il faut pour te faire agir trop vite."
+            },
+            {
+              "t": "Une déconnexion soudaine de ton compte",
+              "voix": "WhatsApp te dit que ton numéro n'est plus enregistré sur ce téléphone. Là, il faut réagir tout de suite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Les bons réflexes",
+      "fond": "vagues",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 3,
+          "titre": "Les bons réflexes",
+          "voix": "Les bons réflexes."
+        },
+        {
+          "k": "liste",
+          "titre": "Les bons réflexes",
+          "numeros": true,
+          "items": [
+            {
+              "t": "Ne partage jamais aucun code secret",
+              "voix": "Garde ce code pour toi, toujours. Ni un ami, ni un service client n'a besoin de le connaître."
+            },
+            {
+              "t": "Active la vérification en deux étapes",
+              "voix": "Dans WhatsApp, ouvre Paramètres, puis Compte, puis Vérification en deux étapes, et choisis un code secret à toi. Même avec le SMS, le voleur restera bloqué."
+            },
+            {
+              "t": "Appelle directement ton contact au téléphone",
+              "voix": "Un proche te demande un code ou de l'argent par écrit ? Appelle-le, avec un appel normal. En entendant sa voix, tu sauras."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Si ça t’arrive",
+      "fond": "bokeh",
+      "palette": "or",
+      "plans": [
+        {
+          "k": "idee",
+          "grand": "Que faire en cas de vol de ton compte",
+          "voix": "Ton compte est déjà volé ? Réinstalle WhatsApp et connecte-toi avec un nouveau code reçu par SMS. Préviens tes proches par téléphone, pour que personne n'envoie d'argent. Et si tu as un compte d'argent mobile, appelle ton opérateur."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "alerte",
+      "plans": [
+        {
+          "k": "retour",
+          "voix": "Tu es assis dans la cour. Le zémidjan s'éloigne. Le même message est là, sur ton écran. Cette fois, tu appelles ton frère. Il n'a jamais rien écrit."
+        },
+        {
+          "k": "question",
+          "texte": "As-tu déjà reçu un message demandant un code secret ?",
+          "voix": "As-tu déjà reçu un message demandant un code secret ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
