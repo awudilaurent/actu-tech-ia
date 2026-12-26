@@ -63,6 +63,22 @@ const chercher = async (requete, paysage = false) => {
     .map((x) => ({id: `ov${x.id}`, url: x.url, auteur: x.creator ?? '?', banque: `Openverse ${x.license}`, sujet: x.title}));
 };
 
+// Une recherche trop précise (« reinstalling app loading screen ») ne ramène rien : on la raccourcit jusqu'à avoir un vrai choix
+export const plusCourtes = (q) => {
+  const m = q.split(/\s+/).filter((x) => !/^(a|an|the|on|in|of|with|to|and|at|for)$/i.test(x));
+  return [...new Set([q, m.slice(0, 3).join(' '), m.slice(-2).join(' '), m.slice(0, 2).join(' '), [m[0], m.at(-1)].join(' ')])].filter(Boolean);
+};
+const chercherSouple = async (requete) => {
+  if (/^id:/.test(requete)) return chercher(requete, true);
+  const l = [];
+  for (const q of plusCourtes(requete)) {
+    for (const x of await chercher(q, true).catch(() => [])) if (!HORLOGE.test(x.sujet ?? '') && !l.some((y) => y.id === x.id)) l.push(x);
+    if (l.length >= 5) break;
+    await dormir(700);
+  }
+  return l;
+};
+
 // Vidéos paysage : Gemini lit les mots-clés des photos trouvées et garde celle qui montre vraiment la phrase
 // (sinon : une voiture de sport pour « ton cœur bat vite », un chat noir pour « quelqu'un tient ta main », 22/12)
 const trier = async (textes, listes) => {
@@ -156,10 +172,11 @@ export const chercherPhotos = async ({textes, dossierPublic, cle, consigne, defa
   let candidats = null, choisies = null, calmes = [];
   if (paysage) {
     candidats = [];
-    for (const q of req) { candidats.push((await chercher(q, true).catch(() => [])).filter((p) => !HORLOGE.test(p.sujet ?? '')).slice(0, 10)); await dormir(150); }
+    for (const q of req) { const l = await chercherSouple(q).catch(() => []); if (!l.length) console.warn(`  ⚠ rien trouvé pour « ${q} »`); candidats.push(l.slice(0, 10)); await dormir(700); }
     calmes = await imagesCalmes(graine);
     if (!calmes.length) calmes = await chercher(defaut, true).catch(() => []);
     choisies = await regarder(textes, candidats, consigne);
+    if (choisies) choisies = choisies.map((x, k) => (candidats[k][x] ? x : -1)); // photo inexistante = aucune ne convient
     if (choisies) console.log('  👁  Photos regardées une par une'); else choisies = await trier(textes, candidats);
     console.log(choisies ? `  🎞  Photos triées : ${choisies.filter((x) => x < 0).length} refusée(s) sur ${textes.length}` : '  ⚠ tri des photos impossible : premières photos trouvées');
   }

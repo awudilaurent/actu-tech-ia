@@ -95,6 +95,7 @@ for (const [si, s] of sections.entries()) {
 let photos = null;
 if (!process.env.SANS_PHOTOS) {
   const groupes = [];
+  let retour = 0; // la scène de fin reprend les photos du début (même lieu, même téléphone)
   for (const [i, p] of plans.entries()) {
     const prec = groupes.at(-1);
     if (doc.film && !p.vis.accroche && ['idee', 'liste'].includes(p.vis.k)) { // une nouvelle photo à chaque phrase (au moins 4,5 s chacune)
@@ -111,15 +112,18 @@ if (!process.env.SANS_PHOTOS) {
     if (doc.film && p.vis.k === 'chapitre') { groupes.push({debut: p.debut, texte: `${p.vis.titre} (${doc.titreYoutube}) : ${plans[i + 1]?.voix ?? ''}`}); continue; }
     if (doc.film && p.vis.k === 'titre') { groupes.push({debut: p.debut, texte: `Image forte qui résume le sujet : ${p.vis.titre}. ${p.vis.sous ?? ''}`}); continue; }
     if (prec && p.vis.k === 'liste' && plans[i - 1].vis.k === 'liste' && plans[i - 1].section === p.section && p.vis.actif > 0) { prec.texte += ` ${p.voix}`; continue; }
-    groupes.push({debut: p.debut, texte: p.vis.k === 'liste' ? `${p.vis.titre} : ${p.voix}` : p.vis.accroche ? `[FILM] ${p.voix}` : p.voix});
+    groupes.push({debut: p.debut, accroche: !!p.vis.accroche, section: p.section, texte: p.vis.k === 'liste' ? `${p.vis.titre} : ${p.voix}` : p.vis.accroche ? `[FILM] ${p.voix}` : p.voix});
   }
+  if (doc.film) for (const g of groupes) if (g.accroche && g.section > 0 && retour < 2 && groupes[retour]?.accroche && groupes[retour].section === 0) g.reprise = retour++;
+  const aChercher = groupes.filter((g) => g.reprise === undefined);
   try {
     const {chercherPhotos} = await import(doc.film ? './photos-film.mjs' : './photos.mjs');
     const srcs = await chercherPhotos({
-      textes: groupes.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone',
+      textes: aChercher.map((g) => g.texte.slice(0, 260)), dossierPublic, cle: `long-${id}`, paysage: true, defaut: 'technology smartphone',
       consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.` + (doc.film ? ' EXCEPTION : les textes marqués [FILM] racontent une scène comme au cinéma ; donne pour chacun le plan de film qui montre cette phrase (cadre serré sur un téléphone dans des mains, personne de dos, chambre le soir, cour, rue, marché africain, taxi-moto…), ambiance de film, lumière réelle.' : ''),
     });
-    if (srcs) photos = groupes.map((g, k) => ({debut: g.debut, src: srcs[k]})).filter((x, k, l) => x.src && x.src !== l[k - 1]?.src); // même photo deux fois de suite : elle continue, sans fondu
+    const srcDe = (g) => srcs[aChercher.indexOf(g.reprise === undefined ? g : groupes[g.reprise])];
+    if (srcs) photos = groupes.map((g) => ({debut: g.debut, src: srcDe(g)})).filter((x, k, l) => x.src && x.src !== l[k - 1]?.src); // même photo deux fois de suite : elle continue, sans fondu
   } catch (e) { console.warn(`⚠ photos : ${e.message} (on garde les fonds animés)`); }
 }
 
