@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-27",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-27T11:21:21.367Z",
+    "sujets": [
+      "2026-12-27-midi-228"
+    ],
+    "titres": [
+      "Pope Leo XIV highlights wars, injustice, challenges of AI in Christmas mass"
+    ]
+  },
+  "titreYoutube": "Le pape alerte sur les dangers de l'IA | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Le pape alerte",
+        "sur les",
+        "dangers de",
+        "l'IA"
+      ],
+      "surligne": 2,
+      "voix": "Le pape alerte sur les dangers de l'IA. On t’explique simplement à quoi ça sert."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Le pape alerte sur les dangers de l'IA",
+      "voix": "Ce qui se passe : Le pape Léon XIV a célébré la messe de Noël à la basilique Saint-Pierre, en évoquant les guerres, l'injustice et les défis posés par l'intelligence artificielle, selon Africanews. Lors de cette cérémonie, le chef de l'Église catholique a béni une statue de l'Enfant Jésus et a appelé les chrétiens à protéger la dignité humaine.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Messe au Vatican"
+        },
+        {
+          "icone": "robot",
+          "texte": "Défis de l'IA"
+        },
+        {
+          "icone": "heart-handshake",
+          "texte": "Protéger l'humanité"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Africanews",
+        "date": "25/12",
+        "url": "http://www.africanews.com/2026/12/25/pope-leo-xiv-highlights-wars-injustice-challenges-of-ai-in-christmas-mass/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Messe de Noël",
+        "Défis de l'IA",
+        "Dignité humaine"
+      ],
+      "voix": "Et pour toi ? Cette réflexion t'aide à comprendre les enjeux éthiques quand tu utilises des outils technologiques au quotidien. Mon conseil : réfléchis à la manière dont tu utilises l'IA pour t'assurer que cela reste respectueux des autres.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "Africanews",
+        "date": "25/12",
+        "url": "http://www.africanews.com/2026/12/25/pope-leo-xiv-highlights-wars-injustice-challenges-of-ai-in-christmas-mass/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Selon toi, l'intelligence artificielle menace-t-elle notre humanité au quotidien ?",
+      "voix": "Selon toi, l'intelligence artificielle menace-t-elle notre humanité au quotidien ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
