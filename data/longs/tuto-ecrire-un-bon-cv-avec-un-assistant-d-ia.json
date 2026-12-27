@@ -1,0 +1,130 @@
+{
+  "id": "tuto-ecrire-un-bon-cv-avec-un-assistant-d-ia",
+  "format": "tuto",
+  "titreYoutube": "Comment utiliser l'IA pour écrire un bon CV | L'IA pratique",
+  "sources": [],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "L'IA PRATIQUE",
+          "titre": "Rédiger ton CV avec l'IA",
+          "sous": "Un guide simple pour décrocher un travail",
+          "voix": "Chercher du travail demande beaucoup d'énergie et rédiger un bon document pour présenter ton parcours est souvent un vrai casse-tête. Tu as sûrement de belles compétences et des expériences solides, mais tu ne sais pas toujours comment les mettre en valeur sur une feuille. Heureusement, un assistant d'intelligence artificielle sur ton téléphone peut t'aider à rédiger une candidature claire, propre et très convaincante."
+        }
+      ]
+    },
+    {
+      "nom": "Étape par étape",
+      "fond": "etoiles",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "Étape par étape",
+          "voix": "Voici comment faire, étape par étape."
+        },
+        {
+          "k": "liste",
+          "titre": "Étape par étape",
+          "numeros": true,
+          "items": [
+            {
+              "t": "Rassemble tes informations personnelles",
+              "voix": "Avant de commencer à écrire sur ton téléphone ou ton ordinateur, prends une feuille et un stylo. Note calmement la liste de tes anciens travaux, les écoles que tu as fréquentées, ainsi que toutes les tâches concrètes que tu sais accomplir chaque jour."
+            },
+            {
+              "t": "Présente ton parcours à l'assistant",
+              "voix": "Ouvre un assistant d'intelligence artificielle comme ChatGPT, Gemini ou Meta AI et explique-lui ce que tu cherches. Écris une phrase simple pour lui donner tes informations brutes et lui préciser le métier exact que tu veux obtenir dans ton quartier ou dans ta ville."
+            },
+            {
+              "t": "Demande une présentation bien structurée",
+              "voix": "Demande ensuite à l'outil d'organiser tes idées avec des titres clairs et des phrases bien rédigées. L'intelligence artificielle va rapidement transformer tes notes simples en un texte agréable à lire et compréhensible pour n'importe quel responsable de recrutement."
+            },
+            {
+              "t": "Adapte le texte à ta réalité",
+              "voix": "Relis attentivement chaque paragraphe proposé par l'outil pour vérifier qu'il reflète bien ta réalité professionnelle. Tu peux facilement demander à l'assistant de simplifier des mots trop compliqués afin d'obtenir une candidature qui te ressemble vraiment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Un exemple",
+      "fond": "aurore",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Un exemple",
+          "voix": "Un exemple concret."
+        },
+        {
+          "k": "idee",
+          "grand": "\"Aide-moi à écrire un CV de vendeur en magasin à partir de mes expériences passées en commerce.\"",
+          "voix": "Quand tu écris ce message à l'outil, tu lui donnes un rôle bien précis et un objectif très clair. Il va immédiatement sélectionner les mots les plus adaptés au commerce et présenter tes qualités de manière professionnelle pour attirer l'attention de l'employeur."
+        }
+      ]
+    },
+    {
+      "nom": "Les astuces",
+      "fond": "vagues",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "liste",
+          "titre": "Les astuces",
+          "numeros": false,
+          "items": [
+            {
+              "t": "Donne des détails très précis",
+              "voix": "Plus tu donnes d'informations exactes et détaillées sur ton travail quotidien, plus le résultat donné par l'outil sera personnalisé et utile pour toi."
+            },
+            {
+              "t": "Utilise des verbes d'action",
+              "voix": "Demande à l'assistant d'utiliser des verbes dynamiques au début des phrases pour montrer concrètement ton dynamisme, ton expérience et ton savoir-faire."
+            },
+            {
+              "t": "Corrige toutes les fautes",
+              "voix": "Tu peux copier tout ton texte final dans la discussion avec l'outil et lui demander de corriger la moindre faute d'orthographe ou de grammaire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Attention",
+      "fond": "bokeh",
+      "palette": "or",
+      "plans": [
+        {
+          "k": "idee",
+          "grand": "Garde tes données secrètes et contrôle toujours le texte",
+          "voix": "Prends le temps de tout relire attentivement car l'outil peut parfois se tromper ou inventer des informations sans que tu le remarques. Ne donne jamais de renseignements personnels confidentiels comme ton mot de passe, ton code secret de mobile money ou ton numéro de carte bancaire. L'assistant informatique est là pour te donner des idées, mais tu dois toujours rester le seul décideur de ce que tu écris."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "question",
+          "texte": "As-tu déjà utilisé l'intelligence artificielle pour t'aider à rédiger un document pour ton travail?",
+          "voix": "As-tu déjà utilisé l'intelligence artificielle pour t'aider à rédiger un document pour ton travail? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
