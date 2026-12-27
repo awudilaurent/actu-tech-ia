@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-27",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-27T16:22:45.538Z",
+    "sujets": [
+      "2026-12-27-soir-050",
+      "2026-12-27-soir-080",
+      "2026-12-27-soir-021"
+    ],
+    "titres": [
+      "L’Ukraine réalise une première avec un drone kamikaze piloté par IA",
+      "En attendant les batteries de 15 000 mAh, Honor va bientôt présenter un smartphone avec une batterie colossale",
+      "Cybersécurité : la BOAD confirme une attaque par rançongiciel et une fuite de données"
+    ]
+  },
+  "titreYoutube": "Ce drone IA abat sa cible en plein vol | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Ce drone IA ne",
+        "rate plus sa",
+        "cible"
+      ],
+      "surligne": 2,
+      "voix": "Ce drone IA ne rate plus sa cible. L’essentiel de la tech, en accéléré."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Ce drone IA abat sa cible en plein vol",
+      "voix": "D’abord : L'armée ukrainienne a réussi une première en abattant un drone russe plus rapide grâce à un drone kamikaze guidé par une intelligence artificielle. Selon le Journal du Geek, cette technologie permet au drone d'aller directement à la rencontre de sa cible en mouvement pour l'abattre.",
+      "etapes": [
+        {
+          "icone": "plane",
+          "texte": "Drone ukrainien lancé"
+        },
+        {
+          "icone": "brain",
+          "texte": "IA pilote l'appareil"
+        },
+        {
+          "icone": "target",
+          "texte": "Cible russe abattue"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "source": {
+        "nom": "Journal du Geek",
+        "date": "27/12",
+        "url": "https://www.journaldugeek.com/2026/12/27/lukraine-realise-une-premiere-avec-un-drone-kamikaze-pilote-par-ia/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Une batterie colossale arrive sur le prochain Honor",
+      "voix": "Ensuite : Honor, le fabricant de telephones, s'apprête a lancer en janvier 2027 le Magic9 Pro Max, un smartphone haut de gamme avec une autonomie amelioree. Sur la base des informations officielles, cet appareil propose des avantages comme une offre de lancement avec un coupon de reduction.",
+      "etapes": [
+        {
+          "icone": "device-mobile",
+          "texte": "Nouveau smartphone Honor"
+        },
+        {
+          "icone": "battery-charging",
+          "texte": "Batterie très puissante"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Lancement en janvier"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "Le texte de la video melange le X90 Pro Max et le Magic 9 Pro Max qui sont deux modeles differents dans les sources."
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Honor",
+        "date": "27/12",
+        "url": "https://www.honor.com/fr/shop/new-product/?amp%3Butm_medium=paidpr&amp%3Butm_campaign=fr_mkt_magic9promaxteasing_own&amp%3Butm_term=magic9promax&amp%3Butm_content=magic9promax-tra_clicks-int-box-paidarticle-paidtext",
+        "via": "Clubic",
+        "viaUrl": "https://www.clubic.com/actualite-645850-en-attendant-les-batteries-de-15-000-mah-honor-va-bientot-presenter-un-smartphone-avec-une-batterie-colossale.html"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Méfie-toi des messages reçus au nom de la BOAD",
+      "voix": "En Afrique : La Banque ouest-africaine de développement, l'institution qui finance des projets dans huit pays de l'Union monétaire ouest-africaine, confirme avoir été victime d'une attaque informatique par rançongiciel avec une fuite de données. Des experts enquêtent actuellement pour comprendre l'ampleur de l'incident. La banque demande au public de se méfier des messages suspects qui pourraient imiter son identité pour tenter de voler des informations.",
+      "etapes": [
+        {
+          "icone": "building-bank",
+          "texte": "Banque attaquée"
+        },
+        {
+          "icone": "bug",
+          "texte": "Rançongiciel détecté"
+        },
+        {
+          "icone": "search",
+          "texte": "Enquête en cours"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Attention aux arnaques"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "27/12",
+        "url": "https://www.socialnetlink.org/2026/12/27/boad-cyberattaque-rancongiciel-fuite-donnees/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu penses que l'IA rend les conflits plus dangereux ?",
+      "voix": "Tu penses que l'IA rend les conflits plus dangereux ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
