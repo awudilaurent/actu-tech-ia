@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-27",
+  "edition": "vrai",
+  "statut": "a_valider",
+  "idVrai": "batterie",
+  "reste": 6,
+  "titreYoutube": "2 % de batterie : tout le monde t'appelle | La tech en vrai",
+  "accroche": "2 % de batterie",
+  "ambianceMusique": "electro",
+  "motsTitres": [
+    "batterie",
+    "téléphone"
+  ],
+  "scenes": [
+    {
+      "gabarit": "vrai",
+      "ecran": "accueil",
+      "heure": "14:05",
+      "batterie": [
+        100,
+        97
+      ],
+      "grand": "Aucun appel",
+      "voix": "Toute la journée, ta batterie est pleine. Personne ne t'appelle. Même pas un faux numéro."
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "appels",
+      "heure": "19:58",
+      "batterie": [
+        2,
+        1
+      ],
+      "voix": "Et puis il te reste 2 % de batterie. Là, tout le monde a besoin de toi. Ta mère. Ton patron. Et le cousin qui avait disparu depuis 2019.",
+      "elements": [
+        {
+          "seg": 2,
+          "nom": "Maman",
+          "texte": "C'est urgent"
+        },
+        {
+          "seg": 3,
+          "nom": "Le patron",
+          "texte": "2 minutes ?"
+        },
+        {
+          "seg": 4,
+          "nom": "Cousin (2019)",
+          "texte": "Tu te souviens de moi ?"
+        }
+      ]
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "noir",
+      "tenue": 0.9,
+      "voix": "Tu décroches. Allô ? Écran noir."
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "astuce",
+      "titre": "Dès 20 %",
+      "voix": "L'astuce, dès 20 % : active l'économie d'énergie, baisse la luminosité, et coupe les données mobiles si tu attends seulement un appel.",
+      "points": [
+        {
+          "seg": 1,
+          "part": 0,
+          "icone": "battery-charging",
+          "texte": "Économie d'énergie"
+        },
+        {
+          "seg": 1,
+          "part": 0.25,
+          "icone": "sun",
+          "texte": "Luminosité au plus bas"
+        },
+        {
+          "seg": 1,
+          "part": 0.5,
+          "icone": "wifi",
+          "texte": "Données mobiles coupées"
+        }
+      ]
+    },
+    {
+      "gabarit": "vrai",
+      "ecran": "question",
+      "titre": "Qui t'appelle toujours à 2 % ?",
+      "voix": "C'est qui, la personne qui t'appelle toujours à 2 % ? Envoie-lui la vidéo, vite, avant que ça coupe. Et abonne-toi."
+    }
+  ]
+}
