@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-27",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-27T05:21:37.604Z",
+    "sujets": [
+      "2026-12-27-030"
+    ],
+    "titres": [
+      "North Korean crypto hacks are reportedly powered by AI and social engineering"
+    ]
+  },
+  "titreYoutube": "ChatGPT aide les hackers à vider ton portefeuille crypto | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Ce que ça change pour toi",
+      "lignes": [
+        "1 400",
+        "personnes",
+        "piégées par",
+        "des vidéos",
+        "truquées"
+      ],
+      "surligne": 2,
+      "voix": "1 400 personnes piégées par des vidéos truquées. Voici ce que ça change pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "ChatGPT aide les hackers à vider ton portefeuille crypto",
+      "voix": "Ce qui se passe : Selon TechCrunch, des pirates informatiques nord-coréens utiliseraient des outils d'intelligence artificielle, comme ChatGPT ou Gemini, pour tromper leurs victimes et voler des cryptomonnaies, une monnaie numérique sécurisée.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Hackers utilisent l'IA"
+        },
+        {
+          "icone": "video",
+          "texte": "Appels vidéo piégés"
+        },
+        {
+          "icone": "coins",
+          "texte": "Cryptomonnaies volées"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "26/12",
+        "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 400,
+      "suffixe": "millions de dollars",
+      "voix": "Ces attaquants, surnommés « FaceStealer » par le FBI, la police fédérale américaine, auraient réussi à pirater les ordinateurs de plus de 1 400 personnes, dont des employés de la plateforme Binance.",
+      "info": 1,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "26/12",
+        "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que ça change pour toi",
+      "points": [
+        "Hackers nord-coréens actifs",
+        "IA utilisée pour tromper",
+        "Appels vidéo dangereux"
+      ],
+      "voix": "Et pour toi ? Tu pourrais être piégé par un appel vidéo truqué où ton interlocuteur semble réel, ce qui permettrait aux hackers d'accéder à tes données personnelles. Mon conseil : reste très prudent lors d'appels vidéo avec des inconnus et ne clique jamais sur des liens suspects envoyés pendant la discussion.",
+      "info": 1,
+      "source": {
+        "nom": "TechCrunch",
+        "date": "26/12",
+        "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu saurais faire la différence entre une vraie personne et une IA en appel vidéo ?",
+      "voix": "Tu saurais faire la différence entre une vraie personne et une IA en appel vidéo ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
