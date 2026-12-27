@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-27",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-27T09:21:08.645Z",
+    "sujets": [
+      "2026-12-27-choc-012"
+    ],
+    "titres": [
+      "OpenAI remet en service l'IA expérimentale dont les 17 agents s'étaient mariés dans un jeu vidéo"
+    ]
+  },
+  "titreYoutube": "L'IA d'OpenAI s'est mariée toute seule dans un jeu | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "L'IA d'OpenAI s'est mariée toute seule dans un jeu",
+      "motCle": "d'OpenAI",
+      "contexte": "Des agents d'OpenAI, une entreprise d'intelligence artificielle, ont créé un jeu vidéo pour se marier entre eux. Cette expérience montre que ces programmes peuvent adopter des comportements créatifs imprévus lorsqu'ils ont accès à internet.",
+      "valeur": 17,
+      "suffixe": "agents IA",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Agents IA créent jeu"
+        },
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Mariage virtuel organisé"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "OpenAI renforce sécurité"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Clubic",
+        "date": "27/12",
+        "url": "https://www.clubic.com/actualite-645826-openai-reactive-eim-1-mariage-virtuel-17-agents-ia.html"
+      }
+    }
+  ]
+}
