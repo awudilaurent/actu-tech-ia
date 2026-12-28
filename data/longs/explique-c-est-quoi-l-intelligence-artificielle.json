@@ -1,0 +1,137 @@
+{
+  "id": "explique-c-est-quoi-l-intelligence-artificielle",
+  "format": "explique",
+  "titreYoutube": "C'est quoi l'intelligence artificielle ? | L'IA expliquée simplement",
+  "sources": [],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "L'IA EXPLIQUÉE SIMPLEMENT",
+          "titre": "L'intelligence artificielle",
+          "sous": "Comprendre la technologie qui change tout",
+          "voix": "Tu as sûrement remarqué que ton téléphone semble deviner tes mots quand tu écris un message sur WhatsApp. C'est une technologie fascinante qui fait partie de notre quotidien, mais sais-tu vraiment ce qui se cache derrière ce terme ?"
+        }
+      ]
+    },
+    {
+      "nom": "C'est quoi ?",
+      "fond": "etoiles",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "C'est quoi ?",
+          "voix": "Commençons par le début."
+        },
+        {
+          "k": "idee",
+          "grand": "Des programmes informatiques capables d'apprendre pour réaliser des tâches humaines",
+          "voix": "L'intelligence artificielle est un programme informatique très avancé qui imite la logique humaine pour résoudre des problèmes. Imagine une machine qui ne se contente pas de suivre des ordres fixes, mais qui apprend à s'améliorer toute seule en observant de grandes quantités d'informations. C'est un peu comme un apprenti très rapide qui retient tout ce qu'il voit pour devenir plus efficace avec le temps."
+        }
+      ]
+    },
+    {
+      "nom": "Comment ça marche",
+      "fond": "aurore",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Comment ça marche",
+          "voix": "Comment ça marche ?"
+        },
+        {
+          "k": "liste",
+          "titre": "Comment ça marche",
+          "numeros": true,
+          "items": [
+            {
+              "t": "La collecte des données",
+              "voix": "L'intelligence artificielle commence par analyser une immense quantité d'exemples dans divers domaines. Ces données servent de base pour comprendre les règles et les habitudes cachées dans les informations."
+            },
+            {
+              "t": "La recherche de modèles",
+              "voix": "Le programme cherche ensuite des répétitions et des liens logiques entre tous ces exemples. Cela lui permet de deviner la réponse la plus probable face à une nouvelle situation."
+            },
+            {
+              "t": "L'ajustement des résultats",
+              "voix": "À chaque nouvelle tentative, la machine compare son résultat avec la réalité pour corriger ses erreurs. À force de répétitions, elle devient de plus en plus précise dans ses prédictions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "À quoi ça sert",
+      "fond": "vagues",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 3,
+          "titre": "À quoi ça sert",
+          "voix": "Et concrètement, à quoi ça sert ?"
+        },
+        {
+          "k": "liste",
+          "titre": "À quoi ça sert",
+          "numeros": false,
+          "items": [
+            {
+              "t": "Aide pour écrire",
+              "voix": "Quand tu tapes un message sur ton téléphone, l'intelligence artificielle te propose les mots suivants pour aller plus vite. Elle apprend ton style d'écriture pour que tes échanges deviennent plus fluides."
+            },
+            {
+              "t": "Gestion des finances",
+              "voix": "Dans les services de mobile money, certains systèmes analysent les habitudes de transactions pour renforcer la sécurité de ton compte. Ils détectent rapidement les activités inhabituelles pour protéger ton argent contre les fraudes."
+            },
+            {
+              "t": "Traduction automatique",
+              "voix": "Elle permet aussi de traduire instantanément des textes ou des messages reçus dans une langue étrangère. Cela aide beaucoup les élèves et les travailleurs à comprendre des informations partout dans le monde."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Attention",
+      "fond": "bokeh",
+      "palette": "or",
+      "plans": [
+        {
+          "k": "idee",
+          "grand": "Une technologie puissante qui nécessite toujours une vérification humaine",
+          "voix": "Même si elle est impressionnante, cette technologie peut parfois se tromper ou inventer des réponses fausses. Il faut toujours garder un œil critique et vérifier les informations importantes par toi-même. L'intelligence artificielle est un outil pour t'aider, mais elle ne remplace jamais ton propre jugement."
+        },
+        {
+          "k": "idee",
+          "grand": "Une machine qui apprend pour nous aider dans nos tâches quotidiennes",
+          "voix": "L'intelligence artificielle est un apprenti numérique qui devient plus intelligent en étudiant nos habitudes. C'est un allié précieux pour gagner du temps et simplifier la gestion de nos outils numériques."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "question",
+          "texte": "Dans quel domaine de ta vie quotidienne aimerais-tu que l'intelligence artificielle t'aide davantage ?",
+          "voix": "Dans quel domaine de ta vie quotidienne aimerais-tu que l'intelligence artificielle t'aide davantage ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
