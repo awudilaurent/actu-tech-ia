@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-28",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-28T11:22:10.962Z",
+    "sujets": [
+      "2026-12-28-midi-081"
+    ],
+    "titres": [
+      "Sam Altman is turning his Napa ranch into a prepper compound, NYT reports"
+    ]
+  },
+  "titreYoutube": "ChatGPT : son patron se barricade dans son ranch | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Le créateur de",
+        "ChatGPT stocke",
+        "eau et énergie"
+      ],
+      "surligne": 2,
+      "voix": "Le créateur de ChatGPT stocke eau et énergie. L’IA utile : à quoi ça sert, pour toi."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "ChatGPT : son patron se barricade dans son ranch",
+      "voix": "Ce qui se passe : Sam Altman, le patron d'OpenAI, l'entreprise derrière l'assistant ChatGPT, renforce la sécurité de son immense ranch en Californie avec des générateurs, des réserves d'eau et des systèmes solaires, selon The Next Web.",
+      "etapes": [
+        {
+          "icone": "user",
+          "texte": "Sam Altman fortifie"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Installation de sécurité"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Débat sur ses craintes"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "The New Yorker",
+        "date": "28/12",
+        "url": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/sam-altman-napa-ranch-prepper-compound"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 22.5,
+      "suffixe": "millions de dollars",
+      "voix": "Ces travaux, qui incluent des portails de sécurité, alimentent les débats sur ses craintes concernant l'avenir, alors qu'il alerte régulièrement sur les dangers potentiels de l'intelligence artificielle.",
+      "info": 1,
+      "source": {
+        "nom": "The New Yorker",
+        "date": "28/12",
+        "url": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/sam-altman-napa-ranch-prepper-compound"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Ranch ultra-sécurisé",
+        "Avertissements sur l'IA",
+        "Débat sur la survie"
+      ],
+      "voix": "Et pour toi ? Ces préparatifs pourraient t'interroger sur la vision réelle des dirigeants de la tech concernant les risques futurs liés à leurs propres technologies. Mon conseil : reste critique face aux discours des dirigeants tech et cherche toujours à comprendre leurs actions concrètes au-delà de leurs déclarations publiques.",
+      "info": 1,
+      "source": {
+        "nom": "The New Yorker",
+        "date": "28/12",
+        "url": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+        "via": "The Next Web",
+        "viaUrl": "https://thenextweb.com/news/sam-altman-napa-ranch-prepper-compound"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Si tu avais les moyens, te préparerais-tu à une catastrophe majeure ?",
+      "voix": "Si tu avais les moyens, te préparerais-tu à une catastrophe majeure ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
