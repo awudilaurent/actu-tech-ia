@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-28",
+  "edition": "choc",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-28T09:21:47.513Z",
+    "sujets": [
+      "2026-12-28-choc-006"
+    ],
+    "titres": [
+      "Puces Nvidia : Trump juge la loi sur l’export « mauvaise et dangereuse », mais la laisse passer"
+    ]
+  },
+  "titreYoutube": "Puces Nvidia : Trump valide la loi qu'il déteste | L’info choc",
+  "scenes": [
+    {
+      "gabarit": "choc",
+      "titre": "Puces Nvidia : Trump valide la loi qu'il déteste",
+      "motCle": "loi",
+      "contexte": "Le Congrès américain a voté un texte pour mieux contrôler la vente de puces d'IA très puissantes vers la Chine. Cette décision pourrait entraîner des tensions commerciales et des représailles de la part de Pékin.",
+      "valeur": 331,
+      "suffixe": "voix",
+      "etapes": [
+        {
+          "icone": "cpu",
+          "texte": "Puces Nvidia visées"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Loi adoptée"
+        },
+        {
+          "icone": "world",
+          "texte": "Exportations vers Chine limitées"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Frandroid",
+        "date": "28/12",
+        "url": "https://www.frandroid.com/marques/nvidia/3378189_puces-nvidia-trump-juge-la-loi-sur-lexport-mauvaise-et-dangereuse-mais-la-laisse-passer"
+      }
+    }
+  ]
+}
