@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-28",
+  "edition": "soir",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-28T16:22:53.787Z",
+    "sujets": [
+      "2026-12-28-soir-094",
+      "2026-12-28-soir-001",
+      "2026-12-28-soir-169"
+    ],
+    "titres": [
+      "Cyberattaques de Noël : les accès aux SI et les prestataires en première ligne",
+      "En Norvège, une usine sous-marine dessale l'eau de mer grâce à la pression des grands fonds",
+      "MTN Nigeria to pay $540 million for MAFAB’s spectrum"
+    ]
+  },
+  "titreYoutube": "Code confidentiel volé chez Mistral AI | Le Flash",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Le Flash · 3 infos",
+      "lignes": [
+        "Des pirates",
+        "ont volé les",
+        "outils de",
+        "Mistral AI"
+      ],
+      "surligne": 2,
+      "voix": "Des pirates ont volé les outils de Mistral AI. Trois infos, bien expliquées : c’est le Flash."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Code confidentiel volé chez Mistral AI",
+      "voix": "D’abord : Mistral AI, le champion français de l'intelligence artificielle, a subi une intrusion dans ses outils Vibe, selon Cyberattaque.org. Des pirates auraient accédé à du code et des fichiers confidentiels. Cette attaque, survenue autour de Noël, touche aussi d'autres entreprises comme La Poste Mobile. Elle montre que les systèmes informatiques connectés entre eux sont plus vulnérables aux piratages de données.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Mistral AI piraté"
+        },
+        {
+          "icone": "cloud",
+          "texte": "Données en ligne exposées"
+        },
+        {
+          "icone": "shield-check",
+          "texte": "Systèmes informatiques vulnérables"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Cyberattaque.org",
+        "date": "28/12",
+        "url": "https://www.cyberattaque.org/cyberattaque-mistral-ai-confirme-une-intrusion-dans-vibe/",
+        "via": "Le Monde Informatique",
+        "viaUrl": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-de-noel-les-acces-aux-si-et-les-prestataires-en-premiere-ligne"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Dessaler l'eau avec la pression des océans",
+      "voix": "Ensuite : Selon Sciences et Avenir (tout), une entreprise norvégienne a installé une usine de dessalement, qui transforme l'eau de mer en eau potable, à 500 mètres sous la surface de l'océan. Cette technique utilise la pression naturelle des grands fonds pour filtrer l'eau, ce qui permet de consommer beaucoup moins d'énergie que les usines classiques installées sur la terre ferme.",
+      "etapes": [
+        {
+          "icone": "building-factory",
+          "texte": "Usine sous-marine installée"
+        },
+        {
+          "icone": "droplet",
+          "texte": "Eau de mer filtrée"
+        },
+        {
+          "icone": "bolt",
+          "texte": "Moins d'énergie utilisée"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 2,
+      "source": {
+        "nom": "Sciences et Avenir (tout)",
+        "date": "30/12",
+        "url": "https://www.sciencesetavenir.fr/nature-environnement/dessalement-une-usine-a-500-metres-sous-la-mer_196577?xtor=RSS-15"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "MTN débourse 540 millions de dollars pour la 5G",
+      "voix": "En Afrique : Selon TechCabal, l'opérateur mobile MTN Nigeria va payer 540 millions de dollars pour racheter des licences de fréquences à l'entreprise MAFAB Communications, cinq ans après leur première vente aux enchères. Cette opération, validée par le gendarme des télécoms nigérian, permet à MTN d'augmenter sa capacité réseau pour offrir une connexion internet plus rapide et stable face à la forte demande.",
+      "etapes": [
+        {
+          "icone": "antenna-bars-5",
+          "texte": "Achat de fréquences"
+        },
+        {
+          "icone": "coins",
+          "texte": "Paiement de 540 millions"
+        },
+        {
+          "icone": "trending-up",
+          "texte": "Meilleure connexion internet"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "TechCabal",
+        "date": "28/12",
+        "url": "https://techcabal.com/2026/12/28/mtn-nigeria-acquires-mafab-spectrum/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu vérifies souvent si tes données personnelles sont bien protégées en ligne ?",
+      "voix": "Tu vérifies souvent si tes données personnelles sont bien protégées en ligne ? Réponds en commentaire, et abonne-toi pour le prochain Flash."
+    }
+  ]
+}
