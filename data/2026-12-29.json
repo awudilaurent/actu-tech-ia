@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-29",
+  "edition": "matin",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-29T00:38:05.493Z",
+    "sujets": [
+      "2026-12-29-260",
+      "2026-12-29-039",
+      "2026-12-29-131"
+    ],
+    "titres": [
+      "The Most Dangerous People on the Internet in 2026",
+      "GTA 6 : « Ce n’est pas un jeu », 38 000 urgentistes réclament la censure des scènes de violence dans les hôpitaux du jeu",
+      "Nigeria : la Banque centrale maintient au 1er janvier la localisation des données de paiement"
+    ]
+  },
+  "titreYoutube": "Ils ont créé les outils les plus dangereux | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tes 3 infos tech du jour",
+      "lignes": [
+        "Ils ont créé",
+        "les outils les",
+        "plus dangereux"
+      ],
+      "surligne": 2,
+      "voix": "Ils ont créé les outils les plus dangereux. C’est parti pour tes trois infos tech du jour."
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Ils ont créé les outils les plus dangereux",
+      "voix": "Première info : Selon Wired, des dirigeants d'entreprises d'intelligence artificielle comme Sam Altman d'OpenAI et Dario Amodei d'Anthropic, ainsi que des influenceurs controversés, sont pointés du doigt pour les risques croissants sur Internet cette année.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA et dirigeants influents"
+        },
+        {
+          "icone": "alert-triangle",
+          "texte": "Risques et abus en ligne"
+        },
+        {
+          "icone": "users",
+          "texte": "Influenceurs aux pratiques toxiques"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "28/12",
+        "url": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 131,
+      "suffixe": "incidents de deepfakes sexuels dans les écoles",
+      "voix": "Ces figures influentes sont critiquées pour avoir popularisé des outils puissants, parfois détournés pour créer des images intimes sans consentement ou promouvoir des pratiques physiques dangereuses auprès des jeunes.",
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "28/12",
+        "url": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "38 000 médecins veulent modifier GTA 6",
+      "voix": "Deuxième info : L'American College of Emergency Physicians, qui représente 38 000 urgentistes américains, a écrit à Rockstar Games pour demander le retrait des scènes de violence dans les hôpitaux du jeu GTA 6.",
+      "etapes": [
+        {
+          "icone": "device-gamepad-2",
+          "texte": "Le jeu GTA 6"
+        },
+        {
+          "icone": "stethoscope",
+          "texte": "Des médecins s'inquiètent"
+        },
+        {
+          "icone": "gavel",
+          "texte": "Demande de censure"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 2,
+      "source": {
+        "nom": "Jeuxvideo.com",
+        "date": "28/12",
+        "url": "https://www.jeuxvideo.com/news/2121769/gta-6-ce-n-est-pas-un-jeu-38-000-urgentistes-reclament-la-censure-des-scenes-de-violence-dans-les-hopitaux-du-jeu.htm"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 38000,
+      "suffixe": "urgentistes américains",
+      "voix": "Selon Jeuxvideo.com, ces médecins estiment que ces images ne sont pas appropriées et espèrent ainsi influencer le contenu final de ce jeu très attendu.",
+      "info": 2,
+      "source": {
+        "nom": "Jeuxvideo.com",
+        "date": "28/12",
+        "url": "https://www.jeuxvideo.com/news/2121769/gta-6-ce-n-est-pas-un-jeu-38-000-urgentistes-reclament-la-censure-des-scenes-de-violence-dans-les-hopitaux-du-jeu.htm"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Tes paiements mobile stockés au Nigeria dès 2027",
+      "voix": "Troisième info, en Afrique : La Banque centrale du Nigeria, l'organisme qui régule les finances du pays, impose aux banques et aux services de paiement mobile de stocker toutes leurs données de transactions sur le territoire nigérian dès 2027.",
+      "etapes": [
+        {
+          "icone": "building-bank",
+          "texte": "La Banque centrale décide"
+        },
+        {
+          "icone": "database",
+          "texte": "Données stockées localement"
+        },
+        {
+          "icone": "calendar",
+          "texte": "Application dès 2027"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "28/12",
+        "url": "https://www.socialnetlink.org/2026/12/28/nigeria-cbn-localisation-donnees-paiement-1er-janvier/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 2027,
+      "suffixe": "année de l'échéance",
+      "voix": "Cette règle oblige les entreprises à gérer et sauvegarder ces informations localement, sans pouvoir les traiter à l'étranger, afin de renforcer le contrôle national sur les données financières des citoyens.",
+      "info": 3,
+      "afrique": true,
+      "source": {
+        "nom": "Socialnetlink",
+        "date": "28/12",
+        "url": "https://www.socialnetlink.org/2026/12/28/nigeria-cbn-localisation-donnees-paiement-1er-janvier/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "As-tu déjà croisé des contenus en ligne qui te semblaient dangereux ?",
+      "voix": "As-tu déjà croisé des contenus en ligne qui te semblaient dangereux ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+    }
+  ]
+}
