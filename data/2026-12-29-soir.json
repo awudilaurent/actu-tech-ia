@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-29",
+  "edition": "soir",
+  "statut": "valide",
+  "format": "enquete",
+  "sousTitres": "karaoke",
+  "main": false,
+  "voix": "fr-FR-DeniseNeural",
+  "ambianceMusique": "cosmos",
+  "titreYoutube": "Google piraté à Noël : ce qui a été volé | Tech en 60",
+  "motsTitres": [
+    "cyberattaque Google",
+    "Google piraté",
+    "Gemini piraté",
+    "Gemini 4",
+    "compte Google sécurité"
+  ],
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "Tech en 60",
+      "lignes": [
+        "Google",
+        "piraté",
+        "à Noël"
+      ],
+      "surligne": 1,
+      "voix": "Vingt-quatre décembre. Pendant que tu préparais Noël, quelqu'un entrait chez Google. Et il n'est pas reparti les mains vides.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Chez Google"
+        },
+        {
+          "icone": "user",
+          "texte": "Un inconnu"
+        }
+      ]
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Ce qui a été volé",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "Gemini 4 Hydrogen"
+        },
+        {
+          "icone": "brain",
+          "texte": "Gemini 4 Carbon"
+        },
+        {
+          "icone": "code",
+          "texte": "Du code copié"
+        }
+      ],
+      "voix": "Google l'a annoncé ce 29 décembre : un pirate a copié du code de deux de ses modèles d'intelligence artificielle, de la famille Gemini 4.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "29/12",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Comment il est entré",
+      "etapes": [
+        {
+          "icone": "key",
+          "texte": "Un identifiant"
+        },
+        {
+          "icone": "server",
+          "texte": "Espace de test"
+        },
+        {
+          "icone": "lock",
+          "texte": "Accès bloqué"
+        }
+      ],
+      "voix": "Par où est-il passé ? Par une faille liée à l'identifiant d'un employé. Il a atteint un espace de test, à part du reste. Google dit lui avoir bloqué l'accès.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "29/12",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Et tes données ?",
+      "points": [
+        "Tes données : aucun signe d'accès",
+        "Modèles : aucun signe de modification",
+        "Services : normaux"
+      ],
+      "voix": "Et toi, dans tout ça ? Google dit ne voir aucun signe d'accès aux données des utilisateurs, ni de modification de ses modèles. Ses services marchent normalement.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "29/12",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      }
+    },
+    {
+      "gabarit": "titreInfo",
+      "titre": "Ce qu'on ne sait pas encore",
+      "etapes": [
+        {
+          "icone": "user",
+          "texte": "Qui ?"
+        },
+        {
+          "icone": "code",
+          "texte": "Combien ?"
+        },
+        {
+          "icone": "key",
+          "texte": "Quelle faille ?"
+        }
+      ],
+      "voix": "Mais il reste trois questions. Qui est le pirate ? Combien de code est parti ? Et quelle était exactement la faille ? L'enquête continue, avec les forces de l'ordre.",
+      "info": 1,
+      "source": {
+        "nom": "Google",
+        "date": "29/12",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "Ce que tu peux faire ce soir",
+      "points": [
+        "Double vérification",
+        "Un mot de passe par compte",
+        "Message alarmant : ne clique pas"
+      ],
+      "voix": "Toi, ce soir, active la double vérification sur ton compte Google. Et si un message t'annonce que ton compte est piraté, ne clique pas : des arnaqueurs pourraient profiter de l'affaire."
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Tu confies tes secrets à une IA ?",
+      "voix": "Et toi, tu confies tes secrets à une intelligence artificielle ? Oui, ou non ?"
+    }
+  ]
+}
