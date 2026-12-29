@@ -393,9 +393,11 @@ const MurScene: React.FC<{s: S; i: number; dur: number; c: Contexte}> = ({s, i, 
   const fiche = ress(f, 0, 130);
   const titre = s.gabarit === 'titreChoc' ? (s.lignes ?? []).join(' ') : s.gabarit === 'chiffre' ? s.legende ?? '' : s.titre ?? '';
   const lettres = Math.round(interpolate(f, [4, 4 + titre.length * 0.7], [0, titre.length], clamp));
-  const e: Etape[] = s.gabarit === 'titreInfo' ? etapesDe(s).slice(0, 4) : s.gabarit === 'pointsCles' ? (s.points ?? []).slice(0, 4).map((p: string) => ({icone: 'check', texte: p})) : [];
+  const e: Etape[] = s.gabarit === 'titreInfo' ? etapesDe(s).slice(0, 4) : s.gabarit === 'pointsCles' ? (s.points ?? []).slice(0, 4).map((p: string) => ({icone: 'check', texte: p})) : s.gabarit === 'titreChoc' ? (s.etapes ?? []).slice(0, 2) : [];
+  // ouverture avec photos (facultatif, « etapes » dans le script) : elles vont sous le tampon
+  const pos = s.gabarit === 'titreChoc' ? POS_ENQUETE.slice(2) : POS_ENQUETE;
   const m = moments(e.length, dur, c.pistes[i]).map((x, k) => Math.max(x, 18 + k * 14));
-  const pins = [{x: 540, y: 300}, ...POS_ENQUETE.slice(0, e.length).map((p) => ({x: p.x, y: p.y - 150}))];
+  const pins = [{x: 540, y: 300}, ...pos.slice(0, e.length).map((p) => ({x: p.x, y: p.y - 150}))];
   return (
     <AbsoluteFill>
       {/* fil rouge, tendu d'une punaise à la suivante au rythme de la voix */}
@@ -440,7 +442,7 @@ const MurScene: React.FC<{s: S; i: number; dur: number; c: Contexte}> = ({s, i, 
       ) : null}
       {/* photos punaisées (une par étape) */}
       {e.map((et, k) => {
-        const p = POS_ENQUETE[k];
+        const p = pos[k];
         const a = ress(f, m[k], 150);
         const postit = s.gabarit === 'pointsCles';
         return (

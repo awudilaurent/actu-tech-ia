@@ -3,6 +3,7 @@
   "edition": "soir",
   "statut": "a_valider",
   "format": "enquete",
+  "sousTitres": "karaoke",
   "main": false,
   "voix": "fr-FR-DeniseNeural",
   "ambianceMusique": "cosmos",
@@ -24,7 +25,17 @@
         "à Noël"
       ],
       "surligne": 1,
-      "voix": "Vingt-quatre décembre. Pendant que tu préparais Noël, quelqu'un entrait chez Google. Et il n'est pas reparti les mains vides."
+      "voix": "Vingt-quatre décembre. Pendant que tu préparais Noël, quelqu'un entrait chez Google. Et il n'est pas reparti les mains vides.",
+      "etapes": [
+        {
+          "icone": "building",
+          "texte": "Chez Google"
+        },
+        {
+          "icone": "user",
+          "texte": "Un inconnu"
+        }
+      ]
     },
     {
       "gabarit": "titreInfo",
@@ -57,7 +68,7 @@
       "etapes": [
         {
           "icone": "key",
-          "texte": "Identifiant d'un employé"
+          "texte": "Un identifiant"
         },
         {
           "icone": "server",
@@ -81,7 +92,7 @@
       "titre": "Et tes données ?",
       "points": [
         "Tes données : aucun signe d'accès",
-        "Modèles : pas modifiés",
+        "Modèles : aucun signe de modification",
         "Services : normaux"
       ],
       "voix": "Et toi, dans tout ça ? Google dit ne voir aucun signe d'accès aux données des utilisateurs, ni de modification de ses modèles. Ses services marchent normalement.",
