@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-29",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-29T13:03:42.478Z",
+    "sujets": [
+      "2026-12-29-midi-055"
+    ],
+    "titres": [
+      "Get Ready for AI in Your Brain"
+    ]
+  },
+  "titreYoutube": "Piloter un robot par la pensée devient une réalité | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "Piloter un",
+        "robot par la",
+        "pensée devient",
+        "une réalité"
+      ],
+      "surligne": 2,
+      "voix": "Piloter un robot par la pensée devient une réalité. Une nouveauté IA, expliquée sans jargon."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Piloter un robot par la pensée devient une réalité",
+      "voix": "Ce qui se passe : Des entreprises de la Silicon Valley, comme Neuralink d'Elon Musk, développent des technologies pour relier ton cerveau à l'intelligence artificielle, selon Wired.",
+      "etapes": [
+        {
+          "icone": "brain",
+          "texte": "Signaux du cerveau captés"
+        },
+        {
+          "icone": "robot",
+          "texte": "IA traduit tes pensées"
+        },
+        {
+          "icone": "device-laptop",
+          "texte": "Ordinateur contrôlé par l'esprit"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "ok",
+        "problemes": []
+      },
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "29/12",
+        "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 2020,
+      "suffixe": "année",
+      "voix": "Ces systèmes, appelés interfaces cerveau-machine, traduisent tes pensées en commandes informatiques pour contrôler un ordinateur ou un robot sans bouger un doigt.",
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "29/12",
+        "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Contrôle par la pensée",
+        "Implants ou casques",
+        "Risques pour la vie privée"
+      ],
+      "voix": "Et pour toi ? À l'avenir, tu pourrais contrôler tes appareils numériques ou tes assistants vocaux simplement en y pensant, sans utiliser de clavier ni d'écran. Mon conseil : reste prudent face aux technologies qui collectent tes données personnelles, car ces appareils pourraient un jour enregistrer tes pensées les plus intimes.",
+      "info": 1,
+      "source": {
+        "nom": "Wired",
+        "date": "29/12",
+        "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Accepterais-tu de connecter ton cerveau à une machine pour contrôler tes appareils ?",
+      "voix": "Accepterais-tu de connecter ton cerveau à une machine pour contrôler tes appareils ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
