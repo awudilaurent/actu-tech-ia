@@ -1,0 +1,118 @@
+{
+  "id": "dossier-mistral-discovery-des-outils-ia-ouverts-a-tous",
+  "format": "dossier",
+  "titreYoutube": "Mistral AI lance Discovery pour la recherche scientifique | Le dossier",
+  "sources": [
+    "Socialnetlink : https://www.socialnetlink.org/2026/12/22/mistral-lance-discovery-une-equipe-de-recherche-pour-democratiser-lia-scientifique/"
+  ],
+  "sections": [
+    {
+      "nom": "Introduction",
+      "fond": "rayons",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "titre",
+          "surtitre": "LE DOSSIER",
+          "titre": "Mistral AI lance l'équipe Discovery",
+          "sous": "Des outils pour la science",
+          "voix": "Tu veux comprendre comment l'intelligence artificielle peut transformer le monde de la recherche et faire avancer la science ? Aujourd'hui, nous faisons un arrêt complet sur une grande nouveauté technologique qui concerne directement les passionnés du savoir. Laisse-moi t'expliquer en détail ce que prépare une entreprise très en vue dans ce domaine."
+        }
+      ]
+    },
+    {
+      "nom": "Ce qui se passe",
+      "fond": "etoiles",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 1,
+          "titre": "Ce qui se passe",
+          "voix": "D’abord, ce qui se passe."
+        },
+        {
+          "k": "idee",
+          "grand": "La création d'une nouvelle équipe scientifique",
+          "voix": "Selon le site d'information Socialnetlink, la start-up française Mistral AI, spécialisée dans l'intelligence artificielle, vient tout juste de franchir une étape importante. Elle a officiellement créé une toute nouvelle équipe de recherche appelée Mistral Discovery. Cette équipe se consacre entièrement à la conception d'outils scientifiques performants. Ses travaux vont cibler très précisément trois grands domaines fondamentaux que sont la physique, la chimie et les mathématiques."
+        },
+        {
+          "k": "idee",
+          "grand": "Des modèles informatiques ouverts pour tous",
+          "voix": "Pour mener à bien sa mission, cette équipe de recherche va concevoir des modèles d'intelligence artificielle ouverts. Concrètement, un modèle est un programme informatique spécialement conçu pour analyser et traiter des données complexes. Lorsqu'on dit qu'il est ouvert, cela signifie simplement que ce programme est accessible gratuitement à tout le monde. L'objectif majeur est d'aider les chercheurs à réaliser de grandes découvertes scientifiques de manière beaucoup plus facile."
+        }
+      ]
+    },
+    {
+      "nom": "Pourquoi c’est important",
+      "fond": "aurore",
+      "palette": "violet",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 2,
+          "titre": "Pourquoi c’est important",
+          "voix": "Pourquoi c’est important ?"
+        },
+        {
+          "k": "liste",
+          "titre": "Pourquoi c’est important",
+          "numeros": true,
+          "items": [
+            {
+              "t": "Rendre la science plus accessible",
+              "voix": "Il est particulièrement important d'avoir des modèles d'intelligence artificielle ouverts pour soutenir la recherche scientifique globale. Cela garantit en effet que ces programmes informatiques restent pleinement accessibles à tous les spécialistes qui souhaitent les utiliser pour réaliser leurs travaux."
+            },
+            {
+              "t": "Aider aux grandes découvertes",
+              "voix": "Les travaux complexes en physique, en chimie et en mathématiques demandent des moyens technologiques importants pour progresser. Ces nouveaux outils informatiques sont précisément créés pour aider les chercheurs à réaliser de grandes découvertes scientifiques de manière plus simple."
+            },
+            {
+              "t": "Soutenir trois disciplines essentielles",
+              "voix": "Le domaine de l'intelligence artificielle apporte aujourd'hui des réponses concrètes aux besoins rencontrés par les scientifiques. En se concentrant sur ces trois disciplines majeures, cette initiative cherche à faciliter la réalisation de travaux scientifiques majeurs dans le monde entier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Pour toi",
+      "fond": "vagues",
+      "palette": "mer",
+      "plans": [
+        {
+          "k": "chapitre",
+          "num": 3,
+          "titre": "Ce que ça change pour toi",
+          "voix": "Et pour toi, ça change quoi ?"
+        },
+        {
+          "k": "idee",
+          "grand": "Un accès facilité à des technologies de pointe",
+          "voix": "Concrètement, qu'est-ce que cette annonce importante peut changer pour toi et pour ton environnement ? Ces outils informatiques ouverts pourraient permettre aux chercheurs de ton pays d'accéder plus facilement à des technologies de pointe pour leurs travaux scientifiques. C'est une opportunité majeure pour dynamiser la recherche scientifique locale grâce à des moyens modernes."
+        },
+        {
+          "k": "idee",
+          "grand": "Découvrir les modèles sur le site officiel",
+          "voix": "Pour voir comment cette initiative va se concrétiser sur le terrain, il faudra suivre avec attention le déploiement de ces nouveaux programmes. Mon conseil pour toi est de te rendre directement sur le site officiel de Mistral AI pour découvrir les outils et les modèles qu'ils proposent aux chercheurs."
+        }
+      ]
+    },
+    {
+      "nom": "Et toi ?",
+      "fond": "particules",
+      "palette": "nuit",
+      "plans": [
+        {
+          "k": "question",
+          "texte": "Penses-tu que les chercheurs de ton pays utiliseront ces outils scientifiques ouverts ?",
+          "voix": "Penses-tu que les chercheurs de ton pays utiliseront ces outils scientifiques ouverts ? Réponds en commentaire, et abonne-toi pour ne rien rater."
+        },
+        {
+          "k": "fin",
+          "voix": "Abonne-toi à Tech en 60 : chaque jour, la tech et l’IA expliquées simplement. À bientôt."
+        }
+      ]
+    }
+  ]
+}
