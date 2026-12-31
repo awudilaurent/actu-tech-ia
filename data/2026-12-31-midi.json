@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-31",
+  "edition": "midi",
+  "statut": "a_valider",
+  "auto": {
+    "modele": "gemini-3.1-flash-lite",
+    "verificateur": "gemini-3.5-flash-lite",
+    "genere": "2026-12-31T12:43:24.591Z",
+    "sujets": [
+      "2026-12-31-midi-062"
+    ],
+    "titres": [
+      "Writing off African languages in AI repeats the mistake sceptics made about mobile money"
+    ],
+    "blague": "Tu essaies d'expliquer une expression locale à un assistant vocal. Il finit par te proposer une recette."
+  },
+  "titreYoutube": "Le business caché derrière les langues locales en IA | Tech en 60",
+  "scenes": [
+    {
+      "gabarit": "titreChoc",
+      "surtitre": "L’IA utile pour toi",
+      "lignes": [
+        "L'IA perd de",
+        "l'argent sans",
+        "les langues",
+        "africaines"
+      ],
+      "surligne": 2,
+      "voix": "Tu essaies d'expliquer une expression locale à un assistant vocal. Il finit par te proposer une recette. L'IA perd de l'argent sans les langues africaines."
+    },
+    {
+      "gabarit": "titreInfo",
+      "surtitre": "Ce qui se passe",
+      "titre": "Le business caché derrière les langues locales en IA",
+      "voix": "Ce qui se passe, en Afrique : Selon TechCabal, certains pensent que les langues africaines ne servent qu'à la recherche en intelligence artificielle, mais des experts comme Oluwole Fagbohun affirment que c'est une erreur commerciale.",
+      "etapes": [
+        {
+          "icone": "robot",
+          "texte": "IA et langues locales"
+        },
+        {
+          "icone": "wallet",
+          "texte": "Succès du paiement mobile"
+        },
+        {
+          "icone": "headset",
+          "texte": "Services vocaux en langues africaines"
+        }
+      ],
+      "verification": {
+        "par": "qwen2.5:3b",
+        "statut": "corrige",
+        "problemes": [
+          "formulation corrigée"
+        ]
+      },
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "TechCabal",
+        "date": "31/12",
+        "url": "https://techcabal.com/2026/12/31/african-language-ai-market-value-scale/"
+      }
+    },
+    {
+      "gabarit": "chiffre",
+      "valeur": 80,
+      "suffixe": "pour cent du marché des paiements au Kenya pour M-Pesa",
+      "voix": "Comme pour le paiement mobile M-Pesa au Kenya, qui a connu un succès immense malgré les doutes initiaux, intégrer ces langues dans les services répond à une vraie demande des utilisateurs.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "TechCabal",
+        "date": "31/12",
+        "url": "https://techcabal.com/2026/12/31/african-language-ai-market-value-scale/"
+      }
+    },
+    {
+      "gabarit": "pointsCles",
+      "titre": "À quoi ça te sert",
+      "points": [
+        "Potentiel économique réel",
+        "Succès des services locaux",
+        "Demande des utilisateurs"
+      ],
+      "voix": "Pourquoi c’est important ? L'article montre que limiter les langues africaines à la recherche ignore le potentiel économique réel, comme le prouvent déjà les banques nigérianes ou les plateformes de musique. Mon conseil : si une application propose ta langue maternelle, essaie de l'utiliser pour tes opérations courantes afin de tester son efficacité.",
+      "info": 1,
+      "afrique": true,
+      "source": {
+        "nom": "TechCabal",
+        "date": "31/12",
+        "url": "https://techcabal.com/2026/12/31/african-language-ai-market-value-scale/"
+      }
+    },
+    {
+      "gabarit": "fin",
+      "titre": "Préférerais-tu utiliser tes applications bancaires dans ta langue maternelle ?",
+      "voix": "Préférerais-tu utiliser tes applications bancaires dans ta langue maternelle ? Dis-le en commentaire, et partage la vidéo à quelqu’un que ça peut aider. Et abonne-toi pour ne rien rater."
+    }
+  ]
+}
