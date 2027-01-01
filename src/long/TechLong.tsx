@@ -2,7 +2,7 @@ import React from 'react';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
-import {AbsoluteFill, Audio, Easing, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Fond} from './FondLong';
 import {FondPhotos} from './FondPhotosLong';
 import {getPalette, Palette} from './palettesLong';
@@ -15,7 +15,7 @@ type Vis = Record<string, any> & {k: string};
 export type PlanLong = {section: number; audio: string; mots: Mot[]; debut: number; duree: number; vis: Vis; qui: string};
 export type SectionLong = {nom: string; fond: string; palette: string; debut: number; duree: number};
 export type LongProps = {plans: PlanLong[]; sections: SectionLong[]; musique: string | null; compte: string; total: number; format?: string;
-  photos?: {debut: number; src: string}[] | null};
+  photos?: {debut: number; src: string}[] | null; coupes?: Coupe[]};
 
 const SERIF = '"Inter", sans-serif';
 const SANS = 'Inter, sans-serif';
@@ -48,6 +48,58 @@ const Karaoke: React.FC<{mots: Mot[]; p: Palette; taille: number; police?: strin
         );
       })}
     </div>
+  );
+};
+
+// ---------- Coupes : toutes les 5 secondes environ, un nouveau plan (autre image, autre mise en page) ----------
+type Coupe = {section: number; debut: number; fin: number; src: string; type: string; mots: Mot[]};
+const PlanCoupe: React.FC<{c: Coupe; p: Palette}> = ({c, p}) => {
+  const f = useCurrentFrame();
+  const duree = c.fin - c.debut;
+  const q = interpolate(f, [0, duree], [0, 1], clamp);
+  const entree = interpolate(f, [0, 9], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const mots = c.mots.map((m) => ({...m, t: m.t - (DEBUT_VOIX - 3) / 30})); // la coupe tombe 3 images avant la voix
+  const image = (style: React.CSSProperties, de = 1.04, a = 1.14) => (
+    <Img src={staticFile(c.src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${(de + (a - de) * q) * (1.05 - 0.05 * entree)})`, ...style}} />
+  );
+  const flou = <AbsoluteFill>{image({filter: 'blur(34px) brightness(0.42)'}, 1.15, 1.2)}</AbsoluteFill>;
+  const trait = <div style={{width: 130 * entree, height: 6, borderRadius: 3, background: p.accent, marginBottom: 34}} />;
+  if (c.type === 'gauche' || c.type === 'droite') { // écran coupé en deux
+    const g = c.type === 'gauche';
+    return (
+      <AbsoluteFill style={{background: p.fond2}}>
+        {flou}
+        <div style={{position: 'absolute', top: 0, bottom: 0, width: '56%', [g ? 'left' : 'right']: 0, overflow: 'hidden', transform: `translateX(${(1 - entree) * (g ? -120 : 120)}px)`,
+          [g ? 'borderRight' : 'borderLeft']: `8px solid ${p.accent}`}}>{image({})}</div>
+        <div style={{position: 'absolute', top: 0, bottom: 0, width: '44%', [g ? 'right' : 'left']: 0, padding: '0 70px', display: 'flex', flexDirection: 'column', justifyContent: 'center', boxSizing: 'border-box'}}>
+          {trait}<Karaoke mots={mots} p={p} taille={60} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (c.type === 'cadre') return ( // photo posée, légèrement penchée
+    <AbsoluteFill style={{background: p.fond2}}>
+      {flou}
+      <AbsoluteFill style={{alignItems: 'center', paddingTop: 110}}>
+        <div style={{width: 1120, height: 630, overflow: 'hidden', borderRadius: 18, border: '14px solid #fff', boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
+          transform: `rotate(${-2.5 + q}deg) scale(${0.86 + 0.14 * entree})`}}>{image({})}</div>
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 150, right: 150, bottom: 95, height: 190, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Karaoke mots={mots} p={p} taille={52} centre /></div>
+    </AbsoluteFill>
+  );
+  if (c.type === 'bande') return ( // image large en haut, texte sur fond uni en bas
+    <AbsoluteFill style={{background: p.fond2}}>
+      <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 690, overflow: 'hidden', borderBottom: `8px solid ${p.accent}`}}>{image({objectPosition: '50% 35%', translate: `${(q - 0.5) * 3}% 0`}, 1.1, 1.1)}</div>
+      <div style={{position: 'absolute', left: 130, right: 130, top: 698, bottom: 70, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `translateY(${(1 - entree) * 50}px)`}}><Karaoke mots={mots} p={p} taille={60} centre /></div>
+    </AbsoluteFill>
+  );
+  const loupe = c.type === 'loupe'; // gros plan qui recule ; sinon plein écran qui avance
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      {loupe ? image({}, 1.5, 1.08) : image({})}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.82) 92%)'}} />
+      <div style={{position: 'absolute', left: 130, right: 130, bottom: 110}}><Karaoke mots={mots} p={p} taille={66} centre={!loupe} /></div>
+    </AbsoluteFill>
   );
 };
 
@@ -313,7 +365,7 @@ const Habillage: React.FC<{sections: SectionLong[]; total: number; p: Palette}> 
   );
 };
 
-export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte, total, photos}) => {
+export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte, total, photos, coupes = []}) => {
   const f = useCurrentFrame();
   const cour = Math.max(0, sections.findIndex((s) => f >= s.debut && f < s.debut + s.duree));
   // effet film : bandes noires, image plus claire et musique plus présente pendant les scènes racontées
@@ -322,7 +374,9 @@ export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte,
   const filmA = (x: number) => Math.max(0, ...scenes.map(([a, b]) => Math.min(a === 0 ? 1 : interpolate(x, [a - 12, a + 10], [0, 1], clamp), interpolate(x, [b - 8, b + 14], [1, 0], clamp))));
   const film = filmA(f);
   const enCours = plans.find((pl) => f >= pl.debut && f < pl.debut + pl.duree);
-  const clair = enCours && ['titre', 'idee'].includes(enCours.vis.k) ? recul(f - enCours.debut, enCours.duree) * interpolate(f, [enCours.debut + enCours.duree - 12, enCours.debut + enCours.duree], [1, 0], clamp) : 0;
+  // durée du premier plan d'un écran : jusqu'à la première coupe
+  const tenue = (pl: {debut: number; duree: number}) => (coupes.find((c) => c.debut > pl.debut && c.debut < pl.debut + pl.duree)?.debut ?? pl.debut + pl.duree) - pl.debut;
+  const clair = enCours && ['titre', 'idee'].includes(enCours.vis.k) ? recul(f - enCours.debut, tenue(enCours)) * interpolate(f, [enCours.debut + enCours.duree - 12, enCours.debut + enCours.duree], [1, 0], clamp) : 0;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {sections.map((s, i) => {
@@ -345,11 +399,11 @@ export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte,
         return (
           <Sequence key={i} from={pl.debut} durationInFrames={pl.duree}>
             <Sequence from={DEBUT_VOIX}><Audio src={staticFile(pl.audio)} /></Sequence>
-            {v.k === 'titre' ? <Recul duree={pl.duree} echelle={0.5} bas={270}><Titre v={v} p={p} duree={pl.duree} /></Recul>
+            {v.k === 'titre' ? <Recul duree={tenue(pl)} echelle={0.5} bas={270}><Titre v={v} p={p} duree={pl.duree} /></Recul>
               : v.k === 'chapitre' ? <Chapitre v={v} p={p} duree={pl.duree} />
               : v.k === 'verset' ? <Verset v={v} p={p} duree={pl.duree} mots={pl.mots} />
               : v.k === 'citation' ? <Citation v={v} p={p} duree={pl.duree} />
-              : v.k === 'idee' ? <Recul duree={pl.duree}><Idee v={v} p={p} duree={pl.duree} /></Recul>
+              : v.k === 'idee' ? <Recul duree={tenue(pl)}><Idee v={v} p={p} duree={pl.duree} /></Recul>
               : v.k === 'liste' ? <Liste v={v} p={p} duree={pl.duree} />
               : v.k === 'priere' && v.accroche ? <Scene p={p} duree={pl.duree} mots={pl.mots} />
               : v.k === 'priere' ? <Priere p={p} duree={pl.duree} mots={pl.mots} />
@@ -358,6 +412,9 @@ export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte,
           </Sequence>
         );
       })}
+      {coupes.map((c, i) => (
+        <Sequence key={`c${i}`} from={c.debut} durationInFrames={c.fin - c.debut}><PlanCoupe c={c} p={getPalette(sections[c.section].palette)} /></Sequence>
+      ))}
       <AbsoluteFill style={{opacity: 1 - film}}><Habillage sections={sections} total={total} p={getPalette(sections[cour].palette)} /></AbsoluteFill>
       {film > 0 ? <><div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 125 * film, background: '#000'}} /><div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 125 * film, background: '#000'}} /></> : null}
       {musique ? <Audio src={staticFile(musique)} volume={(x) => interpolate(x, [0, 60, total - 90, total], [0, 0.09, 0.09, 0], clamp) * (1 + 0.7 * filmA(x))} /> : null}

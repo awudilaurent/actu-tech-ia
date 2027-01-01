@@ -93,19 +93,33 @@ for (const [si, s] of sections.entries()) {
 
 // ---------- Photos en fond ----------
 let photos = null;
+let coupes = []; // plans qui remplacent l'écran toutes les 5 secondes environ (demande du 01/01)
+const MISES = ['plein', 'gauche', 'cadre', 'bande', 'plein', 'droite', 'loupe'];
 if (!process.env.SANS_PHOTOS) {
   const groupes = [];
   let retour = 0; // la scène de fin reprend les photos du début (même lieu, même téléphone)
   for (const [i, p] of plans.entries()) {
     // toutes les vidéos paysage (demande du 01/01 : « plus d'images pour retenir l'attention ») : une nouvelle photo à chaque phrase (au moins 4,5 s chacune)
     if (!p.vis.accroche && ['idee', 'liste', 'question', ...(doc.film ? [] : ['titre'])].includes(p.vis.k)) {
-      const debuts = p.mots.flatMap((m, k) => (k === 0 || /[.!?…,;:]["»\s]*$/.test(p.mots[k - 1].m) ? [k] : [])); // une longue phrase change aussi d'image à la virgule
+      // où couper : à la ponctuation entre 4 et 6,5 s, sinon au mot le plus proche de 5,5 s
+      const debuts = [0];
+      for (;;) {
+        const k0 = debuts.at(-1);
+        const age = (k) => p.mots[k].t - (k0 ? p.mots[k0].t : 0);
+        if (p.duree / FPS - (k0 ? p.mots[k0].t : 0) < 7.5) break;
+        const suite = p.mots.map((_, k) => k).filter((k) => k > k0 && age(k) >= 4 && p.duree / FPS - p.mots[k].t >= 2.8);
+        if (!suite.length) break;
+        const fin = (motif) => suite.filter((k) => age(k) <= 6.5 && motif.test(p.mots[k - 1].m))[0];
+        debuts.push(fin(/[.!?…]["»\s]*$/) ?? fin(/[,;:]["»\s]*$/) ?? suite.reduce((a, b) => (Math.abs(age(b) - 5.5) < Math.abs(age(a) - 5.5) ? b : a)));
+      }
       for (const [n, k] of debuts.entries()) {
-        const debut = n === 0 ? p.debut : p.debut + DEBUT_VOIX + Math.round(p.mots[k].t * FPS);
-        const texte = p.mots.slice(k, debuts[n + 1] ?? p.mots.length).map((m) => m.m).join(' ');
-        const reste = p.debut + p.duree - debut;
-        if (n > 0 && (debut - groupes.at(-1).debut < 4.5 * FPS || reste < 2.5 * FPS)) groupes.at(-1).texte += ` ${texte}`;
-        else groupes.push({debut, texte});
+        const debut = n === 0 ? p.debut : p.debut + DEBUT_VOIX + Math.round(p.mots[k].t * FPS) - 3;
+        const mots = p.mots.slice(k, debuts[n + 1] ?? p.mots.length);
+        const g = {debut, texte: mots.map((m) => m.m).join(' ')};
+        // nouveau plan : l'image et la mise en page changent (la question reste affichée, seule la photo change)
+        if (n > 0 && p.vis.k !== 'question') g.coupe = {section: p.section, mots: mots.map((m) => ({m: m.m, t: Math.max(0, m.t - p.mots[k].t)})),
+          fin: debuts[n + 1] ? p.debut + DEBUT_VOIX + Math.round(p.mots[debuts[n + 1]].t * FPS) - 3 : p.debut + p.duree};
+        groupes.push(g);
       }
       continue;
     }
@@ -122,6 +136,7 @@ if (!process.env.SANS_PHOTOS) {
       consigne: `Vidéo d'explication tech pour un public d'Afrique francophone (${INFOS[doc.format].photos}) : ${doc.titreYoutube}. Photos paysage nettes et lumineuses qui évoquent le passage, de préférence avec des personnes africaines, sans logo de marque, sans texte lisible, sans visage effrayant.` + (doc.film ? ' EXCEPTION : les textes marqués [FILM] racontent une scène comme au cinéma ; donne pour chacun le plan de film qui montre cette phrase (cadre serré sur un téléphone dans des mains, personne de dos, chambre le soir, cour, rue, marché africain, taxi-moto…), ambiance de film, lumière réelle.' : ''),
     });
     const srcDe = (g) => srcs[aChercher.indexOf(g.reprise === undefined ? g : groupes[g.reprise])];
+    if (srcs) coupes = groupes.filter((g) => g.coupe && srcDe(g)).map((g, k) => ({...g.coupe, debut: g.debut, src: srcDe(g), type: MISES[k % MISES.length]}));
     if (srcs) photos = groupes.map((g) => ({debut: g.debut, src: srcDe(g)})).filter((x, k, l) => x.src && x.src !== l[k - 1]?.src); // même photo deux fois de suite : elle continue, sans fondu
   } catch (e) { console.warn(`⚠ photos : ${e.message} (on garde les fonds animés)`); }
 }
@@ -140,7 +155,7 @@ console.log(`🎵 Musique : ${style}`);
 
 // ---------- Rendu ----------
 const inputProps = {plans: plans.map(({section, audio, mots, debut, duree, vis, qui}) => ({section, audio, mots, debut, duree, vis, qui})),
-  sections, musique: `musique/long-${id}.wav`, compte: config.compte, total: t, format: doc.format, photos};
+  sections, musique: `musique/long-${id}.wav`, compte: config.compte, total: t, format: doc.format, photos, coupes};
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const composition = await selectComposition({serveUrl, id: 'TechLong', inputProps, browserExecutable: process.env.CHROME_PATH || null});
 fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
