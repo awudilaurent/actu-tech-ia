@@ -51,6 +51,20 @@ const Karaoke: React.FC<{mots: Mot[]; p: Palette; taille: number; police?: strin
   );
 };
 
+// Le texte s'affiche en grand, puis descend en bas de l'écran : les photos occupent alors toute l'image
+const PAUSE_TEXTE = 105; // 3,5 s en grand
+const DUREE_MINI = 210; // plans de moins de 7 s : le texte reste au centre
+export const recul = (f: number, duree: number) => (duree < DUREE_MINI ? 0 : interpolate(f, [PAUSE_TEXTE, PAUSE_TEXTE + 24], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)}));
+const Recul: React.FC<{duree: number; echelle?: number; bas?: number; children: React.ReactNode}> = ({duree, echelle = 0.58, bas = 290, children}) => {
+  const r = recul(useCurrentFrame(), duree);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.82) 92%)', opacity: r}} />
+      <AbsoluteFill style={{transform: `translateY(${r * bas}px) scale(${1 - r * (1 - echelle)})`}}>{children}</AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 // ---------- Les différents plans ----------
 const Titre: React.FC<{v: Vis; p: Palette; duree: number}> = ({v, p, duree}) => {
   const {f, s} = useEntree(duree);
@@ -159,7 +173,7 @@ const Idee: React.FC<{v: Vis; p: Palette; duree: number}> = ({v, p, duree}) => {
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: s}}>
       {[0, 1, 2].map((k) => (
         <div key={k} style={{position: 'absolute', width: 700 + k * 260, height: 700 + k * 260, borderRadius: '50%', border: `2px solid ${p.accent}`,
-          opacity: 0.18 - k * 0.05, transform: `scale(${anneau + Math.sin(f / 25 + k) * 0.03})`}} />
+          opacity: (0.18 - k * 0.05) * (1 - recul(f, duree)), transform: `scale(${anneau + Math.sin(f / 25 + k) * 0.03})`}} />
       ))}
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', maxWidth: 1500, rowGap: 6}}>
         {mots.map((m: string, i: number) => {
@@ -196,7 +210,7 @@ const Liste: React.FC<{v: Vis; p: Palette; duree: number}> = ({v, p, duree}) => 
           const lueur = actif ? 0.5 + 0.5 * Math.sin(f / 12) : 0;
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, padding: deuxCol ? '22px 30px' : '20px 34px', borderRadius: 26,
-              background: actif ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.06)', border: `2px solid ${actif ? p.accent : 'rgba(255,255,255,0.12)'}`,
+              background: actif ? 'rgba(8,12,28,0.72)' : 'rgba(8,12,28,0.5)', border: `2px solid ${actif ? p.accent : 'rgba(255,255,255,0.12)'}`,
               boxShadow: actif ? `0 0 ${20 + 25 * lueur}px ${p.accent}66` : 'none', opacity: actif ? e : 0.6,
               transform: `translateX(${(1 - e) * 160}px) scale(${0.85 + 0.15 * e})`}}>
               <div style={{flex: 'none', width: 84, height: 84, borderRadius: '50%', background: actif ? p.accent : 'rgba(255,255,255,0.15)', color: actif ? '#111' : p.texte,
@@ -307,6 +321,8 @@ export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte,
   for (const pl of plans) if (pl.vis.accroche) { const d = scenes[scenes.length - 1]; if (d && d[1] === pl.debut) d[1] = pl.debut + pl.duree; else scenes.push([pl.debut, pl.debut + pl.duree]); }
   const filmA = (x: number) => Math.max(0, ...scenes.map(([a, b]) => Math.min(a === 0 ? 1 : interpolate(x, [a - 12, a + 10], [0, 1], clamp), interpolate(x, [b - 8, b + 14], [1, 0], clamp))));
   const film = filmA(f);
+  const enCours = plans.find((pl) => f >= pl.debut && f < pl.debut + pl.duree);
+  const clair = enCours && ['titre', 'idee'].includes(enCours.vis.k) ? recul(f - enCours.debut, enCours.duree) * interpolate(f, [enCours.debut + enCours.duree - 12, enCours.debut + enCours.duree], [1, 0], clamp) : 0;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {sections.map((s, i) => {
@@ -321,7 +337,7 @@ export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte,
       })}
       {photos?.length ? (
         <FondPhotos photos={photos.map((x) => x.src)} plans={photos.map((x) => x.debut)} voile={getPalette(sections[cour]?.palette ?? 'nuit').fond2}
-          teinte={getPalette(sections[cour]?.palette ?? 'nuit').accent} leger film={film} />
+          teinte={getPalette(sections[cour]?.palette ?? 'nuit').accent} leger film={film} clair={clair} />
       ) : null}
       {plans.map((pl, i) => {
         const p = getPalette(sections[pl.section].palette);
@@ -329,11 +345,11 @@ export const TechLong: React.FC<LongProps> = ({plans, sections, musique, compte,
         return (
           <Sequence key={i} from={pl.debut} durationInFrames={pl.duree}>
             <Sequence from={DEBUT_VOIX}><Audio src={staticFile(pl.audio)} /></Sequence>
-            {v.k === 'titre' ? <Titre v={v} p={p} duree={pl.duree} />
+            {v.k === 'titre' ? <Recul duree={pl.duree} echelle={0.5} bas={270}><Titre v={v} p={p} duree={pl.duree} /></Recul>
               : v.k === 'chapitre' ? <Chapitre v={v} p={p} duree={pl.duree} />
               : v.k === 'verset' ? <Verset v={v} p={p} duree={pl.duree} mots={pl.mots} />
               : v.k === 'citation' ? <Citation v={v} p={p} duree={pl.duree} />
-              : v.k === 'idee' ? <Idee v={v} p={p} duree={pl.duree} />
+              : v.k === 'idee' ? <Recul duree={pl.duree}><Idee v={v} p={p} duree={pl.duree} /></Recul>
               : v.k === 'liste' ? <Liste v={v} p={p} duree={pl.duree} />
               : v.k === 'priere' && v.accroche ? <Scene p={p} duree={pl.duree} mots={pl.mots} />
               : v.k === 'priere' ? <Priere p={p} duree={pl.duree} mots={pl.mots} />
