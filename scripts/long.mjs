@@ -100,24 +100,30 @@ if (!process.env.SANS_PHOTOS) {
   let retour = 0; // la scène de fin reprend les photos du début (même lieu, même téléphone)
   for (const [i, p] of plans.entries()) {
     // toutes les vidéos paysage (demande du 01/01 : « plus d'images pour retenir l'attention ») : une nouvelle photo à chaque phrase (au moins 4,5 s chacune)
-    if (!p.vis.accroche && ['idee', 'liste', 'question', ...(doc.film ? [] : ['titre'])].includes(p.vis.k)) {
-      // où couper : à la ponctuation entre 4 et 6,5 s, sinon au mot le plus proche de 5,5 s
+    if (!p.vis.accroche && ['idee', 'liste', ...(doc.film ? [] : ['titre'])].includes(p.vis.k)) {
+      // où couper : à la fin d'une phrase ou à une virgule (de 3 à 7 s), sinon avant un petit mot (« et », « pour », « qui »…), jamais après
       const debuts = [0];
       for (;;) {
         const k0 = debuts.at(-1);
         const age = (k) => p.mots[k].t - (k0 ? p.mots[k0].t : 0);
         if (p.duree / FPS - (k0 ? p.mots[k0].t : 0) < 7.5) break;
-        const suite = p.mots.map((_, k) => k).filter((k) => k > k0 && age(k) >= 4 && p.duree / FPS - p.mots[k].t >= 2.8);
+        // jamais juste après un mot isolé qui ouvre la phrase suivante (« … la science ? Aujourd'hui, »)
+        const isole = (k) => [2, 3].some((n) => /[.!?…]$/.test(p.mots[k - n]?.m ?? '') && !/[.!?…]$/.test(p.mots[k - 1].m));
+        const suite = p.mots.map((_, k) => k).filter((k) => k > k0 && !isole(k) && age(k) >= 3 && p.duree / FPS - p.mots[k].t >= 2.8);
         if (!suite.length) break;
-        const fin = (motif) => suite.filter((k) => age(k) <= 6.5 && motif.test(p.mots[k - 1].m))[0];
-        debuts.push(fin(/[.!?…]["»\s]*$/) ?? fin(/[,;:]["»\s]*$/) ?? suite.reduce((a, b) => (Math.abs(age(b) - 5.5) < Math.abs(age(a) - 5.5) ? b : a)));
+        const proche = (l) => (l.length ? l.reduce((a, b) => (Math.abs(age(b) - 5) < Math.abs(age(a) - 5) ? b : a)) : undefined);
+        const fin = (motif, max) => proche(suite.filter((k) => age(k) <= max && motif.test(p.mots[k - 1].m)));
+        const PETIT = /^(et|ou|mais|pour|qui|que|qu['’].*|dont|où|avec|dans|sur|par|afin|car|comme|sans)$/i;
+        const LIE = /^(à|au|aux|de|du|des|d['’].*|la|le|les|l['’]|un|une|et|ou|en|ce|ces|cette|son|sa|ses|ton|ta|tes|qui|que|pour|par|sur|dans|avec|plus|très|est|sont|ne|se)$/i;
+        debuts.push(fin(/[.!?…]["»\s]*$/, 7) ?? fin(/[,;:]["»\s]*$/, 7) ?? proche(suite.filter((k) => age(k) >= 3.5 && age(k) <= 7 && PETIT.test(p.mots[k].m) && !LIE.test(p.mots[k - 1].m)))
+          ?? proche(suite.filter((k) => !LIE.test(p.mots[k - 1].m))) ?? proche(suite));
       }
       for (const [n, k] of debuts.entries()) {
         const debut = n === 0 ? p.debut : p.debut + DEBUT_VOIX + Math.round(p.mots[k].t * FPS) - 3;
         const mots = p.mots.slice(k, debuts[n + 1] ?? p.mots.length);
         const g = {debut, texte: mots.map((m) => m.m).join(' ')};
-        // nouveau plan : l'image et la mise en page changent (la question reste affichée, seule la photo change)
-        if (n > 0 && p.vis.k !== 'question') g.coupe = {section: p.section, mots: mots.map((m) => ({m: m.m, t: Math.max(0, m.t - p.mots[k].t)})),
+        // nouveau plan : l'image et la mise en page changent 
+        if (n > 0) g.coupe = {section: p.section, mots: mots.map((m) => ({m: m.m, t: Math.max(0, m.t - p.mots[k].t)})),
           fin: debuts[n + 1] ? p.debut + DEBUT_VOIX + Math.round(p.mots[debuts[n + 1]].t * FPS) - 3 : p.debut + p.duree};
         groupes.push(g);
       }

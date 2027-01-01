@@ -35,9 +35,9 @@ const recherches = async (textes, consigne, defaut) => {
 };
 
 // L'IA qui regarde les photos en laisse passer (26/12) : ces mots-clés sont refusés d'office
-const HORS_SUJET = /halloween|bikini|lingerie|\bnude|naked|sexy|\blegs\b|rotary phone|typewriter|\b(bab(y|ies)|child(ren)?|kids?|toddlers?|boys?|girls?|infants?)\b|photo ?manipulation|photo ?montage|composing|surreal|railway|railroad|train tracks|source code|\bhtml\b|\bcss\b|javascript|programming|programmer|\bbinary\b|temple|helmet|prohibit|forbidden|vector|illustration|clip ?art/i;
+const HORS_SUJET = /subscribe|instagram|facebook|youtube|twitter|tik ?tok|whats ?app|\blogos?\b|\bbanner|website|halloween|bikini|lingerie|\bnude|naked|sexy|\blegs\b|rotary phone|typewriter|\b(bab(y|ies)|child(ren)?|kids?|toddlers?|boys?|girls?|infants?)\b|photo ?manipulation|photo ?montage|composing|surreal|railway|railroad|train tracks|source code|\bhtml\b|\bcss\b|javascript|programming|programmer|\bbinary\b|temple|helmet|prohibit|forbidden|vector|illustration|clip ?art/i;
 // photos vues et refusées à l'œil (numéros Pixabay)
-const REFUSEES = new Set(['px1853922', 'px2507499', 'px1119239', 'px7108054', 'px1076536', 'px3194286', 'px2915451', 'px2854067', 'px7209118', 'px4867454', 'px1853305', 'px3653432', 'px5894831', 'px2993000']);
+const REFUSEES = new Set(['px1853922', 'px2507499', 'px1119239', 'px7108054', 'px1076536', 'px3194286', 'px2915451', 'px2854067', 'px7209118', 'px4867454', 'px1853305', 'px3653432', 'px5894831', 'px2993000', 'px7184836', 'px1645103', 'px5409107']);
 const convient = (...textes) => !HORS_SUJET.test(textes.filter(Boolean).join(' ').replace(/[-_/]/g, ' '));
 
 // Renvoie une liste de photos {id, url, auteur, banque}
